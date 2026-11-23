@@ -1,0 +1,279 @@
+[
+  {
+    "id": "sa2_two_hinged_parabolic_arch",
+    "title": "Two-Hinged Parabolic Arch (Horizontal Thrust, Normal Thrust, Radial Shear & Max BM)",
+    "unit": 1,
+    "description": "Complete structural formulation of two-hinged parabolic arches under distributed loads and point loads. Includes calculation of horizontal thrust H, section rise y, slope angle theta, normal thrust N, radial shear Q, and maximum positive/negative bending moments with rib shortening and temperature influences.",
+    "question_ids": [
+      "2026-Q1d",
+      "2026-Q1d_OR",
+      "2025-Q2c",
+      "2025-Q2c_OR",
+      "2024-Q3",
+      "2023-Q3"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "4x",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_semicircular_arch",
+    "title": "Two-Hinged Semicircular Arch (Point Loads, UDL & Reaction Locus)",
+    "unit": 1,
+    "description": "Analysis of two-hinged semicircular arches: derivation of horizontal thrust under crown load (H = W/pi), full UDL (H = 4wR/3pi), temperature rise, and reaction locus geometry.",
+    "question_ids": [
+      "2026-Q1a",
+      "2026-Q1b",
+      "2026-Q1c",
+      "2025-Q2a",
+      "2025-Q2b"
+    ],
+    "years": [
+      2026,
+      2025
+    ],
+    "repeat_multiplier": "2x",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_moment_distribution_frame",
+    "title": "Moment Distribution & Kani's Method for Rigid Frames & Beams",
+    "unit": 2,
+    "description": "Iterative displacement analysis of indeterminate continuous beams and rigid portal frames using Cross's Moment Distribution and Kani's Rotation Contribution methods, with sway corrections and fixed end moments.",
+    "question_ids": [
+      "2026-Q2b",
+      "2025-Q1a",
+      "2025-Q1b_mdm",
+      "2025-Q1b_kani",
+      "2024-Q2",
+      "2023-Q2"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "4x",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_slope_deflection_method",
+    "title": "Slope Deflection Method for Frames & Support Settlement",
+    "unit": 2,
+    "description": "Classical slope deflection equations applied to portal frames with sway and continuous beams undergoing support settlement, establishing rotational equilibrium and shear equations.",
+    "question_ids": [
+      "2026-Q2b_OR",
+      "2025-Q1b_sdm",
+      "2024-Q1",
+      "2023-Q1"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "4x",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_flexibility_matrix_beams",
+    "title": "Flexibility Matrix Method for Continuous Beams & Frames",
+    "unit": 3,
+    "description": "Force method formulation using system flexibility matrix [f] and redundant releases to solve indeterminate beams and portal frames.",
+    "question_ids": [
+      "2026-Q3b_OR",
+      "2024-Q4",
+      "2023-Q4"
+    ],
+    "years": [
+      2026,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "3x",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_stiffness_matrix_method",
+    "title": "Stiffness Matrix Method for Continuous Beams",
+    "unit": 3,
+    "description": "Displacement method formulation constructing joint stiffness matrix [K] from rotational degrees of freedom, equivalent nodal forces, and element equilibrium.",
+    "question_ids": [
+      "2026-Q3b",
+      "2025-Q3"
+    ],
+    "years": [
+      2026,
+      2025
+    ],
+    "repeat_multiplier": "2x",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_matrix_comparisons",
+    "title": "Flexibility vs Stiffness Matrix Method Comparison",
+    "unit": 3,
+    "description": "Theoretical contrast between flexibility (force/compatibility) and stiffness (displacement/equilibrium) methods, coordinate systems, matrix inversions, and symmetry proofs.",
+    "question_ids": [
+      "2026-Q3a",
+      "2024-Q8b",
+      "2023-Q8b"
+    ],
+    "years": [
+      2026,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "3x",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_column_analogy",
+    "title": "Column Analogy Method for Portal Frames",
+    "unit": 3,
+    "description": "Cross's Column Analogy Method for fixed-base portal frames and closed rings, computing cross-sectional centroid, moments of inertia, and secondary indeterminate moments.",
+    "question_ids": [
+      "2025-Q3_OR",
+      "2024-Q5",
+      "2023-Q5"
+    ],
+    "years": [
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "3x",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_ild_continuous_beams",
+    "title": "Influence Line Diagrams for Continuous Beams (Müller-Breslau Principle)",
+    "unit": 4,
+    "description": "Construction and calculation of influence line diagrams for indeterminate beam reactions, support moments, and span moments using Müller-Breslau's principle and slope deflection deflections.",
+    "question_ids": [
+      "2026-Q4a_OR",
+      "2025-Q4b",
+      "2024-Q6",
+      "2023-Q6"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "4x",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_ild_arches",
+    "title": "Influence Line Diagrams for Two-Hinged Arches",
+    "unit": 4,
+    "description": "Influence line diagrams for horizontal thrust H and section bending moment in two-hinged parabolic and semicircular arches, determining critical load placements and absolute maximum moments.",
+    "question_ids": [
+      "2026-Q4a",
+      "2025-Q4a",
+      "2025-Q4b_OR"
+    ],
+    "years": [
+      2026,
+      2025
+    ],
+    "repeat_multiplier": "2x",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_shape_factor_sections",
+    "title": "Shape Factor & Plastic Modulus for Structural Sections",
+    "unit": 5,
+    "description": "Plastic analysis foundations: derivation of plastic section modulus Zp, equal area neutral axis, elastic modulus Ze, shape factor S, and plastic moment capacity Mp for hollow, circular, and I-sections.",
+    "question_ids": [
+      "2026-Q5a_i",
+      "2026-Q5_OR_i",
+      "2025-Q5_ii",
+      "2024-Q7b"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024
+    ],
+    "repeat_multiplier": "3x",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_plastic_collapse_frames",
+    "title": "Plastic Collapse Load Analysis of Portal Frames",
+    "unit": 5,
+    "description": "Calculation of ultimate collapse load Wc for portal frames using kinematic virtual work method across beam, sway, and combined collapse mechanisms.",
+    "question_ids": [
+      "2026-Q5a_ii",
+      "2025-Q5_i",
+      "2024-Q7a",
+      "2023-Q7"
+    ],
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "4x",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_force_vs_displacement",
+    "title": "Force Method vs Displacement Method (Direct vs Iterative Analysis)",
+    "unit": 2,
+    "description": "Fundamental classification of structural analysis methods: Force/Flexibility (compatibility) versus Displacement/Stiffness (equilibrium), applicability, and convergence criteria.",
+    "question_ids": [
+      "2026-Q2a",
+      "2025-Q5_OR"
+    ],
+    "years": [
+      2026,
+      2025
+    ],
+    "repeat_multiplier": "2x",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "repeated": true
+  },
+  {
+    "id": "sa2_fem_formulation",
+    "title": "Finite Element Method (Concepts, Steps & Applications)",
+    "unit": 5,
+    "description": "Foundational steps of FEM: discretization, selection of displacement interpolation functions, element stiffness matrix derivation, global assembly, boundary constraints, and solution.",
+    "question_ids": [
+      "2026-Q5_OR_ii",
+      "2024-Q8a",
+      "2023-Q8a"
+    ],
+    "years": [
+      2026,
+      2024,
+      2023
+    ],
+    "repeat_multiplier": "3x",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "repeated": true
+  }
+]

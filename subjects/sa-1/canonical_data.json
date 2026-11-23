@@ -1,0 +1,334 @@
+[
+  {
+    "id": "sa1_static_kinematic_indeterminacy",
+    "unit": 1,
+    "title": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Indeterminacy Assessment Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Static Indeterminacy ($D_s$):</strong> $D_s = D_{se} + D_{si} - R_r$.<br>&bull; External: $D_{se} = r - 3$ (where $r$ is total support reaction components).<br>&bull; Internal for plane frame: $D_{si} = 3C$ (where $C$ is number of closed loops / cells).<br>&bull; For plane truss: $D_s = m + r - 2j$.<br>&bull; Released reactions ($R_r$): At internal hinge connecting $m'$ members, $R_r = \\sum (m' - 1)$ or $R_r = 1$ for a simple two-member hinge.</li><li><span class=\"sol-item-num\">2.</span> <strong>Kinematic Indeterminacy ($D_k$ / Degree of Freedom):</strong><br>&bull; Neglecting axial deformation (inextensible): $D_k = 3j - r - m + \\text{hinge releases}$.<br>&bull; Considering axial deformation (extensible): $D_k = 3j - r + \\text{hinge releases}$.<br>&bull; For pin-jointed plane truss: $D_k = 2j - r$.</li></ul>",
+    "questions": [
+      "2026-Q1a",
+      "2025-Q1a",
+      "2023-Q1a",
+      "2022-Q1a"
+    ],
+    "repeat_multiplier": "4x"
+  },
+  {
+    "id": "sa1_consistent_deformation_beams_frames",
+    "unit": 1,
+    "title": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2023
+    ],
+    "master_solution": "<strong>Consistent Deformation Analysis Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Identify Redundants ($R$):</strong> Determine static indeterminacy $D_s$ and choose redundant reactions (e.g., prop reaction $R_B$ or internal moments).</li><li><span class=\"sol-item-num\">2.</span> <strong>Primary Statically Determinate Structure:</strong> Remove redundant restraints to create stable released structure.</li><li><span class=\"sol-item-num\">3.</span> <strong>Displacement Calculations:</strong><br>&bull; Deflection due to applied external loads: $\\Delta_{L} = \\int \\frac{M m}{EI} dx$.<br>&bull; Flexibility coefficient due to unit redundant load: $\\delta = \\int \\frac{m^2}{EI} dx$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Compatibility Equation:</strong> $\\Delta_L + R \\cdot \\delta = \\Delta_{support}$ (where $\\Delta_{support} = 0$ for unyielding support, or $\\delta_s$ for sinking). Solve for $R$, determine all reactions, and plot SFD and BMD.</li></ul>",
+    "questions": [
+      "2026-Q1b",
+      "2026-Q1c_OR",
+      "2025-Q2b",
+      "2023-Q1b",
+      "2023-Q1c_OR"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_strain_energy_least_work",
+    "unit": 2,
+    "title": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2022
+    ],
+    "master_solution": "<strong>Principle of Least Work Governing Procedure:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Total Strain Energy Expression:</strong> Express total flexural strain energy $U = \\int \\frac{M_x^2}{2EI} dx$ in terms of external loads and unknown redundant reaction $R$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Least Work Criterion:</strong> The redundant force in an indeterminate structure takes such a value that makes the internal strain energy a minimum:<br>$$\\frac{\\partial U}{\\partial R} = \\int \\frac{M_x}{EI} \\left(\\frac{\\partial M_x}{\\partial R}\\right) dx = 0$$</li><li><span class=\"sol-item-num\">3.</span> <strong>Evaluation:</strong> Evaluate integrals span by span across all members, equate total to zero, and solve directly for redundant reaction $R$.</li></ul>",
+    "questions": [
+      "2026-Q2a",
+      "2026-Q2b",
+      "2026-Q2c_OR",
+      "2025-Q3a",
+      "2025-Q4b",
+      "2022-Q2"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_truss_deflection_strain_energy",
+    "unit": 2,
+    "title": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Truss Deflection & Force Computation:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>$P$-Forces (External Loads):</strong> Analyze truss under given applied external loads to obtain axial forces $P$ in each member using method of joints.</li><li><span class=\"sol-item-num\">2.</span> <strong>$k$-Forces (Virtual Unit Load):</strong> Apply virtual unit load ($1\\text{ kN}$) at target joint along desired deflection direction (vertical or horizontal) and compute member forces $k$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Deflection Equation:</strong> Joint displacement is evaluated as:<br>$$\\Delta = \\sum \\frac{P \\cdot k \\cdot L}{A \\cdot E} + \\sum k \\cdot (\\Delta L_{\\text{lack}}) + \\sum k \\cdot (\\alpha \\cdot \\Delta T \\cdot L)$$</li><li><span class=\"sol-item-num\">4.</span> <strong>Indeterminate Trusses:</strong> Redundant member force $X = -\\frac{\\sum \\frac{P k L}{AE}}{\\sum \\frac{k^2 L}{AE}}$. Final force $S = P + k \\cdot X$.</li></ul>",
+    "questions": [
+      "2025-Q2a",
+      "2025-Q4a",
+      "2023-Q2a",
+      "2023-Q2c_OR",
+      "2022-Q3"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_deflection_frames_lamp_post",
+    "unit": 2,
+    "title": "Deflection of Rigid Bent Columns & Lamp Posts (Unit Load / Strain Energy)",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      2025,
+      2022
+    ],
+    "master_solution": "<strong>Rigid Bent / Lamp Post Deflection Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>System Formulation:</strong> Structure consists of vertical column $AB$ and horizontal cantilever arm $BC$. Write bending moment equations $M_x$ for column $AB$ and arm $BC$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Unit Virtual Loads:</strong> Apply unit horizontal load for $\\Delta_H$ and unit vertical load for $\\Delta_V$ at free end $C$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Integration over Segments:</strong> $\\Delta = \\int_{BC} \\frac{M m}{EI} dx + \\int_{AB} \\frac{M m}{EI} dy$.</li></ul>",
+    "questions": [
+      "2025-Q1b",
+      "2022-Q1b"
+    ],
+    "repeat_multiplier": "2x"
+  },
+  {
+    "id": "sa1_three_moment_equation",
+    "unit": 3,
+    "title": "Clapeyron's Three Moment Equation for Continuous Beams",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2023
+    ],
+    "master_solution": "<strong>Three Moment Equation Standard Formulation:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Governing Relationship for Spans $AB$ and $BC$:</strong><br>$$M_A L_1 + 2 M_B (L_1 + L_2) + M_C L_2 + \\frac{6a_1 \\bar{x}_1}{L_1} + \\frac{6a_2 \\bar{x}_2}{L_2} = 6EI \\left(\\frac{\\Delta_A - \\Delta_B}{L_1} + \\frac{\\Delta_C - \\Delta_B}{L_2}\\right)$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Loading Terms:</strong><br>&bull; For UDL $w$ over span $L$: $\\frac{6a\\bar{x}}{L} = \\frac{w L^3}{4}$.<br>&bull; For central point load $W$: $\\frac{6a\\bar{x}}{L} = \\frac{3 W L^2}{8}$.<br>&bull; For eccentric point load $W$ at distance $a$ from left and $b$ from right: $\\frac{6a_1\\bar{x}_1}{L} = \\frac{W a b (L + a)}{L}$, $\\frac{6a_2\\bar{x}_2}{L} = \\frac{W a b (L + b)}{L}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Boundary Conditions:</strong> Simply supported ends: $M = 0$. Fixed end: create imaginary zero span $L_0 = 0$ with $M_0 L_0 + 2 M_A (L_0 + L_1) + M_B L_1 + \\dots = 0$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Plot SFD & BMD:</strong> Superimpose free bending moment diagram ($M_0$) with support moment diagram ($M_s$). Locate points of contraflexure where net $M = 0$.</li></ul>",
+    "questions": [
+      "2026-Q3b_OR",
+      "2025-Q3b",
+      "2023-Q2b"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_moment_area_method",
+    "unit": 3,
+    "title": "Moment Area Method (Mohr's Theorems) for Indeterminate Beams",
+    "rep_frequency": "Core Syllabus Topic",
+    "priority": "MEDIUM",
+    "years": [
+      2026
+    ],
+    "master_solution": "<strong>Mohr's Theorems Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>First Mohr Theorem:</strong> The change in slope between two points $A$ and $B$ equals the area of the $\\frac{M}{EI}$ diagram between those points: $\\theta_B - \\theta_A = \\int_A^B \\frac{M}{EI} dx$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Second Mohr Theorem:</strong> The vertical deviation of point $B$ from tangent at $A$ equals the first moment of the $\\frac{M}{EI}$ area about $B$: $t_{B/A} = \\int_A^B \\frac{M}{EI} x \\, dx$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Indeterminate Beams:</strong> For propped cantilever, vertical deviation $t_{B/A} = 0$, giving reaction $R_B$.</li></ul>",
+    "questions": [
+      "2026-Q3a"
+    ],
+    "repeat_multiplier": "1x"
+  },
+  {
+    "id": "sa1_moving_loads_max_bm_derivation",
+    "unit": 4,
+    "title": "Maximum Bending Moment Under Moving UDL (Derivation & Criteria)",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Derivation of Maximum Bending Moment Condition:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Governing Criterion:</strong> For a moving uniformly distributed load of intensity $w$ and length $a$ ($a < L$), the maximum bending moment at a section $X$ at distance $x$ from left support occurs when the load is divided by the section in the same ratio as the section divides the span:<br>$$\\frac{x_1}{a} = \\frac{x}{L} \\quad \\implies \\quad \\frac{x_1}{x} = \\frac{a - x_1}{L - x}$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Proof by Calculus:</strong> Net rate of change of BM is $\\frac{dM_x}{dx'} = w (y_1 - y_2) = 0$, requiring ordinates at load tail and head under ILD to be equal ($y_1 = y_2$). Since ILD slopes are $\\frac{L-x}{L}$ and $\\frac{x}{L}$, the equal height requirement directly yields $x_1/x = x_2/(L-x)$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Maximum BM Value:</strong> $M_{x,\\max} = \\text{Area of ILD under load} \\times w$.</li></ul>",
+    "questions": [
+      "2025-Q5b",
+      "2023-Q3b",
+      "2022-Q4a"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_rolling_point_loads_wheel_trains",
+    "unit": 4,
+    "title": "Rolling Wheel Load Trains & Absolute Maximum Bending Moment",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      2026,
+      2023
+    ],
+    "master_solution": "<strong>Rolling Wheel Loads Governing Procedure:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Resultant Force & Position:</strong> Calculate total resultant $R = \\sum W_i$ and its location $\\bar{x}_R$ from the leading wheel using static moment of forces $\\sum (W_i x_i) = R \\cdot \\bar{x}_R$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Maximum BM Under a Specific Wheel:</strong> The maximum BM under wheel load $W_k$ occurs when wheel $W_k$ and the resultant $R$ are equidistant from the center of span ($C$):<br>$$\\text{Distance of } W_k \\text{ from center} = \\text{Distance of } R \\text{ from center} = \\frac{d}{2}$$<br>(where $d$ is distance between wheel $W_k$ and resultant $R$).</li><li><span class=\"sol-item-num\">3.</span> <strong>Evaluation:</strong> Position loads accordingly, find left support reaction $R_A = \\frac{R (L - x_R)}{L}$, and compute $M_k = R_A \\cdot x_k - \\sum_{\\text{left}} W_i (x_k - x_i)$.</li></ul>",
+    "questions": [
+      "2026-Q4b",
+      "2023-Q3c"
+    ],
+    "repeat_multiplier": "2x"
+  },
+  {
+    "id": "sa1_influence_line_diagrams_beams_girders",
+    "unit": 4,
+    "title": "Influence Lines for Reactions, Shear Force & BM in Girders",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      2025,
+      2022
+    ],
+    "master_solution": "<strong>ILD for Continuous & Compound Beams:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Müller-Breslau Principle:</strong> The ordinates of the influence line for any stress resultant (reaction, shear, or moment) are proportional to the deflected shape of the structure obtained by removing the corresponding restraint and applying a unit generalized displacement in its direction.</li><li><span class=\"sol-item-num\">2.</span> <strong>Internal Hinge Release:</strong> At an internal hinge, slope changes abruptly without transmitting moment. The beam segments act as determinate hinged mechanisms.</li><li><span class=\"sol-item-num\">3.</span> <strong>Maximum Response:</strong> Max positive shear occurs when positive loop of ILD is fully loaded; max negative shear occurs when negative loop is loaded. Max BM occurs under criterion $x_1/a = x/L$.</li></ul>",
+    "questions": [
+      "2025-Q5a",
+      "2022-Q4b"
+    ],
+    "repeat_multiplier": "2x"
+  },
+  {
+    "id": "sa1_influence_line_diagrams_trusses",
+    "unit": 4,
+    "title": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Truss Member Force ILD Strategy:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Method of Sections:</strong> Pass a vertical section cutting three members including target member.</li><li><span class=\"sol-item-num\">2.</span> <strong>Chord Members (Top & Bottom):</strong> Take moment about opposite joint: $F_{\\text{chord}} = \\frac{M_{\\text{joint}}}{h}$. The ILD is identical in shape to the BM ILD for that joint divided by truss depth $h$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Web / Diagonal Members:</strong> Resolve forces vertically: $F_{\\text{diag}} \\sin\\theta = \\pm V_{\\text{panel}}$. The ILD represents panel shear divided by $\\sin\\theta$, with a linear variation across the loaded panel.</li><li><span class=\"sol-item-num\">4.</span> <strong>Maximum Tensile / Compressive Force:</strong> Multiply area of corresponding positive or negative ILD loop by moving UDL intensity.</li></ul>",
+    "questions": [
+      "2026-Q4c_OR",
+      "2023-Q3a",
+      "2022-Q5"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_three_hinged_parabolic_arches",
+    "unit": 5,
+    "title": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Three-Hinged Parabolic Arch Analysis Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Arch Equation:</strong> Central rise $r$, span $L$: $y = \\frac{4r}{L^2} x (L - x)$, slope $\\tan\\theta = \\frac{dy}{dx} = \\frac{4r}{L^2} (L - 2x)$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Support Reactions:</strong> Compute vertical reactions $V_A, V_B$ from overall equilibrium. Horizontal thrust $H$ is found by taking moment about crown hinge $C$ ($M_C = 0$):<br>$$H = \\frac{M_{0,C}}{r}$$</li><li><span class=\"sol-item-num\">3.</span> <strong>Bending Moment at Section $x$:</strong> $M_x = M_0 - H \\cdot y$. For full-span UDL $w$: $M_x = 0$ everywhere (pure compression).</li><li><span class=\"sol-item-num\">4.</span> <strong>Normal Thrust ($N$) & Radial Shear ($S$):</strong><br>&bull; Normal Thrust: $N = H \\cos\\theta + V_x \\sin\\theta$<br>&bull; Radial Shear: $S = V_x \\cos\\theta - H \\sin\\theta$.</li><li><span class=\"sol-item-num\">5.</span> <strong>ILD Formulations:</strong> For unit load at distance $z$ from left:<br>&bull; $H = \\frac{z}{2r}$ (for $z \\le L/2$) and $H = \\frac{L-z}{2r}$ (for $z > L/2$). Maximum ordinate at crown is $\\frac{L}{4r}$.</li></ul>",
+    "questions": [
+      "2026-Q5c_OR",
+      "2025-Q6a",
+      "2025-Q6b",
+      "2023-Q4b",
+      "2022-Q7"
+    ],
+    "repeat_multiplier": "4x"
+  },
+  {
+    "id": "sa1_three_hinged_semicircular_arches",
+    "unit": 5,
+    "title": "Three-Hinged Semicircular Arches (Point Loads & Geometry)",
+    "rep_frequency": "Core Syllabus Topic",
+    "priority": "MEDIUM",
+    "years": [
+      2026
+    ],
+    "master_solution": "<strong>Three-Hinged Semicircular Arch Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Geometry:</strong> Radius $R$, span $L = 2R$, rise at crown $r = R$. Equation of axis with origin at center: $x^2 + y^2 = R^2 \\implies y = \\sqrt{R^2 - x^2}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Horizontal Thrust ($H$):</strong> Take moment about central crown hinge $C$ ($M_C = 0$): $H = \\frac{M_{0,C}}{R}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Bending Moment under Load:</strong> $M = M_0 - H \\cdot y_{\\text{load}}$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Effect of Temperature Rise:</strong> Rise at crown increases by $\\Delta h = \\frac{l^2 + 4h^2}{4h}\\alpha\\Delta T$ (for semicircular arch, $l=2R, h=R \\implies \\Delta h = 2R\\alpha\\Delta T$). The horizontal thrust decreases by $dH = -H\\frac{dh}{h}$ (Ramamrutham Section 2.2).</li></ul>",
+    "questions": [
+      "2026-Q5a",
+      "2026-Q5b"
+    ],
+    "repeat_multiplier": "1x"
+  },
+  {
+    "id": "sa1_general_cable_theorem_behavior",
+    "unit": 5,
+    "title": "General Cable Theorem & Mechanics of Flexible Cables",
+    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>General Cable Theorem Statement & Proof:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Theorem Statement:</strong> At any section of a flexible cable carrying vertical loads, the product of the horizontal component of tension ($H$) and the vertical dip ($y$) at that section is equal to the bending moment ($M_x$) at the same section on a simply supported beam of the same span subjected to the same loading:<br>$$H \\cdot y = M_x \\quad \\implies \\quad y = \\frac{M_x}{H}$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Tension at Any Point:</strong> Maximum tension occurs at supports where inclination $\\theta$ is steepest: $T_{\\max} = \\sqrt{H^2 + V_{\\max}^2} = H \\sec\\theta_{\\max}$. Minimum tension occurs at lowest point where cable is horizontal: $T_{\\min} = H$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Cable Profile:</strong> Under uniformly distributed vertical load $w$ per unit horizontal run, the cable takes a parabolic profile: $y = \\frac{4h}{L^2} x(L - x)$, with $H = \\frac{wL^2}{8h}$.</li></ul>",
+    "questions": [
+      "2025-Q7a",
+      "2023-Q4a",
+      "2022-Q8"
+    ],
+    "repeat_multiplier": "3x"
+  },
+  {
+    "id": "sa1_suspension_bridges_stiffening_girders",
+    "unit": 5,
+    "title": "Suspension Bridges with Three-Hinged Stiffening Girders",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "priority": "HIGH",
+    "years": [
+      2026,
+      2025,
+      2023,
+      2022
+    ],
+    "master_solution": "<strong>Stiffening Girder Analysis Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Function of Stiffening Girder:</strong> Transmits moving concentrated wheel loads as a uniform upward tension load $q$ to the suspenders and cable, maintaining the parabolic geometry and preventing local oscillations.</li><li><span class=\"sol-item-num\">2.</span> <strong>Uniform Upward Suspenders Load:</strong> For moving concentrated load $W$ at distance $x_1$ from left support:<br>$$H = \\frac{M_{0,C}}{h} = \\frac{W x_1}{2h} \\quad (x_1 \\le L/2) \\quad \\implies \\quad q = \\frac{8H h}{L^2} = \\frac{4W x_1}{L^2}$$</li><li><span class=\"sol-item-num\">3.</span> <strong>Bending Moment & Shear Force in Girder:</strong> Girder is subjected simultaneously to downward live load $W$ and uniform upward tension $q$:<br>$$M_x = M_0 - H \\cdot y_x, \\qquad V_x = V_0 - H \\tan\\theta_x$$</li><li><span class=\"sol-item-num\">4.</span> <strong>Maximum Cable Tension:</strong> $T_{\\max} = H \\sqrt{1 + 16 \\frac{h^2}{L^2}}$. Cable area $A = \\frac{T_{\\max}}{\\sigma_{\\text{perm}}}$.</li></ul>",
+    "questions": [
+      "2026-Q4a",
+      "2025-Q7b",
+      "2023-Q5a",
+      "2023-Q5c_OR",
+      "2022-Q6b"
+    ],
+    "repeat_multiplier": "4x"
+  },
+  {
+    "id": "sa1_cable_supports_different_levels",
+    "unit": 5,
+    "title": "Cables Supported at Different Elevations",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      2025,
+      2023
+    ],
+    "master_solution": "<strong>Cables with Unequal Level Supports Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Geometry & Low Point Position:</strong> Span $L$, vertical difference between supports $h_A - h_B = d$. Let low point $C$ be at dips $h_1$ below higher support $A$ and $h_2$ below lower support $B$ ($h_1 - h_2 = d$). Horizontal spans to low point $l_1, l_2$ ($l_1 + l_2 = L$):<br>$$l_1 = \\frac{L \\sqrt{h_1}}{\\sqrt{h_1} + \\sqrt{h_2}}, \\qquad l_2 = \\frac{L \\sqrt{h_2}}{\\sqrt{h_1} + \\sqrt{h_2}}$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Horizontal Tension:</strong> $H = \\frac{w l_1^2}{2 h_1} = \\frac{w l_2^2}{2 h_2}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Maximum Tension ($T_{\\max}$):</strong> Occurs at the higher support $A$: $T_{\\max} = \\sqrt{H^2 + (w l_1)^2}$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Total Cable Length:</strong> $S = (l_1 + l_2) + \\frac{2}{3} \\frac{h_1^2}{l_1} + \\frac{2}{3} \\frac{h_2^2}{l_2}$.</li></ul>",
+    "questions": [
+      "2025-Q8a",
+      "2023-Q5b"
+    ],
+    "repeat_multiplier": "2x"
+  },
+  {
+    "id": "sa1_pulley_saddle_anchor_cables",
+    "unit": 5,
+    "title": "Pulley and Saddle Supports for Suspension Bridge Towers",
+    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      2025,
+      2022
+    ],
+    "master_solution": "<strong>Comparison of Pulley vs Saddle Supports:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Guide Pulley Support:</strong> Tension is equal on both sides ($T_1 = T_2 = T$).<br>&bull; Vertical force on pier: $V = T (\\sin\\theta_1 + \\sin\\theta_2)$.<br>&bull; Horizontal outward force: $H_{\\text{tower}} = T (\\cos\\theta_1 - \\cos\\theta_2) \\ne 0$. Produces bending moment in tower pier.</li><li><span class=\"sol-item-num\">2.</span> <strong>Saddle on Rollers Support:</strong> Rollers allow saddle to move horizontally until horizontal tension equilibrates ($H_1 = H_2 = H$):<br>&bull; Anchor cable tension adjusts: $T_2 = H \\sec\\theta_2$.<br>&bull; Horizontal force on pier: $H_{\\text{tower}} = 0$ (no lateral bending).<br>&bull; Pure axial vertical compressive force on pier: $V = H (\\tan\\theta_1 + \\tan\\theta_2)$.</li></ul>",
+    "questions": [
+      "2025-Q8b",
+      "2022-Q6a"
+    ],
+    "repeat_multiplier": "2x"
+  },
+  {
+    "id": "sa1_cable_temperature_stresses",
+    "unit": 5,
+    "title": "Temperature Effects on Cables & Three-Hinged Arches",
+    "rep_frequency": "Core Syllabus Topic",
+    "priority": "MEDIUM",
+    "years": [],
+    "master_solution": "<strong>Temperature Effects & Stress Variations:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Change in Cable Dip ($\\Delta h$):</strong> Differentiating cable length $S = L + \\frac{8}{3} \\frac{h^2}{L}$ gives:<br>$$\\Delta S = \\frac{16h}{3L} \\Delta h = \\alpha \\cdot T \\cdot S \\quad \\implies \\quad \\Delta h = \\frac{3L}{16h} \\alpha \\cdot T \\cdot S$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Change in Horizontal Cable Tension ($\\Delta H$):</strong> Since $H = \\frac{wL^2}{8h}$, differentiating gives:<br>$$\\frac{\\Delta H}{H} = -\\frac{\\Delta h}{h} \\quad \\implies \\quad \\Delta H = -H \\frac{\\Delta h}{h}$$<br>(Temperature rise increases dip and decreases horizontal tension).</li><li><span class=\"sol-item-num\">3.</span> <strong>Three-Hinged Arch Temperature Invariance:</strong> In a three-hinged arch, thermal expansion simply raises the central crown hinge without causing any thermal bending moments or change in horizontal thrust (statically determinate).</li></ul>",
+    "questions": [],
+    "repeat_multiplier": "0x"
+  }
+]

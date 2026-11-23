@@ -7,6 +7,8 @@ import {
   PencilEdit01Icon,
   ChevronDownIcon,
   MoreHorizontalIcon,
+  Image01Icon,
+  Cancel01Icon,
 } from "@/components/ui/icons";
 import {
   DropdownMenu,
@@ -15,6 +17,18 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogClose,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -36,6 +50,7 @@ interface QuestionCardProps {
   onToggleLater: () => void;
   personalNote?: string;
   onOpenNotesEditor: () => void;
+  repeatYears?: string[];
 }
 
 export const QuestionCard = React.memo(
@@ -51,26 +66,47 @@ export const QuestionCard = React.memo(
     onToggleLater,
     personalNote,
     onOpenNotesEditor,
+    repeatYears,
   }: QuestionCardProps) {
-    const getYearBadgeVariant = (year: string) => {
-      switch (year) {
-        case "2025":
-          return "year2025";
-        case "2024":
-          return "year2024";
-        case "2023":
-          return "year2023";
-        case "2022":
-          return "year2022";
-        case "2019":
-          return "year2019";
-        default:
-          return "secondary";
+    const [isFigModalOpen, setIsFigModalOpen] = React.useState(false);
+
+    const sortedRepeatYears = React.useMemo(() => {
+      const yrs =
+        repeatYears && repeatYears.length > 0
+          ? repeatYears
+          : question.repeat_years && question.repeat_years.length > 0
+          ? question.repeat_years
+          : [question.year];
+      return Array.from(new Set(yrs.map(String))).sort(
+        (a, b) => Number(b) - Number(a)
+      );
+    }, [repeatYears, question.repeat_years, question.year]);
+
+    const isRepeated = sortedRepeatYears.length > 1;
+
+    const effectiveRepeatMultiplier = React.useMemo(() => {
+      const mult = question.repeat_multiplier?.toLowerCase();
+      if (mult && mult !== "1x") {
+        return question.repeat_multiplier;
       }
+      if (sortedRepeatYears.length > 1) {
+        return `${sortedRepeatYears.length}x`;
+      }
+      return undefined;
+    }, [question.repeat_multiplier, sortedRepeatYears.length]);
+
+    const getYearBadgeVariant = (year: string) => {
+      if (year.startsWith("2026")) return "year2025";
+      if (year.startsWith("2025")) return "year2025";
+      if (year.startsWith("2024")) return "year2024";
+      if (year.startsWith("2023")) return "year2023";
+      if (year.startsWith("2022")) return "year2022";
+      if (year.startsWith("2019")) return "year2019";
+      return "secondary";
     };
 
-    const getRepeatBadgeVariant = (rep: string) => {
-      switch (rep) {
+    const getRepeatBadgeVariant = (rep?: string) => {
+      switch (rep?.toLowerCase()) {
         case "5x":
           return "repeat5x";
         case "4x":
@@ -170,13 +206,86 @@ export const QuestionCard = React.memo(
               />
             </div>
 
-            <Badge
-              variant={getYearBadgeVariant(question.year)}
-              className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 shrink-0"
-              title={`${question.year} Examination Paper`}
-            >
-              {question.year}
-            </Badge>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div
+                  className="inline-flex cursor-help"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Badge
+                    variant={getYearBadgeVariant(question.year)}
+                    className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 shrink-0 select-none cursor-help hover:opacity-90 transition-opacity"
+                    title={
+                      isRepeated
+                        ? `Repeated in: ${sortedRepeatYears.join(", ")}`
+                        : `${question.year} Examination Paper (Not repeated)`
+                    }
+                  >
+                    {question.year}
+                  </Badge>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent
+                side="top"
+                align="start"
+                className="max-w-[280px] p-2.5"
+              >
+                {isRepeated ? (
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-3 text-[11px] font-semibold text-foreground/90">
+                      <span>Repeated in {sortedRepeatYears.length} Exam Papers</span>
+                      {effectiveRepeatMultiplier && (
+                        <Badge
+                          variant={getRepeatBadgeVariant(effectiveRepeatMultiplier)}
+                          className="text-[9.5px] px-1.5 py-0 font-bold"
+                        >
+                          {effectiveRepeatMultiplier}
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {sortedRepeatYears.map((yr) => {
+                        const isCurrent = yr === question.year;
+                        return (
+                          <Badge
+                            key={yr}
+                            variant={getYearBadgeVariant(yr)}
+                            className={cn(
+                              "text-[10.5px] px-2 py-0.5 font-medium transition-all",
+                              isCurrent &&
+                                "ring-1.5 ring-foreground/40 font-bold shadow-2xs"
+                            )}
+                          >
+                            {yr}
+                            {isCurrent && (
+                              <span className="ml-1 text-[9px] opacity-75">(This)</span>
+                            )}
+                          </Badge>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Appeared across {sortedRepeatYears.join(", ")} examination sessions.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground/90">
+                      <Badge
+                        variant={getYearBadgeVariant(question.year)}
+                        className="text-[10.5px] px-1.5 py-0.5 font-bold"
+                      >
+                        {question.year}
+                      </Badge>
+                      <span>Examination Paper</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Appeared only in {question.year} (Not repeated in other papers).
+                    </p>
+                  </div>
+                )}
+              </TooltipContent>
+            </Tooltip>
 
             <Badge
               variant="subtle"
@@ -202,18 +311,84 @@ export const QuestionCard = React.memo(
               {question.marks}M
             </Badge>
 
-            {question.repeat_multiplier && question.repeat_multiplier !== "1x" && (
-              <Badge
-                variant={getRepeatBadgeVariant(question.repeat_multiplier)}
-                className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-bold shrink-0"
-                title={
-                  question.rep_frequency
-                    ? `Repeated across: ${question.rep_frequency.replace(/\s*\([^)]*\)/g, "").trim()}`
-                    : `${question.repeat_multiplier} Repeated`
-                }
+            {effectiveRepeatMultiplier && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div
+                    className="inline-flex cursor-help"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Badge
+                      variant={getRepeatBadgeVariant(effectiveRepeatMultiplier)}
+                      className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-bold shrink-0 cursor-help select-none hover:opacity-90 transition-opacity"
+                      title={
+                        question.rep_frequency
+                          ? `Repeated across: ${sortedRepeatYears.join(", ")} (${effectiveRepeatMultiplier})`
+                          : `${effectiveRepeatMultiplier} Repeated`
+                      }
+                    >
+                      {effectiveRepeatMultiplier}
+                    </Badge>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent
+                  side="top"
+                  align="start"
+                  className="max-w-[280px] p-2.5"
+                >
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-3 text-[11px] font-semibold text-foreground/90">
+                      <span>Repeated across {sortedRepeatYears.length} Papers</span>
+                      <span className="text-[10px] text-muted-foreground font-mono">
+                        {effectiveRepeatMultiplier}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {sortedRepeatYears.map((yr) => {
+                        const isCurrent = yr === question.year;
+                        return (
+                          <Badge
+                            key={yr}
+                            variant={getYearBadgeVariant(yr)}
+                            className={cn(
+                              "text-[10.5px] px-2 py-0.5 font-medium transition-all",
+                              isCurrent &&
+                                "ring-1.5 ring-foreground/40 font-bold shadow-2xs"
+                            )}
+                          >
+                            {yr}
+                            {isCurrent && (
+                              <span className="ml-1 text-[9px] opacity-75">(This)</span>
+                            )}
+                          </Badge>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Frequency: {question.rep_frequency || `${sortedRepeatYears.length} papers`}
+                    </p>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            {/* Question Paper Diagram Image Square Button near 4x */}
+            {question.figure_image && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsFigModalOpen(true);
+                }}
+                className="h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-semibold text-foreground bg-secondary/80 hover:bg-secondary border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95"
+                title="View Original Question Paper Diagram"
+                aria-label="View original question paper diagram"
               >
-                {question.repeat_multiplier}
-              </Badge>
+                <Image01Icon className="h-3 w-3" />
+                <span>Fig</span>
+              </Button>
             )}
           </div>
 
@@ -360,13 +535,35 @@ export const QuestionCard = React.memo(
           </div>
         </div>
 
-        {/* Structured Verbatim PYQ Question */}
-        <div className="mt-1 select-text">
-          <StructuredQuestion
-            content={question.question}
-            qNo={question.q_no}
-            isCompleted={isCompleted}
-          />
+        {/* Structured Verbatim PYQ Question with Original Paper Figure Thumbnail Beside */}
+        <div className="mt-1 flex flex-col md:flex-row items-start justify-between gap-3 select-text">
+          <div className="flex-1 min-w-0">
+            <StructuredQuestion
+              content={question.question}
+              qNo={question.q_no}
+              isCompleted={isCompleted}
+            />
+          </div>
+
+          {question.figure_image && (
+            <div
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsFigModalOpen(true);
+              }}
+              className="group/fig shrink-0 self-center md:self-start flex flex-col items-center p-1 rounded-lg border border-border/60 bg-card hover:border-foreground/30 hover:shadow-xs transition-all cursor-pointer select-none"
+              title="Click to view full-size original question paper diagram"
+            >
+              <div className="relative overflow-hidden rounded bg-white p-1.5 max-w-[260px] sm:max-w-[320px] md:max-w-[360px]">
+                <img
+                  src={question.figure_image}
+                  alt={question.figure_caption || "Original Question Paper Figure"}
+                  className="w-full h-auto max-h-[140px] sm:max-h-[160px] object-contain transition-transform duration-200 group-hover/fig:scale-102"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* View / Hide Answer Affordance Button */}
@@ -455,6 +652,51 @@ export const QuestionCard = React.memo(
             </span>
           </div>
         </div>
+      )}
+
+      {/* High-Resolution Original Question Paper Diagram Modal - Minimal: Only Image & Question */}
+      {question.figure_image && (
+        <Dialog open={isFigModalOpen} onOpenChange={setIsFigModalOpen}>
+          <DialogContent
+            hideCloseButton
+            className="max-w-4xl sm:max-w-5xl w-[95vw] p-3 sm:p-5 gap-3 sm:gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <DialogTitle className="sr-only">
+              {question.figure_caption || "Original Question Paper Diagram"} - {question.q_no}
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              Original examination paper diagram for {question.q_no}
+            </DialogDescription>
+
+            {/* High-Resolution Image Container with Dedicated Sleek Close Button */}
+            <div className="relative flex flex-col items-center justify-center rounded-xl bg-white p-2 sm:p-4 border border-border/60 shadow-xs overflow-hidden">
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-neutral-900/80 hover:bg-neutral-900 text-white shadow-md z-20 transition-all hover:scale-105 active:scale-95 cursor-pointer border border-white/20"
+                  aria-label="Close modal"
+                >
+                  <Cancel01Icon className="h-4 w-4" />
+                </Button>
+              </DialogClose>
+
+              <img
+                src={question.figure_image}
+                alt={question.figure_caption || "Original Question Paper Diagram"}
+                className="w-auto max-h-[72vh] max-w-full object-contain rounded select-none"
+              />
+            </div>
+
+            {/* Verbatim Question Statement */}
+            <div className="text-sm sm:text-base text-foreground bg-secondary/50 rounded-lg p-3 sm:p-4 leading-relaxed select-text font-normal">
+              <span className="font-semibold text-foreground">{question.q_no}:</span>{" "}
+              {question.question}
+            </div>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );

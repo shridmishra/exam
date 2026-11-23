@@ -1,0 +1,63 @@
+{
+  "id": "sa-1",
+  "name": "Structural Analysis - I",
+  "short_name": "SA-1",
+  "code": "CE 31007",
+  "alt_codes": [
+    "CE 31005",
+    "CE 3105",
+    "CE31007",
+    "CE31005"
+  ],
+  "branch": "Civil Engineering",
+  "semester": "5th Semester / III Year",
+  "academic_year": "2026",
+  "description": "Previous Year Questions analysis, repeat trends, formula guides, and solutions for Structural Analysis - I.",
+  "storage_prefix": "sa_1",
+  "unit_titles": {
+    "1": "Deflection & Indeterminacy of Structures",
+    "2": "Strain Energy Methods & Energy Principles",
+    "3": "Three Moment Equation Method",
+    "4": "Moving Loads & Influence Line Diagrams (ILD)",
+    "5": "Arches & Cable Suspension Bridges"
+  },
+  "units": [
+    {
+      "num": 1,
+      "title": "Degree of Indeterminacy & Method of Consistent Deformation",
+      "short_title": "Indeterminacy & Consistent Deformation",
+      "co": "CO1"
+    },
+    {
+      "num": 2,
+      "title": "Strain Energy & Principle of Least Work (Castigliano's Theorems)",
+      "short_title": "Strain Energy & Castigliano",
+      "co": "CO2"
+    },
+    {
+      "num": 3,
+      "title": "Analysis of Continuous Beams by Three Moment Equation",
+      "short_title": "Three Moment Equation",
+      "co": "CO3"
+    },
+    {
+      "num": 4,
+      "title": "Rolling Loads & Influence Line Diagrams for Beams and Trusses",
+      "short_title": "Moving Loads & ILD",
+      "co": "CO4"
+    },
+    {
+      "num": 5,
+      "title": "Three-Hinged Arches, Cables & Suspension Bridges",
+      "short_title": "Arches & Cables",
+      "co": "CO5"
+    }
+  ],
+  "exam_years": [
+    2026,
+    2025,
+    2023,
+    2022
+  ],
+  "hide_year_toggle": null
+}

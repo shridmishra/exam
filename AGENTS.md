@@ -84,12 +84,14 @@ Adhere strictly to the project typography hierarchy specification:
 - **Control Panel & Filter Capsule Tracks**:
   - The control panel bar (`.control-panel`) retains its elevated surface background (`var(--card)`).
   - Filter button groups (`.filter-pill-group`) retain their muted capsule background track (`var(--secondary)`), providing clear tactile grouping for all units and filters.
-- **Distinct Color Year Badges**:
+- **Distinct Color Year Badges & Hover Repeated Years Tooltip**:
   - All year badges use dedicated pastel color classes across both Question Bank and Checklist cards:
     - 2025: Sage Green (`.badge-year-2025`)
     - 2024: Sky Blue (`.badge-year-2024`)
     - 2023: Lavender Purple (`.badge-year-2023`)
     - 2022: Warm Sand / Gold (`.badge-year-2022`)
+    - 2019: Red / Coral (`.badge-year-2019`)
+  - **Hover Tooltip on Year Badges**: Hovering on the year badge of any question card reveals a styled floating tooltip showing all the examination years the question appeared in/repeated across with individual color year badges, distinguishing the current paper session and displaying total recurring count. Single-year questions clearly state "Appeared only in [Year] (Not repeated)".
 - **No 1px Structural Borders**: Structure containers, cards, and table headers using tonal background shifts (`--background`, `--card`, `--secondary`, `--muted`) rather than harsh borders.
 - **KaTeX Mathematical Fraction Line & Border Immunity (Zero Universal `border: none !important` Anti-pattern)**:
   - KaTeX mathematical rendering relies on CSS borders for fraction division lines (`.mfrac .frac-line`), square roots (`.sqrt-line`), overlines, underlines, and rules.
@@ -127,7 +129,7 @@ Adhere strictly to the project typography hierarchy specification:
     - **Proper CSS Grid System (`.control-panel-grid`)**: All 6 filter dimensions are laid out in a symmetrical 3-column CSS Grid (`grid-template-columns: repeat(3, 1fr)`) that utilizes 100% of the horizontal workspace without empty voids:
       - **Column 1 (Scope & Syllabus)**: `Year` (`All`, `2025`, `2024`, `2023`, `2022`) and `Unit` (`All`, `Unit 1..5`).
       - **Column 2 (Intelligence & Format)**: `Repeated` (`All`, `Most Repeated`, `4x`, `3x`, `2x`) and `Type` (`All`, `Theory`, `Numerical`, `Derivation`).
-      - **Column 3 (Workflow & Priority)**: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M/6M`).
+      - **Column 3 (Workflow & Priority)**: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M`, `14M`).
     - **Uniform 62px Label Alignment**: All filter labels (`.filter-grid-label`) maintain a uniform 62px width, ensuring button groups in every column align down to the pixel across rows.
     - **2023 Toggle Removed**: All 4 examination years (2025, 2024, 2023, 2022) are permanently included and active in the Year filter without any separate toggle switch widget.
     - **Responsive Grid Breakpoints**: 3 columns on desktop (`> 1100px`), 2 columns on tablet (`680px - 1100px`), and 1 column on mobile (`< 680px`) with smooth horizontal momentum scrolling.
@@ -172,7 +174,7 @@ Adhere strictly to the project typography hierarchy specification:
     - **Proper CSS Grid System (`.control-panel-grid`)**: Symmetrical 3-column grid containing all 6 filter dimensions with clean, uncluttered filter pill buttons:
       - **Column 1**: `Year` (`All`, `2025`, `2024`, `2023`, `2022`) and `Unit` (`All`, `Unit 1..5`).
       - **Column 2**: `Repeated` (`All`, `Most Repeated`, `4x`, `3x`, `2x`) and `Type` (`All`, `Theory`, `Numerical`, `Derivation`).
-      - **Column 3**: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M / 6M`).
+      - **Column 3**: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M`, `14M`).
     - **Reactive Match Counter & Zero-Match Empty State**: Both Question Bank and Checklist display live match counts (`X of Y questions`) and display `.empty-results` with a one-click Reset button when active filter combinations yield 0 matches.
     - **Local Persistence**: Checklist filter preferences (`geotech_checklist_filters`) persist in `localStorage` across page reloads.
 - **Rule**: Whenever modifying layout, tables, styles, or components, ALWAYS make changes in the Next.js components (`src/components/`, `src/app/`) or source data (`subjects/`, `src/data/`), and verify the build with `npm run build && npx tsc --noEmit`.

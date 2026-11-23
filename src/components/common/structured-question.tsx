@@ -287,7 +287,7 @@ export const StructuredQuestion = React.memo(function StructuredQuestion({
           return (
             <div
               key={bIdx}
-              className="my-2.5 rounded-lg border border-border/70 bg-secondary/35 p-3 sm:p-3.5 space-y-2 shadow-sm"
+              className="my-2 rounded-lg bg-secondary/30 p-2.5 sm:p-3 space-y-1.5"
             >
               {block.title && (
                 <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.03em] text-muted-foreground">

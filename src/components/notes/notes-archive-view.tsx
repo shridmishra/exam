@@ -14,6 +14,11 @@ import {
 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -42,6 +47,16 @@ export function NotesArchiveView({
 
   const [copied, setCopied] = useState(false);
   const [scratchpadPreview, setScratchpadPreview] = useState(false);
+
+  const getYearBadgeVariant = (year: string) => {
+    if (year.startsWith("2026")) return "year2025";
+    if (year.startsWith("2025")) return "year2025";
+    if (year.startsWith("2024")) return "year2024";
+    if (year.startsWith("2023")) return "year2023";
+    if (year.startsWith("2022")) return "year2022";
+    if (year.startsWith("2019")) return "year2019";
+    return "secondary";
+  };
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -361,9 +376,55 @@ export function NotesArchiveView({
                           {q?.q_no || item.questionId}
                         </span>
                         {q?.year && (
-                          <Badge variant="subtle" className="text-[10px]">
-                            {q.year}
-                          </Badge>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <div className="inline-flex cursor-help">
+                                <Badge
+                                  variant={getYearBadgeVariant(q.year)}
+                                  className="text-[10px] cursor-help select-none"
+                                  title={
+                                    q.repeat_years && q.repeat_years.length > 1
+                                      ? `Repeated in: ${q.repeat_years.join(", ")}`
+                                      : `${q.year} Examination Paper`
+                                  }
+                                >
+                                  {q.year}
+                                </Badge>
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent
+                              side="top"
+                              align="start"
+                              className="max-w-[260px] p-2"
+                            >
+                              {q.repeat_years && q.repeat_years.length > 1 ? (
+                                <div className="flex flex-col gap-1.5">
+                                  <span className="text-[11px] font-semibold text-foreground/90">
+                                    Repeated in {q.repeat_years.length} Exam Papers
+                                  </span>
+                                  <div className="flex flex-wrap items-center gap-1">
+                                    {q.repeat_years.map((yr) => (
+                                      <Badge
+                                        key={yr}
+                                        variant={getYearBadgeVariant(yr)}
+                                        className={cn(
+                                          "text-[9.5px] px-1.5 py-0.5",
+                                          yr === q.year &&
+                                            "ring-1 ring-foreground/40 font-bold"
+                                        )}
+                                      >
+                                        {yr}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : (
+                                <span className="text-[10.5px]">
+                                  {q.year} Examination Paper (Not repeated)
+                                </span>
+                              )}
+                            </TooltipContent>
+                          </Tooltip>
                         )}
                         {q?.unit && (
                           <Badge variant="subtle" className="text-[10px]">

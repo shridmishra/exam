@@ -118,6 +118,40 @@ async function fetchSubjectDataset(subjectId: string): Promise<SubjectDataset | 
     return dataset;
   }
 
+  if (subjectId === "sa-2") {
+    const [sub, q, f, c] = await Promise.all([
+      import("@/data/sa_2_subject.json"),
+      import("@/data/sa_2_questions.json"),
+      import("@/data/sa_2_formulas.json"),
+      import("@/data/sa_2_canonical.json"),
+    ]);
+    const dataset: SubjectDataset = {
+      subject: sub.default as SubjectMeta,
+      questions: q.default as unknown as Question[],
+      formulas: f.default as MasterFormula[],
+      clusters: c.default as unknown as TopicCluster[],
+    };
+    loadedSubjectsCache["sa-2"] = dataset;
+    return dataset;
+  }
+
+  if (subjectId === "sa-1") {
+    const [sub, q, f, c] = await Promise.all([
+      import("@/data/sa_1_subject.json"),
+      import("@/data/sa_1_questions.json"),
+      import("@/data/sa_1_formulas.json"),
+      import("@/data/sa_1_canonical.json"),
+    ]);
+    const dataset: SubjectDataset = {
+      subject: sub.default as SubjectMeta,
+      questions: q.default as unknown as Question[],
+      formulas: f.default as MasterFormula[],
+      clusters: c.default as unknown as TopicCluster[],
+    };
+    loadedSubjectsCache["sa-1"] = dataset;
+    return dataset;
+  }
+
   return null;
 }
 

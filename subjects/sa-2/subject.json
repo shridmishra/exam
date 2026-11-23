@@ -1,0 +1,64 @@
+{
+  "id": "sa-2",
+  "name": "Structural Analysis - II",
+  "short_name": "SA-2",
+  "code": "CE 31505",
+  "alt_codes": [
+    "CE 31504",
+    "CE31505",
+    "CE31504",
+    "CE4102",
+    "CECE31504"
+  ],
+  "branch": "Civil Engineering",
+  "semester": "III Year / 5th-6th Sem",
+  "academic_year": "2026",
+  "description": "Previous Year Questions analysis, repeat trends, formula guides, and solutions for Structural Analysis - II.",
+  "storage_prefix": "sa_2",
+  "unit_titles": {
+    "1": "Two-Hinged Arches",
+    "2": "Slope Deflection & Moment Distribution Methods",
+    "3": "Matrix Methods of Structural Analysis",
+    "4": "Influence Lines for Indeterminate Structures",
+    "5": "Plastic Analysis & Introduction to FEM"
+  },
+  "units": [
+    {
+      "num": 1,
+      "title": "Two-Hinged Arches (Semicircular & Parabolic Arches)",
+      "short_title": "Two-Hinged Arches",
+      "co": "CO1"
+    },
+    {
+      "num": 2,
+      "title": "Displacement Methods (Slope Deflection & Moment Distribution)",
+      "short_title": "Displacement Methods",
+      "co": "CO2"
+    },
+    {
+      "num": 3,
+      "title": "Matrix Methods (Flexibility & Stiffness Formulations)",
+      "short_title": "Matrix Methods",
+      "co": "CO3"
+    },
+    {
+      "num": 4,
+      "title": "Influence Lines for Indeterminate Structures (ILD)",
+      "short_title": "Influence Lines",
+      "co": "CO4"
+    },
+    {
+      "num": 5,
+      "title": "Plastic Analysis & Introduction to FEM",
+      "short_title": "Plastic & FEM",
+      "co": "CO5"
+    }
+  ],
+  "exam_years": [
+    2026,
+    2025,
+    2024,
+    2023
+  ],
+  "hide_year_toggle": null
+}

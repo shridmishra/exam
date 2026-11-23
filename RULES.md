@@ -84,7 +84,7 @@
     - **Proper CSS Grid System (`.control-panel-grid`)**: Symmetrical 3-column CSS Grid (`grid-template-columns: repeat(3, 1fr)`) utilizing 100% of the horizontal space without empty voids:
       - Column 1: `Year` (`All`, `2025`, `2024`, `2023`, `2022`) and `Unit` (`All`, `Unit 1..5`).
       - Column 2: `Repeated` (`All`, `Most Repeated`, `4x`, `3x`, `2x`) and `Type` (`All`, `Theory`, `Numerical`, `Derivation`).
-      - Column 3: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M/6M`).
+      - Column 3: `Status` (`All`, `Incomplete`, `Completed`, `Starred`, `Later`) and `Marks` (`All`, `2M`, `3M`, `7M`, `14M`).
     - **Uniform 62px Label Alignment**: All filter labels (`.filter-grid-label`) maintain a uniform 62px width, aligning all button groups across columns.
     - **Responsive Grid Breakpoints**: 3 columns on desktop (`> 1100px`), 2 columns on tablet (`680px - 1100px`), and 1 column on mobile (`< 680px`).
 - The Question Bank view presents complete examination papers exclusively (106 questions across 2025, 2024, 2023, 2022). Recurring questions display frequency badges (`4x`, `3x`, `2x` with no text "Repeated") with tooltips. When `Most Repeated` (or repeat frequency: `4x`, `3x`, `2x`) is active, recurring questions are organized strictly by repeat frequency tier FIRST (Tier 1: 4x repeated across all 4 papers first, Tier 2: 3x repeated across 3 papers second, Tier 3: 2x repeated third), and within each tier by Unit (Unit 1–5), rendering a clear `.q-tier-section-divider` for each tier and `.q-topic-section-header` for each concept, followed by the question cards streaming consecutively in adjacent chronological order (e.g. 2025 card, followed by 2024, 2023, then 2022 card). Individual question cards are free of redundant topic overlines, keeping focus directly on the verbatim question statement. Selecting any repeat filter automatically resets Year, Type, and Marks to `All` so all cross-paper occurrences are visible. Generous distinguishing spacing (`.q-topic-section-header`, 2.5rem) separates topic sections, and Unit dividers (`.q-unit-section-divider`, 2rem) separate units. No nested sub-boxes and no batch headers. Standalone "Most Repeated" and "Overview" tabs are deprecated in favor of integrated filtering.
@@ -110,7 +110,7 @@
   - Flex alignment ensures wrapped multi-line text wraps cleanly under the text margin, not under the number, guaranteeing effortless legibility and zero wall-of-text fatigue.
 - **Actual PYQ Question as Headline**: In the Question Bank cards (`#view-questions`), the primary bold headline (`.q-item-title`) must ALWAYS be the actual verbatim question asked in the PYQ paper (`item.question`), never an abstract or syllabus-only topic label.
 - **Marks Display (`2M`, `3M`, `7M`) as Normal Badge**: Marks must be displayed as a normal badge (`.badge-subtle`) in the question header badges (`<span class="badge badge-subtle">${item.marks}M</span>`) with standard sans font and normal weight—NO monospace font, NO bold font, and NO bracket `[]` or parenthesis marks cluttering the question title or overline headline.
-- **Dedicated Marks Filter & Search**: Dedicated Marks filter pills (`All`, `2M`, `3M`, `7M / 6M`) in the control panel and full-text search match mark queries (`2M`, `3M`, `7M`).
+- **Dedicated Marks Filter & Search**: Dedicated Marks filter pills (`All`, `2M`, `3M`, `7M`, `14M`) in the control panel and full-text search match mark queries (`2M`, `3M`, `7M`, `14M`).
 - **Zero Topic Clutter on Question Cards**: Question cards present the verbatim question statement cleanly and directly without any `Topic:` overline or topic label clutter. Topic metadata remains searchable in full-text search, and recurring concept headers (`.q-topic-section-header`) organize clusters when `Most Repeated` is active.
 - **Complete Metadata**: Badges must clearly reflect Exam Year, Unit, Question Type, Marks (`2M`, `3M`, `7M`), and Repeat Count (`<Nx> Repeated`), alongside Question Number (`Q.1 (a) (2M)`).
 - **Cross-Year PYQ Question Variations**: For repeated topics/concepts, all question variations asked in other examination sessions must be cleanly rendered within a pure-background `.q-other-pyqs-box` displaying the year, question number, marks (`(2M)`, `(3M)`, `(7M)`), and exact question statement from those other papers.
@@ -119,11 +119,13 @@
 
 ### [RULE 7] PYQ Checklist (Year-wise, then Unit-wise) & Distinct Year Badges
 - **Year-wise, then Unit-wise Structure**: The checklist organizes questions primarily by Exam Year (2025, 2024, 2023, 2022), and inside each year by syllabus Unit (Unit 1 to 5).
-- **Distinct Color Year Badges**: All exam years use dedicated pastel color classes across both Question Bank and Checklist cards:
+- **Distinct Color Year Badges & Hover Repeated Years Tooltip**: All exam years use dedicated pastel color classes across both Question Bank and Checklist cards:
   - 2025: Sage Green (`.badge-year-2025`)
   - 2024: Sky Blue (`.badge-year-2024`)
   - 2023: Lavender Purple (`.badge-year-2023`)
   - 2022: Warm Sand / Gold (`.badge-year-2022`)
+  - 2019: Red / Coral (`.badge-year-2019`)
+  - **Hover Tooltip on Year Badges**: Hovering on the year badge reveals all recurring exam sessions for that question (with individual pastel year badges and current paper indicator). Non-repeated questions display "Appeared only in [Year] (Not repeated)".
 - **Card Background Separation (Closed vs Open)**:
   - Closed question cards (`.checklist-card`, `.q-item`) keep their clean background separation (`background-color: var(--card)`, `box-shadow: var(--shadow-sm)`) for distinct browsing.
   - When opened (`.is-open`), the background separation is completely removed (`background-color: transparent`, `box-shadow: none`), allowing the solution to merge seamlessly into the canvas background.

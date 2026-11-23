@@ -175,10 +175,14 @@ def export_geotech():
     q_map = {q['id']: q for q in raw_qs}
     cluster_year_map = {}
     for c in canon_clusters:
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in c.get("questions", [])]
-        years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
+        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
+        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
         for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), f"{len(years)}x")
+            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
 
     math_enhancer = (
         getattr(ctx.formula_module, 'enhance_solution_math', None)
@@ -188,7 +192,11 @@ def export_geotech():
 
     exported_qs = []
     for q in raw_qs:
-        cid, y_count, rep_str = cluster_year_map.get(q.get("id"), (None, 1, "1x"))
+        cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
+            q.get("id"),
+            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+        )
+        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = format_solution(q.get("solution", ""), math_enhancer=math_enhancer)
         exported_qs.append({
             "id": q.get("id"),
@@ -202,12 +210,15 @@ def export_geotech():
             "bl": q.get("bl"),
             "pi": q.get("pi"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False)),
-            "rep_frequency": q.get("rep_frequency", ""),
-            "repeat_multiplier": rep_str if y_count > 1 else "1x",
+            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", ""),
+            "repeat_multiplier": final_mult,
             "cluster_id": cid,
+            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
             "question": q.get("question"),
-            "solution": formatted_html or q.get("solution", "")
+            "solution": formatted_html or q.get("solution", ""),
+            "figure_image": q.get("figure_image"),
+            "figure_caption": q.get("figure_caption")
         })
 
     # 1. Questions JSON
@@ -254,14 +265,22 @@ def export_dhs():
     q_map = {q['id']: q for q in raw_qs}
     cluster_year_map = {}
     for c in canon_clusters:
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in c.get("questions", [])]
-        years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
+        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
+        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
         for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), f"{len(years)}x")
+            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
 
     exported_qs = []
     for q in raw_qs:
-        cid, y_count, rep_str = cluster_year_map.get(q.get("id"), (None, 1, "1x"))
+        cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
+            q.get("id"),
+            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+        )
+        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -275,12 +294,15 @@ def export_dhs():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", ""),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False)),
-            "rep_frequency": q.get("rep_frequency", ""),
-            "repeat_multiplier": rep_str if y_count > 1 else "1x",
+            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", ""),
+            "repeat_multiplier": final_mult,
             "cluster_id": cid,
+            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
             "question": q.get("question"),
-            "solution": formatted_html or q.get("solution", "")
+            "solution": formatted_html or q.get("solution", ""),
+            "figure_image": q.get("figure_image"),
+            "figure_caption": q.get("figure_caption")
         })
 
     # 1. Questions JSON
@@ -312,10 +334,14 @@ def export_rcc():
     q_map = {q['id']: q for q in raw_qs}
     cluster_year_map = {}
     for c in canon_clusters:
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in c.get("questions", [])]
-        years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
+        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
+        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "")
         for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), f"{len(years)}x")
+            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
 
     math_enhancer = (
         getattr(ctx.formula_module, 'enhance_solution_math', None)
@@ -325,7 +351,11 @@ def export_rcc():
 
     exported_qs = []
     for q in raw_qs:
-        cid, y_count, rep_str = cluster_year_map.get(q.get("id"), (q.get("topic_id"), 1, q.get("rep_count", "1x")))
+        cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
+            q.get("id"),
+            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+        )
+        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""), math_enhancer=math_enhancer)
         exported_qs.append({
             "id": q.get("id"),
@@ -339,12 +369,15 @@ def export_rcc():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.1.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False)),
-            "rep_frequency": q.get("rep_frequency", "1 of 5 Papers"),
-            "repeat_multiplier": q.get("rep_count") or (rep_str if y_count > 1 else "1x"),
+            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 5 Papers"),
+            "repeat_multiplier": final_mult,
             "cluster_id": cid,
+            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
             "question": q.get("question"),
-            "solution": formatted_html or q.get("solution", "")
+            "solution": formatted_html or q.get("solution", ""),
+            "figure_image": q.get("figure_image"),
+            "figure_caption": q.get("figure_caption")
         })
 
     # 1. Questions JSON
@@ -368,7 +401,147 @@ def export_rcc():
         json.dump(ctx.meta, f, indent=2, ensure_ascii=False)
     print("✓ Exported subject metadata to src/data/rcc_subject.json")
 
+def export_sa2():
+    ctx = load_subject("sa-2")
+    raw_qs = ctx.raw_questions
+    
+    canon_clusters = ctx.canonical_topics
+    q_map = {q['id']: q for q in raw_qs}
+    cluster_year_map = {}
+    for c in canon_clusters:
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
+        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
+        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
+        for qid in q_ids:
+            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+
+    exported_qs = []
+    for q in raw_qs:
+        cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
+            q.get("id"),
+            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+        )
+        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
+        exported_qs.append({
+            "id": q.get("id"),
+            "year": str(q.get("year")),
+            "unit": q.get("unit"),
+            "unit_name": q.get("unit_name", ""),
+            "q_no": q.get("q_no"),
+            "marks": q.get("marks"),
+            "type": q.get("type"),
+            "co": q.get("co", "CO1"),
+            "bl": q.get("bl", "BL2"),
+            "pi": q.get("pi", "1.1.1"),
+            "topic": q.get("topic"),
+            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 4 Papers"),
+            "repeat_multiplier": final_mult,
+            "cluster_id": cid,
+            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "question": q.get("question"),
+            "solution": formatted_html or q.get("solution", ""),
+            "figure_image": q.get("figure_image"),
+            "figure_caption": q.get("figure_caption")
+        })
+
+    # 1. Questions JSON
+    with open(out_dir / "sa_2_questions.json", "w", encoding="utf-8") as f:
+        json.dump(exported_qs, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(exported_qs)} questions to src/data/sa_2_questions.json")
+
+    # 2. Canonical clusters JSON
+    with open(out_dir / "sa_2_canonical.json", "w", encoding="utf-8") as f:
+        json.dump(canon_clusters, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(canon_clusters)} clusters to src/data/sa_2_canonical.json")
+
+    # 3. Master formulas JSON
+    formulas = ctx.master_formulas
+    with open(out_dir / "sa_2_formulas.json", "w", encoding="utf-8") as f:
+        json.dump(formulas, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(formulas)} formulas to src/data/sa_2_formulas.json")
+
+    # 4. Subject metadata JSON
+    with open(out_dir / "sa_2_subject.json", "w", encoding="utf-8") as f:
+        json.dump(ctx.meta, f, indent=2, ensure_ascii=False)
+    print("✓ Exported subject metadata to src/data/sa_2_subject.json")
+
+def export_sa1():
+    ctx = load_subject("sa-1")
+    raw_qs = ctx.raw_questions
+    
+    canon_clusters = ctx.canonical_topics
+    q_map = {q['id']: q for q in raw_qs}
+    cluster_year_map = {}
+    for c in canon_clusters:
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
+        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
+        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
+        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
+        for qid in q_ids:
+            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+
+    exported_qs = []
+    for q in raw_qs:
+        cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
+            q.get("id"),
+            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+        )
+        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
+        exported_qs.append({
+            "id": q.get("id"),
+            "year": str(q.get("year")),
+            "unit": q.get("unit"),
+            "unit_name": q.get("unit_name", ""),
+            "q_no": q.get("q_no"),
+            "marks": q.get("marks"),
+            "type": q.get("type"),
+            "co": q.get("co", "CO1"),
+            "bl": q.get("bl", "BL2"),
+            "pi": q.get("pi", "1.1.1"),
+            "topic": q.get("topic"),
+            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 4 Papers"),
+            "repeat_multiplier": final_mult,
+            "cluster_id": cid,
+            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "question": q.get("question"),
+            "solution": formatted_html or q.get("solution", ""),
+            "figure_image": q.get("figure_image"),
+            "figure_caption": q.get("figure_caption")
+        })
+
+    # 1. Questions JSON
+    with open(out_dir / "sa_1_questions.json", "w", encoding="utf-8") as f:
+        json.dump(exported_qs, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(exported_qs)} questions to src/data/sa_1_questions.json")
+
+    # 2. Canonical clusters JSON
+    with open(out_dir / "sa_1_canonical.json", "w", encoding="utf-8") as f:
+        json.dump(canon_clusters, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(canon_clusters)} clusters to src/data/sa_1_canonical.json")
+
+    # 3. Master formulas JSON
+    formulas = ctx.master_formulas
+    with open(out_dir / "sa_1_formulas.json", "w", encoding="utf-8") as f:
+        json.dump(formulas, f, indent=2, ensure_ascii=False)
+    print(f"✓ Exported {len(formulas)} formulas to src/data/sa_1_formulas.json")
+
+    # 4. Subject metadata JSON
+    with open(out_dir / "sa_1_subject.json", "w", encoding="utf-8") as f:
+        json.dump(ctx.meta, f, indent=2, ensure_ascii=False)
+    print("✓ Exported subject metadata to src/data/sa_1_subject.json")
+
 if __name__ == "__main__":
     export_geotech()
     export_dhs()
     export_rcc()
+    export_sa2()
+    export_sa1()

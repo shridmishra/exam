@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { BackToTop } from "@/components/common/back-to-top";
 import { Toaster } from "@/components/ui/sonner";
 import { SeoStructuredData } from "@/components/common/seo-structured-data";
@@ -178,7 +179,9 @@ export default function RootLayout({
           enableSystem={false}
           storageKey={STORAGE_KEYS.THEME}
         >
-          {children}
+          <TooltipProvider delayDuration={120} skipDelayDuration={300}>
+            {children}
+          </TooltipProvider>
           <BackToTop />
           <Toaster position="top-right" richColors visibleToasts={1} closeButton />
         </ThemeProvider>

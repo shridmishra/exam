@@ -336,7 +336,8 @@ export const ControlPanel = React.memo(function ControlPanel({
                 { id: "all", label: "All" },
                 { id: "2", label: "2M" },
                 { id: "3", label: "3M" },
-                { id: "7", label: "7M/6M" },
+                { id: "7", label: "7M" },
+                { id: "14", label: "14M" },
               ].map((m) => (
                 <FilterButton
                   key={m.id}

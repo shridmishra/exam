@@ -71,6 +71,14 @@ export function ChecklistView({
         import("@/data/rcc_canonical.json").then((m) =>
           setLoadedClusters((m.default as unknown) as TopicCluster[])
         );
+      } else if (storagePrefix === "sa_2") {
+        import("@/data/sa_2_canonical.json").then((m) =>
+          setLoadedClusters((m.default as unknown) as TopicCluster[])
+        );
+      } else if (storagePrefix === "sa_1") {
+        import("@/data/sa_1_canonical.json").then((m) =>
+          setLoadedClusters((m.default as unknown) as TopicCluster[])
+        );
       } else {
         import("@/data/canonical.json").then((m) =>
           setLoadedClusters(m.default as TopicCluster[])
@@ -275,10 +283,19 @@ export function ChecklistView({
 
       if (isNowLater) {
         toast.success(`Saved ${qLabel} for later`, {
-          description: "Filter by Status > Later to review",
+          description: "Question hidden from checklist. View via Status > Later.",
+          action: {
+            label: "View Later",
+            onClick: () => setFilters((prev) => ({ ...prev, status: "later" })),
+          },
         });
       } else {
-        toast.info(`Removed ${qLabel} from later`);
+        toast.info(`Restored ${qLabel} to checklist`, {
+          action: {
+            label: "View Checklist",
+            onClick: () => setFilters((prev) => ({ ...prev, status: "all" })),
+          },
+        });
       }
 
       return next;
@@ -345,13 +362,32 @@ export function ChecklistView({
       if (q.year) setY.add(String(q.year));
     });
     if (setY.size === 0) return ["2025", "2024", "2023", "2022"];
-    return Array.from(setY).sort((a, b) => Number(b) - Number(a));
+    return Array.from(setY).sort((a, b) => {
+      const numA = parseInt(a, 10) || 0;
+      const numB = parseInt(b, 10) || 0;
+      if (numB !== numA) return numB - numA;
+      return a.localeCompare(b);
+    });
   }, [questions]);
 
-  // Total completed questions belonging strictly to this subject
+  const isLaterFilter = filters.status === "later";
+
+  // Total completed questions belonging strictly to this subject (excluding postponed questions)
   const completedCount = useMemo(
-    () => questions.filter((q) => completed.has(q.id)).length,
-    [questions, completed]
+    () => questions.filter((q) => !later.has(q.id) && completed.has(q.id)).length,
+    [questions, completed, later]
+  );
+
+  // Active question count excluding questions postponed for later
+  const activeQuestionsCount = useMemo(
+    () => questions.filter((q) => !later.has(q.id)).length,
+    [questions, later]
+  );
+
+  // Total questions saved for later
+  const laterCount = useMemo(
+    () => questions.filter((q) => later.has(q.id)).length,
+    [questions, later]
   );
 
   const yearCounts = useMemo(() => {
@@ -360,6 +396,12 @@ export function ChecklistView({
       counts[y] = { done: 0, total: 0 };
     }
     for (const q of questions) {
+      // In Later mode, tally deferred questions; otherwise tally active questions only
+      if (isLaterFilter) {
+        if (!later.has(q.id)) continue;
+      } else {
+        if (later.has(q.id)) continue;
+      }
       const y = String(q.year);
       if (!counts[y]) {
         counts[y] = { done: 0, total: 0 };
@@ -370,7 +412,7 @@ export function ChecklistView({
       }
     }
     return counts;
-  }, [years, questions, completed]);
+  }, [years, questions, completed, later, isLaterFilter]);
 
   // Deferred search value to ensure responsive 60fps/120fps input typing
   const deferredSearch = useDeferredValue(filters.search);
@@ -400,10 +442,17 @@ export function ChecklistView({
         return false;
 
       // 3. Repeated filter
+      const qMult = (
+        q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
+          ? q.repeat_multiplier
+          : q.repeat_years && q.repeat_years.length > 1
+          ? `${q.repeat_years.length}x`
+          : "1x"
+      ).toLowerCase();
       if (filters.repeated === "repeated") {
-        if (!q.repeated && q.repeat_multiplier === "1x") return false;
+        if (!q.repeated && qMult === "1x") return false;
       } else if (filters.repeated !== "all") {
-        if (q.repeat_multiplier !== filters.repeated) return false;
+        if (qMult !== filters.repeated.toLowerCase()) return false;
       }
 
       // 4. Type filter
@@ -415,14 +464,22 @@ export function ChecklistView({
 
       // 5. Marks filter
       if (filters.marks === "2" && q.marks !== 2) return false;
-      if (filters.marks === "3" && q.marks !== 3) return false;
-      if (filters.marks === "7" && q.marks !== 7 && q.marks !== 6) return false;
+      if (filters.marks === "3" && q.marks !== 3 && q.marks !== 4) return false;
+      if (filters.marks === "7" && q.marks !== 7 && q.marks !== 6 && q.marks !== 8) return false;
+      if (filters.marks === "14" && (q.marks < 10 || q.marks === undefined)) return false;
 
       // 6. Status filter
-      if (filters.status === "incomplete" && completed.has(q.id)) return false;
-      if (filters.status === "completed" && !completed.has(q.id)) return false;
-      if (filters.status === "starred" && !starred.has(q.id)) return false;
-      if (filters.status === "later" && !later.has(q.id)) return false;
+      if (filters.status === "later") {
+        // In "later" view, show only questions marked for later
+        if (!later.has(q.id)) return false;
+      } else {
+        // In all checklist views, questions marked for later are excluded
+        if (later.has(q.id)) return false;
+
+        if (filters.status === "incomplete" && completed.has(q.id)) return false;
+        if (filters.status === "completed" && !completed.has(q.id)) return false;
+        if (filters.status === "starred" && !starred.has(q.id)) return false;
+      }
 
       // 7. Search filter (using fast index lookup)
       if (searchQuery) {
@@ -460,6 +517,51 @@ export function ChecklistView({
     });
     toast.info("Filters reset to default");
   }, []);
+
+  // Precompute map of cluster_id -> sorted repeated years array
+  const clusterYearsMap = useMemo(() => {
+    const map = new Map<string, string[]>();
+    const qMap = new Map(questions.map((q) => [q.id, q]));
+
+    // First index from loadedClusters
+    if (loadedClusters && loadedClusters.length > 0) {
+      for (const c of loadedClusters) {
+        if (c.years && c.years.length > 0) {
+          map.set(
+            c.id,
+            Array.from(new Set(c.years.map(String))).sort(
+              (a, b) => Number(b) - Number(a)
+            )
+          );
+        } else if (c.questions && c.questions.length > 0) {
+          const ySet = new Set<string>();
+          for (const item of c.questions) {
+            const qid = typeof item === "string" ? item : item.id;
+            const matched = qMap.get(qid);
+            if (matched?.year) ySet.add(String(matched.year));
+          }
+          map.set(
+            c.id,
+            Array.from(ySet).sort((a, b) => Number(b) - Number(a))
+          );
+        }
+      }
+    }
+
+    // Also index from questions directly
+    for (const q of questions) {
+      if (q.cluster_id && !map.has(q.cluster_id) && q.repeat_years && q.repeat_years.length > 0) {
+        map.set(
+          q.cluster_id,
+          Array.from(new Set(q.repeat_years.map(String))).sort(
+            (a, b) => Number(b) - Number(a)
+          )
+        );
+      }
+    }
+
+    return map;
+  }, [loadedClusters, questions]);
 
   // Check if "Most Repeated" mode is active
   const isRepeatedMode = filters.repeated !== "all";
@@ -513,9 +615,16 @@ export function ChecklistView({
         continue;
       }
 
-      const tierQuestions = filteredQuestions.filter(
-        (q) => q.repeat_multiplier === cfg.mult
-      );
+      const tierQuestions = filteredQuestions.filter((q) => {
+        const qMult = (
+          q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
+            ? q.repeat_multiplier
+            : q.repeat_years && q.repeat_years.length > 1
+            ? `${q.repeat_years.length}x`
+            : "1x"
+        ).toLowerCase();
+        return qMult === cfg.mult.toLowerCase();
+      });
       if (tierQuestions.length === 0) continue;
 
       // Group by Unit
@@ -634,7 +743,7 @@ export function ChecklistView({
           <div className="flex items-center gap-1.5 shrink-0">
             <ProgressRing
               completed={completedCount}
-              total={questions.length}
+              total={activeQuestionsCount}
               onClick={() =>
                 setFilters((prev) => ({
                   ...prev,
@@ -676,7 +785,7 @@ export function ChecklistView({
         filters={filters}
         setFilters={setFilters}
         matchCount={filteredQuestions.length}
-        totalCount={questions.length}
+        totalCount={isLaterFilter ? laterCount : activeQuestionsCount}
         allExpanded={allVisibleExpanded}
         onToggleExpandAll={handleToggleExpandAll}
         onResetFilters={handleResetFilters}
@@ -687,10 +796,14 @@ export function ChecklistView({
       {filteredQuestions.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
           <p className="text-base font-semibold text-foreground">
-            No questions match your current filters
+            {filters.status === "later"
+              ? "No questions saved for later"
+              : "No questions match your current filters"}
           </p>
           <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-            Try adjusting your search query or reset filter dimensions to view questions.
+            {filters.status === "later"
+              ? "Questions you bookmark with the clock icon to study later will appear here."
+              : "Try adjusting your search query or reset filter dimensions to view questions."}
           </p>
           <Button
             variant="secondary"
@@ -698,7 +811,7 @@ export function ChecklistView({
             onClick={handleResetFilters}
             className="mt-4 text-xs"
           >
-            Reset Filters
+            {filters.status === "later" ? "View All Questions" : "Reset Filters"}
           </Button>
         </div>
       )}
@@ -746,6 +859,10 @@ export function ChecklistView({
                           <QuestionCard
                             key={q.id}
                             question={q}
+                            repeatYears={
+                              q.repeat_years ||
+                              (q.cluster_id ? clusterYearsMap.get(q.cluster_id) : undefined)
+                            }
                             isOpen={openCards.has(q.id)}
                             onToggleOpen={() => toggleCard(q.id)}
                             isCompleted={completed.has(q.id)}
@@ -808,6 +925,10 @@ export function ChecklistView({
                       <QuestionCard
                         key={q.id}
                         question={q}
+                        repeatYears={
+                          q.repeat_years ||
+                          (q.cluster_id ? clusterYearsMap.get(q.cluster_id) : undefined)
+                        }
                         isOpen={openCards.has(q.id)}
                         onToggleOpen={() => toggleCard(q.id)}
                         isCompleted={completed.has(q.id)}

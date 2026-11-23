@@ -14,9 +14,12 @@ export interface Question {
   rep_frequency: string;
   repeat_multiplier: string;
   cluster_id: string | null;
+  repeat_years?: string[];
   question: string;
   solution: string;
   formatted_solution?: string;
+  figure_image?: string | null;
+  figure_caption?: string | null;
 }
 
 export interface TopicCluster {
@@ -109,7 +112,7 @@ export interface SubjectMeta {
     short_title: string;
     co: string;
   }>;
-  exam_years: number[];
+  exam_years: (number | string)[];
 }
 
 export interface ChecklistFilters {
@@ -117,7 +120,7 @@ export interface ChecklistFilters {
   unit: string;      // 'all' | '1' | '2' | '3' | '4' | '5'
   repeated: string;  // 'all' | 'repeated' | '4x' | '3x' | '2x'
   type: string;      // 'all' | 'Theory' | 'Numerical' | 'Derivation'
-  marks: string;     // 'all' | '2' | '3' | '7'
+  marks: string;     // 'all' | '2' | '3' | '7' | '14'
   status: string;    // 'all' | 'incomplete' | 'completed' | 'starred' | 'later'
   search: string;
 }

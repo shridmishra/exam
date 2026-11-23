@@ -382,9 +382,9 @@ export function enhanceSolutionHtml(html: string): string {
     );
 
     parts[i] = parts[i].replace(
-      /\b(Final Answer|Final Result|Ans|Answer)\s*:\s*/gi,
-      (_, label) => {
-        const cleanLabel = /ans\b|answer/i.test(label) ? "Ans" : "Final Answer";
+      /\b(Final Answer|Final Result|Ans|Answer)\s*(\([a-z0-9ivx]+\))?\s*:?\s*/gi,
+      (_, label, num) => {
+        const cleanLabel = /ans\b|answer/i.test(label) ? `Ans${num ? ` ${num}` : ""}` : "Final Answer";
         return `<span class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>${cleanLabel}</span> `;
       }
     );
@@ -422,17 +422,34 @@ export function enhanceSolutionHtml(html: string): string {
         content.includes('class="sol-badge-safe"') ||
         content.includes('class="sol-ans-tag"') ||
         content.includes('class="sol-math-badge-row"') ||
-        /\b(?:Final Answer|Ans:)\b/i.test(content);
+        /\b(?:Final Answer|Ans:?)\b/i.test(content);
 
-      if (!isFinal) return orig;
+      const hasItemNum =
+        /class="[^"]*sol-item-num[^"]*"/i.test(content) ||
+        /^\s*<span[^>]*class="[^"]*sol-item-num[^"]*"/i.test(content) ||
+        /^\s*\d+\.\s+/i.test(content.replace(/<[^>]+>/g, "").trim());
 
-      if (/class="/i.test(attrs)) {
-        if (/sol-item-final/i.test(attrs)) return orig;
-        attrs = attrs.replace(/class="([^"]*)"/i, 'class="$1 sol-item-final"');
-      } else {
-        attrs = ` class="sol-item-final"${attrs}`;
+      let newAttrs = attrs;
+      if (hasItemNum) {
+        if (/class="/i.test(newAttrs)) {
+          if (!/has-item-num/i.test(newAttrs)) {
+            newAttrs = newAttrs.replace(/class="([^"]*)"/i, 'class="$1 has-item-num"');
+          }
+        } else {
+          newAttrs = ` class="has-item-num"${newAttrs}`;
+        }
       }
-      return `<li${attrs}>${content}</li>`;
+
+      if (isFinal) {
+        if (/class="/i.test(newAttrs)) {
+          if (!/sol-item-final/i.test(newAttrs)) {
+            newAttrs = newAttrs.replace(/class="([^"]*)"/i, 'class="$1 sol-item-final"');
+          }
+        } else {
+          newAttrs = ` class="sol-item-final"${newAttrs}`;
+        }
+      }
+      return `<li${newAttrs}>${content}</li>`;
     }
   );
 
@@ -480,6 +497,13 @@ export function renderLatexInHtml(html: string): string {
 
   // Protect any already-rendered KaTeX math or blocks so inner MathML is never re-parsed
   s = s.replace(/<span class="katex"[\s\S]*?<\/span>\s*<\/span>/g, (m) => {
+    const token = `@@PRESERVED_MATH_${preserved.length}@@`;
+    preserved.push(m);
+    return token;
+  });
+
+  // Protect SVG vector diagrams so inner <text> tags are never corrupted by LaTeX or regexes
+  s = s.replace(/<svg[\s\S]*?<\/svg>/gi, (m) => {
     const token = `@@PRESERVED_MATH_${preserved.length}@@`;
     preserved.push(m);
     return token;

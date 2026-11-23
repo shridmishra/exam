@@ -577,12 +577,14 @@
   color: hsl(var(--foreground));
 }
 
+.solution-viewer > strong,
+.solution-viewer p > strong:first-child,
 .sol-heading {
-  font-size: 1rem;
+  font-size: 0.975rem;
   font-weight: 600;
   color: hsl(var(--foreground));
-  margin-top: 1.2rem;
-  margin-bottom: 0.5rem;
+  margin-top: 1.15rem;
+  margin-bottom: 0.4rem;
   display: block;
   letter-spacing: -0.01em;
 }
@@ -591,26 +593,26 @@
 .sol-list {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
-  margin: 0.65rem 0 1rem 0;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.85rem 0;
   padding-left: 0;
   list-style: none;
 }
 
 .sol-list > li {
   position: relative;
-  padding-left: 1.45rem;
-  font-size: 0.96875rem;
-  line-height: 1.75;
+  padding-left: 1.35rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: hsl(var(--foreground));
 }
 
 .sol-list > li > strong:first-child {
   display: inline-block;
-  font-size: 0.975rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: hsl(var(--foreground));
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .sol-list > li::before {
@@ -619,8 +621,22 @@
   left: 0.25rem;
   top: -0.05rem;
   color: hsl(var(--muted-foreground));
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   line-height: 1.6;
+}
+
+/* Zero double-bullets when list item contains an explicit number (.sol-item-num or .has-item-num) */
+.sol-list > li.has-item-num::before,
+.sol-list > li:has(.sol-item-num)::before,
+.sol-list > li:has(> .sol-item-num)::before {
+  content: none !important;
+  display: none !important;
+}
+
+.sol-list > li.has-item-num,
+.sol-list > li:has(.sol-item-num),
+.sol-list > li:has(> .sol-item-num) {
+  padding-left: 0 !important;
 }
 
 /* Nested sublists */
@@ -736,16 +752,28 @@
 }
 
 .sol-math-block {
-  margin: 0.85rem 0;
-  padding: 0.85rem 1.25rem;
-  background-color: hsl(var(--secondary) / 0.6);
-  border: none;
-  border-radius: 0.5rem;
+  margin: 0.45rem 0;
+  padding: 0.15rem 0;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   max-width: 100%;
-  font-size: 1.025rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.sol-math-block .katex-display {
+  margin: 0.15rem 0 !important;
+}
+
+.dark .sol-math-block {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .sol-math-block::-webkit-scrollbar {
@@ -852,49 +880,131 @@
   border: none;
 }
 
-/* Status & Safety Badges */
-.sol-badge-safe {
+/* ----------------------------------------------------
+   STRUCTURAL DIAGRAMS & FREE BODY DIAGRAMS (FBD)
+   High-precision, responsive, dark/light theme vector SVGs
+   ---------------------------------------------------- */
+.sol-diagram-box {
+  background-color: transparent;
+  border: 1px solid hsl(var(--border) / 0.4);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .sol-diagram-box {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.sol-diagram-svg {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  overflow: visible;
+}
+
+.sol-diagram-caption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+  margin-top: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sol-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0.85rem 0;
+  width: 100%;
+}
+
+/* Minimal Answer Label Tag */
+.sol-ans-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  gap: 0.3rem;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 0.25rem;
+  background-color: var(--ans-tag-bg);
+  color: var(--ans-tag-fg);
+  border: 1px solid var(--ans-tag-border);
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.sol-ans-tag-dot {
+  width: 5px;
+  height: 5px;
   border-radius: 9999px;
-  background-color: rgba(16, 185, 129, 0.15);
-  color: #059669;
-  border: none;
-  white-space: normal;
-  max-width: 100%;
-  word-break: normal;
+  background-color: currentColor;
+}
+
+/* Status & Safety Badges - Minimal, Understated Inline Style */
+.sol-badge-safe {
+  display: inline;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  background-color: var(--ans-muted-bg);
+  color: var(--ans-muted-fg);
+  border: 1px solid var(--ans-muted-border);
+  line-height: 1.6;
 }
 
 .dark .sol-badge-safe {
-  background-color: rgba(16, 185, 129, 0.2);
-  color: #34d399;
-  border: none;
+  background-color: var(--ans-muted-bg);
+  color: var(--ans-muted-fg);
+  border: 1px solid var(--ans-muted-border);
+}
+
+.sol-badge-safe .sol-badge-check {
+  margin-right: 0.25rem;
+  font-weight: 700;
+}
+
+.sol-badge-safe .katex {
+  color: inherit;
 }
 
 .sol-badge-warning {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  background-color: rgba(245, 158, 11, 0.15);
+  display: inline;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  background-color: rgba(245, 158, 11, 0.12);
   color: #d97706;
-  border: none;
-  white-space: normal;
-  max-width: 100%;
-  word-break: normal;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  line-height: 1.6;
 }
 
 .dark .sol-badge-warning {
-  background-color: rgba(245, 158, 11, 0.2);
+  background-color: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
-  border: none;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* Conclusive Item / Row Final State - Minimal Understated Green Accent */
+.sol-item-final {
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.65rem !important;
+  background: var(--ans-muted-bg) !important;
+  border-left: 2px solid var(--ans-muted-border) !important;
+  border-radius: 0 0.375rem 0.375rem 0;
 }
 
 .sol-table th {
@@ -962,9 +1072,12 @@
   }
 
   .sol-math-block {
-    margin: 0.65rem 0;
-    padding: 0.65rem 0.85rem;
-    font-size: 0.90625rem;
+    margin: 0.35rem 0;
+    padding: 0.1rem 0;
+    font-size: 0.95rem;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
   .sol-table {
@@ -986,8 +1099,8 @@
 
   .sol-badge-safe,
   .sol-badge-warning {
-    padding: 0.1rem 0.5rem;
-    font-size: 0.75rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.8125rem;
   }
 }
 

@@ -1,0 +1,175 @@
+[
+  {
+    "id": "sa2-f01-parabolic-arch-thrust",
+    "unit": 1,
+    "title": "Two-Hinged Parabolic Arch Horizontal Thrust",
+    "frequency": "Guaranteed Formula (4x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "H = \\frac{\\int_0^L M_0 y \\, dx}{\\int_0^L y^2 \\, dx} = \\frac{\\int_0^L M_0 y \\, dx}{\\frac{8}{15} h^2 L}",
+    "latex_sub": "y = \\frac{4h}{L^2} x (L - x)",
+    "latex_raw": "H = \\frac{\\int_0^L M_0 y \\, dx}{\\frac{8}{15} h^2 L}",
+    "params": [
+      {"sym": "H", "name": "Horizontal thrust at hinged supports", "unit": "kN"},
+      {"sym": "M_0", "name": "Bending moment on equivalent simply supported beam", "unit": "kN\\cdot m"},
+      {"sym": "y", "name": "Vertical ordinate of arch axis at distance x", "unit": "m"},
+      {"sym": "h", "name": "Central rise of the arch", "unit": "m"},
+      {"sym": "L", "name": "Horizontal span of the arch", "unit": "m"}
+    ],
+    "notes": "Assumes secant variation of moment of inertia (I_x = I_0 \\sec\\theta) and supports at equal levels."
+  },
+  {
+    "id": "sa2-f02-semicircular-arch-thrust",
+    "unit": 1,
+    "title": "Two-Hinged Semicircular Arch Horizontal Thrust",
+    "frequency": "Core Arch Formula",
+    "freq_badge": "badge-repeated",
+    "latex_main": "H = \\frac{W}{\\pi} \\sin^2\\alpha",
+    "latex_sub": "x = R(1 - \\cos\\alpha), \\quad y = R\\sin\\alpha",
+    "latex_raw": "H = \\frac{W}{\\pi} \\sin^2\\alpha",
+    "params": [
+      {"sym": "H", "name": "Horizontal reaction thrust", "unit": "kN"},
+      {"sym": "W", "name": "Concentrated point load acting on arch", "unit": "kN"},
+      {"sym": "\\alpha", "name": "Angular position of load measured from horizontal springing", "unit": "rad"},
+      {"sym": "R", "name": "Radius of the semicircular arch", "unit": "m"}
+    ],
+    "notes": "Derived from Castigliano's theorem with strain energy \\frac{\\partial U}{\\partial H} = 0 for uniform flexural rigidity EI (S. Ramamrutham Problem 37). For crown load (\\alpha = 90^\\circ), H = W/\\pi."
+  },
+  {
+    "id": "sa2-f03-temperature-rib-shortening",
+    "unit": 1,
+    "title": "Combined Temperature Rise, Rib Shortening & Support Yielding",
+    "frequency": "Core Arch Equation",
+    "freq_badge": "badge-core",
+    "latex_main": "H = \\frac{\\int \\frac{M_0 y}{EI} dx + \\alpha \\cdot T \\cdot L - \\Delta_s}{\\int \\frac{y^2}{EI} dx + \\frac{L}{A_e E}}",
+    "latex_sub": "H_t = \\frac{\\alpha \\cdot T \\cdot L}{\\frac{8}{15} \\frac{h^2 L}{EI}} = \\frac{15 E I \\alpha T}{8 h^2}",
+    "latex_raw": "H_t = \\frac{15 E I \\alpha T}{8 h^2}",
+    "params": [
+      {"sym": "T", "name": "Rise in temperature", "unit": "^\\circ\\text{C}"},
+      {"sym": "\\alpha", "name": "Coefficient of thermal expansion", "unit": "/^\\circ\\text{C}"},
+      {"sym": "\\Delta_s", "name": "Lateral outward yielding of supports", "unit": "m"},
+      {"sym": "A_e", "name": "Effective cross-sectional area for rib shortening", "unit": "\\text{m}^2"}
+    ],
+    "notes": "Temperature rise increases horizontal thrust; rib shortening and outward support yielding reduce horizontal thrust."
+  },
+  {
+    "id": "sa2-f04-normal-thrust-radial-shear",
+    "unit": 1,
+    "title": "Normal Thrust & Radial Shear in Arches",
+    "frequency": "Guaranteed Analysis Formula",
+    "freq_badge": "badge-repeated",
+    "latex_main": "N_x = H \\cos\\theta + V_x \\sin\\theta, \\quad S_x = V_x \\cos\\theta - H \\sin\\theta",
+    "latex_sub": "\\tan\\theta = \\frac{dy}{dx} = \\frac{4h}{L^2}(L - 2x)",
+    "latex_raw": "N = H \\cos\\theta + V_x \\sin\\theta, \\quad S = V_x \\cos\\theta - H \\sin\\theta",
+    "params": [
+      {"sym": "N_x", "name": "Normal compressive thrust perpendicular to section", "unit": "kN"},
+      {"sym": "S_x", "name": "Radial shear force parallel to section", "unit": "kN"},
+      {"sym": "V_x", "name": "Net vertical shear on beam section (V_A - \\sum W)", "unit": "kN"},
+      {"sym": "\\theta", "name": "Inclination of arch tangent to the horizontal", "unit": "\\text{deg}"}
+    ],
+    "notes": "At crown (\\theta = 0^\\circ): N = H and S = V_x."
+  },
+  {
+    "id": "sa2-f05-slope-deflection-equations",
+    "unit": 2,
+    "title": "Slope Deflection Standard Equations",
+    "frequency": "Fundamental Displacement Method (4x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "M_{AB} = MF_{AB} + \\frac{2EI}{L} \\left( 2\\theta_A + \\theta_B - \\frac{3\\delta}{L} \\right)",
+    "latex_sub": "M_{BA} = MF_{BA} + \\frac{2EI}{L} \\left( 2\\theta_B + \\theta_A - \\frac{3\\delta}{L} \\right)",
+    "latex_raw": "M_{AB} = MF_{AB} + \\frac{2EI}{L} (2\\theta_A + \\theta_B - 3\\psi)",
+    "params": [
+      {"sym": "M_{AB}", "name": "Final internal bending moment at end A", "unit": "kN\\cdot m"},
+      {"sym": "MF_{AB}", "name": "Fixed end moment at end A due to applied loads", "unit": "kN\\cdot m"},
+      {"sym": "\\theta_A, \\theta_B", "name": "Slope/rotation at joints A and B", "unit": "\\text{rad}"},
+      {"sym": "\\delta", "name": "Differential relative settlement of supports", "unit": "m"},
+      {"sym": "\\psi", "name": "Chord rotation angle (\\psi = \\delta / L)", "unit": "\\text{rad}"}
+    ],
+    "notes": "Clockwise end moments and rotations are taken positive. Settlement is positive when chord rotates clockwise."
+  },
+  {
+    "id": "sa2-f06-moment-distribution-stiffness",
+    "unit": 2,
+    "title": "Moment Distribution Joint Stiffness & Carry-Over",
+    "frequency": "Fundamental Frame Method (4x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "k = \\begin{cases} \\frac{4EI}{L} & \\text{(Far end Fixed)} \\\\[6pt] \\frac{3EI}{L} & \\text{(Far end Hinged/Roller)} \\end{cases}, \\quad DF_i = \\frac{k_i}{\\sum k_j}",
+    "latex_sub": "COF = +\\frac{1}{2} \\quad \\text{(to fixed far end)}, \\quad COF = 0 \\quad \\text{(to hinged far end)}",
+    "latex_raw": "k_{fixed} = 4EI/L, \\quad k_{hinged} = 3EI/L, \\quad DF = k / \\sum k",
+    "params": [
+      {"sym": "k", "name": "Rotational flexural stiffness of member", "unit": "kN\\cdot m"},
+      {"sym": "DF", "name": "Moment distribution factor of member at joint", "unit": "-"},
+      {"sym": "COF", "name": "Carry-over factor to adjacent supported end", "unit": "-"}
+    ],
+    "notes": "Total distribution factors meeting at any rigid joint must sum to exactly 1.0 (\\sum DF = 1.0)."
+  },
+  {
+    "id": "sa2-f07-flexibility-matrix-formulation",
+    "unit": 3,
+    "title": "Flexibility Matrix Compatibility System",
+    "frequency": "Matrix Force Method (4x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "[F] \\{R\\} + \\{D_L\\} = \\{D\\} \\implies \\{R\\} = -[F]^{-1} \\{D_L\\}",
+    "latex_sub": "f_{ij} = \\int \\frac{m_i m_j}{EI} \\, dx, \\quad f_{ij} = f_{ji}",
+    "latex_raw": "[F]{R} + {D_L} = {D}",
+    "params": [
+      {"sym": "[F]", "name": "Flexibility matrix of size (D_s \\times D_s)", "unit": "\\text{m/kN or rad/kN}\\cdot\\text{m}"},
+      {"sym": "f_{ij}", "name": "Displacement at coordinate i due to unit force at coordinate j", "unit": "\\text{m/kN}"},
+      {"sym": "\\{R\\}", "name": "Vector of redundant forces/moments", "unit": "kN \\text{ or } kN\\cdot m"},
+      {"sym": "\\{D_L\\}", "name": "Displacement vector at coordinates due to applied external loads", "unit": "\\text{m or rad}"}
+    ],
+    "notes": "Flexibility matrix is always symmetric (Betti's reciprocal theorem) and positive definite."
+  },
+  {
+    "id": "sa2-f08-stiffness-matrix-formulation",
+    "unit": 3,
+    "title": "Stiffness Matrix Equilibrium System",
+    "frequency": "Matrix Displacement Method (3x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "[K] \\{D\\} = \\{P\\} - \\{P_F\\} \\implies \\{D\\} = [K]^{-1} \\{P - P_F\\}",
+    "latex_sub": "k_{ij} = k_{ji}, \\quad [K] = [F]^{-1}",
+    "latex_raw": "[K]{D} = {P} - {P_F}",
+    "params": [
+      {"sym": "[K]", "name": "System stiffness matrix of size (D_k \\times D_k)", "unit": "\\text{kN/m or } kN\\cdot\\text{m/rad}"},
+      {"sym": "k_{ij}", "name": "Force required at coordinate i to produce unit displacement at coordinate j", "unit": "\\text{kN/m}"},
+      {"sym": "\\{D\\}", "name": "Nodal displacement/rotation vector", "unit": "\\text{m or rad}"},
+      {"sym": "\\{P_F\\}", "name": "Fixed-end force vector at coordinates due to span loads", "unit": "kN \\text{ or } kN\\cdot m"}
+    ],
+    "notes": "Direct basis for finite element analysis software due to ease of programmatic assembly."
+  },
+  {
+    "id": "sa2-f09-plastic-shape-factor",
+    "unit": 5,
+    "title": "Plastic Section Modulus & Shape Factor",
+    "frequency": "Guaranteed Plastic Theory (4x Repeated)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "S = \\frac{M_p}{M_y} = \\frac{f_y Z_p}{f_y Z_e} = \\frac{Z_p}{Z_e}",
+    "latex_sub": "Z_p = \\frac{A}{2} (\\bar{y}_1 + \\bar{y}_2), \\quad Z_e = \\frac{I_{xx}}{y_{max}}",
+    "latex_raw": "S = Z_p / Z_e",
+    "params": [
+      {"sym": "S", "name": "Shape factor of the cross-section", "unit": "-"},
+      {"sym": "M_p", "name": "Fully plastic moment capacity", "unit": "kN\\cdot m"},
+      {"sym": "M_y", "name": "Yield moment at first yield of extreme fiber", "unit": "kN\\cdot m"},
+      {"sym": "Z_p", "name": "Plastic section modulus about equal area axis", "unit": "\\text{cm}^3 \\text{ or } \\text{mm}^3"},
+      {"sym": "Z_e", "name": "Elastic section modulus about centroidal axis", "unit": "\\text{cm}^3 \\text{ or } \\text{mm}^3"}
+    ],
+    "notes": "Standard values: Rectangular S = 1.50; Solid Circular S = 1.698 (1.70); Diamond S = 2.0; I-section S = 1.10 - 1.18."
+  },
+  {
+    "id": "sa2-f10-virtual-work-collapse",
+    "unit": 5,
+    "title": "Virtual Work Equation for Plastic Collapse",
+    "frequency": "Frame Collapse Load Mechanism",
+    "freq_badge": "badge-repeated",
+    "latex_main": "W_e = W_i \\implies \\sum P_i \\delta_i = \\sum M_{p,j} \\theta_j",
+    "latex_sub": "W_c = \\min \\{ W_{beam}, W_{sway}, W_{combined} \\}",
+    "latex_raw": "W_e = W_i \\implies \\sum P \\delta = \\sum M_p \\theta",
+    "params": [
+      {"sym": "W_e", "name": "External virtual work done by collapse loads", "unit": "kN\\cdot m"},
+      {"sym": "W_i", "name": "Internal virtual work absorbed by plastic hinges", "unit": "kN\\cdot m"},
+      {"sym": "M_{p,j}", "name": "Plastic moment capacity at plastic hinge j", "unit": "kN\\cdot m"},
+      {"sym": "\\theta_j", "name": "Relative plastic hinge rotation angle", "unit": "\\text{rad}"},
+      {"sym": "W_c", "name": "True plastic collapse load (minimum Kinematic Upper Bound)", "unit": "kN"}
+    ],
+    "notes": "Number of independent mechanisms = N - D_s, where N is number of possible hinge locations and D_s is degree of static indeterminacy."
+  }
+]
