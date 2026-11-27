@@ -46,6 +46,10 @@ def format_solution(html: str, math_enhancer=None) -> str:
     # 1. Subject-specific LaTeX math enhancements if provided
     if math_enhancer and callable(math_enhancer):
         html = math_enhancer(html)
+
+    # 2. If HTML already uses structured solution layout classes, never re-split or wrap it
+    if any(cls in html for cls in ('sol-item-row', 'sol-list', 'sol-heading', 'sol-step')):
+        return html
         
     html = html.replace("•", "&bull;").replace("·", "&bull;")
     html = html.replace("<br>\n<br>", "<br>").replace("<br><br>", "<br>")

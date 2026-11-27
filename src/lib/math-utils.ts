@@ -407,10 +407,29 @@ export function enhanceSolutionHtml(html: string): string {
       const subItems = parts.slice(1).map((p: string) => p.trim()).filter(Boolean);
       if (subItems.length === 0) return orig;
 
-      const sublist = `<ul class="sol-sublist">${subItems
-        .map((item: string) => `<li>${item}</li>`)
-        .join("")}</ul>`;
-      return `<li${attrs}>${header}${sublist}</li>`;
+      let ansFooter = "";
+      const lastIdx = subItems.length - 1;
+      const ansMatch = subItems[lastIdx].match(/<br\s*\/?>\s*(<span class="sol-ans-tag"[\s\S]*)$/i);
+      if (ansMatch) {
+        ansFooter = ansMatch[1].trim();
+        subItems[lastIdx] = subItems[lastIdx].slice(0, ansMatch.index).trim();
+        if (!subItems[lastIdx]) subItems.pop();
+      }
+
+      const sublist =
+        subItems.length > 0
+          ? `<ul class="sol-sublist">${subItems
+              .map((item: string) => {
+                const formatted = item.replace(
+                  /^([A-Za-z][A-Za-z0-9\s/()\-]{1,42}):(\s+)/,
+                  (m, label, space) => `<strong>${label}:</strong>${space}`
+                );
+                return `<li>${formatted}</li>`;
+              })
+              .join("")}</ul>`
+          : "";
+      const footerHtml = ansFooter ? `<div class="mt-2.5">${ansFooter}</div>` : "";
+      return `<li${attrs}>${header}${sublist}${footerHtml}</li>`;
     }
   );
 
@@ -456,6 +475,9 @@ export function enhanceSolutionHtml(html: string): string {
   s = s.replace(
     /(<div\b[^>]*\bclass="[^"]*sol-item-row[^"]*"[^>]*>)([\s\S]*?<\/div>\s*<\/div>)/gi,
     (orig, openingTag, innerAndClosing) => {
+      // Do not mark an outer container row as final when it wraps a nested list
+      if (/<(?:ul|ol)\b/i.test(innerAndClosing)) return orig;
+
       const isFinal =
         innerAndClosing.includes('class="sol-badge-safe"') ||
         innerAndClosing.includes('class="sol-ans-tag"') ||
