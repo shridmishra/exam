@@ -537,7 +537,8 @@
   color: hsl(var(--foreground) / 0.88);
   overflow-wrap: break-word;
   word-break: normal;
-  max-width: 72ch;
+  width: 100%;
+  max-width: 100%;
 }
 
 .solution-viewer p {
