@@ -3,8 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "python3 scripts/export-data.py && next dev",
-    "dev:turbo": "python3 scripts/export-data.py && next dev --turbo",
+    "dev": "python3 scripts/export-data.py && NEXT_DIST_DIR=.next-dev next dev",
+    "dev:turbo": "python3 scripts/export-data.py && NEXT_DIST_DIR=.next-dev next dev --turbo",
     "clean": "rm -rf .next .next-dev",
     "build": "node scripts/verify-formulas.js && next build",
     "start": "next start",

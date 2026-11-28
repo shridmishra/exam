@@ -597,59 +597,61 @@ export const QuestionCard = React.memo(
           className="px-3 py-3 sm:px-4 sm:py-4 w-full min-w-0 max-w-full overflow-hidden cursor-pointer"
           onClick={handleAnswerClick}
         >
-          {/* User's Personal Note Callout (if present) */}
-          {personalNote && (
-            <div
-              className="mb-4 rounded-xl bg-secondary/40 p-3 sm:p-4 min-w-0 max-w-full overflow-hidden cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <PencilEdit01Icon className="h-3.5 w-3.5" />
-                  My Personal Note
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onOpenNotesEditor}
-                  className="h-6 text-[11px] text-muted-foreground hover:text-foreground"
-                >
-                  Edit Note
-                </Button>
+          <div className="mx-auto w-full max-w-[64rem] min-w-0">
+            {/* User's Personal Note Callout (if present) */}
+            {personalNote && (
+              <div
+                className="mb-4 rounded-xl bg-secondary/40 p-3 sm:p-4 min-w-0 max-w-full overflow-hidden cursor-default"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <PencilEdit01Icon className="h-3.5 w-3.5" />
+                    My Personal Note
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={onOpenNotesEditor}
+                    className="h-6 text-[11px] text-muted-foreground hover:text-foreground"
+                  >
+                    Edit Note
+                  </Button>
+                </div>
+                <div className="text-sm min-w-0 max-w-full overflow-hidden">
+                  <RichMathText text={personalNote} />
+                </div>
               </div>
-              <div className="text-sm min-w-0 max-w-full overflow-hidden">
-                <RichMathText text={personalNote} />
-              </div>
+            )}
+
+            {/* Formatted Solution View */}
+            <div className="space-y-3 min-w-0 max-w-full overflow-hidden">
+              <SolutionViewer html={question.formatted_solution || question.solution} />
             </div>
-          )}
 
-          {/* Formatted Solution View */}
-          <div className="space-y-3 min-w-0 max-w-full overflow-hidden">
-            <SolutionViewer html={question.formatted_solution || question.solution} />
-          </div>
-
-          {/* Bottom Hide Answer Affordance Button */}
-          <div className="mt-4 pt-1 flex items-center">
-            <span
-              className="font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleOpen();
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
+            {/* Bottom Hide Answer Affordance Button */}
+            <div className="mt-4 pt-1 flex items-center">
+              <span
+                className="font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
+                onClick={(e) => {
                   e.stopPropagation();
                   onToggleOpen();
-                }
-              }}
-              aria-label="Hide answer"
-            >
-              <span>Hide Answer</span>
-              <ChevronDownIcon className="h-3.5 w-3.5 rotate-180" />
-            </span>
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onToggleOpen();
+                  }
+                }}
+                aria-label="Hide answer"
+              >
+                <span>Hide Answer</span>
+                <ChevronDownIcon className="h-3.5 w-3.5 rotate-180" />
+              </span>
+            </div>
           </div>
         </div>
       )}

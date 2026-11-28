@@ -483,7 +483,7 @@ def export_sa1():
         raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
         years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
         mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
+        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "")
         for qid in q_ids:
             cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
 
@@ -508,7 +508,7 @@ def export_sa1():
             "pi": q.get("pi", "1.1.1"),
             "topic": q.get("topic"),
             "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 4 Papers"),
+            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 5 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
             "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],

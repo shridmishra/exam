@@ -9,6 +9,7 @@ import { SeoStructuredData } from "@/components/common/seo-structured-data";
 import { STORAGE_KEYS } from "@/lib/constants";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "@/styles/answer.css";
 
 const inter = Inter({
   subsets: ["latin"],

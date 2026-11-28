@@ -3,11 +3,12 @@
     "id": "sa1_static_kinematic_indeterminacy",
     "unit": 1,
     "title": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "100% Guaranteed (5/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2023,
       2022
     ],
@@ -15,20 +16,22 @@
     "questions": [
       "2026-Q1a",
       "2025-Q1a",
+      "2024-Q1a",
       "2023-Q1a",
       "2022-Q1a"
     ],
-    "repeat_multiplier": "4x"
+    "repeat_multiplier": "5x"
   },
   {
     "id": "sa1_consistent_deformation_beams_frames",
     "unit": 1,
     "title": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "80% High Probability (4/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2023
     ],
     "master_solution": "<strong>Consistent Deformation Analysis Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Identify Redundants ($R$):</strong> Determine static indeterminacy $D_s$ and choose redundant reactions (e.g., prop reaction $R_B$ or internal moments).</li><li><span class=\"sol-item-num\">2.</span> <strong>Primary Statically Determinate Structure:</strong> Remove redundant restraints to create stable released structure.</li><li><span class=\"sol-item-num\">3.</span> <strong>Displacement Calculations:</strong><br>&bull; Deflection due to applied external loads: $\\Delta_{L} = \\int \\frac{M m}{EI} dx$.<br>&bull; Flexibility coefficient due to unit redundant load: $\\delta = \\int \\frac{m^2}{EI} dx$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Compatibility Equation:</strong> $\\Delta_L + R \\cdot \\delta = \\Delta_{support}$ (where $\\Delta_{support} = 0$ for unyielding support, or $\\delta_s$ for sinking). Solve for $R$, determine all reactions, and plot SFD and BMD.</li></ul>",
@@ -36,20 +39,23 @@
       "2026-Q1b",
       "2026-Q1c_OR",
       "2025-Q2b",
+      "2024-Q1b_OR",
+      "2024-Q2_OR_b",
       "2023-Q1b",
       "2023-Q1c_OR"
     ],
-    "repeat_multiplier": "3x"
+    "repeat_multiplier": "4x"
   },
   {
     "id": "sa1_strain_energy_least_work",
     "unit": 2,
     "title": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "80% High Probability (4/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2022
     ],
     "master_solution": "<strong>Principle of Least Work Governing Procedure:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Total Strain Energy Expression:</strong> Express total flexural strain energy $U = \\int \\frac{M_x^2}{2EI} dx$ in terms of external loads and unknown redundant reaction $R$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Least Work Criterion:</strong> The redundant force in an indeterminate structure takes such a value that makes the internal strain energy a minimum:<br>$$\\frac{\\partial U}{\\partial R} = \\int \\frac{M_x}{EI} \\left(\\frac{\\partial M_x}{\\partial R}\\right) dx = 0$$</li><li><span class=\"sol-item-num\">3.</span> <strong>Evaluation:</strong> Evaluate integrals span by span across all members, equate total to zero, and solve directly for redundant reaction $R$.</li></ul>",
@@ -59,18 +65,20 @@
       "2026-Q2c_OR",
       "2025-Q3a",
       "2025-Q4b",
+      "2024-Q2_OR_a",
       "2022-Q2"
     ],
-    "repeat_multiplier": "3x"
+    "repeat_multiplier": "4x"
   },
   {
     "id": "sa1_truss_deflection_strain_energy",
     "unit": 2,
     "title": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "80% High Probability (4/5 Papers)",
     "priority": "HIGH",
     "years": [
       2025,
+      2024,
       2023,
       2022
     ],
@@ -78,17 +86,18 @@
     "questions": [
       "2025-Q2a",
       "2025-Q4a",
+      "2024-Q1b",
       "2023-Q2a",
       "2023-Q2c_OR",
       "2022-Q3"
     ],
-    "repeat_multiplier": "3x"
+    "repeat_multiplier": "4x"
   },
   {
     "id": "sa1_deflection_frames_lamp_post",
     "unit": 2,
     "title": "Deflection of Rigid Bent Columns & Lamp Posts (Unit Load / Strain Energy)",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "40% Repeated (2/5 Papers)",
     "priority": "MEDIUM",
     "years": [
       2025,
@@ -105,20 +114,22 @@
     "id": "sa1_three_moment_equation",
     "unit": 3,
     "title": "Clapeyron's Three Moment Equation for Continuous Beams",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "80% High Probability (4/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2023
     ],
     "master_solution": "<strong>Three Moment Equation Standard Formulation:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Governing Relationship for Spans $AB$ and $BC$:</strong><br>$$M_A L_1 + 2 M_B (L_1 + L_2) + M_C L_2 + \\frac{6a_1 \\bar{x}_1}{L_1} + \\frac{6a_2 \\bar{x}_2}{L_2} = 6EI \\left(\\frac{\\Delta_A - \\Delta_B}{L_1} + \\frac{\\Delta_C - \\Delta_B}{L_2}\\right)$$</li><li><span class=\"sol-item-num\">2.</span> <strong>Loading Terms:</strong><br>&bull; For UDL $w$ over span $L$: $\\frac{6a\\bar{x}}{L} = \\frac{w L^3}{4}$.<br>&bull; For central point load $W$: $\\frac{6a\\bar{x}}{L} = \\frac{3 W L^2}{8}$.<br>&bull; For eccentric point load $W$ at distance $a$ from left and $b$ from right: $\\frac{6a_1\\bar{x}_1}{L} = \\frac{W a b (L + a)}{L}$, $\\frac{6a_2\\bar{x}_2}{L} = \\frac{W a b (L + b)}{L}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Boundary Conditions:</strong> Simply supported ends: $M = 0$. Fixed end: create imaginary zero span $L_0 = 0$ with $M_0 L_0 + 2 M_A (L_0 + L_1) + M_B L_1 + \\dots = 0$.</li><li><span class=\"sol-item-num\">4.</span> <strong>Plot SFD & BMD:</strong> Superimpose free bending moment diagram ($M_0$) with support moment diagram ($M_s$). Locate points of contraflexure where net $M = 0$.</li></ul>",
     "questions": [
       "2026-Q3b_OR",
       "2025-Q3b",
+      "2024-Q2",
       "2023-Q2b"
     ],
-    "repeat_multiplier": "3x"
+    "repeat_multiplier": "4x"
   },
   {
     "id": "sa1_moment_area_method",
@@ -139,7 +150,7 @@
     "id": "sa1_moving_loads_max_bm_derivation",
     "unit": 4,
     "title": "Maximum Bending Moment Under Moving UDL (Derivation & Criteria)",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "60% High Probability (3/5 Papers)",
     "priority": "HIGH",
     "years": [
       2025,
@@ -158,64 +169,71 @@
     "id": "sa1_rolling_point_loads_wheel_trains",
     "unit": 4,
     "title": "Rolling Wheel Load Trains & Absolute Maximum Bending Moment",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "60% High Probability (3/5 Papers)",
     "priority": "MEDIUM",
     "years": [
       2026,
+      2024,
       2023
     ],
     "master_solution": "<strong>Rolling Wheel Loads Governing Procedure:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Resultant Force & Position:</strong> Calculate total resultant $R = \\sum W_i$ and its location $\\bar{x}_R$ from the leading wheel using static moment of forces $\\sum (W_i x_i) = R \\cdot \\bar{x}_R$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Maximum BM Under a Specific Wheel:</strong> The maximum BM under wheel load $W_k$ occurs when wheel $W_k$ and the resultant $R$ are equidistant from the center of span ($C$):<br>$$\\text{Distance of } W_k \\text{ from center} = \\text{Distance of } R \\text{ from center} = \\frac{d}{2}$$<br>(where $d$ is distance between wheel $W_k$ and resultant $R$).</li><li><span class=\"sol-item-num\">3.</span> <strong>Evaluation:</strong> Position loads accordingly, find left support reaction $R_A = \\frac{R (L - x_R)}{L}$, and compute $M_k = R_A \\cdot x_k - \\sum_{\\text{left}} W_i (x_k - x_i)$.</li></ul>",
     "questions": [
       "2026-Q4b",
+      "2024-Q3a",
       "2023-Q3c"
     ],
-    "repeat_multiplier": "2x"
+    "repeat_multiplier": "3x"
   },
   {
     "id": "sa1_influence_line_diagrams_beams_girders",
     "unit": 4,
     "title": "Influence Lines for Reactions, Shear Force & BM in Girders",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "60% High Probability (3/5 Papers)",
     "priority": "MEDIUM",
     "years": [
       2025,
+      2024,
       2022
     ],
     "master_solution": "<strong>ILD for Continuous & Compound Beams:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Müller-Breslau Principle:</strong> The ordinates of the influence line for any stress resultant (reaction, shear, or moment) are proportional to the deflected shape of the structure obtained by removing the corresponding restraint and applying a unit generalized displacement in its direction.</li><li><span class=\"sol-item-num\">2.</span> <strong>Internal Hinge Release:</strong> At an internal hinge, slope changes abruptly without transmitting moment. The beam segments act as determinate hinged mechanisms.</li><li><span class=\"sol-item-num\">3.</span> <strong>Maximum Response:</strong> Max positive shear occurs when positive loop of ILD is fully loaded; max negative shear occurs when negative loop is loaded. Max BM occurs under criterion $x_1/a = x/L$.</li></ul>",
     "questions": [
       "2025-Q5a",
+      "2024-Q3b",
       "2022-Q4b"
     ],
-    "repeat_multiplier": "2x"
+    "repeat_multiplier": "3x"
   },
   {
     "id": "sa1_influence_line_diagrams_trusses",
     "unit": 4,
     "title": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "80% High Probability (4/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
+      2024,
       2023,
       2022
     ],
     "master_solution": "<strong>Truss Member Force ILD Strategy:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Method of Sections:</strong> Pass a vertical section cutting three members including target member.</li><li><span class=\"sol-item-num\">2.</span> <strong>Chord Members (Top & Bottom):</strong> Take moment about opposite joint: $F_{\\text{chord}} = \\frac{M_{\\text{joint}}}{h}$. The ILD is identical in shape to the BM ILD for that joint divided by truss depth $h$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Web / Diagonal Members:</strong> Resolve forces vertically: $F_{\\text{diag}} \\sin\\theta = \\pm V_{\\text{panel}}$. The ILD represents panel shear divided by $\\sin\\theta$, with a linear variation across the loaded panel.</li><li><span class=\"sol-item-num\">4.</span> <strong>Maximum Tensile / Compressive Force:</strong> Multiply area of corresponding positive or negative ILD loop by moving UDL intensity.</li></ul>",
     "questions": [
       "2026-Q4c_OR",
+      "2024-Q3c",
       "2023-Q3a",
       "2022-Q5"
     ],
-    "repeat_multiplier": "3x"
+    "repeat_multiplier": "4x"
   },
   {
     "id": "sa1_three_hinged_parabolic_arches",
     "unit": 5,
     "title": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "100% Guaranteed (5/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2023,
       2022
     ],
@@ -224,10 +242,12 @@
       "2026-Q5c_OR",
       "2025-Q6a",
       "2025-Q6b",
+      "2024-Q4a",
+      "2024-Q4b",
       "2023-Q4b",
       "2022-Q7"
     ],
-    "repeat_multiplier": "4x"
+    "repeat_multiplier": "5x"
   },
   {
     "id": "sa1_three_hinged_semicircular_arches",
@@ -249,7 +269,7 @@
     "id": "sa1_general_cable_theorem_behavior",
     "unit": 5,
     "title": "General Cable Theorem & Mechanics of Flexible Cables",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "60% High Probability (3/5 Papers)",
     "priority": "HIGH",
     "years": [
       2025,
@@ -268,11 +288,12 @@
     "id": "sa1_suspension_bridges_stiffening_girders",
     "unit": 5,
     "title": "Suspension Bridges with Three-Hinged Stiffening Girders",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "100% Guaranteed (5/5 Papers)",
     "priority": "HIGH",
     "years": [
       2026,
       2025,
+      2024,
       2023,
       2022
     ],
@@ -280,17 +301,20 @@
     "questions": [
       "2026-Q4a",
       "2025-Q7b",
+      "2024-Q5a",
+      "2024-Q5b",
+      "2024-Q5b_OR",
       "2023-Q5a",
       "2023-Q5c_OR",
       "2022-Q6b"
     ],
-    "repeat_multiplier": "4x"
+    "repeat_multiplier": "5x"
   },
   {
     "id": "sa1_cable_supports_different_levels",
     "unit": 5,
     "title": "Cables Supported at Different Elevations",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "40% Repeated (2/5 Papers)",
     "priority": "MEDIUM",
     "years": [
       2025,
@@ -307,7 +331,7 @@
     "id": "sa1_pulley_saddle_anchor_cables",
     "unit": 5,
     "title": "Pulley and Saddle Supports for Suspension Bridge Towers",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "40% Repeated (2/5 Papers)",
     "priority": "MEDIUM",
     "years": [
       2025,

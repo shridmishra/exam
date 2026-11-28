@@ -527,18 +527,29 @@
   border-top-color: currentColor !important;
 }
 
+/* Global KaTeX Formula Sizing for Notes & Rich Math Text (Answers governed by src/styles/answer.css) */
+.rich-math-text .katex:not(.sol-math-block .katex) {
+  font-size: 1.2em;
+}
+
+.sol-table .katex:not(.sol-math-block .katex) {
+  font-size: 1.15em;
+}
+
 /* ----------------------------------------------------
    EDITORIAL UN-CARDIFIED SOLUTION & ZERO WALL-OF-TEXT STYLING
    High Readability & Clear Engineering Standards
    ---------------------------------------------------- */
 .solution-viewer {
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.85;
   color: hsl(var(--foreground) / 0.88);
   overflow-wrap: break-word;
   word-break: normal;
+  text-wrap: pretty;
   width: 100%;
-  max-width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
 }
 
 .solution-viewer p {
@@ -602,6 +613,8 @@
   margin: 0.5rem 0 1.15rem 0;
   padding-left: 0;
   list-style: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sol-list > li {
@@ -610,6 +623,9 @@
   font-size: 1rem;
   line-height: 1.75;
   color: hsl(var(--foreground) / 0.88);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .sol-list > li > strong:first-child {
@@ -659,6 +675,8 @@
   margin: 0.45rem 0 0.2rem 0;
   padding-left: 0.15rem;
   list-style: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sol-sublist > li {
@@ -667,6 +685,9 @@
   font-size: 0.96875rem;
   line-height: 1.72;
   color: hsl(var(--foreground) / 0.84);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .sol-sublist > li::before {
@@ -764,8 +785,8 @@
 }
 
 .sol-math-block {
-  margin: 0.6rem 0;
-  padding: 0.35rem 0 0.35rem 0.5rem;
+  margin: 0.7rem 0;
+  padding: 0.4rem 0 0.4rem 0.5rem;
   background-color: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -775,9 +796,13 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   max-width: 100%;
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: 1.25rem;
+  line-height: 1.75;
   color: hsl(var(--foreground) / 0.96);
+}
+
+.sol-math-block .katex {
+  font-size: 1.24em;
 }
 
 .sol-math-block .katex-display {
@@ -997,6 +1022,11 @@
 
 .sol-badge-safe .katex {
   color: inherit;
+  font-size: 1.22em;
+}
+
+.sol-badge-safe .katex:has(.mfrac, .sqrt, .op-symbol) {
+  font-size: 1.32em;
 }
 
 .sol-badge-warning {
@@ -1087,9 +1117,9 @@
   }
 
   .sol-math-block {
-    margin: 0.35rem 0;
-    padding: 0.1rem 0;
-    font-size: 0.95rem;
+    margin: 0.45rem 0;
+    padding: 0.15rem 0;
+    font-size: 1.125rem;
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;

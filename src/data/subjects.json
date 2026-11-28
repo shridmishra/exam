@@ -67,12 +67,13 @@
       "CE31005"
     ],
     "status": "ready",
-    "question_count": 55,
+    "question_count": 69,
     "canonical_count": 18,
     "formula_count": 20,
     "exam_years": [
       2026,
       2025,
+      2024,
       2023,
       2022
     ]

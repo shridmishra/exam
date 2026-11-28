@@ -3,9 +3,10 @@ Complete Verified Question Bank Dataset for Structural Analysis - I (CE 31007 / 
 Department of Civil Engineering & Applied Mechanics, SGSITS Indore.
 Semester V / III Year B.Tech (4YDC).
 
-Archive contains 55 verified questions across 4 examination papers:
+Archive contains 69 verified questions across 5 examination papers:
   - April 2026 (14 questions)
   - December 2025 (16 questions)
+  - November 2024 (14 questions)
   - November 2023 (14 questions)
   - December 2022 (11 questions)
 """
@@ -1368,6 +1369,710 @@ questions = [{'bl': 'BL2',
   'unit': 5,
   'unit_name': '',
   'year': '2025'},
+ {'bl': 'BL2',
+  'cluster_id': 'sa1_static_kinematic_indeterminacy',
+  'co': 'CO1',
+  'figure_caption': 'Original Question Paper (2024 Q.1 (a))',
+  'figure_image': '/images/sa-1/snippets/2024-Q1a.png',
+  'id': '2024-Q1a',
+  'marks': 6,
+  'pi': '1.1.1',
+  'q_no': 'Q.1 (a)',
+  'question': 'Determine degree of static indeterminacy and kinematics indeterminacy of structures shown in Figure-1: '
+              '(a) Two-story portal frame with hinged and fixed base, (b) Pin-jointed plane truss with X-bracing, '
+              '(c) Multi-span beam with hinge, rollers, and fixed end.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Static Indeterminacy ($D_s$) Assessment:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Figure 1(a) Two-Story Portal Frame:</strong><br>&bull; Support reactions: Left hinge '
+              '($r_A = 2$), right fixed ($r_B = 3$) $\\implies r = 5$.<br>&bull; Joints $j = 6$, members $m = 6$, '
+              'closed loop $C = 1$.<br>&bull; External indeterminacy: $D_{se} = r - 3 = 5 - 3 = 2$.<br>&bull; Internal '
+              'indeterminacy: $D_{si} = 3C = 3(1) = 3$.<br>&bull; Total Static Indeterminacy: $D_s = 3m + r - 3j = '
+              '3(6) + 5 - 3(6) = 5$.</li>\n'
+              '  <li><strong>Figure 1(b) Pin-Jointed Plane Truss:</strong><br>&bull; Joints $j = 6$, members $m = 10$ '
+              '(2 top, 2 bottom, 3 verticals, 2 crossing diagonals in left bay, 1 diagonal in right bay).<br>&bull; '
+              'Reactions: Left pin ($r_L = 2$), right roller ($r_R = 1$) $\\implies r = 3$.<br>&bull; Static '
+              'Indeterminacy: $D_s = m + r - 2j = 10 + 3 - 2(6) = 13 - 12 = 1$ ($D_{se} = 0, D_{si} = 1$).</li>\n'
+              '  <li><strong>Figure 1(c) Continuous Beam:</strong><br>&bull; Supports: Left hinge ($2$), two '
+              'interior rollers ($1 + 1$), right fixed ($3$) $\\implies r = 7$.<br>&bull; Total 2D Static '
+              'Indeterminacy: $D_s = r - 3 = 7 - 3 = 4$ (or $D_s = 3$ for pure flexural loading neglecting axial '
+              'restraint).</li>\n'
+              '</ul><div class="sol-heading">2. Kinematic Indeterminacy ($D_k$) Assessment:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Figure 1(a) Portal Frame:</strong><br>&bull; Neglecting axial deformation: $D_k = 3j - '
+              'r - m = 3(6) - 5 - 6 = 7$ (1 hinge rotation at left base + 4 rigid joint rotations + 2 horizontal '
+              'story sways).<br>&bull; Considering axial deformation: $D_k = 3j - r = 18 - 5 = 13$.</li>\n'
+              '  <li><strong>Figure 1(b) Plane Truss:</strong><br>&bull; Formula: $D_k = 2j - r = 2(6) - 3 = 9$ '
+              'translational degrees of freedom.</li>\n'
+              '  <li class="sol-item-final"><strong>Figure 1(c) Continuous Beam:</strong><br>&bull; Neglecting axial '
+              'deformation: $D_k = 3$ (rotations at left hinge and two interior rollers).<br>&bull; Considering axial '
+              'deformation: $D_k = 3(4) - 7 = 5$.<br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">(a) $D_s = 5, D_k = 7$ (or 13); '
+              '(b) $D_s = 1, D_k = 9$; (c) $D_s = 4$ (flexural 3), $D_k = 3$ (or 5)</span></li>\n'
+              '</ul>',
+  'topic': 'Static and Kinematic Indeterminacy of Beams, Trusses & Frames',
+  'type': 'Theory',
+  'unit': 1,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_truss_deflection_strain_energy',
+  'co': 'CO2',
+  'figure_caption': 'Original Question Paper (2024 Q.1 (b))',
+  'figure_image': '/images/sa-1/snippets/2024-Q1b.png',
+  'id': '2024-Q1b',
+  'marks': 8,
+  'pi': '1.2.1',
+  'q_no': 'Q.1 (b)',
+  'question': 'Determine the forces in the members of the truss shown in Figure-02. The cross-sectional area of '
+              'members are same.',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Indeterminacy & Primary Determinate Truss ($P$-Forces):</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Geometry & Static Indeterminacy:</strong> Joints $j = 5$ ($A, B, C, D, E$), members $m = '
+              '8$, support reactions $r = 3$ ($A$ hinged, $C$ roller). $D_s = m + r - 2j = 8 + 3 - 10 = 1$ (internally '
+              'indeterminate to 1st degree). Panel widths $= 4\\text{ m}$, height $= 3\\text{ m}$, diagonals $AE = BD '
+              '= EC = 5\\text{ m}$ ($\\sin\\theta = 0.6, \\cos\\theta = 0.8$).</li>\n'
+              '  <li><strong>Support Reactions:</strong> Vertical load $20\\text{ kN}$ at $E$ ($x = 4\\text{ m}$ '
+              'midspan) gives $R_A = 10\\text{ kN}$ (up), $R_C = 10\\text{ kN}$ (up), $H_A = 0$.</li>\n'
+              '  <li><strong>Select Redundant Member:</strong> Cut diagonal $BD$ (force $X$, tension positive). '
+              'Primary truss forces $P$ under $20\\text{ kN}$ load:<br>&bull; $P_{EC} = -\\frac{10}{0.6} = -16.67\\text{ '
+              'kN}$, $P_{BC} = +13.33\\text{ kN}$<br>&bull; $P_{AD} = 0, P_{DE} = 0, P_{BE} = 0$<br>&bull; $P_{AE} = '
+              '-16.67\\text{ kN}$, $P_{AB} = +13.33\\text{ kN}$, $P_{BD} = 0$.</li>\n'
+              '</ul><div class="sol-heading">2. Unit Load Analysis ($k$-Forces) & Compatibility:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Virtual Unit Tension $X = +1$ in $BD$:</strong> Only rectangle $ABED$ carries forces:<br>'
+              '&bull; $k_{BD} = +1.0$, $k_{AE} = +1.0$<br>&bull; $k_{AB} = -0.8$, $k_{DE} = -0.8$<br>&bull; $k_{AD} '
+              '= -0.6$, $k_{BE} = -0.6$, $k_{BC} = k_{EC} = 0$.</li>\n'
+              '  <li><strong>Summation ($AE = \\text{Constant}$):</strong><br>&bull; $\\sum P k L = '
+              '(13.333)(-0.8)(4) + (-16.667)(1.0)(5) = -42.667 - 83.333 = -126.0\\text{ kN}\\cdot\\text{m}$<br>&bull; '
+              '$\\sum k^2 L = 2(0.8)^2(4) + 2(0.6)^2(3) + 2(1.0)^2(5) = 5.12 + 2.16 + 10.0 = 17.28\\text{ m}$.</li>\n'
+              '  <li><strong>Redundant Force:</strong> $$X = F_{BD} = -\\frac{\\sum P k L}{\\sum k^2 L} = '
+              '-\\frac{-126.0}{17.28} = +7.29\\text{ kN (Tension)}$$</li>\n'
+              '  <li class="sol-item-final"><strong>Final Member Forces ($F = P + k X$):</strong><br>&bull; $F_{AB} = '
+              '13.33 - 0.8(7.29) = +7.50\\text{ kN}$ (T), $F_{BC} = +13.33\\text{ kN}$ (T)<br>&bull; $F_{DE} = '
+              '-5.83\\text{ kN}$ (C), $F_{AD} = F_{BE} = -4.38\\text{ kN}$ (C)<br>&bull; $F_{AE} = -9.38\\text{ kN}$ '
+              '(C), $F_{BD} = +7.29\\text{ kN}$ (T), $F_{EC} = -16.67\\text{ kN}$ (C).<br><span '
+              'class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">'
+              '$F_{BD} = +7.29\\text{ kN (T)}, F_{AE} = -9.38\\text{ kN (C)}, F_{EC} = -16.67\\text{ kN (C)}, '
+              'F_{AB} = +7.50\\text{ kN (T)}$</span></li>\n'
+              '</ul>',
+  'topic': 'Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)',
+  'type': 'Numerical',
+  'unit': 2,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_consistent_deformation_beams_frames',
+  'co': 'CO1',
+  'figure_caption': 'Original Question Paper (2024 Q.1 (b) OR)',
+  'figure_image': '/images/sa-1/snippets/2024-Q1b_OR.png',
+  'id': '2024-Q1b_OR',
+  'marks': 8,
+  'pi': '1.1.2',
+  'q_no': 'Q.1 (b) OR',
+  'question': 'Analyse a cantilever of uniform flexural stiffness is propped at remote end as shown in Figure-03 '
+              'using Consistent deformation method. E and I are constant.',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Primary Structure & Deflection Analysis:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Beam Geometry (Figure 3):</strong> Propped cantilever $ABC$, fixed at $A$, propped roller '
+              'at $C$, total span $L = 3 + 2.5 = 5.5\\text{ m}$. Point load $W = 60\\text{ kN}$ at $B$ ($a = 3\\text{ '
+              'm}$ from $A$, $b = 2.5\\text{ m}$ from $C$).</li>\n'
+              '  <li><strong>Select Redundant:</strong> Release vertical prop reaction $R_C$ at $C$ to obtain a '
+              'determinate cantilever fixed at $A$.</li>\n'
+              '  <li><strong>Downward Deflection at $C$ Due to $60\\text{ kN}$ Load:</strong><br>$$\\Delta_{CL} = '
+              '\\frac{W a^3}{3EI} + \\frac{W a^2}{2EI} b = \\frac{60(3)^2}{6EI} [2(3) + 3(2.5)] = '
+              '\\frac{90(13.5)}{EI} = \\frac{1215}{EI}\\text{ m}$$</li>\n'
+              '</ul><div class="sol-heading">2. Compatibility Equation & Final Reactions / Moments:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Upward Flexibility at $C$ Due to Unit Prop Load:</strong><br>$$\\delta_{CC} = '
+              '\\frac{L^3}{3EI} = \\frac{(5.5)^3}{3EI} = \\frac{166.375}{3EI} = \\frac{55.458}{EI}\\text{ m/kN}$$</li>\n'
+              '  <li><strong>Compatibility Condition ($\\Delta_C = 0$):</strong><br>$$R_C = '
+              '\\frac{\\Delta_{CL}}{\\delta_{CC}} = \\frac{1215}{55.4583} = 21.91\\text{ kN (upwards)}$$</li>\n'
+              '  <li><strong>Remaining Reactions & Bending Moments:</strong><br>&bull; $R_A = 60 - 21.91 = '
+              '38.09\\text{ kN}$ (upwards).<br>&bull; Fixed-end moment at $A$: $M_A = R_C(5.5) - 60(3) = 120.50 - 180 '
+              '= -59.50\\text{ kN}\\cdot\\text{m}$ (hogging).<br>&bull; Sagging moment under load $B$: $M_B = '
+              'R_C(2.5) = 21.91 \\times 2.5 = +54.77\\text{ kN}\\cdot\\text{m}$.<br>&bull; Point of contraflexure '
+              '($M = 0$): $x = \\frac{59.50}{38.09} = 1.56\\text{ m}$ from fixed end $A$.</li>\n'
+              '  <li class="sol-item-final"><strong>Summary:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$R_C = 21.91\\text{ kN}, R_A = '
+              '38.09\\text{ kN}$; $M_A = -59.50\\text{ kN}\\cdot\\text{m}, M_B = +54.77\\text{ kN}\\cdot\\text{m}$'
+              '</span></li>\n'
+              '</ul>',
+  'topic': 'Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)',
+  'type': 'Numerical',
+  'unit': 1,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_three_moment_equation',
+  'co': 'CO3',
+  'figure_caption': 'Original Question Paper (2024 Q.2)',
+  'figure_image': '/images/sa-1/snippets/2024-Q2.png',
+  'id': '2024-Q2',
+  'marks': 14,
+  'pi': '1.3.1',
+  'q_no': 'Q.2',
+  'question': 'Analyze the continuous beam shown in Figure-04 using "Three Moment Theorm". Draw SFD and BMD on '
+              'tension side indicating the values at prominent points with points of contra flexure.',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Span Properties & Loading Terms:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Beam Configuration (Figure 4):</strong> Three-span continuous beam $ABCD$ with end simple '
+              'supports ($M_A = 0, M_D = 0$).<br>&bull; Span $AB$: $L_1 = 4\\text{ m}$, central point load $100\\text{ '
+              'kN}$ ($M_{0,\\max} = \\frac{100(4)}{4} = 100\\text{ kN}\\cdot\\text{m}$).<br>&bull; Span $BC$: $L_2 = '
+              '4\\text{ m}$, UDL $w = 12\\text{ kN/m}$ ($M_{0,\\max} = \\frac{12(4)^2}{8} = 24\\text{ '
+              'kN}\\cdot\\text{m}$).<br>&bull; Span $CD$: $L_3 = 6\\text{ m}$, point load $40\\text{ kN}$ at $a = '
+              '2\\text{ m}$ from $C$, $b = 4\\text{ m}$ from $D$ ($M_{0,\\max} = \\frac{40(2)(4)}{6} = 53.33\\text{ '
+              'kN}\\cdot\\text{m}$).</li>\n'
+              '  <li><strong>$6a\\bar{x}/L$ Terms:</strong><br>&bull; Span $AB$: $\\frac{6a_1\\bar{x}_1}{L_1} = '
+              '\\frac{3 W L_1^2}{8} = \\frac{3(100)(4)^2}{8} = 600$.<br>&bull; Span $BC$: '
+              '$\\frac{6a_2\\bar{x}_2}{L_2} = \\frac{w L_2^3}{4} = \\frac{12(4)^3}{4} = 192$.<br>&bull; Span $CD$ '
+              '(about $D$): $\\frac{6a_3\\bar{x}_3}{L_3} = \\frac{W a b (L_3 + b)}{L_3} = \\frac{40(2)(4)(6 + 4)}{6} '
+              '= 533.33$.</li>\n'
+              '</ul><div class="sol-heading">2. Three Moment Equations & Support Moments:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Spans $AB$ and $BC$ ($M_A = 0$):</strong><br>$$2 M_B (4 + 4) + M_C (4) = -(600 + 192) '
+              '\\implies 16 M_B + 4 M_C = -792 \\quad \\text{--- (i)}$$</li>\n'
+              '  <li><strong>Spans $BC$ and $CD$ ($M_D = 0$):</strong><br>$$M_B (4) + 2 M_C (4 + 6) = -(192 + '
+              '533.33) \\implies 4 M_B + 20 M_C = -725.33 \\quad \\text{--- (ii)}$$</li>\n'
+              '  <li><strong>Solving Equations (i) & (ii):</strong> $M_B = -42.56\\text{ kN}\\cdot\\text{m}$, $M_C = '
+              '-27.75\\text{ kN}\\cdot\\text{m}$ (hogging moments).</li>\n'
+              '</ul><div class="sol-heading">3. Support Reactions, SFD, BMD & Contraflexure:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Support Reactions:</strong><br>&bull; $R_A = 50 + \\frac{-42.56}{4} = 39.36\\text{ kN}$, '
+              '$V_{BL} = 50 + 10.64 = 60.64\\text{ kN}$<br>&bull; $V_{BR} = 24 + \\frac{-27.75 - (-42.56)}{4} = '
+              '27.70\\text{ kN} \\implies R_B = 60.64 + 27.70 = 88.34\\text{ kN}$<br>&bull; $V_{CL} = 48 - 27.70 = '
+              '20.30\\text{ kN}$, $V_{CR} = \\frac{40(4)}{6} - \\frac{-27.75}{6} = 31.29\\text{ kN} \\implies R_C = '
+              '20.30 + 31.29 = 51.59\\text{ kN}$<br>&bull; $R_D = 40 - 31.29 = 8.71\\text{ kN}$ (Check: $\\sum R = '
+              '188.00\\text{ kN}$).</li>\n'
+              '  <li><strong>Prominent Bending Moments & Contraflexure:</strong><br>&bull; Peak sagging in $AB$ at '
+              '$x=2\\text{ m}$: $M = +78.72\\text{ kN}\\cdot\\text{m}$.<br>&bull; Minimum hogging in $BC$ at zero-shear '
+              '($x = 2.31\\text{ m}$ from $B$): $M = -10.59\\text{ kN}\\cdot\\text{m}$ (entire span $BC$ stays in '
+              'hogging, no contraflexure in $BC$).<br>&bull; Peak sagging in $CD$ under $40\\text{ kN}$ load: $M = '
+              '+34.83\\text{ kN}\\cdot\\text{m}$.<br>&bull; Points of contraflexure ($M = 0$): $x = 3.30\\text{ m}$ '
+              'from $A$ in span $AB$, and $x = 0.89\\text{ m}$ from $C$ in span $CD$.</li>\n'
+              '  <li class="sol-item-final"><strong>Final Answer:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$M_B = -42.56, M_C = '
+              '-27.75\\text{ kN}\\cdot\\text{m}$; $R_A = 39.36, R_B = 88.34, R_C = 51.59, R_D = 8.71\\text{ kN}$; '
+              'Contraflexure at $3.30\\text{ m}$ from $A$ and $0.89\\text{ m}$ from $C$</span></li>\n'
+              '</ul>',
+  'topic': "Clapeyron's Three Moment Equation for Continuous Beams",
+  'type': 'Numerical',
+  'unit': 3,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL2',
+  'cluster_id': 'sa1_strain_energy_least_work',
+  'co': 'CO2',
+  'figure_caption': 'Original Question Paper (2024 Q.2 OR (a))',
+  'figure_image': '/images/sa-1/snippets/2024-Q2_OR_a.png',
+  'id': '2024-Q2_OR_a',
+  'marks': 4,
+  'pi': '1.2.1',
+  'q_no': 'Q.2 OR (a)',
+  'question': 'Write notes on "Castigliano\'s Theorms".',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Castigliano\'s First & Second Theorems:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Castigliano\'s First Theorem:</strong> In any elastic structure, the partial derivative of '
+              'the total strain energy $U$ with respect to a generalized displacement $\\Delta_i$ equals the '
+              'corresponding external force $P_i$ acting at that point in the direction of displacement:<br>'
+              '$$\\frac{\\partial U}{\\partial \\Delta_i} = P_i$$</li>\n'
+              '  <li><strong>Castigliano\'s Second Theorem:</strong> For a linearly elastic structure under small '
+              'deformations, the partial derivative of total strain energy $U$ with respect to an applied load $P_i$ '
+              'equals the displacement $\\Delta_i$ of the point of application along the line of action of $P_i$:<br>'
+              '$$\\frac{\\partial U}{\\partial P_i} = \\Delta_i = \\int \\frac{M}{EI}\\left(\\frac{\\partial M}{'
+              '\\partial P_i}\\right)dx + \\sum \\frac{P L}{AE}\\left(\\frac{\\partial P}{\\partial P_i}\\right)'
+              '$$</li>\n'
+              '  <li><strong>Corollary (Principle of Least Work):</strong> For an unyielding redundant support reaction '
+              '$R_j$ where $\\Delta_j = 0$, $\\frac{\\partial U}{\\partial R_j} = 0$, meaning redundant reactions take '
+              'values that minimize internal strain energy.</li>\n'
+              '  <li class="sol-item-final"><strong>Assumptions & Applicability:</strong> Material obeys Hooke\'s law '
+              '(linearly elastic), supports are rigid/unyielding, temperature stays constant, and deflections remain '
+              'small so superposition holds.</li>\n'
+              '</ul>',
+  'topic': "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
+  'type': 'Theory',
+  'unit': 2,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_consistent_deformation_beams_frames',
+  'co': 'CO1',
+  'figure_caption': 'Original Question Paper (2024 Q.2 OR (b))',
+  'figure_image': '/images/sa-1/snippets/2024-Q2_OR_b.png',
+  'id': '2024-Q2_OR_b',
+  'marks': 10,
+  'pi': '1.1.2',
+  'q_no': 'Q.2 OR (b)',
+  'question': 'Analyse the frame shown in Figure-04, by Consistent deformation method. Determine all the reaction '
+              'components and draw bending moment diagram on tension side.',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Primary Structure & Redundant Selection (Figure-04):</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Structure Identification:</strong> Note that Figure-04 in the exam paper represents the '
+              'three-span continuous beam $ABCD$ ($AB = 4\\text{ m}$ with $100\\text{ kN}$ at midspan, $BC = 4\\text{ m}$ '
+              'with $12\\text{ kN/m}$ UDL, $CD = 6\\text{ m}$ with $40\\text{ kN}$ at $2\\text{ m}$ from $C$; total '
+              'span $L = 14\\text{ m}$, $EI = \\text{Constant}$).</li>\n'
+              '  <li><strong>Degree of Indeterminacy & Redundants:</strong> $D_s = 2$. Release interior support '
+              'reactions $R_B$ (at $x = 4\\text{ m}$) and $R_C$ (at $x = 8\\text{ m}$) to obtain a simply supported '
+              'primary beam $AD$ of span $14\\text{ m}$.</li>\n'
+              '</ul><div class="sol-heading">2. Load Deflections & Flexibility Matrix:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Load Deflections on $14\\text{ m}$ Primary Beam ($\\int \\frac{M_0 m}{EI} dx$):</strong>'
+              '<br>&bull; $\\Delta_{BL} = \\frac{5488.00}{EI}$ (downwards at $B$)<br>&bull; $\\Delta_{CL} = '
+              '\\frac{6464.76}{EI}$ (downwards at $C$).</li>\n'
+              '  <li><strong>Flexibility Coefficients ($\\delta_{ij} = \\int \\frac{m_i m_j}{EI} dx$):</strong><br>'
+              '&bull; $\\delta_{BB} = \\frac{a^2 b^2}{3EIL} = \\frac{(4)^2(10)^2}{3EI(14)} = \\frac{38.095}{EI}$<br>'
+              '&bull; $\\delta_{CC} = \\frac{(8)^2(6)^2}{3EI(14)} = \\frac{54.857}{EI}$<br>&bull; $\\delta_{BC} = '
+              '\\delta_{CB} = \\frac{b_C \\cdot a_B}{6EIL}(L^2 - b_C^2 - a_B^2) = \\frac{6(4)}{6EI(14)}(196 - 36 - '
+              '16) = \\frac{41.143}{EI}$.</li>\n'
+              '</ul><div class="sol-heading">3. Compatibility Equations & Reaction Components:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Simultaneous System ($[\\delta]\\{R\\} = \\{\\Delta_L\\}$):</strong><br>$$38.095 R_B + '
+              '41.143 R_C = 5488.00$$<br>$$41.143 R_B + 54.857 R_C = 6464.76$$<br>Solving yields $R_B = 88.34\\text{ '
+              'kN}$, $R_C = 51.59\\text{ kN}$ (upwards).</li>\n'
+              '  <li><strong>End Reactions & Support Moments:</strong><br>&bull; $\\sum M_D = 0 \\implies R_A = '
+              '39.36\\text{ kN}$, $\\sum V = 0 \\implies R_D = 8.71\\text{ kN}$ ($H_A = 0$).<br>&bull; Support '
+              'Moments (tension top): $M_B = -42.56\\text{ kN}\\cdot\\text{m}$, $M_C = -27.75\\text{ kN}\\cdot\\text{m}$.'
+              '<br>&bull; Span Sagging Peaks (tension bottom): $M_{\\text{mid},AB} = +78.72\\text{ kN}\\cdot\\text{m}$, '
+              '$M_{\\text{load},CD} = +34.83\\text{ kN}\\cdot\\text{m}$.</li>\n'
+              '  <li class="sol-item-final"><strong>Final Answer:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$R_A = 39.36\\text{ kN}, R_B = '
+              '88.34\\text{ kN}, R_C = 51.59\\text{ kN}, R_D = 8.71\\text{ kN}$; $M_B = -42.56, M_C = -27.75\\text{ '
+              'kN}\\cdot\\text{m}$</span></li>\n'
+              '</ul>',
+  'topic': 'Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)',
+  'type': 'Numerical',
+  'unit': 1,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_rolling_point_loads_wheel_trains',
+  'co': 'CO4',
+  'figure_caption': 'Original Question Paper (2024 Q.3 (a))',
+  'figure_image': '/images/sa-1/snippets/2024-Q3a.png',
+  'id': '2024-Q3a',
+  'marks': 7,
+  'pi': '1.4.1',
+  'q_no': 'Q.3 (a)',
+  'question': 'The system of two concentrated loads of magnitude 10 kN each and 4m apart, rolls from left to right '
+              'across a beam simply supported over a span of 16 m. for a section 6m from the left hand support, '
+              'determine: (i) Maximum bending moment. (ii) Maximum shearing force.',
+  'rep_frequency': '60% High Probability (3/5 Papers)',
+  'repeat_multiplier': '3x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Influence Line Parameters for Section $X$ ($x = 6\\text{ m}, L = 16\\text{ '
+              'm}$):</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>ILD for Bending Moment ($M_X$):</strong> Triangle with apex at $x = 6\\text{ m}$ of '
+              'height $y_{\\max} = \\frac{x(L - x)}{L} = \\frac{6(10)}{16} = 3.75\\text{ m}$.<br>&bull; Left slope '
+              '($0 \\le z \\le 6$): $\\frac{3.75}{6} = 0.625$.<br>&bull; Right slope ($6 \\le z \\le 16$): '
+              '$\\frac{3.75}{10} = 0.375$.</li>\n'
+              '  <li><strong>ILD for Shear Force ($V_X$):</strong><br>&bull; Negative loop ($0 \\le z < 6$): drops '
+              'from $0$ to $-\\frac{x}{L} = -\\frac{6}{16} = -0.375$.<br>&bull; Positive loop ($6 < z \\le 16$): '
+              'jumps to $+\\frac{L - x}{L} = +\\frac{10}{16} = +0.625$ and tapers linearly to $0$ at $z = 16\\text{ '
+              'm}$.</li>\n'
+              '</ul><div class="sol-heading">2. (i) Maximum Bending Moment & (ii) Maximum Shearing Force:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>(i) Maximum Bending Moment at $X$:</strong> Since both loads are $10\\text{ kN}$, place '
+              'one load at the apex ($z = 6\\text{ m}$) and the other on the flatter right slope ($z = 10\\text{ m}$) '
+              'rather than the steeper left slope ($z = 2\\text{ m}$):<br>&bull; At $z = 6\\text{ m}$: $y_1 = '
+              '3.75\\text{ m}$.<br>&bull; At $z = 10\\text{ m}$ ($6\\text{ m}$ from right support): $y_2 = 0.375 '
+              '\\times 6 = 2.25\\text{ m}$.<br>$$M_{X,\\max} = 10(3.75 + 2.25) = 60.0\\text{ kN}\\cdot\\text{m}$$'
+              '(Check: if placed at $z = 2, 6\\text{ m}$, $M = 10(1.25 + 3.75) = 50.0\\text{ kN}\\cdot\\text{m}$).</li>\n'
+              '  <li><strong>(ii) Maximum Positive & Negative Shear Force:</strong><br>&bull; Max Positive SF (trailing '
+              'load at $z = 6^+\\text{ m}$, leading load at $z = 10\\text{ m}$):<br>$$V_{X,\\max}^+ = 10(0.625 + '
+              '0.375) = +10.0\\text{ kN}$$<br>&bull; Max Negative SF (leading load at $z = 6^-\\text{ m}$, trailing '
+              'load at $z = 2\\text{ m}$):<br>$$V_{X,\\max}^- = -10(0.375 + 0.125) = -5.0\\text{ kN}$$</li>\n'
+              '  <li class="sol-item-final"><strong>Final Answer:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">Max BM $= 60.0\\text{ '
+              'kN}\\cdot\\text{m}$; Max SF $= +10.0\\text{ kN}$ (Positive), $-5.0\\text{ kN}$ (Negative)</span></li>\n'
+              '</ul>',
+  'topic': 'Rolling Wheel Load Trains & Absolute Maximum Bending Moment',
+  'type': 'Numerical',
+  'unit': 4,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_influence_line_diagrams_beams_girders',
+  'co': 'CO4',
+  'figure_caption': 'Original Question Paper (2024 Q.3 (b))',
+  'figure_image': '/images/sa-1/snippets/2024-Q3b.png',
+  'id': '2024-Q3b',
+  'marks': 7,
+  'pi': '1.4.2',
+  'q_no': 'Q.3 (b)',
+  'question': 'For the beam shown in Figure-05 construct the influence line diagrams for: (i) Reactions at A and C. '
+              '(ii) B.M. and SF at B.',
+  'rep_frequency': '60% High Probability (3/5 Papers)',
+  'repeat_multiplier': '3x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Beam Geometry & Influence Lines for Support Reactions:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Beam Layout (Figure 5):</strong> Overhanging beam $ABCD$ with hinge at $A$ ($x = 0$), '
+              'section $B$ at $x = 3\\text{ m}$, roller support $C$ at $x = 6\\text{ m}$, and free overhanging tip $D$ '
+              'at $x = 7.5\\text{ m}$ (overhang $CD = 1.5\\text{ m}$).</li>\n'
+              '  <li><strong>(i) ILD for Reaction $R_A$:</strong> For unit load at distance $x$ from $A$: $R_A = '
+              '\\frac{6 - x}{6}$ ($0 \\le x \\le 7.5\\text{ m}$).<br>&bull; Ordinates: $+1.0$ at $A$, $+0.5$ at $B$, '
+              '$0$ at $C$, and $-0.25$ at free tip $D$ (linear straight line).</li>\n'
+              '  <li><strong>(i) ILD for Reaction $R_C$:</strong> $R_C = \\frac{x}{6}$ ($0 \\le x \\le 7.5\\text{ m}$).'
+              '<br>&bull; Ordinates: $0$ at $A$, $+0.5$ at $B$, $+1.0$ at $C$, and $+1.25$ at free tip $D$ (linear '
+              'straight line).</li>\n'
+              '</ul><div class="sol-heading">2. Influence Lines for Bending Moment & Shear Force at $B$:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>(ii) ILD for Bending Moment $M_B$ ($x_B = 3\\text{ m}$):</strong><br>&bull; Load in $AB$ '
+              '($0 \\le x \\le 3$): $M_B = R_C(3) = 0.5 x$ ($0$ at $A$ to $+1.5\\text{ m}$ at $B$).<br>&bull; Load in '
+              '$BCD$ ($3 \\le x \\le 7.5$): $M_B = R_A(3) = \\frac{6 - x}{2}$ ($+1.5\\text{ m}$ at $B$, $0$ at $C$, '
+              '$-0.75\\text{ m}$ at $D$).</li>\n'
+              '  <li><strong>(ii) ILD for Shear Force $V_B$ ($x_B = 3\\text{ m}$):</strong><br>&bull; Load in $AB$ '
+              '($0 \\le x < 3$): $V_B = -R_C = -\\frac{x}{6}$ ($0$ at $A$ to $-0.50$ at $B^-$).<br>&bull; Load in '
+              '$BCD$ ($3 < x \\le 7.5$): $V_B = +R_A = \\frac{6 - x}{6}$ ($+0.50$ at $B^+$, $0$ at $C$, $-0.25$ at '
+              '$D$).</li>\n'
+              '  <li class="sol-item-final"><strong>Key ILD Ordinates Summary:</strong><br><span '
+              'class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$R_A$: '
+              '$+1.0$ to $-0.25$; $R_C$: $0$ to $+1.25$; $M_B$: $+1.5\\text{ m}$ at $B$, $-0.75\\text{ m}$ at $D$; '
+              '$V_B$: $-0.50/+0.50$ at $B$, $-0.25$ at $D$</span></li>\n'
+              '</ul>',
+  'topic': 'Influence Lines for Reactions, Shear Force & BM in Girders',
+  'type': 'Numerical',
+  'unit': 4,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_influence_line_diagrams_trusses',
+  'co': 'CO4',
+  'figure_caption': 'Original Question Paper (2024 Q.3 (c))',
+  'figure_image': '/images/sa-1/snippets/2024-Q3c.png',
+  'id': '2024-Q3c',
+  'marks': 7,
+  'pi': '1.4.2',
+  'q_no': 'Q.3 (c)',
+  'question': 'Draw the influence line diagram for members CD and CB of the bridge truss shown in Figure-06. Assume '
+              'that load moves along the bottom chord. Also determine maximum force in CB due to moving uniformly '
+              'distributed load of intensity 6 kN/m and 2m long.',
+  'rep_frequency': '80% High Probability (4/5 Papers)',
+  'repeat_multiplier': '4x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Truss Geometry & Influence Lines for $CD$ and $CB$:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Truss Properties (Figure 6):</strong> 6 panels of $4\\text{ m}$ each ($L = 24\\text{ m}$), '
+              'height $h = 3\\text{ m}$. Panel $AB$ spans $x = 12\\text{ m}$ to $x = 16\\text{ m}$. Diagonal $CB$ '
+              'slopes downward from $C(12,3)$ to $B(16,0)$ ($\\sin\\theta = \\frac{3}{5} = 0.6$).</li>\n'
+              '  <li><strong>ILD for Top Chord $CD$:</strong> Pass vertical section through $CD, CB, AB$ and take '
+              'moment about bottom joint $B$ ($x = 16\\text{ m}$): $F_{CD} = -\\frac{M_B}{h}$ (compression).<br>&bull; '
+              'Triangular negative ILD with apex at $B$ ($x = 16\\text{ m}$):<br>$$y_{\\max} = '
+              '-\\frac{16(24 - 16)}{24 \\times 3} = -\\frac{16}{9} = -1.778\\text{ (Compression)}$$</li>\n'
+              '  <li><strong>ILD for Diagonal $CB$:</strong><br>&bull; Unit load in $[0, 12\\text{ m}]$ (left of $A$): '
+              '$F_{CB} = -\\frac{R_R}{\\sin\\theta} = -\\frac{x}{24(0.6)}$, reaching $-\\frac{0.5}{0.6} = -0.833$ '
+              '(Comp.) at $A$.<br>&bull; Unit load in $[16, 24\\text{ m}]$ (right of $B$): $F_{CB} = '
+              '+\\frac{R_A}{\\sin\\theta} = +\\frac{24 - x}{24(0.6)}$, reaching $+\\frac{1/3}{0.6} = +0.556$ '
+              '(Tens.) at $B$.<br>&bull; Linear across loaded panel $AB$ ($12 \\to 16\\text{ m}$), crossing zero at '
+              '$2.4\\text{ m}$ right of $A$ ($x = 14.4\\text{ m}$).</li>\n'
+              '</ul><div class="sol-heading">2. Maximum Force in $CB$ Under $6\\text{ kN/m}$ UDL ($2\\text{ m}$ Long):'
+              '</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Maximum Compressive Force (Straddling Apex $A$, $x = 12\\text{ m}$):</strong><br>&bull; '
+              'Left slope span $= 12\\text{ m}$, right slope span $= 2.4\\text{ m}$. Equal ordinates condition for '
+              '$2\\text{ m}$ UDL: $\\frac{x_1}{12} = \\frac{2 - x_1}{2.4} \\implies x_1 = 1.667\\text{ m}$ left of '
+              '$A$, $x_2 = 0.333\\text{ m}$ right of $A$.<br>&bull; Edge ordinate: $y_{\\text{edge}} = '
+              '0.8333\\left(\\frac{12 - 1.667}{12}\\right) = 0.7176$.<br>&bull; Area under load $= \\frac{1}{2}(0.8333 '
+              '+ 0.7176)(2) = 1.5509\\text{ m}$.<br>$$F_{CB,\\max}^- = 6 \\times 1.5509 = 9.31\\text{ kN '
+              '(Compression)}$$</li>\n'
+              '  <li><strong>Maximum Tensile Force (Straddling Apex $B$, $x = 16\\text{ m}$):</strong><br>&bull; Left '
+              'slope span $= 1.6\\text{ m}$, right slope span $= 8\\text{ m}$. $\\frac{x_1}{1.6} = \\frac{2 - x_1}{8} '
+              '\\implies x_1 = 0.333\\text{ m}$ left of $B$, $x_2 = 1.667\\text{ m}$ right of $B$.<br>&bull; Edge '
+              'ordinate $= 0.5556\\left(\\frac{8 - 1.667}{8}\\right) = 0.4398$. Area $= \\frac{1}{2}(0.5556 + '
+              '0.4398)(2) = 0.9954\\text{ m}$.<br>$$F_{CB,\\max}^+ = 6 \\times 0.9954 = 5.97\\text{ kN (Tension)}$$'
+              '</li>\n'
+              '  <li class="sol-item-final"><strong>Final Answer:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$CD_{\\max} = -1.78$; $CB$ '
+              'peaks $-0.833$ / $+0.556$; Max Force in $CB = 9.31\\text{ kN (Comp.)}$ & $5.97\\text{ kN (Tens.)}$'
+              '</span></li>\n'
+              '</ul>',
+  'topic': 'Influence Line Diagrams for Forces in Pin-Jointed Trusses',
+  'type': 'Numerical',
+  'unit': 4,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL2',
+  'cluster_id': 'sa1_three_hinged_parabolic_arches',
+  'co': 'CO5',
+  'figure_caption': 'Original Question Paper (2024 Q.4 (a))',
+  'figure_image': '/images/sa-1/snippets/2024-Q4a.png',
+  'id': '2024-Q4a',
+  'marks': 4,
+  'pi': '1.5.1',
+  'q_no': 'Q.4 (a)',
+  'question': 'A three hinged parabolic arch of length L and rise r, is subjected to full udl of intensity w. '
+              'Justify with derivation that no bending moment will act in any part of the arch.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Parabolic Arch Profile & Equilibrium Reactions:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Equation of Parabolic Arch Axis:</strong> Taking left springing $A$ as origin, central '
+              'rise $r$ at midspan $L/2$:<br>$$y = \\frac{4r}{L^2} x (L - x)$$</li>\n'
+              '  <li><strong>Support Reactions Under Full-Span UDL ($w$):</strong><br>&bull; Vertical reactions by '
+              'symmetry: $V_A = V_B = \\frac{wL}{2}$.<br>&bull; Horizontal thrust $H$ from $M_C = 0$ at crown hinge '
+              '($x = L/2, y = r$):<br>$$V_A\\left(\\frac{L}{2}\\right) - w\\left(\\frac{L}{2}\\right)\\left('
+              '\\frac{L}{4}\\right) - H \\cdot r = 0 \\implies \\frac{wL^2}{4} - \\frac{wL^2}{8} = H \\cdot r '
+              '\\implies H = \\frac{wL^2}{8r}$$</li>\n'
+              '</ul><div class="sol-heading">2. Proof of Zero Bending Moment Everywhere:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Net Bending Moment at Any Section $x$:</strong><br>&bull; Beam moment (free sagging): '
+              '$M_{0,x} = V_A x - \\frac{w x^2}{2} = \\frac{w x (L - x)}{2}$.<br>&bull; Arch thrust moment: '
+              '$H \\cdot y = \\left(\\frac{wL^2}{8r}\\right) \\cdot \\left(\\frac{4r}{L^2} x (L - x)\\right) = '
+              '\\frac{w x (L - x)}{2}$.</li>\n'
+              '  <li class="sol-item-final"><strong>Resultant Moment:</strong><br>$$M_x = M_{0,x} - H \\cdot y = '
+              '\\frac{w x (L - x)}{2} - \\frac{w x (L - x)}{2} = 0 \\quad \\forall \\; x \\in [0, L]$$<br>Hence, the '
+              'arch is subjected purely to axial compression with zero bending moment anywhere.<br><span '
+              'class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">'
+              'Proved: $M_x = 0$ at every section (funicular arch for UDL)</span></li>\n'
+              '</ul>',
+  'topic': 'Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)',
+  'type': 'Derivation',
+  'unit': 5,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_three_hinged_parabolic_arches',
+  'co': 'CO5',
+  'figure_caption': 'Original Question Paper (2024 Q.4 (b))',
+  'figure_image': '/images/sa-1/snippets/2024-Q4b.png',
+  'id': '2024-Q4b',
+  'marks': 10,
+  'pi': '1.5.1',
+  'q_no': 'Q.4 (b)',
+  'question': 'A parabolic arch hinged at the springing and crown has a span of 20 m. The central rise of the arch '
+              'is 4 m. It is loaded with a uniformly distributed load of intensity 2 kN/m on the right 10 m length. '
+              'Calculate: (i) The direction and magnitude of reaction at the hinges, (ii) The bending moment, normal '
+              'thrust and shear at 5 m from left end. (iii) Maximum positive and negative bending moment.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. (i) Support Reactions at Springings $A$ and $B$:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Arch Geometry & Loading:</strong> Span $L = 20\\text{ m}$, central rise $r = 4\\text{ m}$. '
+              'UDL $w = 2\\text{ kN/m}$ on right half ($10 \\le x \\le 20\\text{ m}$), total load $= 2 \\times 10 = '
+              '20\\text{ kN}$ acting at $x = 15\\text{ m}$.</li>\n'
+              '  <li><strong>Vertical & Horizontal Reactions:</strong><br>&bull; $\\sum M_A = 0 \\implies V_B(20) = '
+              '20(15) \\implies V_B = 15.0\\text{ kN}$, $V_A = 20 - 15 = 5.0\\text{ kN}$.<br>&bull; Crown hinge '
+              '($M_C = 0$ from unloaded left half): $V_A(10) - H(4) = 0 \\implies H = \\frac{50}{4} = 12.5\\text{ kN}'
+              '$.</li>\n'
+              '  <li><strong>Resultant Reactions:</strong><br>&bull; At $A$: $R_A = \\sqrt{5^2 + 12.5^2} = '
+              '13.46\\text{ kN}$ inclined at $\\alpha_A = \\tan^{-1}\\left(\\frac{5}{12.5}\\right) = 21.80^\\circ$ '
+              'above horizontal.<br>&bull; At $B$: $R_B = \\sqrt{15^2 + 12.5^2} = 19.53\\text{ kN}$ inclined at '
+              '$\\alpha_B = \\tan^{-1}\\left(\\frac{15}{12.5}\\right) = 50.19^\\circ$ above horizontal.</li>\n'
+              '</ul><div class="sol-heading">2. (ii) Section at $x = 5\\text{ m}$ & (iii) Maximum Moments:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>(ii) At $x = 5\\text{ m}$ from Left Springing:</strong><br>&bull; Rise $y = '
+              '\\frac{4(4)}{400}(5)(15) = 3.0\\text{ m}$; slope $\\tan\\theta = \\frac{16}{400}(20 - 10) = 0.4 '
+              '\\implies \\theta = 21.80^\\circ$ ($\\cos\\theta = 0.9285, \\sin\\theta = 0.3714$).<br>&bull; Bending '
+              'Moment: $M_5 = V_A(5) - H(3.0) = 25 - 37.5 = -12.5\\text{ kN}\\cdot\\text{m}$ (hogging).<br>&bull; '
+              'Vertical shear $V_5 = V_A = 5.0\\text{ kN}$.<br>&bull; Normal Thrust: $N = H\\cos\\theta + '
+              'V_5\\sin\\theta = 12.5(0.9285) + 5.0(0.3714) = 13.46\\text{ kN}$.<br>&bull; Radial Shear: $S = '
+              'V_5\\cos\\theta - H\\sin\\theta = 5.0(0.9285) - 12.5(0.3714) = 0.0\\text{ kN}$.</li>\n'
+              '  <li><strong>(iii) Maximum Bending Moments:</strong><br>&bull; Left half ($0 \\le x \\le 10$): $M(x) = '
+              '-5x + 0.5x^2 \\implies \\frac{dM}{dx} = 0$ at $x = 5\\text{ m} \\implies M_{\\max}^- = -12.5\\text{ '
+              'kN}\\cdot\\text{m}$.<br>&bull; Right half ($u$ from $B$, $0 \\le u \\le 10$): $M(u) = 5u - 0.5u^2 '
+              '\\implies \\frac{dM}{du} = 0$ at $u = 5\\text{ m}$ ($x = 15\\text{ m}$) $\\implies M_{\\max}^+ = '
+              '+12.5\\text{ kN}\\cdot\\text{m}$.</li>\n'
+              '  <li class="sol-item-final"><strong>Final Answer:</strong><br><span class="sol-ans-tag"><span '
+              'class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">$R_A = 13.46\\text{ kN} '
+              '\\angle 21.8^\\circ, R_B = 19.53\\text{ kN} \\angle 50.2^\\circ$; At $5\\text{ m}$: $M = -12.5\\text{ '
+              'kN}\\cdot\\text{m}, N = 13.46\\text{ kN}, S = 0$; $M_{\\max} = \\pm 12.5\\text{ kN}\\cdot\\text{m}$'
+              '</span></li>\n'
+              '</ul>',
+  'topic': 'Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)',
+  'type': 'Numerical',
+  'unit': 5,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL1',
+  'cluster_id': 'sa1_suspension_bridges_stiffening_girders',
+  'co': 'CO5',
+  'figure_caption': 'Original Question Paper (2024 Q.5 (a))',
+  'figure_image': '/images/sa-1/snippets/2024-Q5a.png',
+  'id': '2024-Q5a',
+  'marks': 4,
+  'pi': '1.5.2',
+  'q_no': 'Q.5 (a)',
+  'question': 'Draw a neat sketch of a cable suspension bridge showing all components.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-diagram-box">\n'
+              '  <svg viewBox="0 0 600 220" class="sol-diagram-svg" xmlns="http://www.w3.org/2000/svg">\n'
+              '    <!-- Ground / Anchorages -->\n'
+              '    <polygon points="22,162 56,162 48,185 18,185" fill="none" stroke="currentColor" stroke-width="1.8"/>\n'
+              '    <polygon points="544,162 578,162 582,185 552,185" fill="none" stroke="currentColor" stroke-width="1.8"/>\n'
+              '    <line x1="10" y1="185" x2="590" y2="185" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4,4"/>\n'
+              '    <!-- Towers / Pylons -->\n'
+              '    <rect x="135" y="42" width="12" height="143" fill="none" stroke="currentColor" stroke-width="2"/>\n'
+              '    <rect x="453" y="42" width="12" height="143" fill="none" stroke="currentColor" stroke-width="2"/>\n'
+              '    <!-- Saddles on tower tops -->\n'
+              '    <rect x="132" y="36" width="18" height="6" fill="currentColor"/>\n'
+              '    <rect x="450" y="36" width="18" height="6" fill="currentColor"/>\n'
+              '    <!-- Backstays -->\n'
+              '    <line x1="38" y1="162" x2="141" y2="39" stroke="currentColor" stroke-width="2.2"/>\n'
+              '    <line x1="459" y1="39" x2="562" y2="162" stroke="currentColor" stroke-width="2.2"/>\n'
+              '    <!-- Main Parabolic Cable -->\n'
+              '    <path d="M 141 39 Q 300 225 459 39" fill="none" stroke="currentColor" stroke-width="2.5"/>\n'
+              '    <!-- Vertical Suspenders / Hangers -->\n'
+              '    <line x1="175" y1="73" x2="175" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="210" y1="100" x2="210" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="250" y1="120" x2="250" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="300" y1="132" x2="300" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="350" y1="120" x2="350" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="390" y1="100" x2="390" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <line x1="425" y1="73" x2="425" y2="148" stroke="currentColor" stroke-width="1.2"/>\n'
+              '    <!-- Stiffening Girder & Deck with 3 Hinges -->\n'
+              '    <line x1="147" y1="148" x2="453" y2="148" stroke="currentColor" stroke-width="4"/>\n'
+              '    <circle cx="147" cy="148" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>\n'
+              '    <circle cx="300" cy="148" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>\n'
+              '    <circle cx="453" cy="148" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>\n'
+              '    <!-- Labels -->\n'
+              '    <text x="141" y="25" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">Saddle / Pulley</text>\n'
+              '    <text x="459" y="25" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">Tower / Pylon</text>\n'
+              '    <text x="300" y="96" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">Main Parabolic Cable</text>\n'
+              '    <text x="232" y="138" fill="currentColor" font-size="10" text-anchor="middle">Suspenders</text>\n'
+              '    <text x="300" y="168" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">Stiffening Girder &amp; Crown Hinge</text>\n'
+              '    <text x="72" y="94" fill="currentColor" font-size="10" text-anchor="middle">Backstay</text>\n'
+              '    <text x="38" y="202" fill="currentColor" font-size="10" font-weight="600" text-anchor="middle">Anchor Block</text>\n'
+              '    <text x="562" y="202" fill="currentColor" font-size="10" font-weight="600" text-anchor="middle">Anchor Block</text>\n'
+              '  </svg>\n'
+              '  <span class="sol-diagram-caption">Principal Components of a Three-Hinged Stiffened Cable Suspension Bridge</span>\n'
+              '</div>\n'
+              '<div class="sol-heading">1. Principal Structural Components:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Main Suspension Cable:</strong> High-tensile steel wire cable hanging in a parabolic profile '
+              'carrying dead and live loads via pure tension.</li>\n'
+              '  <li><strong>Towers / Pylons & Saddles:</strong> Vertical piers supporting main cables at high elevation '
+              'via roller saddles or guide pulleys.</li>\n'
+              '  <li><strong>Suspenders / Vertical Hangers:</strong> Steel rods/cables transferring deck loads vertically '
+              'upward to the main cable.</li>\n'
+              '  <li><strong>Stiffening Girder & Deck:</strong> Longitudinal truss or plate girder (often three-hinged) '
+              'distributing concentrated moving loads uniformly across suspenders and preventing local distortion.</li>\n'
+              '  <li class="sol-item-final"><strong>Anchor Cables (Backstays) & Anchor Blocks:</strong> Side-span cables '
+              'anchored firmly into massive concrete anchorages embedded in rock/soil.</li>\n'
+              '</ul>',
+  'topic': 'Suspension Bridges with Three-Hinged Stiffening Girders',
+  'type': 'Theory',
+  'unit': 5,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_suspension_bridges_stiffening_girders',
+  'co': 'CO5',
+  'figure_caption': 'Original Question Paper (2024 Q.5 (b))',
+  'figure_image': '/images/sa-1/snippets/2024-Q5b.png',
+  'id': '2024-Q5b',
+  'marks': 10,
+  'pi': '1.5.2',
+  'q_no': 'Q.5 (b)',
+  'question': 'The cable of a suspension bridge of span 100 m has a dip of 10 m. The cable is stiffened by a '
+              'three-hinged girder. The dead load of the girder is 10 kN/m. Find the greatest bending moment for the '
+              'girder due to passage of a 200kN load. Find also the maximum tension in the cable.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Greatest Bending Moment in Three-Hinged Stiffening Girder:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Given Parameters:</strong> Span $L = 100\\text{ m}$, dip $h = 10\\text{ m}$, dead load $w = '
+              '10\\text{ kN/m}$, moving point load $W = 200\\text{ kN}$. (Dead load induces zero BM in the girder.)'
+              '</li>\n'
+              '  <li><strong>Bending Moment Function Under Moving Load at $x$ ($0 \\le x \\le L/2$):</strong><br>&bull; '
+              'Live load thrust $H_L = \\frac{W x}{2h}$.<br>&bull; Girder BM under load: $M(x) = \\frac{W x (L - x)}{L} '
+              '- H_L \\cdot \\frac{4h}{L^2} x(L - x) = \\frac{W}{L^2} x(L - x)(L - 2x)$.</li>\n'
+              '  <li><strong>Maximum Positive (Sagging) Bending Moment:</strong> Setting $\\frac{dM}{dx} = 0$ gives '
+              '$x = \\frac{L}{2}\\left(1 - \\frac{1}{\\sqrt{3}}\\right) = 0.2113 L = 21.13\\text{ m}$:<br>$$M_{\\max}^+ '
+              '= \\frac{W L}{6\\sqrt{3}} = \\frac{200 \\times 100}{6\\sqrt{3}} = 1924.50\\text{ kN}\\cdot\\text{m}$$'
+              '<br>&bull; (Note: At quarter-span $x = 25\\text{ m}$, $M = 1875\\text{ kN}\\cdot\\text{m}$; max '
+              'hogging at $x = 75\\text{ m}$ when load is at crown is $-\\frac{WL}{16} = -1250\\text{ kN}\\cdot\\text{m}$).'
+              '</li>\n'
+              '</ul><div class="sol-heading">2. Maximum Tension in the Cable:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Horizontal Thrust Components:</strong><br>&bull; Dead load thrust: $H_D = '
+              '\\frac{w L^2}{8 h} = \\frac{10(100)^2}{8(10)} = 1250.0\\text{ kN}$.<br>&bull; Max live load thrust '
+              '(when $W = 200\\text{ kN}$ is at crown $x = 50\\text{ m}$): $H_{L,\\max} = \\frac{W L}{4 h} = '
+              '\\frac{200(100)}{4(10)} = 500.0\\text{ kN}$.<br>&bull; Total max horizontal tension: $H_{\\max} = '
+              '1250 + 500 = 1750.0\\text{ kN}$.</li>\n'
+              '  <li class="sol-item-final"><strong>Maximum Cable Tension ($T_{\\max}$ at Supports):</strong><br>'
+              '$\\tan\\theta = \\frac{4h}{L} = \\frac{40}{100} = 0.4$.<br>$$T_{\\max} = H_{\\max}\\sqrt{1 + '
+              '\\tan^2\\theta} = 1750\\sqrt{1 + (0.4)^2} = 1750 \\times 1.0770 = 1884.81\\text{ kN}$$<br><span '
+              'class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>Ans</span> <span class="sol-badge-safe">Max '
+              'Girder BM $= 1924.50\\text{ kN}\\cdot\\text{m}$; Max Cable Tension $T_{\\max} = 1884.81\\text{ kN}$'
+              '</span></li>\n'
+              '</ul>',
+  'topic': 'Suspension Bridges with Three-Hinged Stiffening Girders',
+  'type': 'Numerical',
+  'unit': 5,
+  'unit_name': '',
+  'year': '2024'},
+ {'bl': 'BL3',
+  'cluster_id': 'sa1_suspension_bridges_stiffening_girders',
+  'co': 'CO5',
+  'figure_caption': 'Original Question Paper (2024 Q.5 (b) OR)',
+  'figure_image': '/images/sa-1/snippets/2024-Q5b_OR.png',
+  'id': '2024-Q5b_OR',
+  'marks': 10,
+  'pi': '1.5.2',
+  'q_no': 'Q.5 (b) OR',
+  'question': 'A suspension cable of 60 m span and 6 m dip is stiffened by a three-hinged girder. The dead load of '
+              'the girder and the deck is 8 kN/m. Find Shear force and bending moment in the girder at a section 10 m '
+              'from left hand hinge when a concentrated load of 100 kN is placed at 8 m from the left end. Also find '
+              'the maximum tension in the cable.',
+  'rep_frequency': '100% Guaranteed (5/5 Papers)',
+  'repeat_multiplier': '5x',
+  'repeated': True,
+  'solution': '<div class="sol-heading">1. Cable Horizontal Thrust & Simple Beam Responses:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Given Data:</strong> $L = 60\\text{ m}$, dip $h = 6\\text{ m}$, dead load $w = 8\\text{ '
+              'kN/m}$, concentrated load $W = 100\\text{ kN}$ at $x_1 = 8\\text{ m}$, target section at $x = 10\\text{ '
+              'm}$.</li>\n'
+              '  <li><strong>Horizontal Thrust Components:</strong><br>&bull; Dead load thrust: $H_D = '
+              '\\frac{w L^2}{8 h} = \\frac{8(60)^2}{8(6)} = 600.0\\text{ kN}$.<br>&bull; Live load thrust (load at '
+              '$x_1 = 8\\text{ m} \\le 30\\text{ m}$): $H_L = \\frac{W x_1}{2 h} = \\frac{100(8)}{2(6)} = '
+              '66.67\\text{ kN}$.<br>&bull; Total horizontal thrust: $H = 600.0 + 66.67 = 666.67\\text{ kN}$.</li>\n'
+              '  <li><strong>Simple Beam Responses at $x = 10\\text{ m}$ (for $W = 100\\text{ kN}$ at $8\\text{ m}$):'
+              '</strong><br>&bull; $R_{A,0} = \\frac{100(60 - 8)}{60} = 86.67\\text{ kN}$.<br>&bull; $M_0 = '
+              '86.67(10) - 100(10 - 8) = 866.67 - 200 = 666.67\\text{ kN}\\cdot\\text{m}$.<br>&bull; $V_0 = 86.67 - '
+              '100 = -13.33\\text{ kN}$.</li>\n'
+              '</ul><div class="sol-heading">2. Girder SF, BM at $x = 10\\text{ m}$ & Maximum Cable Tension:</div>\n'
+              '<ul class="sol-list">\n'
+              '  <li><strong>Cable Geometry at Section $x = 10\\text{ m}$:</strong><br>&bull; Cable dip: $y_x = '
+              '\\frac{4(6)}{(60)^2}(10)(50) = 3.333\\text{ m}$.<br>&bull; Cable slope: $\\tan\\theta_x = '
+              '\\frac{4(6)}{(60)^2}(60 - 20) = \\frac{960}{3600} = 0.2667$.</li>\n'
+              '  <li><strong>Net Girder Bending Moment & Shear Force:</strong><br>&bull; $M_x = M_0 - H_L \\cdot y_x '
+              '= 666.67 - 66.67(3.333) = +444.44\\text{ kN}\\cdot\\text{m}$ (sagging).<br>&bull; $V_x = V_0 - H_L '
+              '\\tan\\theta_x = -13.33 - 66.67(0.2667) = -31.11\\text{ kN}$.</li>\n'
+              '  <li class="sol-item-final"><strong>Maximum Cable Tension ($T_{\\max}$ at Supports):</strong><br>'
+              '$\\tan\\theta_{\\text{sup}} = \\frac{4h}{L} = \\frac{24}{60} = 0.4$.<br>$$T_{\\max} = H \\sqrt{1 + '
+              '\\tan^2\\theta_{\\text{sup}}} = 666.67\\sqrt{1 + (0.4)^2} = 666.67 \\times 1.0770 = 718.02\\text{ kN}'
+              '$$<br><span class="sol-ans-tag"><span class="sol-ans-tag-dot"></span>Ans</span> <span '
+              'class="sol-badge-safe">$M_{10} = +444.44\\text{ kN}\\cdot\\text{m}, V_{10} = -31.11\\text{ kN}$; '
+              '$T_{\\max} = 718.02\\text{ kN}$</span></li>\n'
+              '</ul>',
+  'topic': 'Suspension Bridges with Three-Hinged Stiffening Girders',
+  'type': 'Numerical',
+  'unit': 5,
+  'unit_name': '',
+  'year': '2024'},
  {'bl': 'BL2',
   'cluster_id': 'sa1_static_kinematic_indeterminacy',
   'co': 'CO1',

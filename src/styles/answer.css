@@ -1,0 +1,313 @@
+/* ==========================================================================
+   ANSWER-ONLY TYPOGRAPHY, SPACING & FORMULA DESIGN SYSTEM (.answer-content)
+   Strictly scoped to rendered solutions inside Question Cards.
+   ========================================================================== */
+
+.answer-content {
+  --ans-text-size: 1.0625rem;        /* 17px uniform body across prose, lists, sub-lists & steps */
+  --ans-text-line: 1.9;
+  --ans-text-color: hsl(var(--foreground) / 0.9);
+  --ans-heading-size: 1.25rem;       /* 20px section headings */
+  --ans-heading-color: hsl(var(--foreground));
+  --ans-meta-size: 1rem;             /* 16px tables & examples */
+  --ans-badge-size: 0.9375rem;       /* 15px final answer & safety badges */
+
+  /* Single consistent formula size, weight & color across inline & block math */
+  --ans-math-color: hsl(var(--foreground) / 0.96);
+  --ans-math-inline: 1.2em;          /* ~20.4px crisp inline math & \dfrac fractions */
+  --ans-math-block: 1.125rem;        /* 18px base for display math blocks */
+  --ans-math-block-katex: 1.2em;     /* ~21.6px display KaTeX (harmonious with inline math) */
+
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  font-size: var(--ans-text-size);
+  line-height: var(--ans-text-line);
+  color: var(--ans-text-color);
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-wrap: pretty;
+}
+
+/* 1. Section Headings */
+.answer-content > strong,
+.answer-content p > strong:first-child,
+.answer-content .sol-heading {
+  display: block;
+  font-size: var(--ans-heading-size);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--ans-heading-color);
+  margin-top: 2.2rem;
+  margin-bottom: 0.95rem;
+}
+
+.answer-content .sol-heading:first-child {
+  margin-top: 0;
+}
+
+/* 2. Uniform Body Text, Paragraphs, Lists & Sub-lists */
+.answer-content p,
+.answer-content .sol-body-text {
+  font-size: var(--ans-text-size);
+  line-height: var(--ans-text-line);
+  color: var(--ans-text-color);
+  margin-top: 0.65rem;
+  margin-bottom: 0.95rem;
+}
+
+.answer-content strong {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ans-heading-color);
+}
+
+.answer-content em,
+.answer-content i,
+.answer-content cite,
+.answer-content dfn {
+  font-style: normal !important;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--ans-heading-color);
+}
+
+.answer-content .sol-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+  margin: 0.85rem 0 1.65rem 0;
+  padding-left: 0;
+  list-style: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.answer-content .sol-list > li {
+  position: relative;
+  padding-left: 1.45rem;
+  font-size: var(--ans-text-size);
+  font-weight: 400;
+  line-height: var(--ans-text-line);
+  color: var(--ans-text-color);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.answer-content .sol-list > li > strong:first-child {
+  display: inline;
+  font-size: var(--ans-text-size);
+  font-weight: 600;
+  color: var(--ans-heading-color);
+}
+
+/* Baseline-locked bullets so tall inline fractions never cause floating dots */
+.answer-content .sol-list > li::before {
+  content: "•";
+  position: static;
+  display: inline-block;
+  width: 1.45rem;
+  margin-left: -1.45rem;
+  padding-left: 0.25rem;
+  font-size: 1.15em;
+  line-height: 1;
+  vertical-align: baseline;
+  color: hsl(var(--muted-foreground) / 0.78);
+}
+
+.answer-content .sol-list > li.has-item-num::before,
+.answer-content .sol-list > li:has(.sol-item-num)::before,
+.answer-content .sol-list > li:has(> .sol-item-num)::before {
+  content: none !important;
+  display: none !important;
+}
+
+.answer-content .sol-list > li.has-item-num,
+.answer-content .sol-list > li:has(.sol-item-num),
+.answer-content .sol-list > li:has(> .sol-item-num) {
+  padding-left: 1.7rem !important;
+}
+
+/* Nested Sub-lists: Same text size & color + baseline-locked bullets + generous gap */
+.answer-content .sol-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+  margin: 1.15rem 0 0.55rem 0;
+  padding-left: 0.2rem;
+  list-style: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.answer-content .sol-sublist > li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: var(--ans-text-size);
+  font-weight: 400;
+  line-height: var(--ans-text-line);
+  color: var(--ans-text-color);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.answer-content .sol-sublist > li::before {
+  content: "•";
+  position: static;
+  display: inline-block;
+  width: 1.35rem;
+  margin-left: -1.35rem;
+  padding-left: 0.2rem;
+  font-size: 1.05em;
+  line-height: 1;
+  vertical-align: baseline;
+  color: hsl(var(--muted-foreground) / 0.72);
+}
+
+.answer-content .sol-list > li:has(.mfrac),
+.answer-content .sol-sublist > li:has(.mfrac) {
+  line-height: 2.65;
+}
+
+/* Clean Un-cardified Step Rows */
+.answer-content .sol-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  font-size: var(--ans-text-size);
+  font-weight: 400;
+  line-height: var(--ans-text-line);
+  color: var(--ans-text-color);
+}
+
+.answer-content .sol-item-num {
+  font-weight: 600;
+  font-size: var(--ans-text-size);
+  color: hsl(var(--muted-foreground));
+  min-width: 1.5rem;
+  flex-shrink: 0;
+  padding-top: 0;
+}
+
+.answer-content .sol-item-content,
+.answer-content .sol-item-title,
+.answer-content .sol-item-text {
+  font-size: var(--ans-text-size);
+  line-height: var(--ans-text-line);
+}
+
+.answer-content .sol-item-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  font-weight: 400;
+  color: var(--ans-text-color);
+}
+
+.answer-content .sol-item-title {
+  font-weight: 600;
+  color: var(--ans-heading-color);
+}
+
+.answer-content .sol-item-example,
+.answer-content .sol-example {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--ans-meta-size);
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+
+/* 3. Consistent KaTeX Formula Size, Weight & Color */
+.answer-content .katex {
+  font-weight: 400 !important;
+  color: var(--ans-math-color);
+}
+
+.answer-content .katex:not(.sol-math-block .katex) {
+  font-size: var(--ans-math-inline);
+}
+
+.answer-content .sol-math-block {
+  margin: 1.65rem 0;
+  padding: 0.45rem 0 0.45rem 0.75rem;
+  font-size: var(--ans-math-block);
+  line-height: 1.75;
+  color: var(--ans-math-color);
+}
+
+.answer-content .sol-math-block .katex {
+  font-size: var(--ans-math-block-katex);
+  color: var(--ans-math-color);
+}
+
+.answer-content .sol-table .katex {
+  font-size: 1.15em;
+  color: inherit;
+}
+
+.answer-content .sol-badge-safe .katex,
+.answer-content .sol-badge-warning .katex {
+  font-size: 1.12em;
+  color: inherit;
+}
+
+/* 4. Supporting Tables, Badges & Diagrams inside Answers */
+.answer-content .sol-table {
+  font-size: var(--ans-meta-size);
+  line-height: 1.65;
+}
+
+.answer-content .sol-badge-safe,
+.answer-content .sol-badge-warning {
+  font-size: var(--ans-badge-size);
+  line-height: 1.65;
+  margin-top: 0.6rem;
+}
+
+.answer-content .sol-diagram-box {
+  margin: 1.4rem 0;
+}
+
+/* 5. Mobile Answer Typography */
+@media (max-width: 640px) {
+  .answer-content {
+    --ans-text-size: 1rem;
+    --ans-text-line: 1.85;
+    --ans-heading-size: 1.125rem;
+    --ans-meta-size: 0.9375rem;
+    --ans-badge-size: 0.875rem;
+    --ans-math-inline: 1.16em;
+    --ans-math-block: 1.0625rem;
+    --ans-math-block-katex: 1.18em;
+  }
+
+  .answer-content .sol-heading {
+    margin-top: 1.7rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .answer-content .sol-list {
+    gap: 1.5rem;
+  }
+
+  .answer-content .sol-sublist {
+    gap: 1.45rem;
+    margin: 0.9rem 0 0.45rem 0;
+  }
+
+  .answer-content .sol-list > li:has(.mfrac),
+  .answer-content .sol-sublist > li:has(.mfrac) {
+    line-height: 2.45;
+  }
+
+  .answer-content .sol-math-block {
+    margin: 1.25rem 0;
+    padding: 0.3rem 0 0.3rem 0.4rem;
+  }
+}

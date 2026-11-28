@@ -26,6 +26,16 @@ const markdownMathCache = createBoundedCache<string>(1000);
 const latexHtmlCache = createBoundedCache<string>(500);
 
 /**
+ * Upgrades inline \frac commands to \dfrac so fractions inside inline formulas
+ * render with full, consistent display-style legibility instead of shrinking
+ * to cramped 70% scriptsize numerators and denominators.
+ */
+function upgradeInlineFractions(latex: string): string {
+  if (!latex || !latex.includes("\\frac")) return latex;
+  return latex.replace(/(?<![a-zA-Z])\\frac(?![a-zA-Z])/g, "\\dfrac");
+}
+
+/**
  * Fast cached KaTeX rendering wrapper
  */
 export function safeRenderKatex(cleanLatex: string, isDisplay: boolean): string {
@@ -573,11 +583,21 @@ export function renderLatexInHtml(html: string): string {
 
   // 2. Tokenize by HTML tags so inline formulas never cross tags like <li>...</li>
   const parts = s.split(/(<\/?[a-zA-Z][^>]*>)/g);
+  let tableDepth = 0;
+  let badgeDepth = 0;
+
   for (let i = 0; i < parts.length; i++) {
-    // If it is an HTML tag, leave it untouched
+    // If it is an HTML tag, track table/badge nesting and leave it untouched
     if (parts[i].startsWith("<") && parts[i].endsWith(">")) {
+      const tag = parts[i].toLowerCase();
+      if (/^<(?:td|th)\b/.test(tag)) tableDepth++;
+      else if (/^<\/(?:td|th)>/.test(tag) && tableDepth > 0) tableDepth--;
+      if (/^<span\b[^>]*sol-badge-(?:safe|warning)/.test(tag)) badgeDepth++;
+      else if (badgeDepth > 0 && /^<\/span>/.test(tag)) badgeDepth--;
       continue;
     }
+
+    const useDfrac = tableDepth === 0 && badgeDepth === 0;
 
     // Inside text between tags, parse inline math $...$ and \(...\)
     parts[i] = parts[i].replace(
@@ -585,7 +605,8 @@ export function renderLatexInHtml(html: string): string {
       (_, math) => {
         const clean = cleanLatexString(math);
         const { cleanMath, trailingBadge } = extractMathSafe(clean);
-        const rendered = safeRenderKatex(cleanMath, false);
+        const normalizedMath = useDfrac ? upgradeInlineFractions(cleanMath) : cleanMath;
+        const rendered = safeRenderKatex(normalizedMath, false);
         const token = `@@PRESERVED_MATH_${preserved.length}@@`;
         preserved.push(rendered + (trailingBadge ? ` ${trailingBadge}` : ""));
         return token;
@@ -671,7 +692,7 @@ export function renderMarkdownWithMath(raw: string): string {
     (_, math) => {
       const clean = cleanLatexString(math);
       const { cleanMath, trailingBadge } = extractMathSafe(clean);
-      const rendered = safeRenderKatex(cleanMath, false);
+      const rendered = safeRenderKatex(upgradeInlineFractions(cleanMath), false);
       return addToken(rendered + (trailingBadge ? ` ${trailingBadge}` : ""));
     }
   );
@@ -886,7 +907,7 @@ export function renderInlineMarkdownWithMath(raw: string): string {
     (_, math) => {
       const clean = cleanLatexString(math);
       const { cleanMath, trailingBadge } = extractMathSafe(clean);
-      const rendered = safeRenderKatex(cleanMath, false);
+      const rendered = safeRenderKatex(upgradeInlineFractions(cleanMath), false);
       return addToken(rendered + (trailingBadge ? ` ${trailingBadge}` : ""));
     }
   );

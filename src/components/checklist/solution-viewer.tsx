@@ -19,7 +19,7 @@ export const SolutionViewer = React.memo(function SolutionViewer({ html }: Solut
 
   return (
     <div
-      className="solution-viewer text-[15px] sm:text-base leading-relaxed w-full min-w-0 max-w-full space-y-3"
+      className="answer-content solution-viewer w-full min-w-0 max-w-[64rem] mx-auto space-y-3"
       dangerouslySetInnerHTML={{ __html: renderedHtml }}
     />
   );
