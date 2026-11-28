@@ -171,7 +171,10 @@ export default function Home() {
   useEffect(() => {
     try {
       const savedSubject = localStorage.getItem(STORAGE_KEY_ACTIVE_SUBJECT);
-      if (savedSubject && savedSubject !== "geotech-2") {
+      const isVisibleSubject =
+        !!savedSubject &&
+        (rawSubjects as SubjectOption[]).some((s) => s.id === savedSubject);
+      if (savedSubject && savedSubject !== "geotech-2" && isVisibleSubject) {
         fetchSubjectDataset(savedSubject).then((data) => {
           if (data) {
             setSubjectDatasets((prev) => ({ ...prev, [savedSubject]: data }));

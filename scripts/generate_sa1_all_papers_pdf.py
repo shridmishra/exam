@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 scripts/generate_sa1_all_papers_pdf.py
-Combines all full SA-1 PYQ question paper pages in chronological order (2026 -> 2025 -> 2023 -> 2022)
-into a single clean, readability-enhanced PDF (no topic splitting, full papers in sequence).
+Combines all full SA-1 PYQ question paper pages in chronological order
+(2026 -> 2025 -> 2024 -> 2023 -> 2022) into a single clean, readability-enhanced PDF
+(no topic splitting, full papers in sequence).
 """
 
 import base64
@@ -16,6 +17,7 @@ WORK_DIR = Path("/tmp/sa1_all_papers")
 WORK_DIR.mkdir(parents=True, exist_ok=True)
 
 OUT_DESKTOP = Path("/Users/shrid/Desktop/Structural_Analysis_1_All_PYQ_Papers.pdf")
+OUT_DESKTOP_SA = Path("/Users/shrid/Desktop/sa/Structural_Analysis_1_All_PYQ_Papers.pdf")
 OUT_PUBLIC = REPO_ROOT / "public" / "downloads" / "Structural_Analysis_1_All_PYQ_Papers.pdf"
 OUT_PUBLIC.parent.mkdir(parents=True, exist_ok=True)
 
@@ -27,6 +29,7 @@ PAGES = [
         "page_label": "Page 1 of 2 (Questions)",
         "crop": (0.04, 0.00, 1.00, 0.99),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2026_p2.jpg",
@@ -35,6 +38,7 @@ PAGES = [
         "page_label": "Page 2 of 2 (Figures)",
         "crop": (0.00, 0.02, 0.98, 0.99),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2025_p1.jpg",
@@ -43,6 +47,7 @@ PAGES = [
         "page_label": "Page 1 of 2",
         "crop": (0.02, 0.00, 0.99, 0.99),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2025_p2.jpg",
@@ -51,6 +56,25 @@ PAGES = [
         "page_label": "Page 2 of 2",
         "crop": (0.02, 0.05, 0.98, 0.99),
         "low_res": False,
+        "watermark_clean": False,
+    },
+    {
+        "file": "2024_p1.jpg",
+        "year": "2024",
+        "exam": "November 2024 Examination",
+        "page_label": "Page 1 of 2 (Questions)",
+        "crop": (0.01, 0.00, 0.98, 0.99),
+        "low_res": False,
+        "watermark_clean": True,
+    },
+    {
+        "file": "2024_p2.jpg",
+        "year": "2024",
+        "exam": "November 2024 Examination",
+        "page_label": "Page 2 of 2 (Figures)",
+        "crop": (0.00, 0.00, 0.99, 0.98),
+        "low_res": False,
+        "watermark_clean": True,
     },
     {
         "file": "2023_p1.jpg",
@@ -59,6 +83,7 @@ PAGES = [
         "page_label": "Page 1 of 2",
         "crop": (0.01, 0.01, 0.99, 0.98),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2023_p2.jpg",
@@ -67,6 +92,7 @@ PAGES = [
         "page_label": "Page 2 of 2",
         "crop": (0.02, 0.02, 0.98, 0.98),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2022_p1.jpg",
@@ -75,6 +101,7 @@ PAGES = [
         "page_label": "Page 1 of 2 (Questions)",
         "crop": (0.00, 0.01, 0.99, 0.98),
         "low_res": False,
+        "watermark_clean": False,
     },
     {
         "file": "2022_p2.jpg",
@@ -83,21 +110,25 @@ PAGES = [
         "page_label": "Page 2 of 2 (Figures)",
         "crop": (0.02, 0.02, 0.99, 0.98),
         "low_res": False,
+        "watermark_clean": False,
     },
 ]
 
-def enhance_full_page(im: Image.Image, crop_box: tuple[float, float, float, float], low_res: bool) -> Image.Image:
+def enhance_full_page(
+    im: Image.Image,
+    crop_box: tuple[float, float, float, float],
+    low_res: bool,
+    watermark_clean: bool = False,
+) -> Image.Image:
     w0, h0 = im.size
     x1, y1, x2, y2 = crop_box
     cropped = im.crop((int(w0 * x1), int(h0 * y1), int(w0 * x2), int(h0 * y2))).convert("L")
 
-    # Upscale to consistent crisp print resolution (~1400px wide)
     target_w = 1400
     scale = target_w / cropped.width
     gray = cropped.resize((target_w, int(cropped.height * scale)), Image.Resampling.LANCZOS)
 
     w, h = gray.size
-    # Local paper-background estimation via downsampled MaxFilter + small GaussianBlur
     half = gray.resize((max(1, w // 2), max(1, h // 2)), Image.Resampling.BILINEAR)
     bg_half = half.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(4))
     bg = bg_half.resize((w, h), Image.Resampling.BILINEAR)
@@ -106,9 +137,18 @@ def enhance_full_page(im: Image.Image, crop_box: tuple[float, float, float, floa
     b_bytes = bg.tobytes()
     out = bytearray(len(g_bytes))
 
-    white_cut = 234 if low_res else 204
-    black_cut = 34 if low_res else 88
-    dark_mult = 0.42 if low_res else 0.32
+    if watermark_clean:
+        white_cut = 182
+        black_cut = 105
+        dark_mult = 0.30
+    elif low_res:
+        white_cut = 234
+        black_cut = 34
+        dark_mult = 0.42
+    else:
+        white_cut = 204
+        black_cut = 88
+        dark_mult = 0.32
     dark_floor = int(black_cut * dark_mult)
 
     for i in range(len(g_bytes)):
@@ -134,6 +174,7 @@ def year_colors(year: str) -> tuple[str, str, str]:
     return {
         "2026": ("#eaf4ed", "#bbf7d0", "#15803d"),
         "2025": ("#ecfdf5", "#a7f3d0", "#065f46"),
+        "2024": ("#e0f2fe", "#bae6fd", "#0369a1"),
         "2023": ("#ede9fe", "#ddd6fe", "#5b21b6"),
         "2022": ("#fef3c7", "#fde68a", "#b45309"),
     }.get(year, ("#f1f5f9", "#cbd5e1", "#475569"))
@@ -143,7 +184,7 @@ def main():
     for idx, spec in enumerate(PAGES, 1):
         src = PAPERS_DIR / spec["file"]
         im = Image.open(src)
-        enh = enhance_full_page(im, spec["crop"], spec["low_res"])
+        enh = enhance_full_page(im, spec["crop"], spec["low_res"], spec["watermark_clean"])
         out_img = WORK_DIR / f"page_{idx}_{spec['file'].replace('.jpg', '.png')}"
         enh.save(out_img, optimize=True)
         b64 = base64.b64encode(out_img.read_bytes()).decode("ascii")
@@ -155,7 +196,7 @@ def main():
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Structural Analysis - I • All PYQ Papers (2026, 2025, 2023, 2022)</title>
+<title>Structural Analysis - I • All PYQ Papers (2026, 2025, 2024, 2023, 2022)</title>
 <style>
   @page {{
     size: A4 portrait;
@@ -266,7 +307,7 @@ def main():
     <img class="paper-img" src="{data_uri}" alt="{spec['year']} {spec['page_label']}" />
   </div>
   <div class="bottom-bar">
-    <span>Structural Analysis - I • Complete Chronological PYQ Papers (2026, 2025, 2023, 2022)</span>
+    <span>Structural Analysis - I • Complete Chronological PYQ Papers (2026, 2025, 2024, 2023, 2022)</span>
     <span>Page {idx} of {total_pages}</span>
   </div>
 </div>
@@ -288,10 +329,14 @@ def main():
         ],
         check=True,
     )
-    OUT_PUBLIC.write_bytes(OUT_DESKTOP.read_bytes())
+    pdf_bytes = OUT_DESKTOP.read_bytes()
+    OUT_PUBLIC.write_bytes(pdf_bytes)
+    if OUT_DESKTOP_SA.parent.exists():
+        OUT_DESKTOP_SA.write_bytes(pdf_bytes)
     print(f"✓ Compiled {total_pages}-page PDF to:")
-    print(f"  - {OUT_DESKTOP} ({OUT_DESKTOP.stat().st_size:,} bytes)")
-    print(f"  - {OUT_PUBLIC} ({OUT_PUBLIC.stat().st_size:,} bytes)")
+    print(f"  - {OUT_DESKTOP} ({len(pdf_bytes):,} bytes)")
+    print(f"  - {OUT_DESKTOP_SA} ({len(pdf_bytes):,} bytes)")
+    print(f"  - {OUT_PUBLIC} ({len(pdf_bytes):,} bytes)")
 
 if __name__ == "__main__":
     main()

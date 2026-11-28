@@ -1,18 +1,35 @@
 /**
  * scripts/generate_sa1_grouped_pyq_pdf.js
  * Generates the space-optimized, topic-grouped Structural Analysis-I PYQ comparison PDF
- * combining all 55 enhanced full-question images (with figures) across 2026, 2025, 2023, and 2022.
+ * combining all 69 enhanced full-question images (with figures) across 2026, 2025, 2024, 2023, and 2022.
  */
 
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-// 1. Load canonical clusters and question database
-const canonical = JSON.parse(fs.readFileSync('src/data/sa_1_canonical.json', 'utf8'));
+// 1. Load base SA-1 question database and merge the 2024 paper questions
 const questions = JSON.parse(fs.readFileSync('src/data/sa_1_questions.json', 'utf8'));
+const q2024 = [
+  { id: '2024-Q1a', year: '2024', q_no: 'Q.1 (a)', marks: 6, unit: 1, topic: 'Static and Kinematic Indeterminacy of Beams, Trusses & Frames' },
+  { id: '2024-Q1b', year: '2024', q_no: 'Q.1 (b)', marks: 8, unit: 2, topic: 'Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)' },
+  { id: '2024-Q1b_OR', year: '2024', q_no: 'Q.1 (b) OR', marks: 8, unit: 1, topic: 'Method of Consistent Deformation (Propped Cantilever)' },
+  { id: '2024-Q2', year: '2024', q_no: 'Q.2', marks: 14, unit: 3, topic: "Clapeyron's Three Moment Equation for Continuous Beams" },
+  { id: '2024-Q2_OR_a', year: '2024', q_no: 'Q.2 OR (a)', marks: 4, unit: 2, topic: "Castigliano's Theorems (Strain Energy)" },
+  { id: '2024-Q2_OR_b', year: '2024', q_no: 'Q.2 OR (b)', marks: 10, unit: 1, topic: 'Method of Consistent Deformation (Frame Analysis)' },
+  { id: '2024-Q3a', year: '2024', q_no: 'Q.3 (a)', marks: 7, unit: 4, topic: 'Rolling Point Loads (Max BM & SF at Section)' },
+  { id: '2024-Q3b', year: '2024', q_no: 'Q.3 (b)', marks: 7, unit: 4, topic: 'Influence Lines for Reactions, SF & BM in Beam' },
+  { id: '2024-Q3c', year: '2024', q_no: 'Q.3 (c)', marks: 7, unit: 4, topic: 'Influence Line Diagrams for Forces in Bridge Truss' },
+  { id: '2024-Q4a', year: '2024', q_no: 'Q.4 (a)', marks: 4, unit: 5, topic: 'Three-Hinged Parabolic Arch under Full UDL (Zero BM Proof)' },
+  { id: '2024-Q4b', year: '2024', q_no: 'Q.4 (b)', marks: 10, unit: 5, topic: 'Three-Hinged Parabolic Arch (Reactions, Thrust, Radial Shear & Max BM)' },
+  { id: '2024-Q5a', year: '2024', q_no: 'Q.5 (a)', marks: 4, unit: 5, topic: 'Cable Suspension Bridge Components (Neat Sketch)' },
+  { id: '2024-Q5b', year: '2024', q_no: 'Q.5 (b)', marks: 10, unit: 5, topic: 'Suspension Bridge with Three-Hinged Stiffening Girder' },
+  { id: '2024-Q5b_OR', year: '2024', q_no: 'Q.5 (b) OR', marks: 10, unit: 5, topic: 'Suspension Cable Stiffened by Three-Hinged Girder' }
+];
+
+const allQuestions = [...questions, ...q2024];
 const qMap = {};
-questions.forEach(q => { qMap[q.id] = q; });
+allQuestions.forEach(q => { qMap[q.id] = q; });
 
 function getBase64Image(relPath) {
   const fullPath = path.join(process.cwd(), relPath.replace(/^\//, ''));
@@ -26,16 +43,16 @@ function getBase64Image(relPath) {
   return `data:${mime};base64,${data}`;
 }
 
-// 2. Space-Optimized Topic-Grouped Page Layout covering all 55 SA-1 questions
+// 2. Space-Optimized Topic-Grouped Page Layout covering all 69 SA-1 questions (5 Papers)
 const clusterPageLayouts = [
   {
     clusterId: 'sa1_static_kinematic_indeterminacy',
     title: 'Static and Kinematic Indeterminacy of Beams, Trusses & Frames',
     unit: 1,
-    multiplier: '4x',
-    frequency: '100% Guaranteed (4/4 Papers)',
+    multiplier: '5x',
+    frequency: '100% Guaranteed (5/5 Papers)',
     pages: [
-      { qids: ['2026-Q1a', '2025-Q1a'], subtitle: '2026 & 2025 Multi-Structure Indeterminacy Problems (Frames, Trusses & Beams) (6M)' },
+      { qids: ['2026-Q1a', '2025-Q1a', '2024-Q1a'], subtitle: '2026, 2025 & 2024 Multi-Structure Indeterminacy Problems (Frames, Trusses & Beams) (6M)' },
       { qids: ['2023-Q1a', '2022-Q1a'], subtitle: '2023 & 2022 Multi-Structure Indeterminacy Problems (4M)' }
     ]
   },
@@ -43,33 +60,35 @@ const clusterPageLayouts = [
     clusterId: 'sa1_consistent_deformation_beams_frames',
     title: 'Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)',
     unit: 1,
-    multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    multiplier: '4x',
+    frequency: '80% High Probability (4/5 Papers)',
     pages: [
       { qids: ['2026-Q1b', '2026-Q1c_OR'], subtitle: '2026 Continuous Beam & Portal Frame Consistent Deformation Problems (8M)' },
-      { qids: ['2025-Q2b', '2023-Q1b', '2023-Q1c_OR'], subtitle: '2025 Propped Cantilever & 2023 Beam / Portal Frame Problems (7M - 10M)' }
+      { qids: ['2025-Q2b', '2024-Q1b_OR', '2024-Q2_OR_b'], subtitle: '2025 & 2024 Propped Cantilever and Frame Consistent Deformation Problems (7M - 10M)' },
+      { qids: ['2023-Q1b', '2023-Q1c_OR'], subtitle: '2023 Continuous Beam & Portal Frame Consistent Deformation Problems (10M)' }
     ]
   },
   {
     clusterId: 'sa1_strain_energy_least_work',
     title: "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     unit: 2,
-    multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    multiplier: '4x',
+    frequency: '80% High Probability (4/5 Papers)',
     pages: [
-      { qids: ['2026-Q2a', '2026-Q2b', '2026-Q2c_OR'], subtitle: '2026 Propped Beam, Portal Frame & Derivation via Principle of Least Work (7M)' },
-      { qids: ['2025-Q3a', '2025-Q4b', '2022-Q2'], subtitle: "2025 Castigliano's Theorems & Portal Frame + 2022 Portal Frame Analysis (3M - 14M)" }
+      { qids: ['2026-Q2a', '2026-Q2b'], subtitle: '2026 Propped Beam & Portal Frame via Principle of Least Work (7M)' },
+      { qids: ['2026-Q2c_OR', '2025-Q3a', '2025-Q4b', '2024-Q2_OR_a', '2022-Q2'], subtitle: "2026–2022 Castigliano's Theorems, Least Work Derivations & Portal Frame Analysis (3M - 14M)" }
     ]
   },
   {
     clusterId: 'sa1_truss_deflection_strain_energy',
     title: 'Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)',
     unit: 2,
-    multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    multiplier: '4x',
+    frequency: '80% High Probability (4/5 Papers)',
     pages: [
-      { qids: ['2025-Q2a', '2025-Q4a', '2023-Q2a'], subtitle: '2025 Truss Deflection & Redundant Truss + 2023 Lack of Fit & Temperature Notes (4M - 7M)' },
-      { qids: ['2023-Q2c_OR', '2022-Q3'], subtitle: '2023 Indeterminate Truss Member Forces & 2022 Vertical Truss Deflection (10M - 14M)' }
+      { qids: ['2025-Q2a', '2025-Q4a'], subtitle: '2025 Truss Deflection & Indeterminate Truss Member Forces (7M)' },
+      { qids: ['2024-Q1b', '2023-Q2c_OR'], subtitle: '2024 & 2023 Truss Member Forces Problems (8M - 10M)' },
+      { qids: ['2023-Q2a', '2022-Q3'], subtitle: '2023 Lack of Fit / Temperature Notes & 2022 Vertical Truss Deflection (4M - 14M)' }
     ]
   },
   {
@@ -77,7 +96,7 @@ const clusterPageLayouts = [
     title: 'Deflection of Rigid Bent Columns & Lamp Posts (Unit Load / Strain Energy)',
     unit: 2,
     multiplier: '2x',
-    frequency: '50% Frequency (2/4 Papers)',
+    frequency: '40% Frequency (2/5 Papers)',
     pages: [
       { qids: ['2025-Q1b', '2022-Q1b'], subtitle: '2025 & 2022 Bent Column / Lamp Post Horizontal & Vertical Tip Deflection (8M - 10M)' }
     ]
@@ -86,10 +105,11 @@ const clusterPageLayouts = [
     clusterId: 'sa1_three_moment_equation',
     title: "Clapeyron's Three Moment Equation for Continuous Beams",
     unit: 3,
-    multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    multiplier: '4x',
+    frequency: '80% High Probability (4/5 Papers)',
     pages: [
-      { qids: ['2026-Q3b_OR', '2025-Q3b', '2023-Q2b'], subtitle: 'Complete Cross-Year Multi-Span Continuous Beam SFD & BMD Analysis (10M - 14M)' }
+      { qids: ['2026-Q3b_OR', '2025-Q3b', '2024-Q2'], subtitle: '2026, 2025 & 2024 Multi-Span Continuous Beam SFD & BMD Analysis (11M - 14M)' },
+      { qids: ['2023-Q2b'], subtitle: '2023 Continuous Beam Three Moment Equation Analysis (10M)' }
     ]
   },
   {
@@ -97,7 +117,7 @@ const clusterPageLayouts = [
     title: "Moment Area Method (Mohr's Theorems) for Indeterminate Beams",
     unit: 3,
     multiplier: '1x',
-    frequency: '25% Frequency (1/4 Papers)',
+    frequency: '20% Frequency (1/5 Papers)',
     pages: [
       { qids: ['2026-Q3a'], subtitle: '2026 Fixed Beam SFD & BMD Analysis via Moment Area Method (14M)' }
     ]
@@ -107,7 +127,7 @@ const clusterPageLayouts = [
     title: 'Maximum Bending Moment Under Moving UDL (Derivation & Criteria)',
     unit: 4,
     multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    frequency: '60% High Probability (3/5 Papers)',
     pages: [
       { qids: ['2025-Q5b', '2023-Q3b', '2022-Q4a'], subtitle: '2025, 2023 & 2022 Moving UDL Condition Derivations & Max BM/SF Numericals (7M)' }
     ]
@@ -116,41 +136,42 @@ const clusterPageLayouts = [
     clusterId: 'sa1_rolling_point_loads_wheel_trains',
     title: 'Rolling Wheel Load Trains & Absolute Maximum Bending Moment',
     unit: 4,
-    multiplier: '2x',
-    frequency: '50% Frequency (2/4 Papers)',
+    multiplier: '3x',
+    frequency: '60% High Probability (3/5 Papers)',
     pages: [
-      { qids: ['2026-Q4b', '2023-Q3c'], subtitle: '2026 Multi-Wheel Train Load Diagram & 2023 Multiple Moving Point Loads Theory (7M)' }
+      { qids: ['2026-Q4b', '2024-Q3a', '2023-Q3c'], subtitle: '2026 Multi-Wheel Train, 2024 Concentrated Loads & 2023 Moving Point Loads Theory (7M)' }
     ]
   },
   {
     clusterId: 'sa1_influence_line_diagrams_beams_girders',
     title: 'Influence Lines for Reactions, Shear Force & BM in Girders',
     unit: 4,
-    multiplier: '2x',
-    frequency: '50% Frequency (2/4 Papers)',
+    multiplier: '3x',
+    frequency: '60% High Probability (3/5 Papers)',
     pages: [
-      { qids: ['2025-Q5a', '2022-Q4b'], subtitle: '2025 Continuous Girder & 2022 Hinged Compound Beam ILD Problems (7M)' }
+      { qids: ['2025-Q5a', '2024-Q3b', '2022-Q4b'], subtitle: '2025 Continuous Girder, 2024 Overhanging Beam & 2022 Hinged Beam ILD Problems (7M)' }
     ]
   },
   {
     clusterId: 'sa1_influence_line_diagrams_trusses',
     title: 'Influence Line Diagrams for Forces in Pin-Jointed Trusses',
     unit: 4,
-    multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    multiplier: '4x',
+    frequency: '80% High Probability (4/5 Papers)',
     pages: [
-      { qids: ['2026-Q4c_OR', '2023-Q3a'], subtitle: '2026 N-Type Truss & 2023 Top-Chord Loaded Truss ILD Problems (7M)' },
-      { qids: ['2022-Q5'], subtitle: '2022 Pratt/Warren Truss ILD for AB, BC, CD, AC under Moving UDL (14M)' }
+      { qids: ['2026-Q4c_OR', '2024-Q3c'], subtitle: '2026 N-Type Truss & 2024 Bridge Truss Bottom-Chord Loaded ILD Problems (7M)' },
+      { qids: ['2023-Q3a', '2022-Q5'], subtitle: '2023 Top-Chord Truss & 2022 Pratt/Warren Truss ILD Problems (7M - 14M)' }
     ]
   },
   {
     clusterId: 'sa1_three_hinged_parabolic_arches',
     title: 'Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)',
     unit: 5,
-    multiplier: '4x',
-    frequency: '100% Guaranteed (4/4 Papers)',
+    multiplier: '5x',
+    frequency: '100% Guaranteed (5/5 Papers)',
     pages: [
-      { qids: ['2026-Q5c_OR', '2025-Q6a', '2025-Q6b', '2023-Q4b', '2022-Q7'], subtitle: 'Complete Cross-Year Three-Hinged Parabolic Arch & ILD Questions (7M - 14M)' }
+      { qids: ['2026-Q5c_OR', '2025-Q6a', '2025-Q6b', '2024-Q4a', '2024-Q4b'], subtitle: '2026, 2025 & 2024 Three-Hinged Parabolic Arch & ILD Questions (4M - 10M)' },
+      { qids: ['2023-Q4b', '2022-Q7'], subtitle: '2023 & 2022 Half-UDL Three-Hinged Parabolic Arch Problems (10M - 14M)' }
     ]
   },
   {
@@ -158,7 +179,7 @@ const clusterPageLayouts = [
     title: 'Three-Hinged Semicircular Arches (Point Loads & Geometry)',
     unit: 5,
     multiplier: '1x',
-    frequency: '25% Frequency (1/4 Papers)',
+    frequency: '20% Frequency (1/5 Papers)',
     pages: [
       { qids: ['2026-Q5a', '2026-Q5b'], subtitle: '2026 Temperature Change Short Note & Eccentric 3-Hinge Semicircular Arch (6M - 8M)' }
     ]
@@ -168,7 +189,7 @@ const clusterPageLayouts = [
     title: 'General Cable Theorem & Mechanics of Flexible Cables',
     unit: 5,
     multiplier: '3x',
-    frequency: '75% High Probability (3/4 Papers)',
+    frequency: '60% High Probability (3/5 Papers)',
     pages: [
       { qids: ['2025-Q7a', '2023-Q4a', '2022-Q8'], subtitle: '2025, 2023 & 2022 General Cable Theorem & Comprehensive Short Notes (4M - 14M)' }
     ]
@@ -177,10 +198,11 @@ const clusterPageLayouts = [
     clusterId: 'sa1_suspension_bridges_stiffening_girders',
     title: 'Suspension Bridges with Three-Hinged Stiffening Girders',
     unit: 5,
-    multiplier: '4x',
-    frequency: '100% Guaranteed (4/4 Papers)',
+    multiplier: '5x',
+    frequency: '100% Guaranteed (5/5 Papers)',
     pages: [
-      { qids: ['2026-Q4a', '2025-Q7b', '2023-Q5a', '2023-Q5c_OR', '2022-Q6b'], subtitle: 'Complete Cross-Year Suspension Bridge Cables & Three-Hinged Stiffening Girder Problems (4M - 10M)' }
+      { qids: ['2026-Q4a', '2025-Q7b', '2024-Q5a', '2024-Q5b', '2024-Q5b_OR'], subtitle: '2026, 2025 & 2024 Suspension Bridge Cables & Three-Hinged Stiffening Girder Problems (4M - 10M)' },
+      { qids: ['2023-Q5a', '2023-Q5c_OR', '2022-Q6b'], subtitle: '2023 & 2022 Suspension Bridge & Three-Hinged Girder Problems (4M - 10M)' }
     ]
   },
   {
@@ -188,7 +210,7 @@ const clusterPageLayouts = [
     title: 'Cables Supported at Different Elevations',
     unit: 5,
     multiplier: '2x',
-    frequency: '50% Frequency (2/4 Papers)',
+    frequency: '40% Frequency (2/5 Papers)',
     pages: [
       { qids: ['2025-Q8a', '2023-Q5b'], subtitle: '2025 & 2023 Unsymmetrical Suspension Cables with Supports at Different Levels (8M - 10M)' }
     ]
@@ -198,17 +220,17 @@ const clusterPageLayouts = [
     title: 'Pulley and Saddle Supports for Suspension Bridge Towers',
     unit: 5,
     multiplier: '2x',
-    frequency: '50% Frequency (2/4 Papers)',
+    frequency: '40% Frequency (2/5 Papers)',
     pages: [
       { qids: ['2025-Q8b', '2022-Q6a'], subtitle: '2025 & 2022 Tower Anchor Supports: Pulley and Saddle Analysis Notes (4M - 6M)' }
     ]
   }
 ];
 
-// Verify all 55 questions are included
+// Verify all 69 questions are included
 const includedSet = new Set();
 clusterPageLayouts.forEach(c => c.pages.forEach(p => p.qids.forEach(id => includedSet.add(id))));
-const missingQids = questions.map(q => q.id).filter(id => !includedSet.has(id));
+const missingQids = allQuestions.map(q => q.id).filter(id => !includedSet.has(id));
 if (missingQids.length > 0) {
   throw new Error(`Missing questions in layout: ${missingQids.join(', ')}`);
 }
@@ -219,6 +241,8 @@ function getYearBadge(year) {
       return { bg: '#eaf4ed', border: '#bbf7d0', text: '#15803d' };
     case '2025':
       return { bg: '#ecfdf5', border: '#a7f3d0', text: '#065f46' };
+    case '2024':
+      return { bg: '#e0f2fe', border: '#bae6fd', text: '#0369a1' };
     case '2023':
       return { bg: '#ede9fe', border: '#ddd6fe', text: '#5b21b6' };
     case '2022':
@@ -229,6 +253,7 @@ function getYearBadge(year) {
 }
 
 function getRepClass(mult) {
+  if (mult === '5x') return 'toc-rep-5x';
   if (mult === '4x') return 'toc-rep-4x';
   if (mult === '3x') return 'toc-rep-3x';
   if (mult === '2x') return 'toc-rep-2x';
@@ -242,7 +267,7 @@ let html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Structural Analysis-I • Topic-Grouped PYQ Comparison</title>
+<title>Structural Analysis-I • Topic-Grouped PYQ Comparison (2026–2022)</title>
 <style>
   @page {
     size: A4 portrait;
@@ -370,7 +395,8 @@ let html = `<!DOCTYPE html>
     font-size: 8.5px;
     font-weight: 700;
   }
-  .toc-rep-4x { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .toc-rep-5x { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .toc-rep-4x { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
   .toc-rep-3x { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
   .toc-rep-2x { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
   .toc-rep-1x { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
@@ -550,13 +576,13 @@ html += `
       <div class="cover-header">
         <div class="cover-overline">Department of Civil Engineering • Semester Examination Intelligence</div>
         <h1 class="cover-title">Structural Analysis - I (CE31007 / CE31005)</h1>
-        <p class="cover-subtitle">Topic-Grouped PYQ Image Compendium • 4 Active Examination Papers (2026, 2025, 2023, 2022)</p>
+        <p class="cover-subtitle">Topic-Grouped PYQ Image Compendium • 5 Active Examination Papers (2026, 2025, 2024, 2023, 2022)</p>
       </div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-card">
           <div class="cover-meta-label">Total Verified Papers</div>
-          <div class="cover-meta-val">4 Papers (2026, '25, '23, '22)</div>
+          <div class="cover-meta-val">5 Papers ('26, '25, '24, '23, '22)</div>
         </div>
         <div class="cover-meta-card">
           <div class="cover-meta-label">Canonical Topic Clusters</div>
@@ -564,11 +590,11 @@ html += `
         </div>
         <div class="cover-meta-card">
           <div class="cover-meta-label">Total PYQ Questions</div>
-          <div class="cover-meta-val">${questions.length} Verified PYQ Images</div>
+          <div class="cover-meta-val">${allQuestions.length} Verified PYQ Images</div>
         </div>
         <div class="cover-meta-card">
           <div class="cover-meta-label">High-Probability Multiplier</div>
-          <div class="cover-meta-val">4x (100% Repetition Guarantee)</div>
+          <div class="cover-meta-val">5x (100% Repetition Guarantee)</div>
         </div>
       </div>
 
@@ -696,6 +722,7 @@ fs.writeFileSync(htmlPath, html, 'utf8');
 console.log(`Generated HTML at ${htmlPath} (${Math.round(html.length / 1024)} KB), ${totalGeneratedPages} pages, ${includedSet.size} questions`);
 
 const outPdfDesktop = '/Users/shrid/Desktop/Structural_Analysis_1_Grouped_PYQ_Comparison.pdf';
+const outPdfDesktopSa = '/Users/shrid/Desktop/sa/Structural_Analysis_1_Grouped_PYQ_Comparison.pdf';
 const outPdfPublic = 'public/downloads/Structural_Analysis_1_Grouped_PYQ_Comparison.pdf';
 
 fs.mkdirSync('public/downloads', { recursive: true });
@@ -705,7 +732,11 @@ const chromeCmd = `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 execSync(chromeCmd, { stdio: 'inherit' });
 
 fs.copyFileSync(outPdfDesktop, outPdfPublic);
+if (fs.existsSync(path.dirname(outPdfDesktopSa))) {
+  fs.copyFileSync(outPdfDesktop, outPdfDesktopSa);
+}
 
 console.log(`Successfully compiled PDF (${totalGeneratedPages} pages) to:`);
 console.log(`- ${outPdfDesktop}`);
+console.log(`- ${outPdfDesktopSa}`);
 console.log(`- ${outPdfPublic}`);

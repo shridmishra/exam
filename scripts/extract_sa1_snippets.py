@@ -21,10 +21,13 @@ def get_paper(name: str) -> Image.Image:
         # Upscale lower-res 2022/2023 scans 2x for crisp display
         if im.width < 700:
             im = im.resize((im.width * 2, im.height * 2), Image.Resampling.LANCZOS)
+        # Deskew slight upward right-edge tilt (~1.45 deg) on 2024_p1 scan
+        if name == "2024_p1":
+            im = im.rotate(-1.45, resample=Image.Resampling.BICUBIC, fillcolor=(255, 255, 255))
         _IMG_CACHE[name] = im
     return _IMG_CACHE[name]
 
-def enhance_doc_crop(im: Image.Image, low_res: bool = False) -> Image.Image:
+def enhance_doc_crop(im: Image.Image, low_res: bool = False, watermark_clean: bool = False) -> Image.Image:
     """Clean uneven lighting, shadows, and creases so text & diagrams read crisply on white."""
     gray = im.convert("L")
     orig_w, orig_h = gray.size
@@ -41,8 +44,15 @@ def enhance_doc_crop(im: Image.Image, low_res: bool = False) -> Image.Image:
     g_bytes = gray.tobytes()
     b_bytes = bg.tobytes()
     out = bytearray(len(g_bytes))
-    white_cut = 236 if low_res else 204
-    black_cut = 30 if low_res else 90
+    if watermark_clean:
+        white_cut = 182
+        black_cut = 105
+    elif low_res:
+        white_cut = 236
+        black_cut = 30
+    else:
+        white_cut = 204
+        black_cut = 90
     for i in range(len(g_bytes)):
         b = b_bytes[i]
         p = g_bytes[i]
@@ -68,7 +78,7 @@ def crop_norm(paper_name: str, box: tuple[float, float, float, float]) -> Image.
     w, h = im.size
     x1, y1, x2, y2 = box
     cropped = im.crop((int(w * x1), int(h * y1), int(w * x2), int(h * y2)))
-    return enhance_doc_crop(cropped, low_res=False)
+    return enhance_doc_crop(cropped, low_res=False, watermark_clean=paper_name.startswith("2024"))
 
 def build_snippet(parts: list[tuple[str, tuple[float, float, float, float]]]) -> Image.Image:
     crops = [crop_norm(p, b) for p, b in parts]
@@ -129,6 +139,22 @@ SNIPPETS: dict[str, list[tuple[str, tuple[float, float, float, float]]]] = {
     "2025-Q7b": [("2025_p2", (0.100, 0.680, 0.950, 0.752))],
     "2025-Q8a": [("2025_p2", (0.040, 0.760, 0.950, 0.865))],
     "2025-Q8b": [("2025_p2", (0.080, 0.862, 0.950, 0.950))],
+
+    # ================= 2024 =================
+    "2024-Q1a": [("2024_p1", (0.050, 0.121, 0.895, 0.148)), ("2024_p2", (0.140, 0.032, 0.770, 0.184))],
+    "2024-Q1b": [("2024_p1", (0.105, 0.148, 0.895, 0.184)), ("2024_p2", (0.065, 0.225, 0.415, 0.386))],
+    "2024-Q1b_OR": [("2024_p1", (0.110, 0.197, 0.895, 0.226)), ("2024_p2", (0.505, 0.260, 0.900, 0.376))],
+    "2024-Q2": [("2024_p1", (0.050, 0.226, 0.895, 0.278)), ("2024_p2", (0.115, 0.422, 0.815, 0.545))],
+    "2024-Q2_OR_a": [("2024_p1", (0.105, 0.295, 0.895, 0.312))],
+    "2024-Q2_OR_b": [("2024_p1", (0.105, 0.312, 0.895, 0.360)), ("2024_p2", (0.115, 0.422, 0.815, 0.545))],
+    "2024-Q3a": [("2024_p1", (0.100, 0.376, 0.895, 0.453))],
+    "2024-Q3b": [("2024_p1", (0.100, 0.453, 0.895, 0.499)), ("2024_p2", (0.215, 0.596, 0.700, 0.696))],
+    "2024-Q3c": [("2024_p1", (0.095, 0.501, 0.895, 0.568)), ("2024_p2", (0.005, 0.745, 0.980, 0.930))],
+    "2024-Q4a": [("2024_p1", (0.030, 0.574, 0.895, 0.623))],
+    "2024-Q4b": [("2024_p1", (0.075, 0.623, 0.905, 0.733))],
+    "2024-Q5a": [("2024_p1", (0.015, 0.736, 0.905, 0.758))],
+    "2024-Q5b": [("2024_p1", (0.065, 0.758, 0.905, 0.834))],
+    "2024-Q5b_OR": [("2024_p1", (0.092, 0.850, 0.925, 0.946))],
 
     # ================= 2023 =================
     "2023-Q1a": [("2023_p1", (0.115, 0.280, 0.810, 0.305)), ("2023_p1", (0.265, 0.520, 0.650, 0.628))],

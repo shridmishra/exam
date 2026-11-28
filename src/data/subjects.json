@@ -53,52 +53,5 @@
       2023,
       2022
     ]
-  },
-  {
-    "id": "sa-2",
-    "path": "subjects/sa-2",
-    "name": "Structural Analysis - II",
-    "short_name": "SA-2",
-    "code": "CE 31505",
-    "alt_codes": [
-      "CE 31504",
-      "CE31505",
-      "CE31504",
-      "CE4102",
-      "CECE31504"
-    ],
-    "status": "ready",
-    "question_count": 52,
-    "canonical_count": 14,
-    "formula_count": 10,
-    "exam_years": [
-      2026,
-      2025,
-      2024,
-      2023
-    ]
-  },
-  {
-    "id": "sa-1",
-    "path": "subjects/sa-1",
-    "name": "Structural Analysis - I",
-    "short_name": "SA-1",
-    "code": "CE 31007",
-    "alt_codes": [
-      "CE 31005",
-      "CE 3105",
-      "CE31007",
-      "CE31005"
-    ],
-    "status": "ready",
-    "question_count": 55,
-    "canonical_count": 18,
-    "formula_count": 20,
-    "exam_years": [
-      2026,
-      2025,
-      2023,
-      2022
-    ]
   }
 ]

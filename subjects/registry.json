@@ -78,7 +78,7 @@
         "CE4102",
         "CECE31504"
       ],
-      "status": "ready",
+      "status": "hidden",
       "question_count": 52,
       "canonical_count": 14,
       "formula_count": 10,
@@ -101,7 +101,7 @@
         "CE31007",
         "CE31005"
       ],
-      "status": "ready",
+      "status": "hidden",
       "question_count": 55,
       "canonical_count": 18,
       "formula_count": 20,
