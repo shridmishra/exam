@@ -53,5 +53,28 @@
       2023,
       2022
     ]
+  },
+  {
+    "id": "sa-1",
+    "path": "subjects/sa-1",
+    "name": "Structural Analysis - I",
+    "short_name": "SA-1",
+    "code": "CE 31007",
+    "alt_codes": [
+      "CE 31005",
+      "CE 3105",
+      "CE31007",
+      "CE31005"
+    ],
+    "status": "ready",
+    "question_count": 55,
+    "canonical_count": 18,
+    "formula_count": 20,
+    "exam_years": [
+      2026,
+      2025,
+      2023,
+      2022
+    ]
   }
 ]
