@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BackToTop } from "@/components/common/back-to-top";
@@ -186,6 +187,7 @@ export default function RootLayout({
           <BackToTop />
           <Toaster position="top-right" richColors visibleToasts={1} closeButton />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
