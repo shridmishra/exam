@@ -7,20 +7,31 @@ import {
   Cancel01Icon,
   RotateCcwIcon,
   Copy01Icon,
+  ChevronDownIcon,
+  ChevronsDownIcon,
+  ChevronsUpIcon,
+  Tick02Icon,
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { MathRenderer } from "@/components/common/math-renderer";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { MathRenderer, RichMathText } from "@/components/common/math-renderer";
+import { SolutionViewer } from "@/components/checklist/solution-viewer";
 import { toast } from "@/components/ui/sonner";
-import { MasterFormula } from "@/types";
+import { MasterFormula, FormulaPlaybook } from "@/types";
 import { cn } from "@/lib/utils";
 import { filterSpringTransition } from "@/lib/motion";
 import rawDefaultFormulas from "@/data/formulas.json";
 
 interface FormulasViewProps {
   formulas?: MasterFormula[];
+  playbooks?: FormulaPlaybook[];
   unitTitles: Record<string, string>;
 }
 
@@ -126,8 +137,545 @@ const FormulaCard = React.memo(function FormulaCard({
   );
 });
 
+function getRepeatBadgeVariant(rep?: string) {
+  switch (rep?.toLowerCase()) {
+    case "5x":
+      return "repeat5x";
+    case "4x":
+      return "repeat4x";
+    case "3x":
+      return "repeat3x";
+    case "2x":
+      return "repeat2x";
+    default:
+      return "subtle";
+  }
+}
+
+function getYearBadgeVariant(year: string) {
+  if (year.startsWith("2026") || year.startsWith("2025")) return "year2025";
+  if (year.startsWith("2024")) return "year2024";
+  if (year.startsWith("2023")) return "year2023";
+  if (year.startsWith("2022")) return "year2022";
+  if (year.startsWith("2019")) return "year2019";
+  return "secondary";
+}
+
+function stripHtmlToPlainText(html: string): string {
+  if (!html) return "";
+  const prepared = html
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, " | ")
+    .replace(/<(?:p|li|tr|div)[^>]*>/gi, "\n");
+  if (typeof document === "undefined") {
+    return prepared.replace(/<[^>]+>/g, "").trim();
+  }
+  const el = document.createElement("div");
+  el.innerHTML = prepared;
+  return (el.textContent || "")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n");
+}
+
+interface PlaybookCardProps {
+  playbook: FormulaPlaybook;
+  index: number;
+  unitTitle: string;
+  isOpen: boolean;
+  onToggleOpen: () => void;
+}
+
+const PlaybookCard = React.memo(function PlaybookCard({
+  playbook,
+  index,
+  unitTitle,
+  isOpen,
+  onToggleOpen,
+}: PlaybookCardProps) {
+  const [isCopied, setIsCopied] = React.useState(false);
+  const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyPlaybook = React.useCallback(
+    async (e: React.MouseEvent) => {
+      e.stopPropagation();
+      const plain = stripHtmlToPlainText(playbook.solution);
+      const header = `${playbook.title} (${playbook.repeat_multiplier} | Unit ${playbook.unit})`;
+      const content = `${header}\n\n${plain}`;
+      try {
+        await navigator.clipboard.writeText(content);
+        setIsCopied(true);
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = setTimeout(() => setIsCopied(false), 1800);
+        toast.success("Copied step-by-step formula sheet", {
+          description: `Unit ${playbook.unit} • ${playbook.repeat_multiplier}`,
+        });
+      } catch {
+        toast.error("Failed to copy to clipboard");
+      }
+    },
+    [playbook]
+  );
+
+  const handleHeaderClick = (e: React.MouseEvent) => {
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim().length > 0) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a, input")) return;
+    onToggleOpen();
+  };
+
+  return (
+    <div
+      className={cn(
+        "group rounded-xl transition-all duration-200",
+        isOpen
+          ? "bg-transparent shadow-none"
+          : "bg-card shadow-xs hover:shadow-sm card-content-visibility"
+      )}
+    >
+      {/* Collapsible Header */}
+      <div
+        className="flex cursor-pointer flex-col gap-2 p-3 sm:p-4"
+        onClick={handleHeaderClick}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onToggleOpen();
+          }
+        }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 select-none">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 sm:gap-1.5">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div
+                  className="inline-flex cursor-help"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Badge
+                    variant={getRepeatBadgeVariant(playbook.repeat_multiplier)}
+                    className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-bold shrink-0 select-none"
+                  >
+                    {playbook.repeat_multiplier}
+                  </Badge>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent side="top" align="start" className="max-w-[260px] p-2.5">
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[11px] font-semibold text-foreground/90">
+                    Appeared in {playbook.years.length} Papers
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {playbook.years.map((yr) => (
+                      <Badge
+                        key={yr}
+                        variant={getYearBadgeVariant(yr)}
+                        className="text-[10px] px-1.5 py-0 font-medium"
+                      >
+                        {yr}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </TooltipContent>
+            </Tooltip>
+
+            <Badge
+              variant="subtle"
+              className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 shrink-0"
+              title={`Unit ${playbook.unit}: ${unitTitle}`}
+            >
+              Unit {playbook.unit}
+            </Badge>
+
+            {playbook.years.slice(0, 5).map((yr) => (
+              <Badge
+                key={yr}
+                variant={getYearBadgeVariant(yr)}
+                className="text-[10px] sm:text-[11px] px-1.5 py-0.5 shrink-0 font-medium"
+              >
+                {yr}
+              </Badge>
+            ))}
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCopyPlaybook}
+              className={cn(
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                isCopied
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
+                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+              )}
+              title="Copy step-by-step formulas & edge cases"
+              aria-label="Copy formula steps"
+            >
+              {isCopied ? (
+                <>
+                  <Tick02Icon className="h-3 w-3" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy01Icon className="h-3 w-3" />
+                  <span>Copy</span>
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Question-Style Title & Scope */}
+        <div className="mt-0.5 space-y-1.5 select-text">
+          <div className="text-[15.5px] sm:text-base font-semibold text-foreground leading-snug">
+            <span className="font-heading text-muted-foreground mr-1.5 tabular-nums">
+              {index + 1}.
+            </span>
+            <RichMathText text={playbook.title} inline />
+          </div>
+          <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
+            <RichMathText text={playbook.summary} inline />
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] text-muted-foreground/85">
+            <span className="font-heading font-semibold uppercase tracking-wider text-[10px] text-muted-foreground/70">
+              PYQs:
+            </span>
+            <span>{playbook.pyq_refs.join(" • ")}</span>
+          </div>
+        </div>
+
+        {/* Top Toggle Button */}
+        <div className="mt-1.5 flex items-center select-none">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleOpen();
+            }}
+            className={cn(
+              "font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
+              isOpen
+                ? "bg-secondary text-foreground shadow-2xs hover:bg-secondary"
+                : "text-muted-foreground bg-secondary/50 group-hover:bg-secondary group-hover:text-foreground"
+            )}
+          >
+            <span>{isOpen ? "Hide Formula Steps" : "View Formula Steps"}</span>
+            <ChevronDownIcon
+              className={cn(
+                "h-3.5 w-3.5 transition-transform duration-200",
+                isOpen && "rotate-180"
+              )}
+            />
+          </Button>
+        </div>
+      </div>
+
+      {/* Expandable Step-by-Step Formula & Edge-Case Body */}
+      {isOpen && (
+        <div className="px-3 py-3 sm:px-4 sm:py-4 w-full min-w-0 max-w-full overflow-hidden">
+          <div className="mx-auto w-full max-w-[64rem] min-w-0">
+            <div className="space-y-3 min-w-0 max-w-full overflow-hidden">
+              <SolutionViewer html={playbook.solution} />
+            </div>
+
+            <div className="mt-4 pt-1 flex items-center">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleOpen();
+                }}
+                className="font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
+                aria-label="Hide formula steps"
+              >
+                <span>Hide Formula Steps</span>
+                <ChevronDownIcon className="h-3.5 w-3.5 rotate-180" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+});
+
+function FormulaPlaybooksView({
+  playbooks,
+  unitTitles,
+}: {
+  playbooks: FormulaPlaybook[];
+  unitTitles: Record<string, string>;
+}) {
+  const [selectedUnit, setSelectedUnit] = useState<string>("all");
+  const [selectedTier, setSelectedTier] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const deferredSearch = useDeferredValue(searchQuery);
+
+  const filteredPlaybooks = useMemo(() => {
+    const q = deferredSearch ? deferredSearch.toLowerCase().trim() : "";
+    const tierRank = (rep: string) =>
+      rep === "5x" ? 5 : rep === "4x" ? 4 : rep === "3x" ? 3 : 1;
+
+    return playbooks
+      .filter((pb) => {
+        if (selectedUnit !== "all" && String(pb.unit) !== selectedUnit) {
+          return false;
+        }
+        if (selectedTier !== "all" && pb.repeat_multiplier !== selectedTier) {
+          return false;
+        }
+        if (q) {
+          const text = `${pb.title} ${pb.summary} ${pb.pyq_refs.join(" ")} ${pb.solution}`.toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        const rankDiff = tierRank(b.repeat_multiplier) - tierRank(a.repeat_multiplier);
+        if (rankDiff !== 0) return rankDiff;
+        return a.unit - b.unit;
+      });
+  }, [playbooks, selectedUnit, selectedTier, deferredSearch]);
+
+  const allExpanded =
+    filteredPlaybooks.length > 0 &&
+    filteredPlaybooks.every((pb) => openIds.has(pb.id));
+
+  const toggleOpen = useCallback((id: string) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const handleToggleExpandAll = useCallback(() => {
+    setOpenIds((prev) => {
+      const everyOpen =
+        filteredPlaybooks.length > 0 &&
+        filteredPlaybooks.every((pb) => prev.has(pb.id));
+      if (everyOpen) return new Set();
+      return new Set(filteredPlaybooks.map((pb) => pb.id));
+    });
+  }, [filteredPlaybooks]);
+
+  const handleReset = useCallback(() => {
+    setSelectedUnit("all");
+    setSelectedTier("all");
+    setSearchQuery("");
+    toast.info("Formula filters reset");
+  }, []);
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      {/* Control Panel */}
+      <div className="rounded-2xl bg-card p-3 sm:p-4 shadow-xs space-y-3">
+        {/* Top Row: Search, Counter, Expand All, Reset */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search01Icon className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search repeated topics, formulas, steps, edge cases..."
+              aria-label="Search repeated formula playbooks"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="font-heading h-9 rounded-xl border-0 bg-secondary/50 pl-9 pr-8 text-xs sm:text-[13px] shadow-2xs transition-all hover:bg-secondary/70 focus:bg-secondary/90"
+            />
+            {searchQuery && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-1.5 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md text-muted-foreground hover:text-foreground"
+                title="Clear search"
+                aria-label="Clear search"
+              >
+                <Cancel01Icon className="h-3.5 w-3.5" />
+              </Button>
+            )}
+          </div>
+
+          <Badge
+            variant="subtle"
+            className="font-heading h-9 shrink-0 rounded-xl bg-secondary/70 px-2.5 sm:px-3 text-xs font-medium tabular-nums text-foreground whitespace-nowrap"
+          >
+            {filteredPlaybooks.length === playbooks.length
+              ? `${playbooks.length} repeated topics`
+              : `${filteredPlaybooks.length} / ${playbooks.length}`}
+          </Badge>
+
+          {filteredPlaybooks.length > 0 && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleToggleExpandAll}
+              className="font-heading h-9 shrink-0 gap-1.5 rounded-xl bg-secondary/60 px-2.5 sm:px-3 text-xs font-medium text-foreground hover:bg-secondary"
+            >
+              {allExpanded ? (
+                <>
+                  <ChevronsUpIcon className="h-3.5 w-3.5" />
+                  <span>Collapse All</span>
+                </>
+              ) : (
+                <>
+                  <ChevronsDownIcon className="h-3.5 w-3.5" />
+                  <span>Expand All</span>
+                </>
+              )}
+            </Button>
+          )}
+
+          {(selectedUnit !== "all" || selectedTier !== "all" || searchQuery) && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleReset}
+              className="font-heading h-9 shrink-0 gap-1 rounded-xl px-2.5 sm:px-3 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+            >
+              <RotateCcwIcon className="h-3.5 w-3.5" />
+              <span>Reset</span>
+            </Button>
+          )}
+        </div>
+
+        {/* Filter Pills Row: Unit & Repeat Tier */}
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="font-heading w-12 shrink-0 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80 select-none">
+              Unit
+            </span>
+            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain">
+              {["all", "1", "2", "3", "4", "5"].map((u) => {
+                const isActive = selectedUnit === u;
+                return (
+                  <Button
+                    key={u}
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSelectedUnit(u)}
+                    className={cn(
+                      "relative font-heading h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium select-none transition-colors",
+                      isActive
+                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+                        : "bg-transparent text-muted-foreground hover:bg-card/40 dark:hover:bg-card/50 hover:text-foreground"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="playbooks-unit-pill"
+                        className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+                        transition={filterSpringTransition}
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {u === "all" ? "All" : `Unit ${u}`}
+                    </span>
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="font-heading w-12 shrink-0 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80 select-none">
+              Repeat
+            </span>
+            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain">
+              {["all", "5x", "4x", "3x"].map((tier) => {
+                const isActive = selectedTier === tier;
+                return (
+                  <Button
+                    key={tier}
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSelectedTier(tier)}
+                    className={cn(
+                      "relative font-heading h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium select-none transition-colors",
+                      isActive
+                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+                        : "bg-transparent text-muted-foreground hover:bg-card/40 dark:hover:bg-card/50 hover:text-foreground"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="playbooks-tier-pill"
+                        className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+                        transition={filterSpringTransition}
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {tier === "all" ? "All (5x/4x/3x)" : tier}
+                    </span>
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Empty State */}
+      {filteredPlaybooks.length === 0 && (
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
+          <p className="text-sm font-semibold text-foreground">
+            No repeated formula playbooks match your filters
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleReset}
+            className="mt-3 text-xs"
+          >
+            Reset Filters
+          </Button>
+        </div>
+      )}
+
+      {/* Checklist-Style Collapsible Repeated Topics List */}
+      <div className="space-y-3">
+        {filteredPlaybooks.map((pb, idx) => (
+          <PlaybookCard
+            key={pb.id}
+            playbook={pb}
+            index={idx}
+            unitTitle={unitTitles[String(pb.unit)] || pb.unit_name || `Unit ${pb.unit}`}
+            isOpen={openIds.has(pb.id)}
+            onToggleOpen={() => toggleOpen(pb.id)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function FormulasView({
   formulas = (rawDefaultFormulas as MasterFormula[]),
+  playbooks,
   unitTitles,
 }: FormulasViewProps) {
   const [selectedUnit, setSelectedUnit] = useState<string>("all");
@@ -168,6 +716,10 @@ export function FormulasView({
       description: formula.title,
     });
   }, []);
+
+  if (playbooks && playbooks.length > 0) {
+    return <FormulaPlaybooksView playbooks={playbooks} unitTitles={unitTitles} />;
+  }
 
   return (
     <div className="space-y-6">

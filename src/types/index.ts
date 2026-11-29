@@ -64,6 +64,19 @@ export interface MasterFormula {
   notes: string;
 }
 
+export interface FormulaPlaybook {
+  id: string;
+  cluster_id: string;
+  unit: number;
+  unit_name: string;
+  title: string;
+  repeat_multiplier: string;
+  years: string[];
+  pyq_refs: string[];
+  summary: string;
+  solution: string;
+}
+
 export interface ExamItem {
   id: number;
   date: string;

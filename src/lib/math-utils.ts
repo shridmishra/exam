@@ -368,6 +368,16 @@ function splitDisplayMathPairs(latex: string): string[] {
 
   for (let i = 0; i < latex.length; i++) {
     const ch = latex[i];
+    if (latex.startsWith("\\left", i) && !/[a-zA-Z]/.test(latex[i + 5] || "")) {
+      parenDepth++;
+      i += 5;
+      continue;
+    }
+    if (latex.startsWith("\\right", i) && !/[a-zA-Z]/.test(latex[i + 6] || "")) {
+      if (parenDepth > 0) parenDepth--;
+      i += 6;
+      continue;
+    }
     if (ch === "\\" && i + 1 < latex.length) {
       i++;
       continue;

@@ -24,6 +24,7 @@ import {
   Question,
   TopicCluster,
   MasterFormula,
+  FormulaPlaybook,
   SubjectMeta,
   SubjectOption,
 } from "@/types";
@@ -65,6 +66,7 @@ interface SubjectDataset {
   questions: Question[];
   clusters?: TopicCluster[];
   formulas?: MasterFormula[];
+  formulaPlaybooks?: FormulaPlaybook[];
 }
 
 const GEOTECH_DATASET: SubjectDataset = {
@@ -136,17 +138,19 @@ async function fetchSubjectDataset(subjectId: string): Promise<SubjectDataset | 
   }
 
   if (subjectId === "sa-1") {
-    const [sub, q, f, c] = await Promise.all([
+    const [sub, q, f, c, p] = await Promise.all([
       import("@/data/sa_1_subject.json"),
       import("@/data/sa_1_questions.json"),
       import("@/data/sa_1_formulas.json"),
       import("@/data/sa_1_canonical.json"),
+      import("@/data/sa_1_formula_playbooks.json"),
     ]);
     const dataset: SubjectDataset = {
       subject: sub.default as SubjectMeta,
       questions: q.default as unknown as Question[],
       formulas: f.default as MasterFormula[],
       clusters: c.default as unknown as TopicCluster[],
+      formulaPlaybooks: p.default as unknown as FormulaPlaybook[],
     };
     loadedSubjectsCache["sa-1"] = dataset;
     return dataset;
@@ -221,6 +225,7 @@ export default function Home() {
   const currentQuestions = activeDataset.questions;
   const currentClusters = activeDataset.clusters;
   const currentFormulas = activeDataset.formulas;
+  const currentPlaybooks = activeDataset.formulaPlaybooks;
   const storagePrefix = currentSubject.storage_prefix || selectedSubjectId;
 
   const handleSelectSubject = async (subjectId: string) => {
@@ -287,6 +292,7 @@ export default function Home() {
               <FormulasView
                 key={selectedSubjectId}
                 formulas={currentFormulas}
+                playbooks={currentPlaybooks}
                 unitTitles={currentSubject.unit_titles}
               />
             )}
