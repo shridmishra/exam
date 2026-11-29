@@ -7,9 +7,11 @@ import {
   PencilEdit01Icon,
   ChevronDownIcon,
   MoreHorizontalIcon,
-  Image01Icon,
+  Copy01Icon,
+  Tick02Icon,
   Cancel01Icon,
 } from "@/components/ui/icons";
+import { toast } from "@/components/ui/sonner";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -53,6 +55,38 @@ interface QuestionCardProps {
   repeatYears?: string[];
 }
 
+function htmlToPlainText(html: string): string {
+  if (!html) return "";
+  const prepared = html
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+    .replace(/\s+/g, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, " | ")
+    .replace(/<div[^>]*class="[^"]*(?:sol-heading)[^"]*"[^>]*>/gi, "\n\n$&")
+    .replace(
+      /<div[^>]*class="[^"]*(?:sol-body-text|sol-item-row|sol-item-example|sol-math-block|sol-table-wrap)[^"]*"[^>]*>/gi,
+      "\n$&"
+    )
+    .replace(/<(?:p|li|tr|h[1-6]|blockquote)(?=[\s>])/gi, "\n$&");
+
+  if (typeof document === "undefined") {
+    return prepared.replace(/<[^>]+>/g, "").trim();
+  }
+
+  const el = document.createElement("div");
+  el.innerHTML = prepared;
+  const raw = el.textContent || "";
+
+  return raw
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export const QuestionCard = React.memo(
   function QuestionCard({
     question,
@@ -69,6 +103,48 @@ export const QuestionCard = React.memo(
     repeatYears,
   }: QuestionCardProps) {
     const [isFigModalOpen, setIsFigModalOpen] = React.useState(false);
+    const [isCopied, setIsCopied] = React.useState(false);
+    const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [solDiagramPreview, setSolDiagramPreview] = React.useState<{
+      src: string;
+      caption: string;
+    } | null>(null);
+
+    React.useEffect(() => {
+      return () => {
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      };
+    }, []);
+
+    const handleCopyQA = React.useCallback(
+      async (e: React.MouseEvent) => {
+        e.stopPropagation();
+        const qText = htmlToPlainText(question.question);
+        const aText = htmlToPlainText(
+          question.formatted_solution || question.solution || ""
+        );
+
+        const header = `${question.q_no} (${question.year} | Unit ${question.unit} | ${question.marks}M)`;
+        const parts = [`Question — ${header}\n${qText}`];
+        if (aText) {
+          parts.push(`Answer:\n${aText}`);
+        }
+        const combined = parts.join("\n\n");
+
+        try {
+          await navigator.clipboard.writeText(combined);
+          setIsCopied(true);
+          if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+          copyTimerRef.current = setTimeout(() => setIsCopied(false), 1800);
+          toast.success("Copied question & answer", {
+            description: `${question.q_no} (${question.year}) copied to clipboard`,
+          });
+        } catch {
+          toast.error("Failed to copy to clipboard");
+        }
+      },
+      [question]
+    );
 
     const sortedRepeatYears = React.useMemo(() => {
       const yrs =
@@ -127,12 +203,30 @@ export const QuestionCard = React.memo(
         return;
       }
 
-      // If clicked an interactive button, control, table, math block, or code, do not close
+      // If clicked an embedded solution diagram image, open full-size preview instead of collapsing
       const target = e.target as HTMLElement | null;
+      if (target) {
+        const clickedImg = target.closest(".sol-diagram-img") as HTMLImageElement | null;
+        if (clickedImg) {
+          e.stopPropagation();
+          const box = clickedImg.closest(".sol-diagram-box");
+          const captionEl = box?.querySelector(".sol-diagram-caption");
+          setSolDiagramPreview({
+            src: clickedImg.getAttribute("src") || clickedImg.src,
+            caption:
+              captionEl?.textContent?.trim() ||
+              clickedImg.getAttribute("alt") ||
+              "Solution Diagram",
+          });
+          return;
+        }
+      }
+
+      // If clicked an interactive button, control, table, math block, diagram container, or code, do not close
       if (
         target &&
         target.closest(
-          "button, a, input, textarea, select, [role='button'], .action-island, .action-mobile-dropdown, .action-island-mobile-btn, .sol-table-wrap, .overflow-x-auto, .sol-table, table, .sol-math-block, pre, code"
+          "button, a, input, textarea, select, [role='button'], .action-island, .action-mobile-dropdown, .action-island-mobile-btn, .sol-table-wrap, .overflow-x-auto, .sol-table, table, .sol-math-block, .sol-diagram-box, img, pre, code"
         )
       ) {
         return;
@@ -372,24 +466,33 @@ export const QuestionCard = React.memo(
               </Tooltip>
             )}
 
-            {/* Question Paper Diagram Image Square Button near 4x */}
-            {question.figure_image && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsFigModalOpen(true);
-                }}
-                className="h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-semibold text-foreground bg-secondary/80 hover:bg-secondary border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95"
-                title="View Original Question Paper Diagram"
-                aria-label="View original question paper diagram"
-              >
-                <Image01Icon className="h-3 w-3" />
-                <span>Fig</span>
-              </Button>
-            )}
+            {/* Copy Question & Answer Button */}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCopyQA}
+              className={cn(
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                isCopied
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
+                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+              )}
+              title="Copy question and answer"
+              aria-label="Copy question and answer"
+            >
+              {isCopied ? (
+                <>
+                  <Tick02Icon className="h-3 w-3" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy01Icon className="h-3 w-3" />
+                  <span>Copy</span>
+                </>
+              )}
+            </Button>
           </div>
 
           {/* Right Action Controls */}
@@ -696,6 +799,53 @@ export const QuestionCard = React.memo(
             <div className="text-sm sm:text-base text-foreground bg-secondary/50 rounded-lg p-3 sm:p-4 leading-relaxed select-text font-normal">
               <span className="font-semibold text-foreground">{question.q_no}:</span>{" "}
               {question.question}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* High-Resolution Solution Diagram Preview Modal */}
+      {solDiagramPreview && (
+        <Dialog
+          open={!!solDiagramPreview}
+          onOpenChange={(open) => {
+            if (!open) setSolDiagramPreview(null);
+          }}
+        >
+          <DialogContent
+            hideCloseButton
+            className="max-w-5xl w-[95vw] p-3 sm:p-5 gap-3 sm:gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <DialogTitle className="sr-only">
+              {solDiagramPreview.caption} - {question.q_no}
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              Detailed solution diagram for {question.q_no}
+            </DialogDescription>
+
+            <div className="relative flex flex-col items-center justify-center rounded-xl sol-diagram-preview-surface p-2 sm:p-4 border border-border/60 shadow-xs overflow-hidden">
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-foreground/85 hover:bg-foreground text-background shadow-md z-20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  aria-label="Close diagram preview"
+                >
+                  <Cancel01Icon className="h-4 w-4" />
+                </Button>
+              </DialogClose>
+
+              <img
+                src={solDiagramPreview.src}
+                alt={solDiagramPreview.caption}
+                className="w-auto max-h-[78vh] max-w-full object-contain rounded select-none"
+              />
+            </div>
+
+            <div className="text-xs sm:text-sm text-muted-foreground bg-secondary/50 rounded-lg px-3 py-2.5 text-center font-medium">
+              {solDiagramPreview.caption}
             </div>
           </DialogContent>
         </Dialog>

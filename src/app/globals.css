@@ -246,27 +246,27 @@
   }
 
   .dark {
-    /* Deep Obsidian Canvas Palette (Dark Mode) */
-    --background: 240 10% 4%;      /* #09090b zinc-950 */
-    --foreground: 240 5% 98%;      /* #fcfcfd */
+    /* Rich Obsidian Dark Canvas Palette (Dark Mode) */
+    --background: 240 8% 4.8%;     /* #0b0b0d deep balanced obsidian */
+    --foreground: 240 5% 96%;      /* #f4f4f5 */
 
-    --card: 240 6% 8%;             /* #141416 zinc-900 surface */
-    --card-foreground: 240 5% 98%;
+    --card: 240 6% 8.5%;           /* #141417 elevated card surface */
+    --card-foreground: 240 5% 96%;
 
-    --popover: 240 4% 12%;         /* #1c1c1f elevated popover surface */
-    --popover-foreground: 240 5% 98%;
+    --popover: 240 5% 11.5%;       /* #1c1c20 elevated popover surface */
+    --popover-foreground: 240 5% 96%;
 
-    --primary: 240 5% 98%;
-    --primary-foreground: 240 10% 4%;
+    --primary: 240 5% 96%;
+    --primary-foreground: 240 8% 4.8%;
 
-    --secondary: 240 4% 12%;       /* #1c1c1f */
-    --secondary-foreground: 240 5% 98%;
+    --secondary: 240 5% 12.5%;     /* #1e1e22 */
+    --secondary-foreground: 240 5% 96%;
 
-    --muted: 240 4% 12%;           /* #1c1c1f */
-    --muted-foreground: 240 5% 65%;/* zinc-400 */
+    --muted: 240 5% 12.5%;         /* #1e1e22 */
+    --muted-foreground: 240 5% 68%;/* soft zinc-400 */
 
-    --accent: 240 4% 12%;
-    --accent-foreground: 240 5% 98%;
+    --accent: 240 5% 12.5%;
+    --accent-foreground: 240 5% 96%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
@@ -274,15 +274,15 @@
     --success: 142 71% 45%;        /* #10b981 emerald-500 */
     --success-foreground: 0 0% 0%; /* Black for crisp contrast checkmark against emerald */
 
-    --border: 240 4% 16%;
-    --input: 240 4% 12%;
+    --border: 240 4% 17%;
+    --input: 240 5% 10.5%;
     --ring: 240 5% 84%;
 
     /* Checkbox Tokens (Dark Mode - Distinctly Lighter Surface & Crisp Visible Border) */
-    --checkbox-bg: #27272a;        /* zinc-800, distinctly lighter than #141416 card */
-    --checkbox-border: #52525b;    /* zinc-600, clear crisp visible border */
-    --checkbox-hover-bg: #323238;  /* zinc-700/800 */
-    --checkbox-hover-border: #71717a; /* zinc-400 */
+    --checkbox-bg: #202026;        /* distinctly lighter than #141417 card */
+    --checkbox-border: #4e4e57;    /* clear crisp visible border */
+    --checkbox-hover-bg: #2a2a32;
+    --checkbox-hover-border: #6d6d77;
     --checkbox-checked-bg: rgba(16, 185, 129, 0.15);
     --checkbox-checked-border: transparent;
     --checkbox-checked-hover-bg: rgba(16, 185, 129, 0.24);
@@ -290,13 +290,13 @@
 
     /* Filter Active Pill Tokens (Dark Mode) */
     --filter-active-bg: 240 4% 18%;
-    --filter-active-fg: 240 5% 98%;
+    --filter-active-fg: 240 5% 96%;
 
     /* Action Island Tokens (Dark Mode) */
-    --island-bg: 240 4% 15%;
-    --island-border: 240 4% 20%;
+    --island-bg: 240 5% 13%;
+    --island-border: 240 4% 19%;
     --island-icon: 240 5% 80%;
-    --island-btn-hover: 240 4% 22%;
+    --island-btn-hover: 240 4% 21%;
     --island-star: 45 93% 58%;
     --island-star-bg: 45 93% 58% / 0.18;
     --island-later: 213 94% 68%;
@@ -340,7 +340,7 @@
     /* Progress ring */
     --ring-grad-start: #60a5fa;
     --ring-grad-end: #34d399;
-    --ring-bg: #27272a;
+    --ring-bg: #212126;
 
     /* Timetable Pastel Theme Tokens (Dark Mode) */
     --pastel-sage-bg: rgba(30, 94, 58, 0.32);
@@ -1925,9 +1925,9 @@ i.hgi-stroke {
 
 /* Dark mode toasts */
 .dark [data-sonner-toast] {
-  background: rgba(20, 20, 24, 0.78) !important;
+  background: rgba(34, 34, 38, 0.85) !important;
   color: #f4f4f5 !important;
-  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.45), 0 2px 10px -2px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.4), 0 2px 10px -2px rgba(0, 0, 0, 0.22) !important;
 }
 
 .dark [data-rich-colors="true"][data-sonner-toast][data-type="success"] {

@@ -75,7 +75,7 @@ const siteUrl =
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1a1e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -176,7 +176,7 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           storageKey={STORAGE_KEYS.THEME}
         >

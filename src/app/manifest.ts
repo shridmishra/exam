@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Offline-first previous year question intelligence, repeat frequency trends, formulas, and examination timetable.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#fbfaf8",
+    theme_color: "#fbfaf8",
     icons: [
       {
         src: "/favicon.svg",

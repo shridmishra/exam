@@ -341,11 +341,194 @@ export function makeTablesResponsive(html: string): string {
   return s;
 }
 
+interface MathTokenMeta {
+  isEq: boolean;
+  len: number;
+  hasComplex: boolean;
+}
+
+function getMathMeta(latex: string): MathTokenMeta {
+  const isEq = /(?:=|\\implies|\\iff|\\approx|\\le|\\ge)/.test(latex);
+  const hasComplex = /\\(?:dfrac|frac|int|sum|sqrt|implies|iff)/.test(latex);
+  return { isEq, len: latex.length, hasComplex };
+}
+
+/**
+ * Splits long paired display-math equations separated by `, \quad`, `, \qquad`,
+ * `; \quad`, or top-level `,`/`;` into stacked blocks when every segment is a
+ * standalone equation (`=`), avoiding horizontal overflow on wide expressions.
+ */
+function splitDisplayMathPairs(latex: string): string[] {
+  if (!latex || latex.length <= 70) return [latex];
+  if (/\\begin\{/.test(latex) || latex.includes("\\\\")) return [latex];
+
+  const splitRanges: Array<{ start: number; end: number }> = [];
+  let braceDepth = 0;
+  let parenDepth = 0;
+
+  for (let i = 0; i < latex.length; i++) {
+    const ch = latex[i];
+    if (ch === "\\" && i + 1 < latex.length) {
+      i++;
+      continue;
+    }
+    if (ch === "{") {
+      braceDepth++;
+      continue;
+    }
+    if (ch === "}") {
+      if (braceDepth > 0) braceDepth--;
+      continue;
+    }
+    if (ch === "(") {
+      parenDepth++;
+      continue;
+    }
+    if (ch === ")") {
+      if (parenDepth > 0) parenDepth--;
+      continue;
+    }
+
+    if (braceDepth === 0 && parenDepth === 0 && (ch === "," || ch === ";")) {
+      const rest = latex.slice(i + 1);
+      const quadMatch = rest.match(/^\s*(?:\\qquad|\\quad)\s*/);
+      const sepMatch = quadMatch || rest.match(/^\s+/);
+      if (sepMatch) {
+        // Require explicit \quad/\qquad or semicolon or substantial left+right equation length
+        const end = i + 1 + sepMatch[0].length;
+        if (quadMatch || ch === ";" || (i >= 24 && latex.length - end >= 24)) {
+          splitRanges.push({ start: i, end });
+          i = end - 1;
+        }
+      }
+    }
+  }
+
+  if (splitRanges.length === 0) return [latex];
+
+  const segments: string[] = [];
+  let cursor = 0;
+  for (const r of splitRanges) {
+    segments.push(latex.slice(cursor, r.start).trim());
+    cursor = r.end;
+  }
+  segments.push(latex.slice(cursor).trim());
+
+  if (segments.length < 2 || segments.some((seg) => !seg.includes("=") || seg.length < 6)) {
+    return [latex];
+  }
+
+  return segments;
+}
+
+/**
+ * Breaks comma- or semicolon-chained equations (e.g. `Span AB: eq1, eq2.` or
+ * `eq1; eq2; eq3`) onto individual `.sol-eq-line` lines so long calculations
+ * never stretch across a single unreadable line.
+ */
+function splitChainedEquations(
+  line: string,
+  mathMeta?: Map<string, MathTokenMeta>
+): string {
+  if (!line || !mathMeta || mathMeta.size === 0) return line;
+  if (
+    /<(?:table|div|ul|ol)\b/i.test(line) ||
+    line.includes("sol-badge-safe") ||
+    line.includes("sol-badge-warning") ||
+    line.includes("sol-ans-tag") ||
+    line.includes("sol-eq-line")
+  ) {
+    return line;
+  }
+
+  let labelPrefix = "";
+  let body = line;
+  const labelMatch = line.match(
+    /^(<strong(?:\s+class="sol-sub-label")?>[\s\S]*?<\/strong>:?\s*)([\s\S]*)$/i
+  );
+  if (labelMatch) {
+    labelPrefix = labelMatch[1];
+    body = labelMatch[2];
+  }
+
+  const sepRegex =
+    /(@@PRESERVED_MATH_\d+@@(?:\s*\([^()<>]{1,28}\))?)\s*([,;])\s+(?=@@PRESERVED_MATH_\d+@@)/g;
+
+  const candidates: Array<{ sepStart: number; sepEnd: number; sepChar: string; leftTok: string; rightTok: string }> = [];
+  let match: RegExpExecArray | null;
+  while ((match = sepRegex.exec(body)) !== null) {
+    const leftPart = match[1];
+    const sepChar = match[2];
+    const leftTokMatch = leftPart.match(/@@PRESERVED_MATH_\d+@@/);
+    const afterIdx = match.index + match[0].length;
+    const rightTokMatch = body.slice(afterIdx).match(/^(@@PRESERVED_MATH_\d+@@)/);
+    if (!leftTokMatch || !rightTokMatch) continue;
+
+    const leftMeta = mathMeta.get(leftTokMatch[0]);
+    const rightMeta = mathMeta.get(rightTokMatch[0]);
+    if (!leftMeta?.isEq || !rightMeta?.isEq) continue;
+
+    const sepStart = match.index + leftPart.length;
+    const sepEnd = afterIdx;
+    candidates.push({
+      sepStart,
+      sepEnd,
+      sepChar,
+      leftTok: leftTokMatch[0],
+      rightTok: rightTokMatch[0],
+    });
+  }
+
+  if (candidates.length === 0) return line;
+
+  const hasSemicolon = candidates.some((c) => c.sepChar === ";");
+  const qualified = candidates.filter((c) => {
+    if (c.sepChar === ";") return true;
+    if (hasSemicolon || candidates.length >= 2) return true;
+    const lm = mathMeta.get(c.leftTok)!;
+    const rm = mathMeta.get(c.rightTok)!;
+    return lm.hasComplex || rm.hasComplex || lm.len + rm.len >= 38;
+  });
+
+  if (qualified.length === 0) return line;
+
+  const pieces: string[] = [];
+  let cursor = 0;
+  for (const c of qualified) {
+    pieces.push(body.slice(cursor, c.sepStart).trim());
+    cursor = c.sepEnd;
+  }
+  pieces.push(body.slice(cursor).trim());
+
+  const cleanPieces = pieces.filter(Boolean);
+  if (cleanPieces.length < 2) return line;
+
+  let leadText = labelPrefix;
+  if (!/^@@PRESERVED_MATH_\d+@@/.test(cleanPieces[0])) {
+    const colonLead = cleanPieces[0].match(/^([\s\S]*?:\s*)(@@PRESERVED_MATH_\d+@@[\s\S]*)$/);
+    if (colonLead) {
+      leadText += colonLead[1];
+      cleanPieces[0] = colonLead[2];
+    } else {
+      const firstTokenIdx = cleanPieces[0].search(/@@PRESERVED_MATH_\d+@@/);
+      if (firstTokenIdx > 0) {
+        leadText += cleanPieces[0].slice(0, firstTokenIdx);
+        cleanPieces[0] = cleanPieces[0].slice(firstTokenIdx);
+      }
+    }
+  }
+
+  return `${leadText}${cleanPieces.map((p) => `<span class="sol-eq-line">${p}</span>`).join("")}`;
+}
+
 /**
  * Enhances solution HTML with subtle, minimal muted green styling
  * for final answers, concluding results, and safety/design verifications.
  */
-export function enhanceSolutionHtml(html: string): string {
+export function enhanceSolutionHtml(
+  html: string,
+  mathMeta?: Map<string, MathTokenMeta>
+): string {
   if (!html) return "";
 
   let s = html;
@@ -430,9 +613,39 @@ export function enhanceSolutionHtml(html: string): string {
         subItems.length > 0
           ? `<ul class="sol-sublist">${subItems
               .map((item: string) => {
-                const formatted = item.replace(
-                  /^([A-Za-z][A-Za-z0-9\s/()\-]{1,42}):(\s+)/,
-                  (m, label, space) => `<strong>${label}:</strong>${space}`
+                // Match descriptive lead labels (even if containing KaTeX placeholders like @@PRESERVED_MATH_0@@ or &amp;)
+                const itemWithLabels = item.replace(
+                  /^([^<\n=:]{2,76}?):(\s+)/,
+                  (_, label, space) => `<strong class="sol-sub-label">${label}:</strong>${space}`
+                );
+                // Break comma- and semicolon-chained equations across lines inside each <br>-separated line
+                let formatted = itemWithLabels
+                  .split(/<br\s*\/?>/i)
+                  .map((seg: string) => splitChainedEquations(seg.trim(), mathMeta))
+                  .join("<br>");
+                // Fallback single-semicolon split when mathMeta is not provided (e.g. Markdown notes)
+                if (!formatted.includes("sol-eq-line")) {
+                  formatted = formatted.replace(
+                    /^((?:<strong class="sol-sub-label">[\s\S]*?<\/strong>)?\s*@@PRESERVED_MATH_\d+@@[^;\n]*?);\s+(@@PRESERVED_MATH_\d+@@[\s\S]*)$/,
+                    (_, firstPart, secondPart) => {
+                      const cleanFirst = firstPart.replace(/^(<strong class="sol-sub-label">[\s\S]*?<\/strong>)\s*/, '$1<span class="sol-eq-line">');
+                      return `${cleanFirst}</span><span class="sol-eq-line">${secondPart}</span>`;
+                    }
+                  );
+                }
+                // If the lead label itself contains a math placeholder AND names a formula term (e.g. "6a1x1/L1 term:"),
+                // give the following equation its own clean line so adjacent tall fractions never collide;
+                // simple span labels ("Span AB:") stay inline with their prose description.
+                if (!formatted.includes('sol-eq-line')) {
+                  formatted = formatted.replace(
+                    /^(<strong class="sol-sub-label">[^<]*@@PRESERVED_MATH_\d+@@[^<]*\b(?:term|about)\b[^<]*<\/strong>)\s+(@@PRESERVED_MATH_\d+@@[\s\S]*)$/i,
+                    '$1<span class="sol-eq-line">$2</span>'
+                  );
+                }
+                // Quietly de-emphasize long trailing parenthetical notes/checks after a formula
+                formatted = formatted.replace(
+                  /(@@PRESERVED_MATH_\d+@@)\s*(\([^()]{14,}\)\.?)\s*(<\/span>)?$/,
+                  '$1 <span class="sol-inline-note">$2</span>$3'
                 );
                 return `<li>${formatted}</li>`;
               })
@@ -440,6 +653,23 @@ export function enhanceSolutionHtml(html: string): string {
           : "";
       const footerHtml = ansFooter ? `<div class="mt-2.5">${ansFooter}</div>` : "";
       return `<li${attrs}>${header}${sublist}${footerHtml}</li>`;
+    }
+  );
+
+  // 1c. Also break comma- and semicolon-chained equations inside regular <li> items (outside nested lists/tables)
+  s = s.replace(
+    /<li(\s+[^>]*)?>([\s\S]*?)<\/li>/gi,
+    (orig, attrs = "", content) => {
+      if (content.includes("<ul") || content.includes("<ol") || content.includes("<table")) {
+        return orig;
+      }
+      const updated = content
+        .split(/(<br\s*\/?>)/i)
+        .map((part: string) =>
+          /^<br\s*\/?>$/i.test(part) ? part : splitChainedEquations(part, mathMeta)
+        )
+        .join("");
+      return updated === content ? orig : `<li${attrs}>${updated}</li>`;
     }
   );
 
@@ -526,6 +756,7 @@ export function renderLatexInHtml(html: string): string {
   let s = html;
 
   const preserved: string[] = [];
+  const mathMeta = new Map<string, MathTokenMeta>();
 
   // Protect any already-rendered KaTeX math or blocks so inner MathML is never re-parsed
   s = s.replace(/<span class="katex"[\s\S]*?<\/span>\s*<\/span>/g, (m) => {
@@ -558,6 +789,7 @@ export function renderLatexInHtml(html: string): string {
       cleanMath.includes("\\sqrt");
     const rendered = safeRenderKatex(cleanMath, isDisplay);
     const token = `@@PRESERVED_MATH_${preserved.length}@@`;
+    mathMeta.set(token, getMathMeta(cleanMath));
     preserved.push(
       isDisplay
         ? `<div class="sol-math-block">${rendered}${trailingBadge ? `<div class="sol-math-badge-row">${trailingBadge}</div>` : ""}</div>`
@@ -572,12 +804,19 @@ export function renderLatexInHtml(html: string): string {
     (_, math) => {
       const clean = cleanLatexString(math);
       const { cleanMath, trailingBadge } = extractMathSafe(clean);
-      const rendered = safeRenderKatex(cleanMath, true);
-      const token = `@@PRESERVED_MATH_${preserved.length}@@`;
-      preserved.push(
-        `<div class="sol-math-block">${rendered}${trailingBadge ? `<div class="sol-math-badge-row">${trailingBadge}</div>` : ""}</div>`
-      );
-      return token;
+      const partsMath = splitDisplayMathPairs(cleanMath);
+      return partsMath
+        .map((partMath, idx) => {
+          const rendered = safeRenderKatex(partMath, true);
+          const badge = idx === partsMath.length - 1 ? trailingBadge : "";
+          const token = `@@PRESERVED_MATH_${preserved.length}@@`;
+          mathMeta.set(token, getMathMeta(partMath));
+          preserved.push(
+            `<div class="sol-math-block">${rendered}${badge ? `<div class="sol-math-badge-row">${badge}</div>` : ""}</div>`
+          );
+          return token;
+        })
+        .join("");
     }
   );
 
@@ -608,6 +847,7 @@ export function renderLatexInHtml(html: string): string {
         const normalizedMath = useDfrac ? upgradeInlineFractions(cleanMath) : cleanMath;
         const rendered = safeRenderKatex(normalizedMath, false);
         const token = `@@PRESERVED_MATH_${preserved.length}@@`;
+        mathMeta.set(token, getMathMeta(cleanMath));
         preserved.push(rendered + (trailingBadge ? ` ${trailingBadge}` : ""));
         return token;
       }
@@ -620,6 +860,7 @@ export function renderLatexInHtml(html: string): string {
         const clean = cleanLatexString(match);
         const rendered = safeRenderKatex(clean, false);
         const token = `@@PRESERVED_MATH_${preserved.length}@@`;
+        mathMeta.set(token, getMathMeta(clean));
         preserved.push(rendered);
         return token;
       }
@@ -628,14 +869,17 @@ export function renderLatexInHtml(html: string): string {
 
   s = parts.join("");
 
-  // Enhance solution HTML (safety badges, final answer styling) BEFORE restoring preserved math
+  // Enhance solution HTML (safety badges, final answer styling, chained-equation line breaks) BEFORE restoring preserved math
   // so that KaTeX-rendered MathML and inner spans are NEVER touched by text regexes
-  s = enhanceSolutionHtml(s);
+  s = enhanceSolutionHtml(s, mathMeta);
 
   // 3. Restore all preserved math and KaTeX blocks
   s = s.replace(/@@PRESERVED_MATH_(\d+)@@/g, (_, idx) => {
     return preserved[parseInt(idx, 10)] || "";
   });
+
+  // Remove redundant <br> breaks immediately before block-level display equations so stacked formulas have crisp spacing
+  s = s.replace(/(?:<br\s*\/?>\s*)+(?=<div class="sol-math-block">)/gi, "");
 
   latexHtmlCache.set(html, s);
   return s;
