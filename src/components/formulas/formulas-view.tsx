@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useDeferredValue, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useDeferredValue, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
   Search01Icon,
@@ -11,6 +11,7 @@ import {
   ChevronsDownIcon,
   ChevronsUpIcon,
   Tick02Icon,
+  PencilEdit01Icon,
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -22,9 +23,16 @@ import {
   TooltipContent,
 } from "@/components/ui/tooltip";
 import { MathRenderer, RichMathText } from "@/components/common/math-renderer";
-import { SolutionViewer } from "@/components/checklist/solution-viewer";
+import { PlaybookInlineBody } from "@/components/formulas/playbook-inline-editor";
 import { toast } from "@/components/ui/sonner";
 import { MasterFormula, FormulaPlaybook } from "@/types";
+import {
+  PlaybookEdits,
+  PlaybookEditsMap,
+  hasPlaybookEdits,
+  buildPlaybookCopyText,
+  getPlaybookSearchableEditsText,
+} from "@/lib/playbook-edits";
 import { cn } from "@/lib/utils";
 import { filterSpringTransition } from "@/lib/motion";
 import rawDefaultFormulas from "@/data/formulas.json";
@@ -33,6 +41,7 @@ interface FormulasViewProps {
   formulas?: MasterFormula[];
   playbooks?: FormulaPlaybook[];
   unitTitles: Record<string, string>;
+  storagePrefix?: string;
 }
 
 interface FormulaCardProps {
@@ -187,6 +196,13 @@ interface PlaybookCardProps {
   unitTitle: string;
   isOpen: boolean;
   onToggleOpen: () => void;
+  onEnsureOpen: () => void;
+  edits?: PlaybookEdits;
+  onUpdateEdits: (
+    playbookId: string,
+    updater: (prev: PlaybookEdits) => PlaybookEdits
+  ) => void;
+  onResetEdits: (playbookId: string) => void;
 }
 
 const PlaybookCard = React.memo(function PlaybookCard({
@@ -195,9 +211,21 @@ const PlaybookCard = React.memo(function PlaybookCard({
   unitTitle,
   isOpen,
   onToggleOpen,
+  onEnsureOpen,
+  edits,
+  onUpdateEdits,
+  onResetEdits,
 }: PlaybookCardProps) {
   const [isCopied, setIsCopied] = React.useState(false);
+  const [isEditing, setIsEditing] = React.useState(false);
   const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasEdits = hasPlaybookEdits(edits);
+
+  React.useEffect(() => {
+    if (!isOpen && isEditing) {
+      setIsEditing(false);
+    }
+  }, [isOpen, isEditing]);
 
   React.useEffect(() => {
     return () => {
@@ -208,9 +236,11 @@ const PlaybookCard = React.memo(function PlaybookCard({
   const handleCopyPlaybook = React.useCallback(
     async (e: React.MouseEvent) => {
       e.stopPropagation();
-      const plain = stripHtmlToPlainText(playbook.solution);
-      const header = `${playbook.title} (${playbook.repeat_multiplier} | Unit ${playbook.unit})`;
-      const content = `${header}\n\n${plain}`;
+      const content = buildPlaybookCopyText(
+        playbook,
+        edits,
+        stripHtmlToPlainText
+      );
       try {
         await navigator.clipboard.writeText(content);
         setIsCopied(true);
@@ -223,14 +253,27 @@ const PlaybookCard = React.memo(function PlaybookCard({
         toast.error("Failed to copy to clipboard");
       }
     },
-    [playbook]
+    [playbook, edits]
+  );
+
+  const handleToggleEdit = React.useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (!isOpen) {
+        onEnsureOpen();
+        setIsEditing(true);
+      } else {
+        setIsEditing((prev) => !prev);
+      }
+    },
+    [isOpen, onEnsureOpen]
   );
 
   const handleHeaderClick = (e: React.MouseEvent) => {
     const selection = window.getSelection();
     if (selection && selection.toString().trim().length > 0) return;
     const target = e.target as HTMLElement | null;
-    if (target?.closest("button, a, input")) return;
+    if (target?.closest("button, a, input, textarea")) return;
     onToggleOpen();
   };
 
@@ -337,6 +380,39 @@ const PlaybookCard = React.memo(function PlaybookCard({
                 </>
               )}
             </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleToggleEdit}
+              className={cn(
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                isEditing
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : hasEdits
+                  ? "bg-[var(--pastel-sage-bg)] text-[var(--pastel-sage-foreground)] hover:opacity-90"
+                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+              )}
+              title={
+                isEditing
+                  ? "Finish editing formula steps"
+                  : "Edit steps or add text in between steps"
+              }
+              aria-label={isEditing ? "Finish editing formula" : "Edit formula steps"}
+            >
+              {isEditing ? (
+                <>
+                  <Tick02Icon className="h-3 w-3" />
+                  <span>Done</span>
+                </>
+              ) : (
+                <>
+                  <PencilEdit01Icon className="h-3 w-3" />
+                  <span>{hasEdits ? "Edited" : "Edit"}</span>
+                </>
+              )}
+            </Button>
           </div>
         </div>
 
@@ -392,10 +468,17 @@ const PlaybookCard = React.memo(function PlaybookCard({
         <div className="px-3 py-3 sm:px-4 sm:py-4 w-full min-w-0 max-w-full overflow-hidden">
           <div className="mx-auto w-full max-w-[64rem] min-w-0">
             <div className="space-y-3 min-w-0 max-w-full overflow-hidden">
-              <SolutionViewer html={playbook.solution} />
+              <PlaybookInlineBody
+                playbook={playbook}
+                edits={edits}
+                isEditing={isEditing}
+                onUpdateEdits={onUpdateEdits}
+                onResetEdits={onResetEdits}
+                onFinishEditing={() => setIsEditing(false)}
+              />
             </div>
 
-            <div className="mt-4 pt-1 flex items-center">
+            <div className="mt-4 pt-1 flex flex-wrap items-center justify-between gap-2">
               <Button
                 type="button"
                 variant="ghost"
@@ -410,6 +493,31 @@ const PlaybookCard = React.memo(function PlaybookCard({
                 <span>Hide Formula Steps</span>
                 <ChevronDownIcon className="h-3.5 w-3.5 rotate-180" />
               </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleToggleEdit}
+                className={cn(
+                  "font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
+                  isEditing
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground"
+                )}
+              >
+                {isEditing ? (
+                  <>
+                    <Tick02Icon className="h-3.5 w-3.5" />
+                    <span>Done Editing</span>
+                  </>
+                ) : (
+                  <>
+                    <PencilEdit01Icon className="h-3.5 w-3.5" />
+                    <span>Edit Steps / Add Text</span>
+                  </>
+                )}
+              </Button>
             </div>
           </div>
         </div>
@@ -421,15 +529,89 @@ const PlaybookCard = React.memo(function PlaybookCard({
 function FormulaPlaybooksView({
   playbooks,
   unitTitles,
+  storagePrefix = "exam",
 }: {
   playbooks: FormulaPlaybook[];
   unitTitles: Record<string, string>;
+  storagePrefix?: string;
 }) {
+  const storageKey = `${storagePrefix}_formula_playbook_edits`;
   const [selectedUnit, setSelectedUnit] = useState<string>("all");
   const [selectedTier, setSelectedTier] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [editsMap, setEditsMap] = useState<PlaybookEditsMap>({});
   const deferredSearch = useDeferredValue(searchQuery);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          setEditsMap(parsed as PlaybookEditsMap);
+        }
+      }
+    } catch (e) {
+      console.warn("Failed to load formula playbook edits:", e);
+    }
+  }, [storageKey]);
+
+  const persistEditsMap = useCallback(
+    (nextMap: PlaybookEditsMap) => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(nextMap));
+      } catch (e) {
+        console.warn("Failed to save formula playbook edits:", e);
+      }
+    },
+    [storageKey]
+  );
+
+  const handleUpdateEdits = useCallback(
+    (playbookId: string, updater: (prev: PlaybookEdits) => PlaybookEdits) => {
+      setEditsMap((prevMap) => {
+        const current = prevMap[playbookId] || {};
+        const updated = updater(current);
+        const nextMap = { ...prevMap };
+        if (hasPlaybookEdits(updated)) {
+          nextMap[playbookId] = updated;
+        } else {
+          delete nextMap[playbookId];
+        }
+        persistEditsMap(nextMap);
+        return nextMap;
+      });
+    },
+    [persistEditsMap]
+  );
+
+  const handleResetEdits = useCallback(
+    (playbookId: string) => {
+      setEditsMap((prevMap) => {
+        const previousEdits = prevMap[playbookId];
+        if (!previousEdits) return prevMap;
+        const nextMap = { ...prevMap };
+        delete nextMap[playbookId];
+        persistEditsMap(nextMap);
+
+        toast.success("Formula steps restored to default", {
+          action: {
+            label: "Undo",
+            onClick: () => {
+              setEditsMap((curr) => {
+                const restored = { ...curr, [playbookId]: previousEdits };
+                persistEditsMap(restored);
+                return restored;
+              });
+            },
+          },
+        });
+        return nextMap;
+      });
+    },
+    [persistEditsMap]
+  );
 
   const filteredPlaybooks = useMemo(() => {
     const q = deferredSearch ? deferredSearch.toLowerCase().trim() : "";
@@ -445,7 +627,8 @@ function FormulaPlaybooksView({
           return false;
         }
         if (q) {
-          const text = `${pb.title} ${pb.summary} ${pb.pyq_refs.join(" ")} ${pb.solution}`.toLowerCase();
+          const customText = getPlaybookSearchableEditsText(editsMap[pb.id]);
+          const text = `${pb.title} ${pb.summary} ${pb.pyq_refs.join(" ")} ${pb.solution} ${customText}`.toLowerCase();
           if (!text.includes(q)) return false;
         }
         return true;
@@ -455,7 +638,7 @@ function FormulaPlaybooksView({
         if (rankDiff !== 0) return rankDiff;
         return a.unit - b.unit;
       });
-  }, [playbooks, selectedUnit, selectedTier, deferredSearch]);
+  }, [playbooks, selectedUnit, selectedTier, deferredSearch, editsMap]);
 
   const allExpanded =
     filteredPlaybooks.length > 0 &&
@@ -466,6 +649,15 @@ function FormulaPlaybooksView({
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const ensureOpen = useCallback((id: string) => {
+    setOpenIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
       return next;
     });
   }, []);
@@ -629,7 +821,7 @@ function FormulaPlaybooksView({
                       />
                     )}
                     <span className="relative z-10">
-                      {tier === "all" ? "All (5x/4x/3x)" : tier}
+                      {tier === "all" ? "All" : tier}
                     </span>
                   </Button>
                 );
@@ -666,6 +858,10 @@ function FormulaPlaybooksView({
             unitTitle={unitTitles[String(pb.unit)] || pb.unit_name || `Unit ${pb.unit}`}
             isOpen={openIds.has(pb.id)}
             onToggleOpen={() => toggleOpen(pb.id)}
+            onEnsureOpen={() => ensureOpen(pb.id)}
+            edits={editsMap[pb.id]}
+            onUpdateEdits={handleUpdateEdits}
+            onResetEdits={handleResetEdits}
           />
         ))}
       </div>
@@ -677,6 +873,7 @@ export function FormulasView({
   formulas = (rawDefaultFormulas as MasterFormula[]),
   playbooks,
   unitTitles,
+  storagePrefix = "exam",
 }: FormulasViewProps) {
   const [selectedUnit, setSelectedUnit] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -718,7 +915,13 @@ export function FormulasView({
   }, []);
 
   if (playbooks && playbooks.length > 0) {
-    return <FormulaPlaybooksView playbooks={playbooks} unitTitles={unitTitles} />;
+    return (
+      <FormulaPlaybooksView
+        playbooks={playbooks}
+        unitTitles={unitTitles}
+        storagePrefix={storagePrefix}
+      />
+    );
   }
 
   return (
