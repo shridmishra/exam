@@ -1,0 +1,62 @@
+{
+  "id": "geotech-1",
+  "name": "Geotechnical Engineering - I",
+  "short_name": "Geo-1",
+  "code": "CE 31507",
+  "alt_codes": [
+    "CE 31517",
+    "C31503",
+    "CE31507",
+    "CE31517"
+  ],
+  "branch": "Civil Engineering",
+  "semester": "5th Semester / III Year",
+  "academic_year": "2026",
+  "description": "Previous Year Questions analysis, repeat trends, formula guides, and step-by-step solutions for Geotechnical Engineering - I (2023, 2024 & 2026).",
+  "storage_prefix": "geotech_1",
+  "unit_titles": {
+    "1": "Soil Origin, Clay Minerals & Classification",
+    "2": "Phase Relationships, Index Properties & Consistency",
+    "3": "Permeability, Capillarity & Effective Stress",
+    "4": "Soil Compaction & Consolidation",
+    "5": "Stress Distribution in Soils"
+  },
+  "units": [
+    {
+      "num": 1,
+      "title": "Soil Origin, Structures, Clay Minerals & Classification Systems",
+      "short_title": "Soil Minerals & Classification",
+      "co": "CO1"
+    },
+    {
+      "num": 2,
+      "title": "Three-Phase System, Index Properties, Consistency Limits & Sedimentation",
+      "short_title": "Phase Relations & Index Properties",
+      "co": "CO2"
+    },
+    {
+      "num": 3,
+      "title": "Permeability, Darcy's Law, Capillary Rise & Effective Stress",
+      "short_title": "Permeability & Effective Stress",
+      "co": "CO3"
+    },
+    {
+      "num": 4,
+      "title": "Soil Compaction & Terzaghi's 1D Consolidation Theory",
+      "short_title": "Compaction & Consolidation",
+      "co": "CO4"
+    },
+    {
+      "num": 5,
+      "title": "Stress Distribution in Soils & Contact Pressure",
+      "short_title": "Stress Distribution",
+      "co": "CO5"
+    }
+  ],
+  "exam_years": [
+    2026,
+    2024,
+    2023
+  ],
+  "hide_year_toggle": null
+}

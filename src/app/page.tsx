@@ -156,6 +156,44 @@ async function fetchSubjectDataset(subjectId: string): Promise<SubjectDataset | 
     return dataset;
   }
 
+  if (subjectId === "geotech-1") {
+    const [sub, q, f, c, p] = await Promise.all([
+      import("@/data/geotech_1_subject.json"),
+      import("@/data/geotech_1_questions.json"),
+      import("@/data/geotech_1_formulas.json"),
+      import("@/data/geotech_1_canonical.json"),
+      import("@/data/geotech_1_formula_playbooks.json"),
+    ]);
+    const dataset: SubjectDataset = {
+      subject: sub.default as SubjectMeta,
+      questions: q.default as unknown as Question[],
+      formulas: f.default as MasterFormula[],
+      clusters: c.default as unknown as TopicCluster[],
+      formulaPlaybooks: p.default as unknown as FormulaPlaybook[],
+    };
+    loadedSubjectsCache["geotech-1"] = dataset;
+    return dataset;
+  }
+
+  if (subjectId === "water") {
+    const [sub, q, f, c, p] = await Promise.all([
+      import("@/data/water_subject.json"),
+      import("@/data/water_questions.json"),
+      import("@/data/water_formulas.json"),
+      import("@/data/water_canonical.json"),
+      import("@/data/water_formula_playbooks.json"),
+    ]);
+    const dataset: SubjectDataset = {
+      subject: sub.default as SubjectMeta,
+      questions: q.default as unknown as Question[],
+      formulas: f.default as MasterFormula[],
+      clusters: c.default as unknown as TopicCluster[],
+      formulaPlaybooks: p.default as unknown as FormulaPlaybook[],
+    };
+    loadedSubjectsCache["water"] = dataset;
+    return dataset;
+  }
+
   return null;
 }
 

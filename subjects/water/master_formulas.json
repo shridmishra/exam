@@ -1,0 +1,294 @@
+[
+  {
+    "id": "water_formula_1",
+    "unit": 1,
+    "title": "Stokes' Law for Discrete Particle Settling Velocity (Type I)",
+    "frequency": "4 of 5 Papers",
+    "freq_badge": "4x",
+    "latex_main": "v_s = \\frac{(G_s - 1)\\, g\\, d^2}{18\\, \\nu} = \\frac{g (\\rho_s - \\rho_w) d^2}{18\\, \\mu}",
+    "latex_sub": "Re = \\frac{v_s \\, d}{\\nu} < 0.5 \\quad \\text{(Laminar regime validity)}",
+    "latex_raw": "vs = (Gs - 1) * g * d^2 / (18 * nu)",
+    "params": [
+      { "sym": "v_s", "name": "Terminal settling velocity of discrete spherical particle", "unit": "m/s" },
+      { "sym": "G_s", "name": "Specific gravity of suspended particle (~2.65 for sand/silt)", "unit": "unitless" },
+      { "sym": "d", "name": "Diameter of spherical discrete particle", "unit": "m" },
+      { "sym": "\\nu", "name": "Kinematic viscosity of water (1.004 × 10⁻⁶ m²/s at 20 °C)", "unit": "m²/s" },
+      { "sym": "\\mu", "name": "Dynamic viscosity of water (1.002 × 10⁻³ Pa·s at 20 °C)", "unit": "Pa·s" }
+    ],
+    "notes": "Valid for discrete, non-flocculating spherical particles in quiescent laminar flow (Re < 0.5). Transition regime (0.5 ≤ Re ≤ 1000) uses Allen/Newton drag equation."
+  },
+  {
+    "id": "water_formula_2",
+    "unit": 1,
+    "title": "Ideal Horizontal Sedimentation Tank Overflow Rate & Removal Efficiency",
+    "frequency": "4 of 5 Papers",
+    "freq_badge": "4x",
+    "latex_main": "v_0 = \\frac{Q}{A_s} = \\frac{Q}{L \\cdot B}, \\qquad \\eta = \\min\\!\\left(1, \\; \\frac{v_s}{v_0}\\right) \\times 100\\%",
+    "latex_sub": "V = Q \\cdot t_d = L \\cdot B \\cdot H, \\qquad v_h = \\frac{L}{t_d} = \\frac{Q}{B \\cdot H}",
+    "latex_raw": "v0 = Q / As ; eta = (vs / v0) * 100%",
+    "params": [
+      { "sym": "v_0", "name": "Surface Overflow Rate (SOR) / critical settling velocity", "unit": "m³/m²/d or m/s" },
+      { "sym": "Q", "name": "Design volumetric flow rate", "unit": "m³/d or m³/s" },
+      { "sym": "A_s", "name": "Plan surface area of settling zone (L·B or πD²/4)", "unit": "m²" },
+      { "sym": "t_d", "name": "Detention period (typically 4–6 hr for plain, 2–4 hr coagulated)", "unit": "hr" },
+      { "sym": "v_h", "name": "Horizontal flow-through velocity (≤ 0.3 m/min = 30 cm/min)", "unit": "m/min" }
+    ],
+    "notes": "All particles with vs ≥ v0 are 100% removed regardless of tank depth (Hazen's theorem). Circular tank surface area A_s = (π/4) D²."
+  },
+  {
+    "id": "water_formula_3",
+    "unit": 1,
+    "title": "Velocity Gradient (G) & Power Input in Rapid Mixing / Flocculation",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "G = \\sqrt{\\frac{P}{\\mu \\cdot V}} \\implies P = G^2 \\cdot \\mu \\cdot V",
+    "latex_sub": "\\text{Camp Number} = G \\cdot t_d \\quad (\\text{Rapid mix: } G=300\\text{--}700\\text{ s}^{-1},\\; t=30\\text{--}60\\text{ s})",
+    "latex_raw": "G = sqrt(P / (mu * V))",
+    "params": [
+      { "sym": "G", "name": "Temporal mean velocity gradient", "unit": "s⁻¹" },
+      { "sym": "P", "name": "Useful power imparted to water by impeller or baffles", "unit": "W (N·m/s)" },
+      { "sym": "\\mu", "name": "Dynamic viscosity of water", "unit": "N·s/m² (Pa·s)" },
+      { "sym": "V", "name": "Volume of mixing or flocculation basin (Q · t_d)", "unit": "m³" }
+    ],
+    "notes": "For hydraulic baffled flocculators, P = γ_w · Q · h_L where h_L is head loss across baffles. Rapid mixers target Gt_d ≈ 10⁴–3×10⁴; slow flocculators target G = 20–70 s⁻¹, Gt_d = 10⁴–10⁵."
+  },
+  {
+    "id": "water_formula_4",
+    "unit": 1,
+    "title": "Head Loss Across Bar Screens (Kirschmer / Velocity Head Formula)",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "h_L = \\frac{1}{2g}\\left(\\frac{V_s^2 - v_a^2}{C_d^2}\\right) \\approx \\frac{V_s^2 - v_a^2}{2g \\times 0.7} \\quad \\text{or} \\quad h_L = \\beta \\left(\\frac{w}{b}\\right)^{4/3} \\frac{v_a^2}{2g} \\sin\\theta",
+    "latex_sub": "A_{\\text{net}} = A_{\\text{gross}} \\cdot \\frac{b}{w + b}, \\qquad v_a \\approx 0.6\\text{--}1.0\\text{ m/s}",
+    "latex_raw": "hL = (Vs^2 - va^2) / (2 * g * 0.7)",
+    "params": [
+      { "sym": "h_L", "name": "Head loss through bar rack", "unit": "m" },
+      { "sym": "V_s", "name": "Velocity of flow through clear screen openings", "unit": "m/s" },
+      { "sym": "v_a", "name": "Approach velocity in channel upstream of screen", "unit": "m/s" },
+      { "sym": "w, b", "name": "Bar width (w) and clear spacing between bars (b)", "unit": "m or mm" },
+      { "sym": "\\beta", "name": "Bar shape factor (2.42 rectangular, 1.79 circular, 1.83 semicircular)", "unit": "unitless" }
+    ],
+    "notes": "Clean screens are designed for h_L ≤ 0.15 m; clogged (50% choked) screens should not exceed 0.6–0.8 m."
+  },
+  {
+    "id": "water_formula_5",
+    "unit": 2,
+    "title": "Alum Coagulation Stoichiometry & Sludge Volume Generation",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "\\text{Al}_2(\\text{SO}_4)_3\\cdot 18\\text{H}_2\\text{O} + 3\\text{Ca}(\\text{HCO}_3)_2 \\rightarrow 2\\text{Al}(\\text{OH})_3\\downarrow + 3\\text{CaSO}_4 + 6\\text{CO}_2 + 18\\text{H}_2\\text{O}",
+    "latex_sub": "M_{\\text{solids}} = Q\\left[(\\text{SS}_{\\text{in}} - \\text{SS}_{\\text{out}}) + 0.234\\, D_{\\text{alum}}\\right], \\qquad V_s = \\frac{M_{\\text{solids}}}{G_s \\rho_w}, \\qquad V_{\\text{sludge}} = \\frac{V_s}{p_v}",
+    "latex_raw": "M_solids = Q * ((SS_in - SS_out) + 0.234 * D_alum); V_sludge = V_s / pv",
+    "params": [
+      { "sym": "D_{\\text{alum}}", "name": "Alum dose applied (MW 666.4 for 18H₂O; yields 156/666.4 = 0.234 mg Al(OH)₃ per mg alum)", "unit": "mg/L" },
+      { "sym": "M_{\\text{solids}}", "name": "Total dry sludge solids mass produced per day", "unit": "kg/d" },
+      { "sym": "G_s", "name": "Specific gravity of dry sludge solids", "unit": "unitless" },
+      { "sym": "p_v", "name": "Solid fraction by volume (e.g., 0.01 for 1% solids)", "unit": "fraction" }
+    ],
+    "notes": "1 mg/L of hydrated alum (18H₂O) consumes 0.45 mg/L natural alkalinity (as CaCO₃) and produces 0.234 mg/L of insoluble Al(OH)₃ floc."
+  },
+  {
+    "id": "water_formula_6",
+    "unit": 2,
+    "title": "Rapid Sand Filter (RSF) Area, Number of Beds & Backwash Requirement",
+    "frequency": "5 of 5 Papers",
+    "freq_badge": "5x",
+    "latex_main": "Q_{\\text{filt}} = \\frac{Q_{\\text{demand}} \\cdot (1 + f_{\\text{bw}})}{t_{\\text{op}}}, \\qquad A_{\\text{total}} = \\frac{Q_{\\text{filt}}}{r_f}",
+    "latex_sub": "N = 1.22\\sqrt{Q_{\\text{MLD}}} \\quad (\\text{Morrill formula, } N \\ge 2), \\qquad L : B = 1.25\\text{--}1.35",
+    "latex_raw": "A_total = Q_filt / rf ; N = 1.22 * sqrt(Q_MLD)",
+    "params": [
+      { "sym": "r_f", "name": "Rate of filtration (standard RSF: 4800–6000 L/m²/hr = 80–100 L/m²/min)", "unit": "L/m²/min" },
+      { "sym": "f_{\\text{bw}}", "name": "Backwash water fraction (typically 2%–5% of filtered water)", "unit": "fraction" },
+      { "sym": "t_{\\text{op}}", "name": "Effective operating hours per day (24 − backwash duration)", "unit": "hr/d" },
+      { "sym": "N", "name": "Number of filter beds (keep 1 unit as standby for large plants)", "unit": "units" }
+    ],
+    "notes": "Slow sand filter rate is 100–200 L/m²/hr (~30× slower than RSF). Backwash rate for RSF is typically 600 L/m²/min (6–10× filtration rate) for 10–30 min."
+  },
+  {
+    "id": "water_formula_7",
+    "unit": 2,
+    "title": "Filter Head Loss (Carman–Kozeny / Rose Equation)",
+    "frequency": "2 of 5 Papers",
+    "freq_badge": "2x",
+    "latex_main": "h_L = \\frac{1.067}{\\phi \\, g} \\cdot \\frac{C_D \\, L \\, v_f^2}{\\varepsilon^4 \\, d}, \\qquad C_D = \\frac{24}{Re} + \\frac{3}{\\sqrt{Re}} + 0.34",
+    "latex_sub": "\\text{Stratified bed: } h_L = \\frac{1.067\\, L \\, v_f^2}{\\phi \\, g \\, \\varepsilon^4} \\sum_{i} C_{Di} \\frac{x_i}{d_i}",
+    "latex_raw": "hL = (1.067 / (phi * g)) * (CD * L * vf^2) / (eps^4 * d)",
+    "params": [
+      { "sym": "\\phi", "name": "Sand grain sphericity factor (~0.75–0.85)", "unit": "unitless" },
+      { "sym": "\\varepsilon", "name": "Clean filter bed porosity (~0.40–0.45)", "unit": "fraction" },
+      { "sym": "v_f", "name": "Approach filtration velocity", "unit": "m/s" },
+      { "sym": "L", "name": "Depth of filter sand media (0.60–0.75 m for RSF)", "unit": "m" }
+    ],
+    "notes": "Clean bed head loss in RSF is 0.15–0.30 m; backwashing is triggered when terminal head loss reaches 2.5–3.0 m (negative head prevention)."
+  },
+  {
+    "id": "water_formula_8",
+    "unit": 3,
+    "title": "Chick–Watson Disinfection Kinetics & CT Concept",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "\\frac{dN}{dt} = -k \\, N \\implies \\ln\\!\\left(\\frac{N_t}{N_0}\\right) = -k \\, C^n \\, t",
+    "latex_sub": "\\text{HOCl} \\rightleftharpoons \\text{H}^+ + \\text{OCl}^-, \\qquad K_a = \\frac{[\\text{H}^+][\\text{OCl}^-]}{[\\text{HOCl}]} \\approx 2.9 \\times 10^{-8} \\text{ at } 20^\\circ\\text{C}",
+    "latex_raw": "ln(Nt / N0) = -k * C^n * t",
+    "params": [
+      { "sym": "N_t / N_0", "name": "Fraction of surviving microorganisms after contact time t", "unit": "unitless" },
+      { "sym": "C", "name": "Disinfectant residual concentration", "unit": "mg/L" },
+      { "sym": "t", "name": "Contact time", "unit": "min" },
+      { "sym": "n", "name": "Coefficient of dilution (~1 for HOCl)", "unit": "unitless" }
+    ],
+    "notes": "HOCl is 80–100× more potent than OCl⁻. At pH < 7.5, HOCl dominates (>50%); at pH > 8.5, weak OCl⁻ dominates."
+  },
+  {
+    "id": "water_formula_9",
+    "unit": 3,
+    "title": "Breakpoint Chlorination & Chloramine Chemistry",
+    "frequency": "5 of 5 Papers",
+    "freq_badge": "5x",
+    "latex_main": "\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-",
+    "latex_sub": "\\text{NH}_3 + \\text{HOCl} \\rightarrow \\text{NH}_2\\text{Cl} \\xrightarrow{\\text{HOCl}} \\text{NHCl}_2 \\xrightarrow{\\text{HOCl}} \\text{NCl}_3 \\text{ / } \\text{N}_2\\uparrow",
+    "latex_raw": "Cl2 + H2O <-> HOCl + H+ + Cl-",
+    "params": [
+      { "sym": "\\text{Zone I}", "name": "Immediate demand: Cl₂ oxidized by Fe²⁺, Mn²⁺, H₂S, organics (zero residual)", "unit": "mg/L" },
+      { "sym": "\\text{Zone II}", "name": "Formation of combined chlorine residuals (mono- & dichloramines)", "unit": "mg/L" },
+      { "sym": "\\text{Zone III}", "name": "Oxidation of chloramines to N₂ gas & N₂O (residual drops to dip)", "unit": "mg/L" },
+      { "sym": "\\text{Zone IV}", "name": "Post-breakpoint: Free available chlorine (HOCl + OCl⁻) rises linearly", "unit": "mg/L" }
+    ],
+    "notes": "Stoichiometric Cl₂:NH₃-N ratio at breakpoint is theoretically 7.6:1 (practically 8–10:1). Residual desired at tap: 0.2 mg/L free chlorine."
+  },
+  {
+    "id": "water_formula_10",
+    "unit": 4,
+    "title": "Grit Chamber Settling & Parshall Flume Velocity Control",
+    "frequency": "4 of 5 Papers",
+    "freq_badge": "4x",
+    "latex_main": "v_h = 0.25\\text{--}0.30\\text{ m/s}, \\qquad W \\cdot d_w^{3/2} = K \\cdot Q \\implies Q = C \\cdot W \\cdot H_a^{n}",
+    "latex_sub": "\\text{Critical settling (}0.15\\text{--}0.20\\text{ mm sand, } G_s=2.65\\text{): } v_s \\approx 0.018\\text{--}0.023\\text{ m/s}, \\qquad \\text{SOR} = 1000\\text{--}1500\\text{ m}^3/\\text{m}^2/\\text{d}",
+    "latex_raw": "vh = 0.30 m/s ; SOR = 1000-1500 m3/m2/d",
+    "params": [
+      { "sym": "v_h", "name": "Constant horizontal scouring/transport velocity (~0.30 m/s)", "unit": "m/s" },
+      { "sym": "H_a", "name": "Upstream water head in Parshall flume", "unit": "m" },
+      { "sym": "W", "name": "Throat width of Parshall flume", "unit": "m" },
+      { "sym": "t_d", "name": "Detention time in grit channel (45–60 s)", "unit": "s" }
+    ],
+    "notes": "Grit chambers keep v_h ≈ 0.30 m/s across Q_min to Q_max so inorganic grit settles while lighter organic matter remains suspended."
+  },
+  {
+    "id": "water_formula_11",
+    "unit": 4,
+    "title": "Primary Circular Sewage Sedimentation Tank & Weir Loading",
+    "frequency": "4 of 5 Papers",
+    "freq_badge": "4x",
+    "latex_main": "A_s = \\frac{Q_{\\text{avg}}}{\\text{SOR}}, \\qquad D = \\sqrt{\\frac{4 A_s}{\\pi}}, \\qquad \\text{WLR} = \\frac{Q_{\\text{avg}}}{\\pi D}",
+    "latex_sub": "\\text{CPHEEO PST Norms: SOR} = 35\\text{--}50\\text{ m}^3/\\text{m}^2/\\text{d}, \\quad t_d = 2.0\\text{--}2.5\\text{ hr}, \\quad \\text{WLR} \\le 125\\text{ m}^3/\\text{m/d}",
+    "latex_raw": "As = Q / SOR ; WLR = Q / (pi * D)",
+    "params": [
+      { "sym": "\\text{SOR}", "name": "Surface overflow rate at average flow (35–50 m³/m²/d)", "unit": "m³/m²/d" },
+      { "sym": "\\text{WLR}", "name": "Weir overflow / loading rate (≤ 125 m³/m/d; up to 185 peak)", "unit": "m³/m/d" },
+      { "sym": "\\text{SWD}", "name": "Side water depth (typically 2.5–3.5 m + 0.5 m freeboard)", "unit": "m" }
+    ],
+    "notes": "Primary clarifiers remove 50–70% Suspended Solids and 30–35% BOD₅. If single peripheral weir exceeds 125 m³/m/d, provide double-sided launder."
+  },
+  {
+    "id": "water_formula_12",
+    "unit": 4,
+    "title": "Trickling Filter Efficiency (NRC Equation) & Loading Rates",
+    "frequency": "5 of 5 Papers",
+    "freq_badge": "5x",
+    "latex_main": "E = \\frac{100}{1 + 0.0044\\sqrt{\\dfrac{W}{V \\cdot F}}}, \\qquad F = \\frac{1 + R}{\\left(1 + 0.1\\, R\\right)^2}",
+    "latex_sub": "R = \\frac{Q_r}{Q}, \\qquad \\text{SLR} = \\frac{Q(1+R)}{A}, \\qquad \\text{OLR} = \\frac{Q \\cdot S_0}{V}",
+    "latex_raw": "E = 100 / (1 + 0.0044 * sqrt(W / (V * F))) ; F = (1 + R) / (1 + 0.1*R)^2",
+    "params": [
+      { "sym": "E", "name": "BOD₅ removal efficiency of single-stage filter & secondary clarifier", "unit": "%" },
+      { "sym": "W", "name": "Organic BOD₅ loading applied to filter (kg/d)", "unit": "kg/d" },
+      { "sym": "V", "name": "Volume of filter media in hectare-meters (1 ha·m = 10⁴ m³)", "unit": "ha·m" },
+      { "sym": "F", "name": "Recirculation factor (F = 1 for standard-rate filter where R = 0)", "unit": "unitless" },
+      { "sym": "R", "name": "Recirculation ratio (Q_r / Q)", "unit": "unitless" }
+    ],
+    "notes": "When V is in m³ and W in kg/d, W/V_ha-m = 10,000 × (W/V_m3). Standard-rate TF: SLR = 1–4 m³/m²/d, OLR = 0.08–0.32 kg/m³/d; High-rate TF: SLR = 10–40 m³/m²/d, OLR = 0.32–1.0 kg/m³/d."
+  },
+  {
+    "id": "water_formula_13",
+    "unit": 5,
+    "title": "Monod Substrate Utilization & Biomass Growth Kinetics",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "-\\frac{dS}{dt} = \\frac{1}{Y} \\cdot \\frac{\\mu_m \\, S \\, X}{K_s + S} = \\frac{k \\, S \\, X}{K_s + S}",
+    "latex_sub": "\\mu = \\frac{\\mu_m \\, S}{K_s + S}, \\qquad \\frac{dX}{dt} = Y\\left(-\\frac{dS}{dt}\\right) - k_d \\, X",
+    "latex_raw": "-dS/dt = (1/Y) * (mu_m * S * X) / (Ks + S)",
+    "params": [
+      { "sym": "S", "name": "Limiting substrate (BOD₅) concentration in reactor", "unit": "mg/L" },
+      { "sym": "X", "name": "Active biomass concentration (MLVSS)", "unit": "mg/L" },
+      { "sym": "\\mu_m", "name": "Maximum specific growth rate of microorganisms", "unit": "d⁻¹" },
+      { "sym": "K_s", "name": "Half-velocity constant (substrate at μ = 0.5 μ_m)", "unit": "mg/L" },
+      { "sym": "Y, k_d", "name": "True yield coefficient (mg VSS/mg BOD) & endogenous decay rate", "unit": "d⁻¹" }
+    ],
+    "notes": "Core derivation in Unit 5 (asked verbatim in 2026 Q.5d). Relating specific substrate utilization rate U = (-dS/dt)/X gives μ = Y·U."
+  },
+  {
+    "id": "water_formula_14",
+    "unit": 5,
+    "title": "Activated Sludge Process (ASP) Reactor Volume, HRT, F/M & MCRT",
+    "frequency": "4 of 5 Papers",
+    "freq_badge": "4x",
+    "latex_main": "V = \\frac{\\theta_c \\, Q \\, Y \\, (S_0 - S)}{X\\left(1 + k_d \\, \\theta_c\\right)}, \\qquad \\text{HRT } (\\theta) = \\frac{V}{Q}, \\qquad \\frac{F}{M} = \\frac{Q \\, S_0}{V \\, X}",
+    "latex_sub": "\\theta_c \\text{ (MCRT)} = \\frac{V \\, X}{Q_w X_r + (Q - Q_w) X_e} = \\frac{V \\, X}{P_x}, \\qquad P_x = \\frac{Y \\, Q \\, (S_0 - S)}{1 + k_d \\, \\theta_c}",
+    "latex_raw": "V = (theta_c * Q * Y * (S0 - S)) / (X * (1 + kd * theta_c))",
+    "params": [
+      { "sym": "\\theta_c", "name": "Mean Cell Residence Time (MCRT) / Sludge Age (5–15 d conventional)", "unit": "days" },
+      { "sym": "S_0, S", "name": "Influent and effluent soluble BOD₅ into aeration tank", "unit": "mg/L" },
+      { "sym": "X", "name": "MLVSS concentration in aeration tank (~2000–3000 mg/L)", "unit": "mg/L" },
+      { "sym": "P_x", "name": "Net excess biological solids (VSS) wasted per day", "unit": "kg/d" }
+    ],
+    "notes": "Alternatively from steady-state mass balance: P_x = Y·Q·(S₀−S) − k_d·V·X (used when V and X are given directly as in 2024 Q.5e)."
+  },
+  {
+    "id": "water_formula_15",
+    "unit": 5,
+    "title": "Sludge Volume Index (SVI), SDI & Return Sludge Ratio",
+    "frequency": "3 of 5 Papers",
+    "freq_badge": "3x",
+    "latex_main": "\\text{SVI} = \\frac{V_{30} \\;(\\text{mL/L}) \\times 1000}{\\text{MLSS} \\;(\\text{mg/L})}, \\qquad \\text{SDI} = \\frac{100}{\\text{SVI}}",
+    "latex_sub": "X_r = \\frac{10^6}{\\text{SVI}} \\;(\\text{mg/L}), \\qquad \\frac{Q_r}{Q} = \\frac{X}{X_r - X}",
+    "latex_raw": "SVI = (V30 * 1000) / MLSS ; Qr/Q = X / (Xr - X)",
+    "params": [
+      { "sym": "V_{30}", "name": "Settled sludge volume in 1 L cylinder after 30 min settling", "unit": "mL/L" },
+      { "sym": "\\text{SVI}", "name": "Sludge Volume Index (80–150 mL/g indicates good settling)", "unit": "mL/g" },
+      { "sym": "X_r", "name": "Suspended solids concentration in return/recirculated sludge", "unit": "mg/L" },
+      { "sym": "Q_r / Q", "name": "Required return sludge recirculation ratio", "unit": "unitless" }
+    ],
+    "notes": "SVI > 200 mL/g indicates filamentous bulking of sludge; SVI < 80 mL/g indicates dense, fast-settling pin-point floc."
+  },
+  {
+    "id": "water_formula_16",
+    "unit": 5,
+    "title": "ASP Oxygen Requirement & Field Aerator Power Rating",
+    "frequency": "2 of 5 Papers",
+    "freq_badge": "2x",
+    "latex_main": "\\text{O}_2 = \\frac{Q(S_0 - S)}{f} - 1.42\\, P_x \\quad (f = 0.68 \\text{ for } \\text{BOD}_5/\\text{BOD}_u)",
+    "latex_sub": "N = N_0 \\left(\\frac{\\beta\\, C_{sw} - C_L}{9.17}\\right) (1.024)^{T - 20}\\, \\alpha, \\qquad \\text{Power} = \\frac{\\text{O}_2 \\;(\\text{kg/h})}{N}",
+    "latex_raw": "O2 = Q*(S0 - S)/f - 1.42*Px ; N = N0 * ((beta*Csw - CL)/9.17) * 1.024^(T-20) * alpha",
+    "params": [
+      { "sym": "N_0", "name": "Standard oxygen transfer rate at 20 °C, zero DO, tap water", "unit": "kg O₂/kWh" },
+      { "sym": "N", "name": "Actual field oxygen transfer rate under operating conditions", "unit": "kg O₂/kWh" },
+      { "sym": "C_{sw}, C_L", "name": "Saturation DO at field T °C and operating DO maintained (~1–2 mg/L)", "unit": "mg/L" },
+      { "sym": "\\alpha, \\beta", "name": "Wastewater-to-tap-water O₂ transfer & salinity correction factors", "unit": "unitless" }
+    ],
+    "notes": "1.42 kg O₂ is consumed per kg of cell biomass (C₅H₇NO₂) completely oxidized."
+  },
+  {
+    "id": "water_formula_17",
+    "unit": 5,
+    "title": "River Self-Purification & BOD Dilution Mass Balance",
+    "frequency": "2 of 5 Papers",
+    "freq_badge": "2x",
+    "latex_main": "C_{\\text{mix}} = \\frac{Q_s\\, C_s + Q_r\\, C_r}{Q_s + Q_r}",
+    "latex_sub": "\\text{Required River Flow: } Q_r = Q_s \\left(\\frac{C_s - C_{\\text{mix}}}{C_{\\text{mix}} - C_r}\\right)",
+    "latex_raw": "C_mix = (Qs*Cs + Qr*Cr) / (Qs + Qr)",
+    "params": [
+      { "sym": "Q_s, C_s", "name": "Sewage discharge and effluent BOD₅ concentration", "unit": "L/s, mg/L" },
+      { "sym": "Q_r, C_r", "name": "River discharge and upstream background BOD₅", "unit": "L/s, mg/L" },
+      { "sym": "C_{\\text{mix}}", "name": "Resulting BOD₅ of sewage-river mixture immediately downstream", "unit": "mg/L" }
+    ],
+    "notes": "Applies directly to conservative mixing of BOD₅, DO, and TDS at the outfall point before downstream Streeter-Phelps decay."
+  }
+]

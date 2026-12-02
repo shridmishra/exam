@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pb_geo1_uscs_iscs",
+    "cluster_id": "geo1_soil_classification_uscs_iscs",
+    "unit": 1,
+    "unit_name": "Soil Origin, Clay Minerals & Classification",
+    "title": "USCS & ISCS Soil Classification (Sieve + Atterberg + Plasticity Chart)",
+    "repeat_multiplier": "3x",
+    "years": ["2026", "2024", "2023"],
+    "pyq_refs": ["2026 Q1(a), Q1(c) OR", "2024 Q1(b)", "2023 Q1(a)(iv), Q1(b)"],
+    "summary": "Coarse vs fine split at 75 μm, gravel vs sand split at 4.75 mm, Cu/Cc criteria, A-line equation, Liquidity Index, Consistency Index, and Clay Activity.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Coarse vs Fine-Grained Split (75 μm IS Sieve):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Fines ($F$):</strong> Percentage passing $75\\,\\mu\\text{m}$ sieve ($0.075\\text{ mm}$). Coarse fraction $= 100 - F$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Rule:</strong> If $F < 50\\% \\implies$ <strong>Coarse-Grained</strong> (Gravel <strong>G</strong> if retained on $4.75\\text{ mm} >$ Sand; else Sand <strong>S</strong>). If $F \\ge 50\\% \\implies$ <strong>Fine-Grained</strong>.</li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Sub-Classification &amp; Plasticity Chart Equations:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Clean Coarse Soils ($F < 5\\%$):</strong> Well-graded (<strong>W</strong>) requires $C_u = \\frac{D_{60}}{D_{10}} > 4$ (for G) or $> 6$ (for S) AND $1 \\le C_c = \\frac{D_{30}^2}{D_{60}D_{10}} \\le 3$; otherwise Poorly graded (<strong>P</strong>).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Silty/Clayey Coarse ($F > 12\\%$) &amp; Fine Soils ($F \\ge 50\\%$):</strong><br>$$I_p = w_L - w_P, \\qquad I_{p,\\text{A-line}} = 0.73(w_L - 20)$$<br>&bull; $I_p > I_{p,\\text{A-line}} \\implies$ Clay (<strong>C</strong>); $I_p < I_{p,\\text{A-line}} \\implies$ Silt (<strong>M</strong>) or Organic (<strong>O</strong>).<br>&bull; ISCS compressibility symbols: <strong>L</strong> ($w_L < 35\\%$), <strong>I</strong> ($35\\% \\le w_L \\le 50\\%$), <strong>H</strong> ($w_L > 50\\%$).</li>\n</ul>\n<div class=\"sol-heading\">Step 3 — Consistency &amp; Activity Indices:</div>\n<ul class=\"sol-list\">\n  <li class=\"sol-item-final\"><strong>Key Formulas:</strong> $I_L = \\frac{w - w_P}{I_p}$, $I_C = \\frac{w_L - w}{I_p}$, $A_c = \\frac{I_p}{\\%\\text{ finer than } 2\\,\\mu\\text{m}}$.<br><span class=\"sol-badge-safe\">Check: Gravel % + Sand % + Fines % = 100% and LI + CI = 1.0</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_geo1_phase_relations",
+    "cluster_id": "geo1_three_phase_relationships",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Three-Phase Relationships, Unit Weights, Void Ratio, Saturation & Air Content",
+    "repeat_multiplier": "3x",
+    "years": ["2026", "2024", "2023"],
+    "pyq_refs": ["2026 Q2(b), Q2(c)", "2024 Q2(c)", "2023 Q2(a)(ii)"],
+    "summary": "Core phase identities (Se = wGs), bulk/dry/saturated/submerged unit weights, porosity, percentage air voids, and water voids ratio.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Core Phase Equations:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Mass-Volume Conversions:</strong> $w = \\frac{M_w}{M_s}$, $\\rho_t = \\frac{M_t}{V}$, $\\rho_d = \\frac{\\rho_t}{1 + w} = \\frac{M_s}{V}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Void Ratio &amp; Porosity:</strong> $e = \\frac{G_s \\rho_w}{\\rho_d} - 1$, $\\quad n = \\frac{e}{1 + e}$, $\\quad e = \\frac{n}{1 - n}$.</li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Saturation, Air Voids &amp; Dry Density Relation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Fundamental Law:</strong> $S \\cdot e = w \\cdot G_s \\implies S = \\frac{w G_s}{e}$. At full saturation ($S = 1$), $w_{\\text{sat}} = \\frac{e}{G_s}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Air Content &amp; Percentage Air Voids:</strong> $a_c = 1 - S$, $\\quad n_a = n \\cdot a_c = n(1 - S)$, $\\quad \\rho_d = \\frac{(1 - n_a) G_s \\rho_w}{1 + w G_s}$.</li>\n  <li class=\"sol-item-final\"><strong>Unit Weight Order Proof:</strong> $\\gamma' < \\gamma_d < \\gamma_t < \\gamma_{\\text{sat}} < \\gamma_s$.<br><span class=\"sol-badge-safe\">Check: S ≤ 100%, na ≤ n, and w_sat = e / Gs</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_geo1_permeability_stress",
+    "cluster_id": "geo1_permeability_falling_constant_head",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Permeability Tests (Constant & Falling Head), Seepage Velocity & Effective Stress",
+    "repeat_multiplier": "3x",
+    "years": ["2026", "2024", "2023"],
+    "pyq_refs": ["2026 Q3(b), Q3(c), Q3(c) OR", "2024 Q3(d), Q3(d) OR", "2023 Q3(a)(i)-(iv)"],
+    "summary": "Darcy's law, constant/falling head k formulas, seepage velocity vs = ki/n, effective stress profiles with water table shifts, and critical hydraulic gradient.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Laboratory Permeability Formulas:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Constant Head (Coarse Soils):</strong> $k = \\frac{Q L}{A h t}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Falling Head (Fine Soils):</strong> $k = \\frac{2.303 \\, a L}{A t} \\log_{10}\\left(\\frac{h_1}{h_2}\\right) = \\frac{a L}{A t} \\ln\\left(\\frac{h_1}{h_2}\\right)$.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Darcy vs Seepage Velocity:</strong> $v = k \\cdot i$, $\\quad v_s = \\frac{v}{n} = \\frac{k \\cdot i}{n}$ (always $v_s > v$).</li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Effective Stress &amp; Quick Sand:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Layered Stress Profile:</strong> $\\sigma = \\sum \\gamma_i z_i$, $\\quad u = \\gamma_w h_w$ (below WT), $\\quad \\sigma' = \\sigma - u$.</li>\n  <li class=\"sol-item-final\"><strong>Quick Sand Gradient:</strong> $i_c = \\frac{\\gamma'}{\\gamma_w} = \\frac{G_s - 1}{1 + e}$.<br><span class=\"sol-badge-safe\">Check: Water rise above ground level gives Δσ' = 0</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_geo1_consolidation_compaction",
+    "cluster_id": "geo1_consolidation_time_rate",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "1D Consolidation Settlement, Time Factor & Borrow Pit Earthwork",
+    "repeat_multiplier": "3x",
+    "years": ["2026", "2024", "2023"],
+    "pyq_refs": ["2026 Q4(c), Q4(c) OR", "2024 Q4(c), Q4(d) OR", "2023 Q4(a)(ii), Q4(b)(iii)"],
+    "summary": "Primary settlement Sc, Terzaghi Tv-U approximations, lab-to-field drainage scaling, ZAVL formula, and embankment borrow-pit volume conversion.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Primary Consolidation Settlement &amp; Time:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Primary Settlement:</strong> $S_c = \\frac{C_c H_0}{1 + e_0} \\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma'}{\\sigma'_0}\\right)$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Time Factor ($T_v = C_v t / d^2$):</strong> $T_{50} = 0.197$, $T_{70} = 0.403$, $T_{80} = 0.567$, $T_{90} = 0.848$. Remember $d = H/2$ for double drainage and $d = H$ for single drainage!</li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Embankment &amp; Borrow Pit Costing:</div>\n<ul class=\"sol-list\">\n  <li class=\"sol-item-final\"><strong>Mass Conservation:</strong> $V_e = (b + sH) H \\cdot L$, $\\quad \\rho_{d,b} = \\frac{G_s \\rho_w}{1 + e_b}$, $\\quad V_b = V_e \\frac{\\rho_{d,e}}{\\rho_{d,b}}$.<br><span class=\"sol-badge-safe\">Check: Always verify consistent cm / m and seconds / min / days units</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_geo1_stress_distribution",
+    "cluster_id": "geo1_boussinesq_point_line_superposition",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Boussinesq Point, Line, Circular, Rectangular (2:1) & Newmark Stress Formulas",
+    "repeat_multiplier": "3x",
+    "years": ["2026", "2024", "2023"],
+    "pyq_refs": ["2026 Q5(b), Q5(c), Q5(c) OR", "2024 Q5(d), Q5(d) OR", "2023 Q5(a)(iii), Q5(b)"],
+    "summary": "All Boussinesq vertical stress formulas (point, line, circular, Newmark corner & 2:1 method) and superposition rules.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Point, Line &amp; Circular Formulas:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Point Load:</strong> $\\sigma_z = \\frac{3 Q}{2\\pi z^2}\\left[1 + (r/z)^2\\right]^{-5/2}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Line Load:</strong> $\\sigma_z = \\frac{2 q'}{\\pi}\\frac{z^3}{(x^2 + z^2)^2}$.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Circular Area:</strong> $\\sigma_z = q\\left[1 - \\left(1 + (R/z)^2\\right)^{-3/2}\\right]$.</li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Rectangular Footing &amp; Newmark Chart:</div>\n<ul class=\"sol-list\">\n  <li class=\"sol-item-final\"><strong>2:1 &amp; Newmark:</strong> $\\sigma_{z,2:1} = \\frac{q B L}{(B+z)(L+z)}$; $\\sigma_{z,\\text{Newmark}} = I_f N_a q$.<br><span class=\"sol-badge-safe\">Check: Superimpose vertical stresses linearly from multiple loads</span></li>\n</ul>"
+  }
+]

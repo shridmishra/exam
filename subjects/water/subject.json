@@ -1,0 +1,64 @@
+{
+  "id": "water",
+  "name": "Water & Wastewater Treatment Technologies",
+  "short_name": "Water",
+  "code": "CE 31703",
+  "alt_codes": [
+    "CE31703",
+    "CE 31501",
+    "CE 4153",
+    "CE 4101"
+  ],
+  "branch": "Civil Engineering",
+  "semester": "6th Semester / III Year",
+  "academic_year": "2026",
+  "description": "Previous Year Questions analysis, repeat trends, formula guides, and solutions for Water & Wastewater Treatment Technologies (Env Engg - II).",
+  "storage_prefix": "water",
+  "unit_titles": {
+    "1": "Preliminary Water Treatment & Plain Sedimentation",
+    "2": "Coagulation, Flocculation & Filtration",
+    "3": "Disinfection & Chlorination",
+    "4": "Wastewater Preliminary, Primary & Trickling Filters",
+    "5": "Activated Sludge Process, SBR & Sludge Management"
+  },
+  "units": [
+    {
+      "num": 1,
+      "title": "Preliminary Water Treatment, Sedimentation & Rapid Mixing",
+      "short_title": "Sedimentation & Intake",
+      "co": "CO1"
+    },
+    {
+      "num": 2,
+      "title": "Coagulation, Flocculation & Filtration Systems",
+      "short_title": "Coagulation & Filtration",
+      "co": "CO2"
+    },
+    {
+      "num": 3,
+      "title": "Disinfection, Breakpoint Chlorination & Advanced Oxidation",
+      "short_title": "Disinfection & Chlorination",
+      "co": "CO3"
+    },
+    {
+      "num": 4,
+      "title": "Wastewater Screening, Grit Chambers, PST & Trickling Filters",
+      "short_title": "Wastewater & Trickling Filters",
+      "co": "CO4"
+    },
+    {
+      "num": 5,
+      "title": "Activated Sludge Process, SBR, Sludge Digestion & Disposal",
+      "short_title": "ASP, SBR & Sludge",
+      "co": "CO5"
+    }
+  ],
+  "exam_years": [
+    2026,
+    2024,
+    2023,
+    2022,
+    2019
+  ],
+  "hide_year_toggle": null
+}

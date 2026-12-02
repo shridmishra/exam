@@ -60,10 +60,26 @@
     {
       "id": "water",
       "path": "subjects/water",
-      "name": "Water Resources Engineering",
+      "name": "Water & Wastewater Treatment Technologies",
       "short_name": "Water",
-      "code": "CE 31713",
-      "status": "planned"
+      "code": "CE 31703",
+      "alt_codes": [
+        "CE31703",
+        "CE 31501",
+        "CE 4153",
+        "CE 4101"
+      ],
+      "status": "ready",
+      "question_count": 122,
+      "canonical_count": 21,
+      "formula_count": 17,
+      "exam_years": [
+        2026,
+        2024,
+        2023,
+        2022,
+        2019
+      ]
     },
     {
       "id": "sa-2",
@@ -118,8 +134,22 @@
       "path": "subjects/geotech-1",
       "name": "Geotechnical Engineering - I",
       "short_name": "Geo-1",
-      "code": "CE 31517",
-      "status": "planned"
+      "code": "CE 31507",
+      "alt_codes": [
+        "CE 31517",
+        "C31503",
+        "CE31507",
+        "CE31517"
+      ],
+      "status": "ready",
+      "question_count": 72,
+      "canonical_count": 24,
+      "formula_count": 13,
+      "exam_years": [
+        2026,
+        2024,
+        2023
+      ]
     }
   ]
 }

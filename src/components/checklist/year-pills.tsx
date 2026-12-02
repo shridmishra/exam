@@ -22,6 +22,7 @@ export const YearPills = React.memo(function YearPills({
 }: YearPillsProps) {
   const getBadgeVariant = (year: string) => {
     switch (year) {
+      case "2026":
       case "2025":
         return "year2025";
       case "2024":

@@ -79,6 +79,14 @@ export function ChecklistView({
         import("@/data/sa_1_canonical.json").then((m) =>
           setLoadedClusters((m.default as unknown) as TopicCluster[])
         );
+      } else if (storagePrefix === "geotech_1") {
+        import("@/data/geotech_1_canonical.json").then((m) =>
+          setLoadedClusters((m.default as unknown) as TopicCluster[])
+        );
+      } else if (storagePrefix === "water") {
+        import("@/data/water_canonical.json").then((m) =>
+          setLoadedClusters((m.default as unknown) as TopicCluster[])
+        );
       } else {
         import("@/data/canonical.json").then((m) =>
           setLoadedClusters(m.default as TopicCluster[])

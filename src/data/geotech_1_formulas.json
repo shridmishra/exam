@@ -1,0 +1,431 @@
+[
+  {
+    "id": "geo1-f01-aline-uline",
+    "unit": 1,
+    "title": "Plasticity Chart A-Line, U-Line & Activity of Clays",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "I_p = 0.73(w_L - 20) \\quad \\text{(A-Line)}, \\qquad I_p = 0.90(w_L - 8) \\quad \\text{(U-Line)}",
+    "latex_sub": "A_c = \\frac{I_p}{\\%\\text{ clay finer than } 2\\,\\mu\\text{m}}, \\qquad C_u = \\frac{D_{60}}{D_{10}}, \\quad C_c = \\frac{D_{30}^2}{D_{60} D_{10}}",
+    "latex_raw": "Ip = 0.73(wL - 20), Ac = Ip / %clay",
+    "params": [
+      {
+        "sym": "I_p",
+        "name": "Plasticity Index (w_L - w_P)",
+        "unit": "%"
+      },
+      {
+        "sym": "w_L",
+        "name": "Liquid limit of fine fraction (<425 μm)",
+        "unit": "%"
+      },
+      {
+        "sym": "A_c",
+        "name": "Activity (<0.75 inactive, 0.75-1.25 normal, >1.25 active)",
+        "unit": "-"
+      },
+      {
+        "sym": "C_u, C_c",
+        "name": "Uniformity & curvature coefficients for coarse soils",
+        "unit": "-"
+      }
+    ],
+    "notes": "Above A-line = Clay (C); below A-line = Silt (M) or Organic (O). ISCS splits compressibility at w_L = 35% (L/I) and 50% (I/H)."
+  },
+  {
+    "id": "geo1-f02-phase-basic",
+    "unit": 2,
+    "title": "Fundamental Three-Phase Identity & Void/Porosity Relations",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "S \\cdot e = w \\cdot G_s, \\qquad n = \\frac{e}{1 + e}, \\qquad e = \\frac{n}{1 - n}",
+    "latex_sub": "n_a = n \\cdot a_c = n(1 - S), \\qquad e_w = S \\cdot e = w \\cdot G_s",
+    "latex_raw": "S*e = w*Gs, n = e/(1+e)",
+    "params": [
+      {
+        "sym": "S",
+        "name": "Degree of saturation (V_w / V_v)",
+        "unit": "decimal or %"
+      },
+      {
+        "sym": "e",
+        "name": "Void ratio (V_v / V_s)",
+        "unit": "-"
+      },
+      {
+        "sym": "w",
+        "name": "Water content (W_w / W_s)",
+        "unit": "decimal or %"
+      },
+      {
+        "sym": "G_s",
+        "name": "Specific gravity of soil solids",
+        "unit": "-"
+      },
+      {
+        "sym": "n_a, a_c",
+        "name": "Percentage air voids (V_a / V) and air content (V_a / V_v)",
+        "unit": "decimal or %"
+      }
+    ],
+    "notes": "Water voids ratio e_w = V_w / V_s = w G_s. At full saturation (S = 1), w_sat = e / G_s."
+  },
+  {
+    "id": "geo1-f03-unit-weights",
+    "unit": 2,
+    "title": "Bulk, Dry, Saturated & Submerged Unit Weights",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\gamma_t = \\frac{(G_s + S e)\\gamma_w}{1 + e}, \\qquad \\gamma_d = \\frac{\\gamma_t}{1 + w} = \\frac{G_s \\gamma_w}{1 + e} = \\frac{(1 - n_a) G_s \\gamma_w}{1 + w G_s}",
+    "latex_sub": "\\gamma_{\\text{sat}} = \\frac{(G_s + e)\\gamma_w}{1 + e}, \\qquad \\gamma' = \\gamma_{\\text{sat}} - \\gamma_w = \\frac{(G_s - 1)\\gamma_w}{1 + e}",
+    "latex_raw": "gamma_d = Gs*gamma_w/(1+e)",
+    "params": [
+      {
+        "sym": "\\gamma_t, \\gamma_d",
+        "name": "Bulk and dry unit weight",
+        "unit": "kN/m^3"
+      },
+      {
+        "sym": "\\gamma_{\\text{sat}}, \\gamma'",
+        "name": "Saturated and submerged (buoyant) unit weight",
+        "unit": "kN/m^3"
+      },
+      {
+        "sym": "\\gamma_w",
+        "name": "Unit weight of water (9.81 kN/m^3 or 1.0 g/cm^3)",
+        "unit": "kN/m^3"
+      }
+    ],
+    "notes": "Since (G_s - 1) < G_s < (G_s + S e) < (G_s + e), submerged unit weight is always the lowest."
+  },
+  {
+    "id": "geo1-f04-consistency-indices",
+    "unit": 2,
+    "title": "Consistency Indices & Shrinkage Factors",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "I_p = w_L - w_P, \\qquad I_L = \\frac{w - w_P}{I_p}, \\qquad I_C = \\frac{w_L - w}{I_p} = 1 - I_L",
+    "latex_sub": "SR = \\frac{(V_1 - V_d)/V_d}{w_1 - w_S} \\times 100, \\qquad w_S = \\left(\\frac{1}{SR} - \\frac{1}{G_s}\\right) \\times 100, \\qquad LS = 1 - \\left(\\frac{V_d}{V_1}\\right)^{1/3}",
+    "latex_raw": "IL = (w-wP)/Ip, IC = (wL-w)/Ip",
+    "params": [
+      {
+        "sym": "I_L, I_C",
+        "name": "Liquidity index and Consistency index",
+        "unit": "-"
+      },
+      {
+        "sym": "I_f, I_t",
+        "name": "Flow index (slope of flow curve) and Toughness index (I_p / I_f)",
+        "unit": "-"
+      },
+      {
+        "sym": "SR, w_S",
+        "name": "Shrinkage ratio and Shrinkage limit",
+        "unit": "- / %"
+      },
+      {
+        "sym": "LS",
+        "name": "Linear shrinkage ratio",
+        "unit": "decimal or %"
+      }
+    ],
+    "notes": "Above shrinkage limit, volumetric shrinkage VS = SR * (w - w_S) varies linearly with moisture content."
+  },
+  {
+    "id": "geo1-f05-stokes-hydrometer",
+    "unit": 2,
+    "title": "Stokes' Law & Hydrometer Sedimentation Analysis",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "v = \\frac{H_e}{t} = \\frac{(G_s - 1)\\gamma_w D^2}{18 \\mu} \\implies D = \\sqrt{\\frac{18 \\mu H_e}{(G_s - 1)\\gamma_w t}}",
+    "latex_sub": "N(\\%) = \\frac{G_s}{G_s - 1} \\cdot \\frac{100}{M_s} \\cdot R_{\\text{corr}}, \\qquad R_{\\text{corr}} = R_h + C_m + C_t - C_d",
+    "latex_raw": "D = sqrt(18*mu*He/((Gs-1)*gamma_w*t))",
+    "params": [
+      {
+        "sym": "D",
+        "name": "Equivalent spherical particle diameter",
+        "unit": "mm or cm"
+      },
+      {
+        "sym": "H_e",
+        "name": "Effective fall height in time t",
+        "unit": "cm"
+      },
+      {
+        "sym": "\\mu",
+        "name": "Dynamic viscosity of water (at 27°C, ~0.00855 poise)",
+        "unit": "g/(cm·s)"
+      },
+      {
+        "sym": "N(\\%)",
+        "name": "Percentage of soil finer than diameter D",
+        "unit": "%"
+      },
+      {
+        "sym": "M_s",
+        "name": "Dry mass of soil taken in 1000 ml suspension",
+        "unit": "g"
+      }
+    ],
+    "notes": "Valid for spherical particles between 0.2 mm and 0.0002 mm (0.2 μm) in dilute suspension."
+  },
+  {
+    "id": "geo1-f06-darcy-permeability",
+    "unit": 3,
+    "title": "Darcy's Law, Constant Head & Falling Head Permeability",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "q = k \\cdot i \\cdot A, \\qquad k_{\\text{const}} = \\frac{Q L}{A h t}, \\qquad k_{\\text{fall}} = \\frac{2.303 \\, a L}{A t} \\log_{10}\\left(\\frac{h_1}{h_2}\\right)",
+    "latex_sub": "v = k \\cdot i, \\qquad v_s = \\frac{v}{n} = \\frac{k \\cdot i}{n} \\quad (\\text{Seepage / Actual velocity})",
+    "latex_raw": "k_const = QL/(Aht), k_fall = (aL/At)*ln(h1/h2)",
+    "params": [
+      {
+        "sym": "k",
+        "name": "Coefficient of permeability",
+        "unit": "cm/s"
+      },
+      {
+        "sym": "i",
+        "name": "Hydraulic gradient (h / L)",
+        "unit": "-"
+      },
+      {
+        "sym": "A, a",
+        "name": "Sample cross-sectional area and standpipe area",
+        "unit": "cm^2"
+      },
+      {
+        "sym": "v, v_s",
+        "name": "Darcy (discharge) velocity and true seepage velocity",
+        "unit": "cm/s"
+      },
+      {
+        "sym": "n",
+        "name": "Porosity of soil stratum",
+        "unit": "-"
+      }
+    ],
+    "notes": "Use Constant Head for coarse sands/gravels and Falling (Variable) Head for silts and clays."
+  },
+  {
+    "id": "geo1-f07-capillary-rise",
+    "unit": 3,
+    "title": "Capillary Rise & Hazen's Pore Size Approximation",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "h_c = \\frac{4 T_s \\cos\\alpha}{\\gamma_w d} \\approx \\frac{C}{e \\, D_{10}}, \\qquad u_{\\text{cap}} = -\\gamma_w h_c",
+    "latex_sub": "h_{c,B} = h_{c,A} \\left(\\frac{e_A D_{10,A}}{e_B D_{10,B}}\\right)",
+    "latex_raw": "hc = C / (e * D10)",
+    "params": [
+      {
+        "sym": "h_c",
+        "name": "Height of capillary rise above water table",
+        "unit": "cm or m"
+      },
+      {
+        "sym": "T_s",
+        "name": "Surface tension of water (~0.073 N/m at 20°C)",
+        "unit": "N/m"
+      },
+      {
+        "sym": "C",
+        "name": "Empirical constant (10 to 50 mm^2)",
+        "unit": "mm^2"
+      },
+      {
+        "sym": "D_{10}",
+        "name": "Effective particle size (10% finer)",
+        "unit": "mm"
+      }
+    ],
+    "notes": "Negative pore water pressure in the capillary zone increases effective stress by +γ_w h_c (apparent cohesion)."
+  },
+  {
+    "id": "geo1-f08-effective-stress-quicksand",
+    "unit": 3,
+    "title": "Terzaghi's Effective Stress & Critical Hydraulic Gradient",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\sigma' = \\sigma - u, \\qquad u = \\gamma_w h_w, \\qquad i_c = \\frac{\\gamma'}{\\gamma_w} = \\frac{G_s - 1}{1 + e}",
+    "latex_sub": "j = i \\gamma_w \\quad (\\text{Seepage force per unit volume}), \\qquad \\sigma'_{\\text{upward}} = \\gamma' z - i \\gamma_w z",
+    "latex_raw": "sigma' = sigma - u, ic = (Gs - 1)/(1 + e)",
+    "params": [
+      {
+        "sym": "\\sigma, u, \\sigma'",
+        "name": "Total stress, pore water pressure, and effective stress",
+        "unit": "kPa"
+      },
+      {
+        "sym": "i_c",
+        "name": "Critical hydraulic gradient (quicksand / boiling condition)",
+        "unit": "-"
+      },
+      {
+        "sym": "j",
+        "name": "Seepage force per unit volume of soil",
+        "unit": "kN/m^3"
+      }
+    ],
+    "notes": "Quicksand occurs in fine cohesionless sands when upward hydraulic gradient reaches i_c (σ' drops to 0). Submergence above GL adds equally to σ and u (Δσ' = 0)."
+  },
+  {
+    "id": "geo1-f09-zavl-borrow-pit",
+    "unit": 4,
+    "title": "Zero Air Voids Line (ZAVL) & Borrow Pit Mass Conservation",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\gamma_{d,\\text{ZAV}} = \\frac{G_s \\gamma_w}{1 + w G_s}, \\qquad V_b \\cdot \\rho_{d,b} = V_e \\cdot \\rho_{d,e}",
+    "latex_sub": "A_{\\text{emb}} = (b + s H) H, \\qquad V_e = A_{\\text{emb}} \\cdot L, \\qquad \\rho_{d,b} = \\frac{G_s \\rho_w}{1 + e_b}",
+    "latex_raw": "gamma_d_ZAV = Gs*gamma_w/(1+w*Gs), Vb = Ve*(rho_de/rho_db)",
+    "params": [
+      {
+        "sym": "\\gamma_{d,\\text{ZAV}}",
+        "name": "Theoretical 100% saturation dry unit weight",
+        "unit": "kN/m^3"
+      },
+      {
+        "sym": "V_b, V_e",
+        "name": "Borrow pit excavation volume and compacted embankment volume",
+        "unit": "m^3"
+      },
+      {
+        "sym": "b, H, s",
+        "name": "Embankment top width, height, and side slope (s H : 1 V)",
+        "unit": "m / -"
+      },
+      {
+        "sym": "e_b",
+        "name": "In-situ void ratio of borrow pit soil",
+        "unit": "-"
+      }
+    ],
+    "notes": "Solid dry mass M_s stays strictly conserved between borrow pit excavation and compacted embankment."
+  },
+  {
+    "id": "geo1-f10-consolidation-pde",
+    "unit": 4,
+    "title": "Terzaghi's 1D Consolidation Equation & Compressibility Coefficients",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\frac{\\partial u}{\\partial t} = C_v \\frac{\\partial^2 u}{\\partial z^2}, \\qquad C_v = \\frac{k}{m_v \\gamma_w}",
+    "latex_sub": "a_v = -\\frac{\\Delta e}{\\Delta \\sigma'}, \\qquad m_v = \\frac{a_v}{1 + e_0}, \\qquad C_c = \\frac{e_1 - e_2}{\\log_{10}(\\sigma'_2 / \\sigma'_1)}",
+    "latex_raw": "du/dt = Cv * d2u/dz2, Cv = k/(mv*gamma_w)",
+    "params": [
+      {
+        "sym": "C_v",
+        "name": "Coefficient of consolidation",
+        "unit": "cm^2/s"
+      },
+      {
+        "sym": "a_v",
+        "name": "Coefficient of compressibility",
+        "unit": "m^2/kN"
+      },
+      {
+        "sym": "m_v",
+        "name": "Coefficient of volume compressibility",
+        "unit": "m^2/kN"
+      },
+      {
+        "sym": "C_c",
+        "name": "Compression index (slope of virgin e-log p line)",
+        "unit": "-"
+      }
+    ],
+    "notes": "Terzaghi empirical estimates: C_c = 0.009(w_L - 10) for undisturbed clays, 0.007(w_L - 10) for remolded clays."
+  },
+  {
+    "id": "geo1-f11-settlement-time-factor",
+    "unit": 4,
+    "title": "Primary Settlement, Time Factor (Tv) & Drainage Scaling",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "S_c = \\frac{C_c H_0}{1 + e_0} \\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma'}{\\sigma'_0}\\right), \\qquad T_v = \\frac{C_v t}{d^2}",
+    "latex_sub": "T_v = \\begin{cases} \\frac{\\pi}{4} U^2 & (U \\le 60\\%) \\\\[4pt] 1.781 - 0.933\\log_{10}(100 - U\\%) & (U > 60\\%) \\end{cases}, \\qquad \\frac{t_1}{t_2} = \\left(\\frac{d_1}{d_2}\\right)^2",
+    "latex_raw": "Sc = (Cc*H0/(1+e0))*log10((p0+dp)/p0), Tv = Cv*t/d^2",
+    "params": [
+      {
+        "sym": "S_c",
+        "name": "Total primary consolidation settlement",
+        "unit": "mm or m"
+      },
+      {
+        "sym": "T_v",
+        "name": "Dimensionless time factor (T50 = 0.197, T90 = 0.848)",
+        "unit": "-"
+      },
+      {
+        "sym": "d",
+        "name": "Maximum drainage path (H/2 double drainage, H single drainage)",
+        "unit": "cm or m"
+      },
+      {
+        "sym": "U",
+        "name": "Average degree of consolidation",
+        "unit": "decimal or %"
+      }
+    ],
+    "notes": "For Casagrande log-t fitting: C_v = 0.197 d^2 / t_50. Double-drained layer consolidates 4x faster than single-drained layer of same thickness."
+  },
+  {
+    "id": "geo1-f12-boussinesq-point-line",
+    "unit": 5,
+    "title": "Boussinesq Vertical Stress: Point Load & Line Load",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\sigma_z = \\frac{3 Q}{2\\pi z^2} \\left[\\frac{1}{1 + (r/z)^2}\\right]^{5/2} \\quad \\text{(Point Load)}, \\qquad \\sigma_z = \\frac{2 q'}{\\pi} \\frac{z^3}{(x^2 + z^2)^2} \\quad \\text{(Line Load)}",
+    "latex_sub": "I_B = \\frac{3}{2\\pi} \\left[\\frac{1}{1 + (r/z)^2}\\right]^{5/2}, \\qquad \\sigma_{z,\\text{Westergaard}} = \\frac{Q}{2\\pi z^2 \\left[1 + 2(r/z)^2\\right]^{3/2}} \\; (\\nu=0)",
+    "latex_raw": "sigma_z = 3Q/(2*pi*z^2) * [1/(1+(r/z)^2)]^(5/2)",
+    "params": [
+      {
+        "sym": "Q",
+        "name": "Concentrated vertical point load at surface",
+        "unit": "kN"
+      },
+      {
+        "sym": "q'",
+        "name": "Line load intensity per unit length",
+        "unit": "kN/m"
+      },
+      {
+        "sym": "z, r, x",
+        "name": "Depth below surface and horizontal radial/normal offset",
+        "unit": "m"
+      }
+    ],
+    "notes": "On load axis (r = 0), Boussinesq influence factor I_B = 3/(2π) = 0.4775, whereas Westergaard (ν=0) gives 1/(2π) = 0.1592."
+  },
+  {
+    "id": "geo1-f13-circular-rectangular-newmark",
+    "unit": 5,
+    "title": "Uniformly Loaded Circular, Rectangular (2:1) & Newmark Chart",
+    "frequency": "100% (3/3 Papers)",
+    "freq_badge": "badge-repeated",
+    "latex_main": "\\sigma_{z,\\text{circle}} = q \\left[1 - \\frac{1}{\\left(1 + (R/z)^2\\right)^{3/2}}\\right], \\qquad \\sigma_{z,\\text{Newmark}} = I_f \\cdot N_a \\cdot q",
+    "latex_sub": "\\sigma_{z,2:1} = \\frac{q \\cdot B \\cdot L}{(B + z)(L + z)}, \\qquad I_f = \\frac{1}{\\text{Total Chart Units}}",
+    "latex_raw": "sigma_z_circle = q*[1 - (1+(R/z)^2)^(-3/2)], sigma_z_Newmark = If*Na*q",
+    "params": [
+      {
+        "sym": "q",
+        "name": "Uniform contact pressure at ground/footing base",
+        "unit": "kPa"
+      },
+      {
+        "sym": "R",
+        "name": "Radius of uniformly loaded circular area",
+        "unit": "m"
+      },
+      {
+        "sym": "B, L",
+        "name": "Width and length of rectangular footing",
+        "unit": "m"
+      },
+      {
+        "sym": "N_a, I_f",
+        "name": "Number of Newmark influence blocks covered and chart factor",
+        "unit": "-"
+      }
+    ],
+    "notes": "For stress below center of a rectangular footing B x L using Boussinesq/Newmark corner chart: split into 4 equal quadrants of (B/2) x (L/2) and sum 4*I*q."
+  }
+]
