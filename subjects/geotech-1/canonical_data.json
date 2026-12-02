@@ -8,376 +8,347 @@
     "co": "CO1",
     "years": [
       2026,
+      2025,
       2024,
       2023
     ],
-    "total_marks": 18,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
+    "total_marks": 23,
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
       "2026-Q1c",
+      "2025-Q1b",
       "2024-Q1d_OR",
       "2023-Q1a_iii"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Kaolinite (1:1):</strong> Strong Hydrogen bond ($7.2\\text{ Å}$), SSA $\\approx 15\\text{ m}^2/\\text{g}$, low plasticity, non-swelling, best engineering stability.</li><li><span class=\"sol-item-num\">2.</span> <strong>Illite (2:1):</strong> Potassium $\\text{K}^+$ ionic bond ($10\\text{ Å}$), SSA $\\approx 80\\text{ m}^2/\\text{g}$, medium plasticity and swelling.</li><li><span class=\"sol-item-num\">3.</span> <strong>Montmorillonite (2:1):</strong> Weak van der Waals &amp; dipolar water bond ($&gt;14\\text{ Å}$), SSA $\\approx 800\\text{ m}^2/\\text{g}$, extreme swelling/shrinkage (Black Cotton Soil).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/clay_minerals.jpg\" alt=\"Crystal Structure of Kaolinite, Illite, and Montmorillonite Clay Minerals\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Structural Arrangement of Clay Minerals — Kaolinite (1:1), Illite (2:1), and Montmorillonite / Smectites (2:1)</span></div><div class=\"sol-heading\">1. Structural &amp; Mineralogical Comparison:</div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Property</th><th>Kaolinite</th><th>Illite</th><th>Montmorillonite</th></tr></thead><tbody><tr><td>Structural Unit</td><td><strong>1 : 1</strong> (1 Silica tetrahedral + 1 Gibbsite octahedral sheet)</td><td><strong>2 : 1</strong> (1 Gibbsite sandwiched between 2 Silica sheets)</td><td><strong>2 : 1</strong> (1 Gibbsite sandwiched between 2 Silica sheets)</td></tr><tr><td>Basal Spacing</td><td>~7.2 Å (fixed, tight)</td><td>~10 Å (non-expanding)</td><td>&gt;14 Å (expands up to 100 Å)</td></tr><tr><td>Interlayer Bond</td><td>Strong <strong>Hydrogen bond</strong> + secondary valence</td><td>Moderate <strong>non-exchangeable K⁺ ionic bond</strong></td><td>Very weak <strong>van der Waals &amp; dipolar H₂O bond</strong></td></tr><tr><td>Isomorphous Substitution</td><td>Minimal / negligible</td><td>Partial ($\\text{Si}^{4+} \\to \\text{Al}^{3+}$)</td><td>Extensive ($\\text{Al}^{3+} \\to \\text{Mg}^{2+}$)</td></tr><tr><td>Specific Surface Area (SSA)</td><td>10 – 20 m²/g (Very low)</td><td>65 – 100 m²/g (Moderate)</td><td>600 – 800 m²/g (Extremely high)</td></tr><tr><td>Swelling &amp; Shrinkage</td><td>Negligible (Stable)</td><td>Low to moderate</td><td>Severe / Very high (Expansive)</td></tr><tr><td>Plasticity ($I_p$, Activity $A_c$)</td><td>Low ($w_L \\approx 30–70\\%$, $A_c \\approx 0.3–0.5$)</td><td>Medium ($w_L \\approx 60–120\\%$, $A_c \\approx 0.5–1.0$)</td><td>Very high ($w_L \\approx 100–900\\%$, $A_c \\approx 1.0–7.0$)</td></tr></tbody></table></div>\n<div class=\"sol-heading\">2. Engineering Implications &amp; Suitability:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Kaolinite (China Clay):</strong> Highest permeability among clays, high angle of internal friction, low compressibility, and negligible volume change. <strong>Suitable</strong> for shallow foundations, stable embankments, highway subgrades, and ceramic manufacturing.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Illite:</strong> Intermediate permeability, shear strength, and compressibility; common in marine/alluvial clays and shales. <strong>Moderately suitable</strong> for earthworks and foundations with normal settlement and moisture checks.</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">3.</span> <strong>Montmorillonite (Bentonite / Black Cotton Soil):</strong> Huge diffuse double layer causes extreme swelling pressure on wetting, deep shrinkage cracks on drying, very low permeability, and very low shear strength. <strong>Unsuitable for untreated shallow foundations or pavements</strong> (requires lime stabilization, sand cushion, or under-reamed piles); ideal only as drilling mud, slurry cut-off trenches, and landfill impervious liners.</li>\n</ul>"
   },
   {
-    "id": "geo1_soil_classification_uscs_iscs",
-    "unit": 1,
-    "unit_name": "Soil Origin, Clay Minerals & Classification",
-    "title": "USCS & ISCS Soil Classification (Coarse & Fine-Grained)",
-    "type": "Theory / Numerical",
-    "co": "CO1",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 18,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q1a",
-      "2026-Q1c_OR",
-      "2024-Q1b",
-      "2023-Q1a_iv",
-      "2023-Q1b"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Coarse vs Fine Split:</strong> If $&gt;50\\%$ retained on $75\\,\\mu\\text{m}$ sieve $\\implies$ Coarse-Grained (<strong>G</strong> if gravel $&gt;$ sand; <strong>S</strong> if sand $\\ge$ gravel); else Fine-Grained (<strong>M</strong>, <strong>C</strong>, or <strong>O</strong>).</li><li><span class=\"sol-item-num\">2.</span> <strong>Fines Plasticity Check:</strong> Compute $I_p = w_L - w_P$ and compare with A-line $I_{p,A} = 0.73(w_L - 20)$. Above A-line $\\implies$ Clay (<strong>C</strong>); below A-line $\\implies$ Silt (<strong>M</strong>).</li><li><span class=\"sol-item-num\">3.</span> <strong>ISCS Compressibility Tiers:</strong> Low ($w_L &lt; 35\\%$), Intermediate ($35\\% \\le w_L \\le 50\\%$), High ($w_L &gt; 50\\%$).</li></ul>"
-  },
-  {
-    "id": "geo1_consistency_limits_indices",
+    "id": "geo1_consistency_limits_indices_theory",
     "unit": 2,
     "unit_name": "Phase Relationships, Index Properties & Consistency",
-    "title": "Atterberg Consistency Limits, Indices & Shrinkage Factors",
-    "type": "Theory / Numerical",
+    "title": "Atterberg Consistency Limits & Soil Indices (PI, LI, CI, If, It)",
+    "type": "Theory",
     "co": "CO2",
     "years": [
       2026,
+      2025,
       2024,
       2023
     ],
-    "total_marks": 20,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
+    "total_marks": 12,
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
       "2026-Q2a",
+      "2025-Q2a",
       "2024-Q2b",
-      "2024-Q2d_OR",
-      "2023-Q2a_i",
       "2023-Q2a_iv"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Indices:</strong> $I_p = w_L - w_P$, $I_L = \\frac{w - w_P}{I_p}$, $I_C = \\frac{w_L - w}{I_p}$, $I_f = \\frac{w_1 - w_2}{\\log_{10}(N_2/N_1)}$, $I_t = \\frac{I_p}{I_f}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Shrinkage Factors:</strong> $VS = \\frac{V_1 - V_d}{V_d}\\times 100 = SR(w_1 - w_S)$, $SR = \\frac{M_d}{V_d \\rho_w}$, $LS = 1 - (V_d/V_1)^{1/3}$.</li></ul>"
-  },
-  {
-    "id": "geo1_stokes_law_sedimentation",
-    "unit": 2,
-    "unit_name": "Phase Relationships, Index Properties & Consistency",
-    "title": "Stokes' Law & Hydrometer Sedimentation Analysis",
-    "type": "Numerical / Theory",
-    "co": "CO2",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 13,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q2c_OR",
-      "2024-Q2a",
-      "2023-Q2a_iii"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Stokes' Terminal Velocity:</strong> $v = \\frac{(G_s - 1)\\gamma_w D^2}{18 \\mu}$ (valid for spherical grains $0.2\\text{ mm} \\ge D \\ge 0.0002\\text{ mm}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Hydrometer % Finer:</strong> $N = \\frac{G_s}{G_s - 1} \\cdot \\frac{100}{M_s} \\cdot R_{\\text{corr}}$.</li></ul>"
-  },
-  {
-    "id": "geo1_three_phase_relationships",
-    "unit": 2,
-    "unit_name": "Phase Relationships, Index Properties & Consistency",
-    "title": "Three-Phase Soil System & Fundamental Phase Derivations",
-    "type": "Derivation / Numerical",
-    "co": "CO2",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 18,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q2b",
-      "2026-Q2c",
-      "2024-Q2c",
-      "2023-Q2a_ii"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Core Identity:</strong> $S e = w G_s$, $n = \\frac{e}{1+e}$, $n_a = n(1-S)$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Unit Weights:</strong> $\\gamma_d = \\frac{\\gamma_t}{1+w} = \\frac{G_s \\gamma_w}{1+e} = \\frac{(1-n_a)G_s\\gamma_w}{1+w G_s}$, $\\gamma_{\\text{sat}} = \\frac{(G_s+e)\\gamma_w}{1+e}$, $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$.</li></ul>"
-  },
-  {
-    "id": "geo1_capillary_rise",
-    "unit": 3,
-    "unit_name": "Permeability, Capillarity & Effective Stress",
-    "title": "Capillary Rise & Pore Size Relation in Soils",
-    "type": "Theory / Numerical",
-    "co": "CO3",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 7,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q3a",
-      "2024-Q3a",
-      "2023-Q3b"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Capillary Height:</strong> $h_c = \\frac{4 T_s \\cos\\alpha}{\\gamma_w d} \\approx \\frac{C}{e D_{10}}$; exerts negative pore pressure $u = -\\gamma_w h_c$, raising $\\sigma'$.</li></ul>"
-  },
-  {
-    "id": "geo1_effective_stress_quicksand_profile",
-    "unit": 3,
-    "unit_name": "Permeability, Capillarity & Effective Stress",
-    "title": "Effective Stress Profiles, Seepage & Quick Sand Phenomenon",
-    "type": "Numerical / Theory",
-    "co": "CO3",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 25,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q3c_OR",
-      "2024-Q3c",
-      "2024-Q3d_OR",
-      "2023-Q3a_ii",
-      "2023-Q3a_iv"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Terzaghi's Law:</strong> $\\sigma' = \\sigma - u$, where $\\sigma = \\sum \\gamma_i z_i$ and $u = \\gamma_w h_w$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Quick Sand Condition:</strong> Occurs under upward seepage when $i = i_c = \\frac{\\gamma'}{\\gamma_w} = \\frac{G_s - 1}{1+e}$, making $\\sigma' = 0$.</li></ul>"
-  },
-  {
-    "id": "geo1_permeability_falling_constant_head",
-    "unit": 3,
-    "unit_name": "Permeability, Capillarity & Effective Stress",
-    "title": "Darcy's Law, Constant Head & Falling Head Permeability",
-    "type": "Mixed",
-    "co": "CO3",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 28,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q3b",
-      "2026-Q3c",
-      "2024-Q3b",
-      "2024-Q3d",
-      "2023-Q3a_i",
-      "2023-Q3a_iii"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Darcy's Law:</strong> $q = k i A$, $v = k i$, seepage velocity $v_s = \\frac{v}{n}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Lab Tests:</strong> Constant Head $k = \\frac{Q L}{A h t}$ (sands/gravels); Falling Head $k = \\frac{2.303 a L}{A t}\\log_{10}(h_1/h_2)$ (silts/clays).</li></ul>"
-  },
-  {
-    "id": "geo1_compaction_proctor_zavl",
-    "unit": 4,
-    "unit_name": "Soil Compaction & Consolidation",
-    "title": "Standard vs Modified Proctor Compaction, OMC/MDD & ZAVL",
-    "type": "Theory",
-    "co": "CO4",
-    "years": [
-      2026,
-      2024,
-      2023
-    ],
-    "total_marks": 14,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
-    "is_repeated": true,
-    "priority": "HIGH",
-    "questions": [
-      "2026-Q4b",
-      "2024-Q4b",
-      "2023-Q4b_i",
-      "2023-Q4b_ii",
-      "2023-Q4c"
-    ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Light vs Heavy Proctor:</strong> Light ($2.6\\text{ kg}, 310\\text{ mm}, 3\\text{ layers}$) vs Heavy ($4.9\\text{ kg}, 450\\text{ mm}, 5\\text{ layers}$). Higher energy gives higher MDD and lower OMC.</li><li><span class=\"sol-item-num\">2.</span> <strong>ZAVL ($S=100\\%$):</strong> $\\gamma_{d,\\text{ZAV}} = \\frac{G_s \\gamma_w}{1 + w G_s}$.</li></ul>"
+    "master_solution": "<div class=\"sol-heading\">Soil Consistency &amp; Atterberg Indices:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Liquidity Index ($I_L$):</strong> $I_L = \\frac{w - w_P}{I_p}$. Indicates closeness of natural water content $w$ to the liquid limit ($I_L = 0$ at $w_P$, $I_L = 1$ at $w_L$).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Consistency Index ($I_C$):</strong> $I_C = \\frac{w_L - w}{I_p} = 1 - I_L$. Measures relative firmness/stiffness of undisturbed cohesive soil ($I_C > 1$ stiff, $I_C < 0$ liquid).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Flow Index ($I_f$):</strong> Slope of the semi-log flow curve ($w$ vs $\\log_{10} N$) from Casagrande liquid limit test: $I_f = \\frac{w_1 - w_2}{\\log_{10}(N_2 / N_1)}$; measures rate of shear strength loss with increasing water content.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Toughness Index ($I_t$):</strong> $I_t = \\frac{I_p}{I_f}$ (normally $0–3$). Indicates shear strength of soil at its plastic limit (crumbling resistance).</li>\n</ul>"
   },
   {
     "id": "geo1_consolidation_time_rate",
     "unit": 4,
     "unit_name": "Soil Compaction & Consolidation",
-    "title": "1D Consolidation Settlement & Time-Rate Calculations",
+    "title": "1D Consolidation Time-Rate & Settlement (t_field vs t_lab, Sc)",
     "type": "Numerical",
     "co": "CO4",
     "years": [
       2026,
+      2025,
       2024,
       2023
     ],
-    "total_marks": 13,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
+    "total_marks": 20,
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
       "2026-Q4c",
+      "2025-Q4d",
       "2024-Q4c",
       "2023-Q4a_ii"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Settlement:</strong> $S_c = \\frac{C_c H_0}{1 + e_0}\\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma'}{\\sigma'_0}\\right)$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Time Rate:</strong> $T_v = \\frac{C_v t}{d^2}$ ($d = H/2$ double, $d = H$ single); $t_{\\text{field}} = t_{\\text{lab}}(d_{\\text{field}}/d_{\\text{lab}})^2$.</li></ul>"
+    "master_solution": "<div class=\"sol-heading\">1. Primary Consolidation Settlement ($S_c$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Parameters:</strong> $H_0 = 6\\text{ m} = 6000\\text{ mm}$, $C_c = 0.25$, $e_0 = 0.9$, $\\sigma'_0 = 80\\text{ kPa}$, $\\Delta\\sigma' = 100\\text{ kPa} \\implies \\sigma'_1 = \\sigma'_0 + \\Delta\\sigma' = 80 + 100 = 180\\text{ kPa}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Primary Settlement ($S_c$):</strong><br>Formula: $$S_c = \\frac{C_c H_0}{1 + e_0}\\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma'}{\\sigma'_0}\\right)$$<br>Substituting PYQ values:<br>$$S_c = \\frac{0.25 \\times 6000}{1 + 0.9}\\log_{10}\\left(\\frac{180}{80}\\right) = 789.47 \\times 0.35218 = \\mathbf{278.04\\text{ mm}}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Time Required for $U = 45\\%, 60\\%, 75\\%, 90\\%$:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Governing Drainage &amp; Time Factor Formulas:</strong> Since drained at the top only (single drainage), $d = H_0 = 6.0\\text{ m}$, with $C_v = 0.2\\text{ m}^2/\\text{year}$:<br>Formulas: $$T_v = \\begin{cases} \\frac{\\pi}{4} U^2 & (U \\le 60\\%) \\\\ 1.781 - 0.933\\log_{10}(100 - U\\%) & (U > 60\\%) \\end{cases}, \\qquad t = \\frac{T_v \\, d^2}{C_v}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Substituting PYQ Values ($d^2 / C_v = 6.0^2 / 0.2 = 180\\text{ years}$):</strong></li>\n</ul>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Degree of Consolidation $U$</th><th>Substitution for $T_v$</th><th>Time Factor $T_v$</th><th>Elapsed Time $t = 180 T_v$</th></tr></thead><tbody><tr><td><strong>45%</strong></td><td>$\\frac{\\pi}{4}(0.45)^2$</td><td>$0.1590$</td><td><strong>28.63 years</strong></td></tr><tr><td><strong>60%</strong></td><td>$\\frac{\\pi}{4}(0.60)^2$</td><td>$0.2827$</td><td><strong>50.89 years</strong></td></tr><tr><td><strong>75%</strong></td><td>$1.781 - 0.933\\log_{10}(100 - 75)$</td><td>$0.4767$</td><td><strong>85.81 years</strong></td></tr><tr><td><strong>90%</strong></td><td>$1.781 - 0.933\\log_{10}(100 - 90)$</td><td>$0.8480$</td><td><strong>152.64 years</strong></td></tr></tbody></table></div>\n<ul class=\"sol-list\"><li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Sc = 278.04 mm | t₄₅ = 28.63 yr, t₆₀ = 50.89 yr, t₇₅ = 85.81 yr, t₉₀ = 152.64 yr</span></li></ul>"
   },
   {
-    "id": "geo1_terzaghi_consolidation_theory",
-    "unit": 4,
-    "unit_name": "Soil Compaction & Consolidation",
-    "title": "Terzaghi's 1D Consolidation Theory, Assumptions & e-log p Curve",
-    "type": "Theory / Derivation",
-    "co": "CO4",
+    "id": "geo1_newmark_influence_chart",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Newmark's Influence Chart: Construction & Stress Determination",
+    "type": "Numerical / Theory",
+    "co": "CO5",
     "years": [
       2026,
+      2025,
       2024,
       2023
     ],
     "total_marks": 17,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeat_multiplier": "4x",
+    "is_repeated": true,
+    "priority": "HIGH",
+    "questions": [
+      "2026-Q5b",
+      "2025-Q5b",
+      "2025-Q5c",
+      "2024-Q5c",
+      "2023-Q5a_ii"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Construction &amp; Use of Newmark's Influence Chart:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Mathematical Basis:</strong> Derived from Boussinesq's uniformly loaded circular area equation:<br>$$\\frac{\\sigma_z}{q} = 1 - \\frac{1}{\\left[1 + (r/z)^2\\right]^{3/2}} \\implies \\frac{r}{z} = \\sqrt{\\left(1 - \\frac{\\sigma_z}{q}\\right)^{-2/3} - 1}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Chart Construction:</strong> Draw $10$ concentric circles for stress ratios $\\sigma_z/q = 0.1, 0.2, \\dots, 0.9$ (giving $r/z = 0.270, 0.401, 0.518, \\dots, 1.908$) using a chosen unit length $AB$ to represent depth $z$. Divide into $20$ radial sectors to form $10 \\times 20 = 200$ equal-influence blocks ($I_f = 1/200 = 0.005$).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Procedure to Use:</strong> Trace the footing plan to a scale where scale line $AB$ equals target depth $z$; place the point of interest at chart center; count enclosed blocks $N_a$ and evaluate $\\sigma_z = I_f \\cdot N_a \\cdot q$.</li>\n</ul>\n<div class=\"sol-heading\">2. Vertical Stress Calculation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Influence Factor ($I_f$):</strong><br>Formula: $$I_f = \\frac{1}{N_{\\text{total}}}$$<br>Substituting PYQ values ($N_{\\text{total}} = 200$):<br>$$I_f = \\frac{1}{200} = 0.005$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Vertical Stress Increment ($\\sigma_z$):</strong><br>Formula: $$\\sigma_z = I_f \\cdot N_a \\cdot q$$<br>Substituting PYQ values ($N_a = 52, q = 180\\text{ kPa}$):<br>$$\\sigma_z = 0.005 \\times 52 \\times 180 = \\mathbf{46.80\\text{ kPa}}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">σz = 46.80 kPa</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_elastic_theory_boussinesq_westergaard",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Assumptions of Boussinesq vs Westergaard Stress Theories",
+    "type": "Theory",
+    "co": "CO5",
+    "years": [
+      2026,
+      2025,
+      2024,
+      2023
+    ],
+    "total_marks": 12,
+    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "repeat_multiplier": "4x",
+    "is_repeated": true,
+    "priority": "HIGH",
+    "questions": [
+      "2026-Q5a",
+      "2025-Q5a",
+      "2024-Q5b",
+      "2023-Q5a_i"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Meaning of Stress Distribution:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Definition:</strong> Evaluation of incremental normal and shear stresses ($\\Delta\\sigma_z, \\Delta\\sigma_r, \\tau_{rz}$) transmitted at depth $z$ and horizontal offset $r$ inside a soil mass due to surface structural loads.</li>\n</ul>\n<div class=\"sol-heading\">2. Assumptions of Elastic Theory (Boussinesq):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Semi-Infinite Medium:</strong> Bounded on top by a horizontal ground plane and extending infinitely downward and laterally.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Homogeneous &amp; Isotropic:</strong> Identical elastic constants ($E, \\nu$) throughout in all directions.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Linearly Elastic:</strong> Obeys Hooke's law; deformations are small so the principle of superposition holds.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Weightless &amp; Initially Unstressed:</strong> Self-weight stresses are treated separately; initial residual stress is zero.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_three_phase_numerical",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Phase Relationship Mass–Volume Numericals (e, n, S, γd, Gs)",
+    "type": "Numerical",
+    "co": "CO2",
+    "years": [
+      2026,
+      2025,
+      2024
+    ],
+    "total_marks": 14,
+    "rep_frequency": "High Probability (3/4 Papers)",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
-      "2026-Q4a",
-      "2026-Q4c_OR",
-      "2024-Q4a",
-      "2023-Q4a_i",
-      "2023-Q4c_OR"
+      "2026-Q2c",
+      "2025-Q2c",
+      "2024-Q2c"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>1D Governing PDE:</strong> $\\frac{\\partial u}{\\partial t} = C_v \\frac{\\partial^2 u}{\\partial z^2}$ with $C_v = \\frac{k}{m_v \\gamma_w}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Stress History:</strong> NC ($OCR=1$), OC ($OCR&gt;1$), Underconsolidated ($OCR&lt;1$).</li></ul>"
+    "master_solution": "<div class=\"sol-heading\">1. Sample Volume &amp; Unit Weights (Part i):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Data:</strong> $D = 7.5\\text{ cm}$, $H = 15\\text{ cm}$, $M_t = 1.89\\text{ kg} = 1890\\text{ g}$, $M_s = 1.65\\text{ kg} = 1650\\text{ g}$, $G_s = 2.67$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Total Volume ($V$):</strong><br>Formula: $$V = \\frac{\\pi}{4} D^2 H$$<br>Substituting PYQ values:<br>$$V = \\frac{\\pi}{4} (7.5)^2 (15) = 662.68\\text{ cm}^3 = 6.6268 \\times 10^{-4}\\text{ m}^3$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Bulk Density ($\\rho_t$) &amp; Bulk Unit Weight ($\\gamma_t$):</strong><br>Formulas: $$\\rho_t = \\frac{M_t}{V}, \\qquad \\gamma_t = \\rho_t \\cdot g$$<br>Substituting PYQ values:<br>$$\\rho_t = \\frac{1890}{662.68} = 2.852\\text{ g/cm}^3 \\implies \\gamma_t = 2.852 \\times 9.81 = \\mathbf{27.98\\text{ kN/m}^3}$$</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Dry Density ($\\rho_d$) &amp; Dry Unit Weight ($\\gamma_d$):</strong><br>Formulas: $$\\rho_d = \\frac{M_s}{V}, \\qquad \\gamma_d = \\rho_d \\cdot g$$<br>Substituting PYQ values:<br>$$\\rho_d = \\frac{1650}{662.68} = 2.490\\text{ g/cm}^3 \\implies \\gamma_d = 2.490 \\times 9.81 = \\mathbf{24.43\\text{ kN/m}^3}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Void Ratio, Porosity, Moisture Content &amp; Saturation (Parts ii, iii &amp; iv):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Void Ratio ($e$) &amp; Porosity ($n$):</strong><br>Formulas: $$e = \\frac{G_s \\rho_w}{\\rho_d} - 1, \\qquad n = \\frac{e}{1 + e}$$<br>Substituting PYQ values ($\\rho_w = 1.0\\text{ g/cm}^3, G_s = 2.67$):<br>$$e = \\frac{2.67 \\times 1.0}{2.490} - 1 = 1.0723 - 1 = \\mathbf{0.0723}, \\qquad n = \\frac{0.0723}{1 + 0.0723} = \\mathbf{0.0674 \\; (6.74\\%)}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Moisture Content ($w$):</strong><br>Formula: $$w = \\frac{M_t - M_s}{M_s}$$<br>Substituting PYQ values:<br>$$w = \\frac{1.89 - 1.65}{1.65} = \\frac{0.24}{1.65} = \\mathbf{0.1455 \\; (14.55\\%)}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Degree of Saturation ($S$):</strong><br>Formula: $$S = \\frac{w G_s}{e}$$<br>Substituting PYQ values:<br>$$S = \\frac{0.1455 \\times 2.67}{0.0723} = 5.37 \\; (537\\%)$$<br><strong>Exam Data Note:</strong> Physically $S \\le 100\\%$; $S > 100\\%$ here results from an exam printing typo in diameter/mass (for $D = 10\\text{ cm}$ instead of $7.5\\text{ cm}$, $V = 1178.1\\text{ cm}^3, \\rho_d = 1.401\\text{ g/cm}^3, e = 0.906, S = 42.9\\%$).</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Water Content for Full Saturation ($S = 1$) at Same Void Ratio:</strong><br>Formula: $$w_{\\text{sat}} = \\frac{S \\cdot e}{G_s} = \\frac{e}{G_s}$$<br>Substituting PYQ values ($e = 0.0723, G_s = 2.67$):<br>$$w_{\\text{sat}} = \\frac{0.0723}{2.67} = \\mathbf{0.0271 \\; (2.71\\%)}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">γt = 27.98 kN/m³, γd = 24.43 kN/m³ | e = 0.0723, n = 6.74% | w = 14.55%, wsat = 2.71%</span></li>\n</ul>"
   },
   {
-    "id": "geo1_boussinesq_point_line_superposition",
-    "unit": 5,
-    "unit_name": "Stress Distribution in Soils",
-    "title": "Boussinesq Point Load & Line Load Stress Calculations",
+    "id": "geo1_three_phase_derivations",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Three-Phase System & Dry Density / Air Voids Derivations",
+    "type": "Derivation",
+    "co": "CO2",
+    "years": [
+      2026,
+      2025,
+      2023
+    ],
+    "total_marks": 11,
+    "rep_frequency": "High Probability (3/4 Papers)",
+    "repeat_multiplier": "3x",
+    "is_repeated": true,
+    "priority": "HIGH",
+    "questions": [
+      "2026-Q2b",
+      "2025-Q1a",
+      "2023-Q2a_ii"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/three_phase.png\" alt=\"Three-Phase Soil System Diagram\" class=\"sol-diagram-img\" loading=\"lazy\" style=\"max-width:260px;\" /><span class=\"sol-diagram-caption\">Figure: Three-Phase Soil System (Air, Water, and Soil Solids)</span></div><div class=\"sol-heading\">1. Definition of Soil &amp; Three-Phase System:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Soil:</strong> Unconsolidated accumulation of mineral particles formed by physical and chemical weathering of rocks, containing void spaces that may hold water, air, or both.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Three-Phase Model:</strong> Partially saturated soil consists of <strong>Solids ($V_s, W_s$)</strong>, <strong>Water ($V_w, W_w$)</strong>, and <strong>Air ($V_a, W_a \\approx 0$)</strong>, so total volume $V = V_s + V_v = V_s + V_w + V_a$ and total weight $W = W_s + W_w$.</li>\n</ul>\n<div class=\"sol-heading\">2. Fundamental Phase Definitions &amp; Derivations:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Void Ratio ($e$):</strong> Ratio of volume of voids to volume of solids:<br>$$e = \\frac{V_v}{V_s} = \\frac{V - V_s}{V_s} = \\frac{n}{1 - n}, \\qquad \\text{and since } \\gamma_d = \\frac{G_s \\gamma_w}{1 + e} \\implies e = \\frac{G_s \\gamma_w}{\\gamma_d} - 1$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Specific Gravity of Solids ($G_s$):</strong> Ratio of unit weight of solid mineral grains to unit weight of water:<br>$$G_s = \\frac{\\gamma_s}{\\gamma_w} = \\frac{W_s}{V_s \\gamma_w}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Moisture / Water Content ($w$):</strong> Ratio of weight of pore water to dry weight of solids:<br>$$w = \\frac{W_w}{W_s} = \\frac{W - W_s}{W_s}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">4.</span> <strong>Degree of Saturation ($S$) &amp; Fundamental Identity ($S e = w G_s$):</strong><br>$$S = \\frac{V_w}{V_v} = \\frac{W_w / \\gamma_w}{e V_s} = \\frac{w W_s}{e V_s \\gamma_w} = \\frac{w (G_s V_s \\gamma_w)}{e V_s \\gamma_w} = \\frac{w G_s}{e}$$<span class=\"sol-badge-safe\">All Phase Relations &amp; Se = wGs Derived</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_darcy_law_seepage",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Darcy's Law, Temperature Effect, Seepage Velocity & Pressure",
+    "type": "Numerical / Theory",
+    "co": "CO3",
+    "years": [
+      2026,
+      2025,
+      2023
+    ],
+    "total_marks": 21,
+    "rep_frequency": "High Probability (3/4 Papers)",
+    "repeat_multiplier": "3x",
+    "is_repeated": true,
+    "priority": "HIGH",
+    "questions": [
+      "2026-Q3c",
+      "2025-Q3a",
+      "2025-Q3b",
+      "2025-Q3c",
+      "2023-Q3a_iii"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Darcy's Law &amp; Assumptions:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Statement:</strong> For laminar flow through saturated homogeneous soil, discharge velocity $v$ is directly proportional to the hydraulic gradient $i$: $v = k \\cdot i$ and $q = k \\cdot i \\cdot A$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Assumptions of Darcy's Law:</strong><br>&bull; Flow is strictly <strong>laminar</strong> (Reynolds number $R_e \\le 1$; valid for fine gravels, sands, silts, and clays).<br>&bull; Soil is <strong>100% saturated</strong>, homogeneous, and isotropic.<br>&bull; Flow is steady-state, fluid is incompressible, and soil skeleton is rigid (void ratio remains constant during flow).</li>\n</ul>\n<div class=\"sol-heading\">2. Constant Head Permeability Calculation (Part i):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Data &amp; Cross-Sectional Area ($A$):</strong> $D = 10\\text{ cm}$, $L = 20\\text{ cm}$, $Q = 45\\text{ cm}^3$, $t = 3\\text{ min} = 180\\text{ s}$, $h = 35\\text{ cm}$.<br>Formula: $$A = \\frac{\\pi}{4} D^2$$<br>Substituting PYQ values: $$A = \\frac{\\pi}{4}(10)^2 = 78.54\\text{ cm}^2$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Coefficient of Permeability ($k$):</strong><br>Formula: $$k = \\frac{Q L}{A h t}$$<br>Substituting PYQ values:<br>$$k = \\frac{45 \\times 20}{78.54 \\times 35 \\times 180} = \\frac{900}{494802} = \\mathbf{1.819 \\times 10^{-3}\\text{ cm/s}}$$</li>\n</ul>\n<div class=\"sol-heading\">3. Discharge Velocity &amp; Actual Seepage Velocity (Part ii):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Discharge (Superficial) Velocity ($v$):</strong><br>Formula: $$v = k \\cdot i$$<br>Substituting PYQ values ($k = 1.819 \\times 10^{-3}\\text{ cm/s}, i = 0.6$):<br>$$v = (1.819 \\times 10^{-3}) \\times 0.6 = \\mathbf{1.091 \\times 10^{-3}\\text{ cm/s}}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Actual / Seepage Velocity ($v_s$):</strong> Water flows only through interconnected pore area ($n A$):<br>Formula: $$v_s = \\frac{v}{n}$$<br>Substituting PYQ values ($n = 0.36$):<br>$$v_s = \\frac{1.091 \\times 10^{-3}}{0.36} = \\mathbf{3.032 \\times 10^{-3}\\text{ cm/s}}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">k = 1.819 × 10⁻³ cm/s | v = 1.091 × 10⁻³ cm/s, Actual Seepage vs = 3.032 × 10⁻³ cm/s</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_subsoil_effective_stress_numerical",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Layered Subsoil Total, Pore & Effective Stress Profile Numericals",
     "type": "Numerical",
-    "co": "CO5",
+    "co": "CO3",
     "years": [
       2026,
       2024,
       2023
     ],
     "total_marks": 18,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
+    "rep_frequency": "High Probability (3/4 Papers)",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
-      "2026-Q5c_OR",
-      "2024-Q5d",
-      "2023-Q5a_iii"
+      "2026-Q3c_OR",
+      "2024-Q3d_OR",
+      "2023-Q3a_iv"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Point Load:</strong> $\\sigma_z = \\frac{3Q}{2\\pi z^2}[1 + (r/z)^2]^{-5/2}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Line Load:</strong> $\\sigma_z = \\frac{2q'}{\\pi}\\frac{z^3}{(x^2+z^2)^2}$. Superimpose algebraically.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/effective_stress_profile_2026.svg\" alt=\"Total, Neutral, and Effective Stress Distribution Profile\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Total Stress ($\\sigma$), Pore Water Pressure ($u$), and Effective Stress ($\\sigma'$) Profile (Case i)</span></div><div class=\"sol-heading\">1. Governing Stress Formulas &amp; Case (i) — Water Table at $z = 3\\text{ m}$:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Governing Equations:</strong> $$\\sigma = \\sum \\gamma_i \\Delta z_i, \\qquad u = \\gamma_w h_w, \\qquad \\sigma' = \\sigma - u \\quad (\\gamma_w = 9.81\\text{ kN/m}^3)$$</li>\n</ul>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Depth $z$ (m)</th><th>Total Stress $\\sigma$ (kPa)</th><th>Pore Pressure $u$ (kPa)</th><th>Effective Stress $\\sigma' = \\sigma - u$ (kPa)</th></tr></thead><tbody><tr><td><strong>0.0 m (GL)</strong></td><td>$0$</td><td>$0$</td><td><strong>0.00 kPa</strong></td></tr><tr><td><strong>3.0 m (Base of Sand)</strong></td><td>$18 \\times 3 = 54.00$</td><td>$0$</td><td><strong>54.00 kPa</strong></td></tr><tr><td><strong>8.0 m (Base of Clay)</strong></td><td>$54.00 + (20 \\times 5) = 154.00$</td><td>$9.81 \\times 5 = 49.05$</td><td><strong>104.95 kPa</strong></td></tr></tbody></table></div>\n<div class=\"sol-heading\">2. Case (ii) — Water Table Rises to Ground Surface ($z = 0\\text{ m}$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Saturated Unit Weight of Sand ($\\gamma_{\\text{sat,sand}}$):</strong> Since dry sand has $\\gamma_d = 18\\text{ kN/m}^3$, assuming typical quartz $G_s = 2.65$:<br>Formulas: $$1 + e = \\frac{G_s \\gamma_w}{\\gamma_d}, \\qquad \\gamma_{\\text{sat}} = \\frac{(G_s + e)\\gamma_w}{1 + e}, \\qquad \\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$$<br>Substituting PYQ values:<br>$$1 + e = \\frac{2.65 \\times 9.81}{18} = 1.4443 \\implies e = 0.4443 \\implies \\gamma_{\\text{sat,sand}} = \\frac{(2.65 + 0.4443) \\times 9.81}{1.4443} = 21.02\\text{ kN/m}^3$$<br>(Effective submerged unit weight $\\gamma'_{\\text{sand}} = 21.02 - 9.81 = 11.21\\text{ kN/m}^3$.)</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>At Base of Sand ($z = 3\\text{ m}$):</strong><br>Formulas: $\\sigma = \\gamma_{\\text{sat,sand}} z$, $\\quad u = \\gamma_w z$, $\\quad \\sigma'_{\\text{new}} = \\sigma - u$, $\\quad \\Delta \\sigma' = \\sigma'_{\\text{new}} - \\sigma'_{\\text{old}}$.<br>Substituting PYQ values:<br>&bull; $\\sigma = 21.02 \\times 3 = 63.06\\text{ kPa}$, $\\quad u = 3 \\times 9.81 = 29.43\\text{ kPa}$<br>&bull; $\\sigma'_{\\text{new}} = 63.06 - 29.43 = 33.63\\text{ kPa} \\implies \\Delta \\sigma' = 33.63 - 54.00 = \\mathbf{-20.37\\text{ kPa}}$ (decreases).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>At Base of Clay ($z = 8\\text{ m}$):</strong><br>Formula: $\\sigma'_{\\text{new}} = \\sigma'_{\\text{sand base}} + (\\gamma_{\\text{sat,clay}} - \\gamma_w) H_{\\text{clay}}$.<br>Substituting PYQ values:<br>&bull; $\\sigma'_{\\text{new}} = 33.63 + 5(20 - 9.81) = 84.58\\text{ kPa} \\implies \\Delta \\sigma' = 84.58 - 104.95 = \\mathbf{-20.37\\text{ kPa}}$ (decreases identically).</li>\n</ul>\n<div class=\"sol-heading\">3. Case (iii) — Water Table Rises Above Ground Surface (Submerged):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Zero Net Change in Effective Stress ($\\Delta\\sigma' = 0$):</strong> If standing water of height $h_w$ floods above ground level, total stress increases by $\\Delta\\sigma = +\\gamma_w h_w$ and pore water pressure increases identically by $\\Delta u = +\\gamma_w h_w$, leaving $\\sigma' = (\\sigma + \\gamma_w h_w) - (u + \\gamma_w h_w)$ completely unchanged.</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Case(i): σ'=54.00, 104.95 kPa | Case(ii): Δσ' = -20.37 kPa | Case(iii): Δσ' = 0 (no effect)</span></li>\n</ul>"
   },
   {
-    "id": "geo1_circular_rectangular_loaded_area",
-    "unit": 5,
-    "unit_name": "Stress Distribution in Soils",
-    "title": "Vertical Stress Under Circular & Rectangular Loaded Areas",
-    "type": "Numerical / Derivation",
-    "co": "CO5",
+    "id": "geo1_terzaghi_consolidation_theory_derivation",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Terzaghi's 1D Consolidation Assumptions, PDE Derivation & Taylor's √t / e–log p",
+    "type": "Derivation / Theory",
+    "co": "CO4",
     "years": [
       2026,
-      2024,
+      2025,
       2023
     ],
-    "total_marks": 20,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
+    "total_marks": 17,
+    "rep_frequency": "High Probability (3/4 Papers)",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
-      "2026-Q5c",
-      "2024-Q5d_OR",
-      "2023-Q5b"
+      "2026-Q4c_OR",
+      "2025-Q4d_OR",
+      "2023-Q4a_i"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Circular Area:</strong> $\\sigma_z = q\\left[1 - \\frac{1}{(1+(R/z)^2)^{3/2}}\\right]$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Rectangular Footing:</strong> Use 4 quadrants of $(B/2)\\times(L/2)$ with Newmark's corner equation for centre, or $\\sigma_{z,2:1} = \\frac{q B L}{(B+z)(L+z)}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/preconsolidation_casagrande.svg\" alt=\"Casagrande Construction on e-log p Curve\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Casagrande Graphical Construction on e–log p Curve for Preconsolidation Pressure ($\\sigma'_c$)</span></div><div class=\"sol-heading\">1. Assumptions of Terzaghi's 1D Consolidation Theory:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> Soil is homogeneous, isotropic, and $100\\%$ saturated; soil mineral grains and pore water are incompressible.</li>\n  <li><span class=\"sol-item-num\">2.</span> Both water drainage and soil compression are strictly one-dimensional (vertical).</li>\n  <li><span class=\"sol-item-num\">3.</span> Darcy's law is valid throughout consolidation, with constant $k$, $m_v$, and $C_v$ over the load increment.</li>\n  <li><span class=\"sol-item-num\">4.</span> Void ratio varies linearly with effective stress ($\\Delta e = -a_v \\Delta\\sigma'$) for small increments; secondary compression is neglected.</li>\n</ul>\n<div class=\"sol-heading\">2. Derivation of 1D Consolidation Differential Equation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Continuity of Pore Water Flow:</strong> Consider a saturated soil element of unit plan area ($A = 1$) and thickness $dz$. By Darcy's law, vertical velocity $v = -k \\frac{\\partial h}{\\partial z} = -\\frac{k}{\\gamma_w}\\frac{\\partial u}{\\partial z}$. Net rate of water leaving the element is:<br>$$\\text{Outflow} - \\text{Inflow} = \\frac{\\partial v}{\\partial z}\\,dz = -\\frac{k}{\\gamma_w}\\frac{\\partial^2 u}{\\partial z^2}\\,dz$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Rate of Void Volume Decrease:</strong> Since total stress $\\sigma$ is constant, $\\Delta\\sigma' = -\\Delta u$ and $\\Delta V_v = \\frac{\\Delta e}{1+e_0}dz = -m_v \\Delta u \\, dz$. Thus, rate of volume decrease is:<br>$$-\\frac{\\partial V_v}{\\partial t} = -\\frac{1}{1+e_0}\\frac{\\partial e}{\\partial t}\\,dz = -m_v \\frac{\\partial u}{\\partial t}\\,dz$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Governing PDE:</strong> Equating net water outflow rate to rate of volume decrease gives:<br>$$-\\frac{k}{\\gamma_w}\\frac{\\partial^2 u}{\\partial z^2}\\,dz = -m_v \\frac{\\partial u}{\\partial t}\\,dz \\implies \\frac{\\partial u}{\\partial t} = C_v \\frac{\\partial^2 u}{\\partial z^2}, \\qquad \\text{where } C_v = \\frac{k}{m_v \\gamma_w}$$</li>\n</ul>\n<div class=\"sol-heading\">3. Degree of Consolidation, $e$–$\\sigma'$ &amp; $e$–$\\log p$ Curve Usage:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Degree of Consolidation ($U$):</strong> Local consolidation ratio $U_z = 1 - \\frac{u_z}{u_i}$, and average degree of consolidation across the stratum $U = \\frac{S_t}{S_c} = f(T_v)$ where $T_v = \\frac{C_v t}{d^2}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Pressure–Void Ratio Relationship:</strong> Plotting equilibrium void ratio $e$ against effective pressure $\\sigma'$ gives coefficient of compressibility $a_v = -\\frac{\\Delta e}{\\Delta \\sigma'}$ and volume compressibility $m_v = \\frac{a_v}{1+e_0}$.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Compression Index ($C_c$) from $e$–$\\log p$:</strong> Slope of the linear virgin compression line:<br>$$C_c = \\frac{e_1 - e_2}{\\log_{10}(\\sigma'_2 / \\sigma'_1)}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">4.</span> <strong>Casagrande Pre-Consolidation Pressure ($\\sigma'_c$):</strong> Locate point of maximum curvature ($A$) $\\to$ draw horizontal line ($AB$) and tangent ($AC$) $\\to$ draw angle bisector ($AD$) $\\to$ extend straight virgin line backward to intersect bisector ($E$) $\\to$ abscissa of $E$ gives $\\sigma'_c$.<span class=\"sol-badge-safe\">Terzaghi PDE Derived &amp; Casagrande Method Explained</span></li>\n</ul>"
   },
   {
-    "id": "geo1_elastic_theory_boussinesq_westergaard",
-    "unit": 5,
-    "unit_name": "Stress Distribution in Soils",
-    "title": "Elastic Theory Assumptions: Boussinesq vs Westergaard",
+    "id": "geo1_proctor_energy_zavl",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Standard Proctor Compaction, Compactive Effort & Zero Air Voids Line",
     "type": "Theory",
-    "co": "CO5",
+    "co": "CO4",
     "years": [
       2026,
-      2024,
+      2025,
       2023
     ],
-    "total_marks": 9,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
+    "total_marks": 15,
+    "rep_frequency": "High Probability (3/4 Papers)",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
     "questions": [
-      "2026-Q5a",
-      "2024-Q5b",
-      "2023-Q5a_i"
+      "2026-Q4b",
+      "2025-Q4b",
+      "2025-Q4c",
+      "2023-Q4b_i",
+      "2023-Q4b_ii"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Boussinesq:</strong> Semi-infinite, homogeneous, isotropic, linearly elastic, weightless soil.</li><li><span class=\"sol-item-num\">2.</span> <strong>Westergaard:</strong> Horizontally stratified soil reinforced by rigid sheets preventing lateral strain; applicable to layered sedimentary deposits.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/proctor_zavl.jpg\" alt=\"Proctor Compaction Curves and Zero Air Voids Line\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Soil Compaction Curves &amp; Zero Air Voids Line (S = 100%)</span></div>\n<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/proctor_energy.png\" alt=\"Effect of Compactive Effort on OMC and MDD\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Effect of Increasing Compactive Effort on MDD and OMC</span></div><div class=\"sol-heading\">1. Standard Proctor Test Procedure (IS 2720 Part VII):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Apparatus:</strong> Cylindrical mould of $1000\\text{ cm}^3$ volume ($100\\text{ mm}$ dia $\\times$ $127.3\\text{ mm}$ height) with detachable collar, and a $2.6\\text{ kg}$ rammer with $310\\text{ mm}$ free fall.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Procedure:</strong> Mix air-dried soil (&lt;20 mm) thoroughly with water; compact in <strong>3 equal layers</strong> with <strong>25 uniformly distributed blows per layer</strong> (compactive energy $\\approx 593.5\\text{ kJ/m}^3$). Trim level, weigh compacted soil to get $\\gamma_t$, take sample for water content $w$, compute $\\gamma_d = \\frac{\\gamma_t}{1+w}$, and repeat for 5–6 increasing moisture contents to plot $\\gamma_d$ vs $w$ and locate peak <strong>MDD</strong> and <strong>OMC</strong>.</li>\n</ul>\n<div class=\"sol-heading\">2. Effect of Compaction Energy &amp; Zero Air Voids Line (ZAVL):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Effect of Compactive Effort:</strong> Increasing compactive energy (e.g., Heavy/Modified Proctor at $\\approx 2700\\text{ kJ/m}^3$) shifts the compaction peak upward and to the left — <strong>MDD increases</strong> and <strong>OMC decreases</strong>; the locus of peaks forms the <strong>Line of Optimums</strong> roughly parallel to ZAVL.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Zero Air Voids Line (ZAVL):</strong> Theoretical upper boundary representing $100\\%$ saturation ($S = 1.0$, $n_a = 0$); no compaction curve can cross to the right of ZAVL. Plotted by choosing 4–5 water contents ($w$) for known $G_s$:<br>$$\\gamma_{d,\\text{ZAV}} = \\frac{G_s \\gamma_w}{1 + w G_s}$$</li>\n</ul>"
   },
   {
-    "id": "geo1_newmark_influence_chart",
-    "unit": 5,
-    "unit_name": "Stress Distribution in Soils",
-    "title": "Newmark's Influence Chart for Irregular Footings",
-    "type": "Numerical / Theory",
-    "co": "CO5",
+    "id": "geo1_sieve_iscs_activity_numerical",
+    "unit": 1,
+    "unit_name": "Soil Origin, Clay Minerals & Classification",
+    "title": "Sieve Analysis, Gradation Curve (Cu, Cc), Activity & ISCS Classification",
+    "type": "Numerical",
+    "co": "CO1",
     "years": [
       2026,
-      2024,
+      2025
+    ],
+    "total_marks": 13,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q1c_OR",
+      "2025-Q1c"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Particle Size Fractions (Part ii):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Fines Content ($F$, passing $0.075\\text{ mm}$):</strong> From given sieve data, $F = 22\\%$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Coarse Fraction ($C$, retained on $0.075\\text{ mm}$):</strong><br>Formula: $C = 100 - F$<br>Substituting PYQ values: $C = 100 - 22 = \\mathbf{78\\%} > 50\\% \\implies$ <strong>Coarse-Grained Soil</strong>.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Gravel Fraction ($G$, retained on $4.75\\text{ mm}$):</strong><br>Formula: $G = 100 - (\\%\\text{ passing } 4.75\\text{ mm})$<br>Substituting PYQ values: $G = 100 - 75 = \\mathbf{25\\%}$.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Sand Fraction ($S_f$, between $4.75\\text{ mm}$ and $0.075\\text{ mm}$):</strong><br>Formula: $S_f = (\\%\\text{ passing } 4.75\\text{ mm}) - F$<br>Substituting PYQ values: $S_f = 75 - 22 = \\mathbf{53\\%}$. (Check: $25\\% + 53\\% + 22\\% = 100\\%$.)</li>\n</ul>\n<div class=\"sol-heading\">2. ISCS Classification (Part i):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Major Coarse Group:</strong> Since Sand ($53\\%$) &gt; Gravel ($25\\%$), primary group symbol is <strong>S (Sand)</strong>.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Plasticity Index &amp; Plasticity Chart Equations ($F = 22\\% > 12\\%$):</strong><br>Formulas: $$I_p = w_L - w_P, \\qquad I_{p,\\text{A-line}} = 0.73(w_L - 20), \\qquad I_{p,\\text{U-line}} = 0.90(w_L - 8)$$<br>Substituting PYQ values ($w_L = 45\\%, w_P = 20\\%$):<br>$$I_p = 45 - 20 = 25\\%, \\qquad I_{p,\\text{A-line}} = 0.73(45 - 20) = 18.25\\%, \\qquad I_{p,\\text{U-line}} = 0.90(45 - 8) = 33.3\\%$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Classification Symbol:</strong> Since $I_p (25\\%) > I_{p,\\text{A-line}} (18.25\\%)$ (and $< 33.3\\%$, valid) with $35\\% \\le w_L = 45\\% \\le 50\\%$, fines are intermediate-plasticity inorganic clay (<strong>CI</strong>) $\\implies$ Soil is <strong>SC (Clayey Sand)</strong>.</li>\n</ul>\n<div class=\"sol-heading\">3. Liquidity Index, Consistency Index, Activity &amp; In-Situ State (Parts iii &amp; iv):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Liquidity Index ($I_L$):</strong><br>Formula: $$I_L = \\frac{w - w_P}{I_p}$$<br>Substituting PYQ values ($w = 28\\%, w_P = 20\\%, I_p = 25\\%$):<br>$$I_L = \\frac{28 - 20}{25} = \\frac{8}{25} = \\mathbf{0.32} \\; (32\\%)$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Consistency Index ($I_C$):</strong><br>Formula: $$I_C = \\frac{w_L - w}{I_p}$$<br>Substituting PYQ values ($w_L = 45\\%, w = 28\\%, I_p = 25\\%$):<br>$$I_C = \\frac{45 - 28}{25} = \\frac{17}{25} = \\mathbf{0.68} \\; (68\\%) \\quad (\\text{Check: } I_L + I_C = 1.00)$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Activity of Clay Fraction ($A_c$):</strong><br>Formula: $$A_c = \\frac{I_p}{\\%\\text{ clay finer than } 0.002\\text{ mm}}$$<br>Substituting PYQ values ($I_p = 25\\%, \\%\\text{ clay} = 16\\%$):<br>$$A_c = \\frac{25}{16} = \\mathbf{1.5625} \\quad (\\text{Active clay, } A_c > 1.25)$$</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>In-Situ Phase State Check ($\\gamma_t = 19.2\\text{ kN/m}^3, w = 0.28, G_s = 2.70$):</strong><br>Formulas: $$\\gamma_d = \\frac{\\gamma_t}{1 + w}, \\qquad e = \\frac{G_s \\gamma_w}{\\gamma_d} - 1, \\qquad S = \\frac{w G_s}{e}$$<br>Substituting PYQ values:<br>$$\\gamma_d = \\frac{19.2}{1 + 0.28} = 15.0\\text{ kN/m}^3, \\qquad e = \\frac{2.70 \\times 9.81}{15.0} - 1 = 0.766, \\qquad S = \\frac{0.28 \\times 2.70}{0.766} = 98.7\\%$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">ISCS: SC (Clayey Sand) | Gravel = 25%, Sand = 53% | LI = 0.32, CI = 0.68 | Activity = 1.56</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_iscs_classification_theory",
+    "unit": 1,
+    "unit_name": "Soil Origin, Clay Minerals & Classification",
+    "title": "ISCS Soil Classification System (Coarse & Fine-Grained Basis)",
+    "type": "Theory",
+    "co": "CO1",
+    "years": [
+      2026,
       2023
     ],
-    "total_marks": 11,
-    "rep_frequency": "100% Guaranteed (3/3 Papers)",
-    "repeat_multiplier": "3x",
+    "total_marks": 7,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
     "is_repeated": true,
-    "priority": "HIGH",
+    "priority": "MEDIUM",
     "questions": [
-      "2026-Q5b",
-      "2024-Q5c",
-      "2023-Q5a_ii"
+      "2026-Q1a",
+      "2023-Q1a_iv"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Formula:</strong> $\\sigma_z = I_f \\cdot N_a \\cdot q$, where $I_f = 1/N_{\\text{total}}$ (e.g., $0.005$ for $200$ units) and plan is drawn to scale $AB = z$.</li></ul>"
+    "master_solution": "<div class=\"sol-heading\">Indian Standard Soil Classification System (IS 1498 : 1970):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Coarse-Grained Soils (&gt;50% retained on 75 &mu;m sieve):</strong><br>&bull; <strong>Gravels (G)</strong> if &gt;50% of coarse fraction $&gt; 4.75\\text{ mm}$; <strong>Sands (S)</strong> if &gt;50% $&lt; 4.75\\text{ mm}$.<br>&bull; <strong>Fines &lt;5%:</strong> <strong>W</strong> (well-graded: $C_u > 4$ for G / $>6$ for S, $1 \\le C_c \\le 3$) or <strong>P</strong> (poorly graded).<br>&bull; <strong>Fines &gt;12%:</strong> <strong>M</strong> (silty, below A-line) or <strong>C</strong> (clayey, above A-line).<br>&bull; <strong>Fines 5–12%:</strong> Dual boundary symbols (e.g., <strong>GW-GC, SW-SM</strong>).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Fine-Grained Soils (&ge;50% passing 75 &mu;m sieve):</strong> Classified on Casagrande's Plasticity Chart ($I_p = 0.73(w_L - 20)$) into 3 compressibility sub-zones:<br>&bull; <strong>Low (L):</strong> $w_L < 35\\%$ (CL, ML, OL)<br>&bull; <strong>Intermediate (I):</strong> $35\\% \\le w_L \\le 50\\%$ (CI, MI, OI)<br>&bull; <strong>High (H):</strong> $w_L > 50\\%$ (CH, MH, OH)</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Peat &amp; Highly Organic Soils (Pt):</strong> Identified visually by fibrous organic texture, dark colour, spongy feel, and organic odour.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_plasticity_chart",
+    "unit": 1,
+    "unit_name": "Soil Origin, Clay Minerals & Classification",
+    "title": "Plasticity Chart, A-Line & U-Line in Soil Classification",
+    "type": "Theory",
+    "co": "CO1",
+    "years": [
+      2026,
+      2025
+    ],
+    "total_marks": 7,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q1b",
+      "2025-Q2b"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/plasticity_chart_iscs.svg\" alt=\"ISCS Plasticity Chart with A-line and U-line\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: ISCS Plasticity Chart showing A-Line, U-Line, CL-ML Dual Zone, and Low/Intermediate/High Compressibility Zones</span></div><div class=\"sol-heading\">1. Significance of the Plasticity Chart:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Beyond Particle Size:</strong> Fine-grained soils (&ge;50% passing $75\\,\\mu\\text{m}$) cannot be distinguished by sieve size alone because clay mineral surface forces govern behaviour; Casagrande's chart plots <strong>Liquid Limit ($w_L$)</strong> on the x-axis against <strong>Plasticity Index ($I_p = w_L - w_P$)</strong> on the y-axis.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Engineering Correlation:</strong> Soils plotting at identical locations exhibit similar compressibility ($C_c$), dry strength, toughness near plastic limit, and permeability.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Compressibility Divisions (ISCS):</strong> Vertical boundaries divide fine soils into <strong>Low (L: $w_L < 35\\%$)</strong>, <strong>Intermediate (I: $35\\% \\le w_L \\le 50\\%$)</strong>, and <strong>High (H: $w_L > 50\\%$)</strong> compressibility classes (USCS splits only at $w_L = 50\\%$).</li>\n</ul>\n<div class=\"sol-heading\">2. Role of A-Line &amp; U-Line in Classification:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>A-Line ($I_p = 0.73(w_L - 20)$):</strong><br>&bull; <strong>Above A-Line:</strong> Inorganic clays (<strong>CL, CI, CH</strong>) — high dry strength, low dilatancy.<br>&bull; <strong>Below A-Line:</strong> Inorganic silts (<strong>ML, MI, MH</strong>) and organic silts/clays (<strong>OL, OI, OH</strong> — distinguished by dark colour, odour, and $w_L$ dropping &ge;30% upon oven drying).<br>&bull; <strong>Dual Zone ($4 \\le I_p \\le 7$ above A-line):</strong> Silty-clay border zone assigned dual symbol <strong>CL-ML</strong>.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>U-Line ($I_p = 0.9(w_L - 8)$):</strong><br>&bull; Represents the upper empirical bound for natural soils.<br>&bull; Any test point plotting <strong>above the U-line</strong> signals laboratory testing error or non-standard soil and requires re-testing.</li>\n</ul>"
   },
   {
     "id": "geo1_scope_geotechnical_engineering",
     "unit": 1,
     "unit_name": "Soil Origin, Clay Minerals & Classification",
-    "title": "Scope of Geotechnical Engineering (Dams & Pavements)",
+    "title": "Scope of Geotechnical Engineering in Civil Works (Dams & Pavements)",
     "type": "Theory",
     "co": "CO1",
     "years": [
@@ -385,7 +356,7 @@
       2023
     ],
     "total_marks": 7,
-    "rep_frequency": "67% Repeated (2/3 Papers)",
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -393,13 +364,13 @@
       "2024-Q1c",
       "2023-Q1a_i"
     ],
-    "master_solution": "<div class=\"sol-heading\">Scope of Geotechnical Engineering in Earthen Dam Construction:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Borrow Material &amp; Zoning:</strong> Identifying impervious clayey core materials and pervious sandy/gravelly shell materials through gradation, Atterberg limits, and compaction tests.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Compaction Control:</strong> Specifying OMC, MDD, and field lift thickness to minimize post-construction settlement and cracking.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Seepage &amp; Piping Control:</strong> Designing phreatic line position, cut-off trenches, and graded filters to prevent piping failure.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Slope &amp; Foundation Stability:</strong> Evaluating upstream/downstream slope stability (steady seepage, sudden drawdown) and foundation bearing/settlement.</li>\n</ul>"
+    "master_solution": "<div class=\"sol-heading\">Scope of Geotechnical Engineering in Pavement Design:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Subgrade Characterization:</strong> Classifying subgrade soils (HRB/AASHTO &amp; ISCS) and evaluating bearing stiffness via CBR (flexible pavements) and Modulus of Subgrade Reaction $k$ from Plate Load Tests (rigid pavements).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Compaction &amp; Earthwork Control:</strong> Determining Heavy Proctor MDD and OMC to compact subgrades and granular sub-bases against traffic rutting and differential settlement.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Subsurface Drainage &amp; Frost Control:</strong> Managing groundwater table, capillary rise, and frost heave using drainage blankets and filter layers.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Soil Stabilization:</strong> Treating weak or expansive subgrades (Montmorillonite / Black Cotton Soil) with lime, cement, fly ash, or geosynthetics to prevent pavement cracking.</li>\n</ul>"
   },
   {
     "id": "geo1_soil_structures",
     "unit": 1,
     "unit_name": "Soil Origin, Clay Minerals & Classification",
-    "title": "Soil Structures (Single-Grained, Honeycomb, Flocculent & Dispersed)",
+    "title": "Soil Structures: Single-Grained, Honeycomb & Flocculent",
     "type": "Theory",
     "co": "CO1",
     "years": [
@@ -407,7 +378,7 @@
       2023
     ],
     "total_marks": 6,
-    "rep_frequency": "67% Repeated (2/3 Papers)",
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -415,13 +386,145 @@
       "2024-Q1a",
       "2023-Q1a_ii"
     ],
-    "master_solution": "<div class=\"sol-heading\">Honeycomb Soil Structure:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Formation:</strong> Formed when fine sands and silts ($0.02\text{ mm}$ to $0.002\text{ mm}$) settle gently in water; interparticle surface forces (van der Waals) balance gravitational force, creating arched chains enclosing large voids.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Characteristics:</strong> High void ratio, capable of carrying small static loads without collapse, but undergoes sudden structural collapse and large settlement under shock or vibration.</li>\n</ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/soil_structures.svg\" alt=\"Principal Soil Structures — Single-Grained, Honeycomb, Flocculent, and Dispersed\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Principal Soil Structures (Single-Grained, Honeycomb, Flocculent &amp; Dispersed)</span></div><div class=\"sol-heading\">Principal Soil Structures:</div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Structure Type</th><th>Soil &amp; Particle Size</th><th>Arrangement &amp; Engineering Behaviour</th></tr></thead><tbody><tr><td><strong>Single-Grained</strong></td><td>Coarse gravels &amp; sands ($&gt;0.02\\text{ mm}$)</td><td>Grain-to-grain contact governed by gravity; stable under static load, densifies under vibration.</td></tr><tr><td><strong>Honeycomb</strong></td><td>Fine sands &amp; silts ($0.02 - 0.002\\text{ mm}$)</td><td>Arched chains with large voids held by surface attraction; collapses suddenly under shock/vibration.</td></tr><tr><td><strong>Flocculent</strong></td><td>Marine clays ($&lt;0.002\\text{ mm}$)</td><td>Edge-to-face attraction (card-house); high void ratio, high undisturbed strength, high sensitivity on remolding.</td></tr><tr><td><strong>Dispersed</strong></td><td>Remolded / freshwater clays</td><td>Face-to-face parallel orientation due to repulsion; low permeability, anisotropic strength, high shrinkage.</td></tr><tr><td><strong>Coarse-Skeleton / Composite</strong></td><td>Sand–clay mixtures</td><td>Coarse grains form a load-bearing skeleton bridged by clay/silt matrix.</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "geo1_uscs_classification_numerical",
+    "unit": 1,
+    "unit_name": "Soil Origin, Clay Minerals & Classification",
+    "title": "USCS / ISCS Soil Classification Numericals (Sieve + Atterberg)",
+    "type": "Numerical",
+    "co": "CO1",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 4,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q1b",
+      "2023-Q1b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">USCS Classification Steps:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Soil Fractions:</strong><br>Formulas: $$F = 100 - (\\%\\text{ retained on } 75\\,\\mu\\text{m}), \\qquad S_f = (\\%\\text{ retained on } 75\\,\\mu\\text{m}) - G$$<br>Substituting PYQ values ($+75\\,\\mu\\text{m} = 66\\%, G = +4.75\\text{ mm} = 35\\%$):<br>&bull; Coarse fraction $= 66\\% > 50\\% \\implies$ <strong>Coarse-Grained Soil</strong>; Fines $F = 100 - 66 = 34\\% > 12\\%$.<br>&bull; Gravel $G = 35\\%$, Sand $S_f = 66 - 35 = 31\\%$. Since Gravel ($35\\%$) &gt; Sand ($31\\%$), major group is <strong>Gravel (G)</strong>.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Plasticity Index &amp; A-Line Check:</strong><br>Formulas: $$I_p = w_L - w_P, \\qquad I_{p,\\text{A-line}} = 0.73(w_L - 20)$$<br>Substituting PYQ values ($w_L = 28\\%, w_P = 15\\%$):<br>$$I_p = 28 - 15 = 13\\%, \\qquad I_{p,\\text{A-line}} = 0.73(28 - 20) = 5.84\\%$$<br>Since $I_p (13\\%) > I_{p,\\text{A-line}} (5.84\\%)$ and $I_p > 7\\%$, fines are clayey (<strong>C</strong>).</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">USCS Symbol: GC (Clayey Gravel)</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_hydrometer_analysis_numerical",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Hydrometer Sedimentation Analysis Numerical (Stokes' Law)",
+    "type": "Numerical",
+    "co": "CO2",
+    "years": [
+      2026,
+      2025
+    ],
+    "total_marks": 11,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q2c_OR",
+      "2025-Q2d"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Corrected Hydrometer Readings &amp; Stokes' Law Basis:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Parameters:</strong> Dry soil mass $M_s = 50\\text{ g}$, suspension volume $V = 1000\\text{ ml} = 1\\text{ litre}$, $G_s = 2.65$, $T = 27^\\circ\\text{C}$ (IS 2720 Part IV standard calibration temperature $\\implies$ temperature correction $C_t = 0$; dispersing correction $C_d = 0$ as none specified), meniscus correction $C_m = +0.5\\text{ g/l}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Stokes' Settling Velocity Formula:</strong><br>$$v = \\frac{H_e}{t} = \\frac{(G_s - 1)\\gamma_w D^2}{18 \\mu} \\implies D = \\sqrt{\\frac{18 \\mu H_e}{(G_s - 1)\\gamma_w t}}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Corrected Hydrometer Readings:</strong><br>Formula: $$R = R_h + C_m$$<br>Substituting PYQ values:<br>&bull; At $t_1 = 4\\text{ min}$ ($D_1 = 0.04\\text{ mm}$): $R_1 = 25 + 0.5 = \\mathbf{25.5\\text{ g/l}}$.<br>&bull; At $t_2 = 120\\text{ min}$ ($D_2 = 0.004\\text{ mm}$): $R_2 = 10 + 0.5 = \\mathbf{10.5\\text{ g/l}}$.</li>\n</ul>\n<div class=\"sol-heading\">2. Percentage Finer Calculations (Part i):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Governing Formula for Percentage Finer ($N$) in $1000\\text{ ml}$ Suspension:</strong><br>$$N(\\%) = \\frac{G_s}{G_s - 1} \\times \\frac{100}{M_s} \\times R$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Percentage Finer than $0.04\\text{ mm}$ ($t = 4\\text{ min}$):</strong><br>Substituting PYQ values ($G_s = 2.65, M_s = 50\\text{ g}, R_1 = 25.5\\text{ g/l}$):<br>$$N_{0.04} = \\frac{2.65}{2.65 - 1} \\times \\frac{100}{50} \\times 25.5 = 3.2121 \\times 25.5 = \\mathbf{81.91\\%}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Percentage Finer than $0.004\\text{ mm}$ ($t = 120\\text{ min}$):</strong><br>Substituting PYQ values ($R_2 = 10.5\\text{ g/l}$):<br>$$N_{0.004} = \\frac{2.65}{2.65 - 1} \\times \\frac{100}{50} \\times 10.5 = 3.2121 \\times 10.5 = \\mathbf{33.73\\%}$$</li>\n</ul>\n<div class=\"sol-heading\">3. Classification of Fine Fraction (Part ii):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Size Distribution Breakdown:</strong> Since the entire $50\\text{ g}$ sample lies in $0.075\\text{ mm} - 0.002\\text{ mm}$:<br>&bull; Coarse silt ($0.075 - 0.04\\text{ mm}$): $100 - 81.91 = 18.09\\%$.<br>&bull; Medium-to-fine silt ($0.04 - 0.004\\text{ mm}$): $81.91 - 33.73 = 48.18\\%$.<br>&bull; Total silt fraction dominates ($\\sim 66.3\\%$), with $\\sim 33.7\\%$ in the fine silt / clay-size range ($<0.004\\text{ mm}$).</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">N(0.04 mm) = 81.91%, N(0.004 mm) = 33.73% | Predominantly Silty Fine Soil (~66% Silt)</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_shrinkage_limit_ratio_numerical",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Atterberg Limits, Shrinkage Limit & Shrinkage Ratio Numericals",
+    "type": "Numerical",
+    "co": "CO2",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 11,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q2d_OR",
+      "2023-Q2a_i"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Consistency Indices ($w_L = 65\\%, w_P = 32\\%, w_S = 18\\%, w_n = 18\\%$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Plasticity Index ($I_p$) &amp; Shrinkage Index ($I_S$):</strong><br>Formulas: $$I_p = w_L - w_P, \\qquad I_S = w_P - w_S$$<br>Substituting PYQ values:<br>$$I_p = 65 - 32 = \\mathbf{33\\%}, \\qquad I_S = 32 - 18 = \\mathbf{14\\%}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Consistency Index ($I_C$):</strong><br>Formula: $$I_C = \\frac{w_L - w_n}{I_p}$$<br>Substituting PYQ values:<br>$$I_C = \\frac{65 - 18}{33} = \\mathbf{1.424}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Liquidity Index ($I_L$):</strong><br>Formula: $$I_L = \\frac{w_n - w_P}{I_p}$$<br>Substituting PYQ values:<br>$$I_L = \\frac{18 - 32}{33} = \\mathbf{-0.424} \\quad (\\text{semi-solid/solid boundary since } w_n = w_S)$$</li>\n</ul>\n<div class=\"sol-heading\">2. Shrinkage Factors ($V_1 = 12\\text{ cm}^3$ at $w_L = 65\\%$, $V_d = 5.54\\text{ cm}^3$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Volumetric Shrinkage ($VS$) at Liquid Limit:</strong><br>Formula: $$VS = \\frac{V_1 - V_d}{V_d} \\times 100$$<br>Substituting PYQ values:<br>$$VS = \\frac{12 - 5.54}{5.54} \\times 100 = \\mathbf{116.61\\%}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Shrinkage Ratio ($SR$):</strong><br>Formula: $$SR = \\frac{VS}{w_L - w_S}$$<br>Substituting PYQ values:<br>$$SR = \\frac{116.61}{65 - 18} = \\frac{116.61}{47} = \\mathbf{2.481}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Linear Shrinkage ($LS$):</strong><br>Formula: $$LS = \\left[1 - \\left(\\frac{V_d}{V_1}\\right)^{1/3}\\right] \\times 100$$<br>Substituting PYQ values:<br>$$LS = \\left[1 - \\left(\\frac{5.54}{12}\\right)^{1/3}\\right] \\times 100 = \\mathbf{22.71\\%}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Ip = 33%, IS = 14%, Ic = 1.424, IL = -0.424 | VS = 116.61%, SR = 2.481, LS = 22.71%</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_stokes_law_theory",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Stokes' Law & Limitations in Sedimentation Analysis",
+    "type": "Theory",
+    "co": "CO2",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 6,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q2a",
+      "2023-Q2a_iii"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Statement of Stokes' Law:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Terminal Velocity Equation:</strong> A spherical particle of diameter $D$ and unit weight $\\gamma_s$ falling freely in an infinite quiescent liquid of unit weight $\\gamma_w$ and dynamic viscosity $\\mu$ attains a constant terminal velocity $v$:<br>$$v = \\frac{\\gamma_s - \\gamma_w}{18 \\mu} D^2 = \\frac{(G_s - 1)\\gamma_w}{18 \\mu} D^2$$</li>\n</ul>\n<div class=\"sol-heading\">2. Use in Sedimentation Analysis (Pipette &amp; Hydrometer Methods):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Particle Size Determination ($&lt;75\\,\\mu\\text{m}$):</strong> Sieve analysis cannot separate silt and clay particles finer than $75\\,\\mu\\text{m}$. By measuring settling time $t$ through effective depth $H_e$ ($v = H_e / t$), maximum particle diameter remaining in suspension is computed directly:<br>$$D = \\sqrt{\\frac{18 \\mu H_e}{(G_s - 1)\\gamma_w t}}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Grain-Size Distribution Curve:</strong> Measuring suspension density via pipette or hydrometer at standard intervals yields percentage finer $N$ vs $D$ down to $0.002\\text{ mm}$ to separate silt and clay fractions.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_falling_head_derivation",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Variable (Falling) Head Permeability Test & Derivation",
+    "type": "Derivation",
+    "co": "CO3",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 11,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q3d",
+      "2023-Q3a_i"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/falling_head.png\" alt=\"Falling Head Permeameter Apparatus\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Falling (Variable) Head Permeameter Test Apparatus</span></div><div class=\"sol-heading\">1. Methods of Determining Coefficient of Permeability ($k$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Laboratory Methods:</strong> Constant Head Permeability Test (coarse-grained sands/gravels), Falling/Variable Head Test (fine-grained silts/clays), and Consolidation Oedometer Test ($k = C_v m_v \\gamma_w$).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Field Methods:</strong> Pumping-out tests (Thiem/Dupuit equations for confined &amp; unconfined aquifers) and Pumping-in (borehole/packer) tests.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Indirect Empirical Methods:</strong> Allen Hazen's formula ($k = C D_{10}^2$), Kozeny–Carman equation ($k \\propto \\frac{e^3}{1+e} D_{10}^2$).</li>\n</ul>\n<div class=\"sol-heading\">2. Derivation of Falling Head Permeability Equation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Continuity in Time $dt$:</strong> Consider a saturated soil specimen of cross-sectional area $A$ and length $L$ connected to a standpipe of area $a$. When head drops by $-dh$ in small time $dt$, water volume leaving the standpipe equals Darcy flow through the specimen:<br>$$-a \\, dh = k \\cdot i \\cdot A \\, dt = k \\left(\\frac{h}{L}\\right) A \\, dt$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Separation of Variables &amp; Integration ($h = h_1$ at $t=0$ to $h = h_2$ at $t$):</strong><br>$$-\\int_{h_1}^{h_2} \\frac{dh}{h} = \\frac{k A}{a L} \\int_0^t dt \\implies \\ln\\left(\\frac{h_1}{h_2}\\right) = \\frac{k A t}{a L}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">3.</span> <strong>Final Expression:</strong><br>$$k = \\frac{a L}{A t} \\ln\\left(\\frac{h_1}{h_2}\\right) = \\frac{2.303 \\, a L}{A t} \\log_{10}\\left(\\frac{h_1}{h_2}\\right)$$<span class=\"sol-badge-safe\">Falling Head Formula Derived</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_effective_stress_quicksand_theory",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Total, Effective & Neutral Stress and Quick Sand Condition",
+    "type": "Theory",
+    "co": "CO3",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 7,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q3c",
+      "2023-Q3a_ii"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Total, Effective &amp; Neutral Stress ($\\sigma = \\sigma' + u$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Total Stress ($\\sigma$):</strong> Gross vertical pressure carried jointly by soil skeleton and pore water ($\\sigma = \\sum \\gamma_i z_i$).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Neutral Stress / Pore Water Pressure ($u$):</strong> Hydrostatic pressure in pore water ($u = \\gamma_w h_w$); acts equally in all directions and cannot sustain shear stress.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Effective Stress ($\\sigma'$):</strong> Net intergranular contact stress ($\\sigma' = \\sigma - u$) controlling shear strength, compressibility, and stability.</li>\n</ul>\n<div class=\"sol-heading\">2. Quick Sand Phenomenon (Boiling):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Mechanism:</strong> Complete loss of shear strength in fine cohesionless sand/silt when upward seepage force ($j = i \\gamma_w$) equals submerged unit weight ($\\gamma'$), reducing effective stress $\\sigma' = 0$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Critical Hydraulic Gradient ($i_c$):</strong> $i_c = \\frac{\\gamma'}{\\gamma_w} = \\frac{G_s - 1}{1 + e} \\approx 1.0$.</li>\n</ul>"
   },
   {
     "id": "geo1_casagrande_log_time_fitting",
     "unit": 4,
     "unit_name": "Soil Compaction & Consolidation",
-    "title": "Casagrande Logarithm of Time Fitting Method",
+    "title": "Casagrande Logarithm of Time Fitting Method (Cv)",
     "type": "Theory",
     "co": "CO4",
     "years": [
@@ -429,7 +532,7 @@
       2023
     ],
     "total_marks": 10,
-    "rep_frequency": "67% Repeated (2/3 Papers)",
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -437,13 +540,13 @@
       "2024-Q4d",
       "2023-Q4a_iii"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Steps:</strong> Plot dial reading vs $\\log_{10} t$; locate $R_0$ using $t_1, 4t_1$; intersect primary &amp; secondary tangents for $R_{100}$; read $t_{50}$ at $R_{50} = (R_0+R_{100})/2$; compute $C_v = 0.197 d^2 / t_{50}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/casagrande_log_time.svg\" alt=\"Casagrande Logarithm of Time Fitting Curve\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Casagrande Logarithm-of-Time Fitting Method (Dial Reading vs $\\log_{10} t$)</span></div><div class=\"sol-heading\">Casagrande Logarithm of Time Fitting Method (Determination of $C_v$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Plot Dial Reading vs $\\log_{10} t$:</strong> During a consolidometer load increment, record dial gauge compression readings ($R$) at $0.25, 0.5, 1, 2, 4, 8, \\dots, 1440\\text{ min}$ and plot $R$ (increasing downward) against $\\log_{10} t$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Determine Corrected Zero Consolidation ($R_0$ for $U = 0\\%$):</strong> Because the initial curve ($U < 60\\%$) is parabolic ($R \\propto \\sqrt{t}$), choose two early times $t_1$ and $t_2 = 4 t_1$ (e.g., $0.25\\text{ min}$ and $1\\text{ min}$) with readings $R_1$ and $R_2$. Measure vertical increment $\\Delta R = |R_2 - R_1|$, and mark $R_0$ at a distance $\\Delta R$ <strong>above $R_1$</strong> ($R_0 = R_1 - \\Delta R$ when $R$ increases downward).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Determine $100\\%$ Primary Consolidation ($R_{100}$):</strong> Extend the steep straight-line middle segment (primary consolidation tangent) downward to intersect the backward extension of the flat final straight tail (secondary compression tangent); the ordinate of intersection gives $R_{100}$.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Compute $R_{50}$, Read $t_{50}$ &amp; Evaluate $C_v$:</strong> Locate $R_{50} = \\frac{R_0 + R_{100}}{2}$ on the curve to read $t_{50}$ (with double drainage $d = H/2$, $T_{50} = 0.197$):<br>$$C_v = \\frac{T_{50} \\, d^2}{t_{50}} = \\mathbf{\\frac{0.197 \\, d^2}{t_{50}}}$$</li>\n</ul>"
   },
   {
     "id": "geo1_embankment_borrow_pit",
     "unit": 4,
     "unit_name": "Soil Compaction & Consolidation",
-    "title": "Embankment & Borrow Pit Earthwork Volume & Cost",
+    "title": "Embankment & Borrow Pit Earthwork Volume & Cost Numericals",
     "type": "Numerical",
     "co": "CO4",
     "years": [
@@ -451,7 +554,7 @@
       2023
     ],
     "total_marks": 10,
-    "rep_frequency": "67% Repeated (2/3 Papers)",
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -459,27 +562,139 @@
       "2024-Q4d_OR",
       "2023-Q4b_iii"
     ],
-    "master_solution": "<ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Embankment Volume:</strong> $V_e = (b + sH) H \\cdot L$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Borrow Volume:</strong> $\\rho_{d,b} = \\frac{G_s \\rho_w}{1+e_b}$, $V_b = V_e \\frac{\\rho_{d,e}}{\\rho_{d,b}}$, Cost $= V_b \\times \\text{Rate}$.</li></ul>"
+    "master_solution": "<div class=\"sol-heading\">1. Compacted Embankment Volume ($V_e$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Data:</strong> $H = 8.0\\text{ m}$, top width $b = 4.0\\text{ m}$, side slope $s:1 = 2:1$ ($s = 2$), $L = 3.50\\text{ km} = 3500\\text{ m}$, $\\rho_{d,e} = 1.8\\text{ g/cm}^3$, $e_b = 0.85$, rate $= \\text{Rs. } 4.50/\\text{m}^3$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Cross-Sectional Area ($A$):</strong><br>Formulas: $$B_{\\text{bottom}} = b + 2 s H, \\qquad A = \\frac{b + B_{\\text{bottom}}}{2} \\times H = (b + sH)H$$<br>Substituting PYQ values:<br>$$B_{\\text{bottom}} = 4.0 + 2(2 \\times 8.0) = 36.0\\text{ m}, \\qquad A = \\frac{4.0 + 36.0}{2} \\times 8.0 = 160\\text{ m}^2$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Total Embankment Volume ($V_e$):</strong><br>Formula: $$V_e = A \\times L$$<br>Substituting PYQ values:<br>$$V_e = 160 \\times 3500 = \\mathbf{560,000\\text{ m}^3}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Borrow Pit Volume ($V_b$) &amp; Compensation Cost:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Dry Density of Borrow Soil ($\\rho_{d,b}$):</strong> Assuming standard $G_s = 2.70$:<br>Formula: $$\\rho_{d,b} = \\frac{G_s \\rho_w}{1 + e_b}$$<br>Substituting PYQ values ($e_b = 0.85, \\rho_w = 1.0\\text{ g/cm}^3$):<br>$$\\rho_{d,b} = \\frac{2.70 \\times 1.0}{1 + 0.85} = 1.4595\\text{ g/cm}^3$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Borrow Pit Excavation Volume ($V_b$) via Mass Conservation ($V_b \\rho_{d,b} = V_e \\rho_{d,e}$):</strong><br>Formula: $$V_b = V_e \\left(\\frac{\\rho_{d,e}}{\\rho_{d,b}}\\right)$$<br>Substituting PYQ values:<br>$$V_b = 560,000 \\times \\frac{1.80}{1.45946} = \\mathbf{690,666.67\\text{ m}^3}$$<br>(Note: If $G_s = 2.65$ is assumed, $\\rho_{d,b} = 1.4324\\text{ g/cm}^3$, $V_b = 703,698.1\\text{ m}^3$, Cost = Rs. 31,66,641.51.)</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Total Compensation Cost:</strong><br>Formula: $$\\text{Cost} = V_b \\times \\text{Rate}$$<br>Substituting PYQ values:<br>$$\\text{Cost} = 690,666.67 \\times 4.50 = \\mathbf{\\text{Rs. } 31,08,000}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Cost = Rs. 31,08,000 (assuming Gs = 2.70)</span></li>\n</ul>"
   },
   {
-    "id": "geo1_plasticity_chart",
-    "unit": 1,
-    "unit_name": "Soil Origin, Clay Minerals & Classification",
-    "title": "Casagrande Plasticity Chart, A-Line & U-Line",
+    "id": "geo1_primary_vs_secondary_consolidation",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Consolidation Phenomenon & Primary vs Secondary Consolidation",
     "type": "Theory",
-    "co": "CO1",
+    "co": "CO4",
     "years": [
-      2026
+      2026,
+      2025
+    ],
+    "total_marks": 5,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q4a",
+      "2025-Q4a"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Phenomenon of Consolidation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Definition:</strong> Consolidation is the gradual, time-dependent reduction in volume (settlement) of a saturated fine-grained soil under a sustained static load, caused by the slow expulsion of pore water from the voids and progressive transfer of stress from pore water pressure ($u$) to effective stress ($\\sigma'$).</li>\n</ul>\n<div class=\"sol-heading\">2. Primary vs Secondary Consolidation:</div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Aspect</th><th>Primary Consolidation</th><th>Secondary Consolidation (Creep)</th></tr></thead><tbody><tr><td>Governing Mechanism</td><td>Expulsion of excess pore water pressure ($u$) from soil voids.</td><td>Plastic readjustment and viscous creep of clay mineral particles and adsorbed water films.</td></tr><tr><td>Effective Stress State</td><td>Occurs while excess pore pressure $u$ dissipates and $\\sigma'$ increases.</td><td>Occurs at <strong>constant effective stress</strong> after $u = 0$ ($100\\%$ primary consolidation complete).</td></tr><tr><td>Dominant Soil Type</td><td>Inorganic saturated clays and silts.</td><td>Highly plastic clays, organic soils, and peat.</td></tr><tr><td>Controlling Parameter</td><td>Compression index ($C_c$) and coefficient of consolidation ($C_v$).</td><td>Secondary compression index ($C_\\alpha$).</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "geo1_light_vs_heavy_compaction",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Light vs Heavy Compaction (Standard vs Modified Proctor)",
+    "type": "Theory",
+    "co": "CO4",
+    "years": [
+      2024,
+      2023
     ],
     "total_marks": 4,
-    "rep_frequency": "Single Paper (1/3 Papers)",
-    "repeat_multiplier": "1x",
-    "is_repeated": false,
-    "priority": "NORMAL",
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
     "questions": [
-      "2026-Q1b"
+      "2024-Q4b",
+      "2023-Q4c"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\">\n  <div class=\"sol-diagram-title\">Figure: Casagrande / ISCS Plasticity Chart (A-Line &amp; U-Line Zones)</div>\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\" class=\"sol-diagram-svg\" width=\"100%\" style=\"max-width:660px;height:auto;display:block;\">\n    <line x1=\"70\" y1=\"225\" x2=\"610\" y2=\"225\" stroke=\"var(--foreground)\" stroke-width=\"1.8\" />\n    <line x1=\"70\" y1=\"225\" x2=\"70\" y2=\"20\" stroke=\"var(--foreground)\" stroke-width=\"1.8\" />\n    <!-- Vertical LL boundary lines: LL=20 (x=170), LL=35 (x=275), LL=50 (x=380) -->\n    <line x1=\"275\" y1=\"225\" x2=\"275\" y2=\"40\" stroke=\"var(--muted-foreground)\" stroke-width=\"1.1\" stroke-dasharray=\"4 4\" />\n    <line x1=\"380\" y1=\"225\" x2=\"380\" y2=\"40\" stroke=\"var(--muted-foreground)\" stroke-width=\"1.1\" stroke-dasharray=\"4 4\" />\n    <!-- CL-ML band Ip=4..7 -->\n    <rect x=\"70\" y=\"196\" width=\"130\" height=\"13\" fill=\"var(--pastel-sage-bg)\" stroke=\"var(--pastel-sage-foreground)\" stroke-width=\"1\" />\n    <text x=\"135\" y=\"206\" fill=\"var(--foreground)\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">CL-ML (Ip 4–7)</text>\n    <!-- A-line: Ip = 0.73(wL - 20): starts at wL=20(x=170,y=225) to wL=80(x=590,y=67) -->\n    <line x1=\"170\" y1=\"225\" x2=\"590\" y2=\"67\" stroke=\"var(--pastel-sky-foreground)\" stroke-width=\"2.2\" />\n    <text x=\"485\" y=\"96\" fill=\"var(--pastel-sky-foreground)\" font-size=\"10\" font-weight=\"800\" transform=\"rotate(-20, 485, 96)\">A-Line: Ip = 0.73(wL - 20)</text>\n    <!-- U-line: Ip = 0.9(wL - 8): starts at wL=8(x=118,y=225) to wL=70(x=540,y=24) -->\n    <line x1=\"118\" y1=\"225\" x2=\"540\" y2=\"24\" stroke=\"var(--pastel-peach-foreground)\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\" />\n    <text x=\"345\" y=\"68\" fill=\"var(--pastel-peach-foreground)\" font-size=\"10\" font-weight=\"800\" transform=\"rotate(-25, 345, 68)\">U-Line: Ip = 0.9(wL - 8)</text>\n    <!-- Zone Labels -->\n    <text x=\"235\" y=\"160\" fill=\"var(--foreground)\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">CL</text>\n    <text x=\"328\" y=\"130\" fill=\"var(--foreground)\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">CI</text>\n    <text x=\"460\" y=\"75\" fill=\"var(--foreground)\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">CH</text>\n    <text x=\"230\" y=\"212\" fill=\"var(--muted-foreground)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">ML / OL</text>\n    <text x=\"328\" y=\"195\" fill=\"var(--muted-foreground)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">MI / OI</text>\n    <text x=\"480\" y=\"168\" fill=\"var(--muted-foreground)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">MH / OH</text>\n    <!-- Axes labels -->\n    <text x=\"275\" y=\"242\" fill=\"var(--foreground)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">35%</text>\n    <text x=\"380\" y=\"242\" fill=\"var(--foreground)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">50%</text>\n    <text x=\"170\" y=\"242\" fill=\"var(--foreground)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">20%</text>\n    <text x=\"340\" y=\"260\" fill=\"var(--foreground)\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">Liquid Limit, wL (%)</text>\n    <text x=\"26\" y=\"125\" fill=\"var(--foreground)\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\" transform=\"rotate(-90, 26, 125)\">Plasticity Index, Ip (%)</text>\n  </svg>\n</div><div class=\"sol-heading\">1. Significance of the Plasticity Chart:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Fine-Grained Identification:</strong> Particle size alone cannot distinguish clay from silt behavior; Casagrande's Plasticity Chart plots <strong>Liquid Limit ($w_L$)</strong> on the x-axis against <strong>Plasticity Index ($I_p = w_L - w_P$)</strong> on the y-axis to predict compressibility, toughness, and dry strength.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Compressibility Zones (ISCS):</strong> Divides fine-grained soils into <strong>Low (L: $w_L < 35\\%$)</strong>, <strong>Intermediate (I: $35\\% \\le w_L \\le 50\\%$)</strong>, and <strong>High (H: $w_L > 50\\%$)</strong> compressibility classes (USCS omits I and splits directly at $w_L = 50\\%$).</li>\n</ul>\n<div class=\"sol-heading\">2. Role of A-Line &amp; U-Line:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>A-Line Equation ($I_p = 0.73(w_L - 20)$):</strong><br>&bull; <strong>Above A-Line:</strong> Inorganic clays (<strong>CL, CI, CH</strong>).<br>&bull; <strong>Below A-Line:</strong> Inorganic silts (<strong>ML, MI, MH</strong>) and organic silts/clays (<strong>OL, OI, OH</strong>).<br>&bull; <strong>Dual Zone ($4 \\le I_p \\le 7$ and $w_L \\le 29.6\\%$):</strong> Silty clay border zone classified as <strong>CL-ML</strong>.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>U-Line Equation ($I_p = 0.9(w_L - 8)$):</strong><br>&bull; Represents the upper empirical boundary for natural soils.<br>&bull; Any test point plotting above the U-line indicates an erroneous laboratory reading or non-standard soil and requires re-testing.</li>\n</ul>"
+    "master_solution": "<div class=\"sol-heading\">Light vs Heavy Compaction (IS 2720 Part VII vs Part VIII):</div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Specification</th><th>Light (Standard Proctor)</th><th>Heavy (Modified Proctor)</th></tr></thead><tbody><tr><td>Rammer Mass &amp; Drop</td><td>$2.6\\text{ kg}$ falling $310\\text{ mm}$</td><td>$4.9\\text{ kg}$ falling $450\\text{ mm}$</td></tr><tr><td>Compaction Layers</td><td>3 layers (25 blows/layer)</td><td>5 layers (25 blows/layer)</td></tr><tr><td>Compactive Energy</td><td>$\\sim 595\\text{ kJ/m}^3$</td><td>$\\sim 2700\\text{ kJ/m}^3$ (~4.5 times higher)</td></tr><tr><td>Resulting MDD &amp; OMC</td><td>Lower MDD, Higher OMC</td><td>Higher MDD, Lower OMC (used for highways/airports)</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "geo1_circular_area_stress_derivation",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Vertical Stress Under Uniformly Loaded Circular Area (Derivation)",
+    "type": "Derivation",
+    "co": "CO5",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 13,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q5d_OR",
+      "2023-Q5b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Derivation of Vertical Stress Under Uniformly Loaded Circular Area:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Elemental Ring Load ($dQ$):</strong> Consider a circular loaded area of radius $R$ carrying uniform pressure $q$. Take an elementary concentric ring of radius $r$ and thickness $dr$ at depth $z$ below the center:<br>$$dQ = q \\cdot (2\\pi r \\, dr)$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Elemental Vertical Stress ($d\\sigma_z$) by Boussinesq:</strong><br>$$d\\sigma_z = \\frac{3 \\, dQ}{2\\pi z^2} \\left[\\frac{1}{1 + (r/z)^2}\\right]^{5/2} = \\frac{3 q z^3 \\, r \\, dr}{(r^2 + z^2)^{5/2}}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Integration from $r = 0$ to $r = R$:</strong> Let $u = r^2 + z^2 \\implies du = 2r \\, dr$ (limits $u = z^2$ to $R^2 + z^2$):<br>$$\\sigma_z = \\frac{3 q z^3}{2} \\int_{z^2}^{R^2+z^2} u^{-5/2} \\, du = \\frac{3 q z^3}{2} \\left[-\\frac{2}{3} u^{-3/2}\\right]_{z^2}^{R^2+z^2} = q z^3 \\left[\\frac{1}{z^3} - \\frac{1}{(R^2 + z^2)^{3/2}}\\right]$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">4.</span> <strong>Final Expression (with half-cone angle $\\cos\\theta = \\frac{z}{\\sqrt{R^2 + z^2}}$):</strong><br>$$\\sigma_z = q \\left[1 - \\frac{1}{\\left(1 + (R/z)^2\\right)^{3/2}}\\right] = q \\left(1 - \\cos^3\\theta\\right)$$<span class=\"sol-badge-safe\">Circular Loaded Area Stress Derived</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_rectangular_footing_2_to_1",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Vertical Stress Under Rectangular Footing (2:1 Dispersion Method)",
+    "type": "Numerical",
+    "co": "CO5",
+    "years": [
+      2026,
+      2025
+    ],
+    "total_marks": 12,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q5c",
+      "2025-Q5d"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Boussinesq's Corner Influence Factor (Newmark's Formula):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Influence Factor ($m = b/z$, $n = l/z$):</strong><br>$$I = \\frac{1}{4\\pi}\\left[\\frac{2mn\\sqrt{m^2+n^2+1}}{m^2+n^2+m^2n^2+1} \\cdot \\frac{m^2+n^2+2}{m^2+n^2+1} + \\tan^{-1}\\!\\left(\\frac{2mn\\sqrt{m^2+n^2+1}}{m^2+n^2+1-m^2n^2}\\right)\\right]$$</li>\n</ul>\n<div class=\"sol-heading\">2. Stress Below Centre of Footing (Parts i &amp; ii):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Boussinesq's Method (4 Equal Quadrants):</strong> Divide $B \\times L = 2\\text{ m} \\times 4\\text{ m}$ into 4 equal quadrants meeting at the centre:<br>Formulas: $$b = \\frac{B}{2}, \\quad l = \\frac{L}{2}, \\quad m = \\frac{b}{z}, \\quad n = \\frac{l}{z}, \\qquad \\sigma_{z,\\text{centre}} = 4 \\cdot I_{\\text{quad}} \\cdot q$$<br>Substituting PYQ values ($B = 2\\text{ m}, L = 4\\text{ m}, z = 3\\text{ m}, q = 150\\text{ kN/m}^2$):<br>&bull; $b = \\frac{2}{2} = 1\\text{ m}, \\quad l = \\frac{4}{2} = 2\\text{ m} \\implies m = \\frac{1}{3} = 0.3333, \\quad n = \\frac{2}{3} = 0.6667 \\implies I_{\\text{quad}} = 0.07322$<br>&bull; $\\sigma_{z,\\text{centre}} = 4 \\times 0.07322 \\times 150 = \\mathbf{43.93\\text{ kPa}}$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>2 : 1 Approximate Method:</strong><br>Formula: $$\\sigma_{z,2:1} = \\frac{q \\cdot B \\cdot L}{(B + z)(L + z)}$$<br>Substituting PYQ values:<br>$$\\sigma_{z,2:1} = \\frac{150 \\times 2 \\times 4}{(2 + 3)(4 + 3)} = \\frac{1200}{35} = \\mathbf{34.29\\text{ kPa}}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Comparison &amp; Explanation:</strong> Boussinesq gives $43.93\\text{ kPa}$, whereas the 2:1 method gives $34.29\\text{ kPa}$ ($\\approx 22\\%$ lower). The 2:1 approximation spreads the load uniformly across an enlarged rectangle $(B+z)(L+z)$, yielding the <strong>average</strong> stress over that horizontal plane, whereas Boussinesq captures the true concentrated peak directly beneath the footing centre.</li>\n</ul>\n<div class=\"sol-heading\">3. Stress Below Corner of Footing:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Corner Dimensions &amp; Stress Formula:</strong><br>Formulas: $$m = \\frac{B}{z}, \\qquad n = \\frac{L}{z}, \\qquad \\sigma_{z,\\text{corner}} = I_{\\text{corner}} \\cdot q$$<br>Substituting PYQ values ($B = 2\\text{ m}, L = 4\\text{ m}, z = 3\\text{ m}$):<br>&bull; $m = \\frac{2}{3} = 0.6667, \\quad n = \\frac{4}{3} = 1.3333 \\implies I_{\\text{corner}} = 0.15611$<br>&bull; $\\sigma_{z,\\text{corner}} = 0.15611 \\times 150 = \\mathbf{23.42\\text{ kPa}}$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Centre: Boussinesq = 43.93 kPa, 2:1 = 34.29 kPa | Corner: 23.42 kPa</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_boussinesq_point_load_numerical",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Boussinesq Concentrated (200 kN) Point Load Stress Numericals",
+    "type": "Numerical",
+    "co": "CO5",
+    "years": [
+      2024,
+      2023
+    ],
+    "total_marks": 11,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2024-Q5d",
+      "2023-Q5a_iii"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Governing Boussinesq Point Load Equation:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Formula:</strong> $$\\sigma_z = \\frac{3 Q}{2 \\pi z^2} \\left[\\frac{1}{1 + (r/z)^2}\\right]^{5/2}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Vertical Stress on Load Axis ($z = 10\\text{ m}, r = 0$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Simplified On-Axis Formula ($r = 0$):</strong><br>$$\\sigma_z = \\frac{3 Q}{2 \\pi z^2}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Substituting PYQ Values ($Q = 200\\text{ kN}, z = 10\\text{ m}$):</strong><br>$$\\sigma_z = \\frac{3 \\times 200}{2\\pi (10)^2} = \\frac{600}{628.319} = \\mathbf{0.955\\text{ kPa}}$$</li>\n</ul>\n<div class=\"sol-heading\">3. Vertical Stress at Offset ($z = 5\\text{ m}, r = 2\\text{ m}$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Offset Ratio ($r/z$):</strong> $\\frac{r}{z} = \\frac{2}{5} = 0.4$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Substituting PYQ Values ($Q = 200\\text{ kN}, z = 5\\text{ m}, r/z = 0.4$) into Governing Formula:</strong><br>$$\\sigma_z = \\frac{3 \\times 200}{2\\pi (5)^2} \\left[\\frac{1}{1 + (0.4)^2}\\right]^{5/2} = 3.8197 \\times (1.16)^{-2.5} = 3.8197 \\times 0.6901 = \\mathbf{2.636\\text{ kPa}}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">At (z=10m, r=0): 0.955 kPa | At (z=5m, r=2m): 2.636 kPa</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_boussinesq_line_point_superposition",
+    "unit": 5,
+    "unit_name": "Stress Distribution in Soils",
+    "title": "Boussinesq Line Load, Strip Footing & Point Load Superposition",
+    "type": "Numerical",
+    "co": "CO5",
+    "years": [
+      2026,
+      2025
+    ],
+    "total_marks": 10,
+    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "repeat_multiplier": "2x",
+    "is_repeated": true,
+    "priority": "MEDIUM",
+    "questions": [
+      "2026-Q5c_OR",
+      "2025-Q5c_OR"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Stress Due to Line Load ($q' = 80\\text{ kN/m}$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Coordinates Relative to Line Load:</strong> Depth $z = 2.5\\text{ m}$, perpendicular horizontal distance $x = 1.0\\text{ m}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Boussinesq Line Load Stress ($\\sigma_{z,\\text{line}}$):</strong><br>Formula: $$\\sigma_{z,\\text{line}} = \\frac{2 q'}{\\pi} \\frac{z^3}{(x^2 + z^2)^2}$$<br>Substituting PYQ values:<br>$$\\sigma_{z,\\text{line}} = \\frac{2 \\times 80}{\\pi} \\times \\frac{2.5^3}{(1.0^2 + 2.5^2)^2} = 50.930 \\times \\frac{15.625}{(7.25)^2} = \\mathbf{15.14\\text{ kPa}}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Stress Due to Point Load ($Q = 200\\text{ kN}$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Governing Boussinesq Point Load Equation:</strong><br>$$\\sigma_{z,\\text{point}} = \\frac{3 Q}{2 \\pi z^2} \\left[\\frac{1}{1 + (r/z)^2}\\right]^{5/2}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Case A — Point $P$ Lies Between Line Load &amp; Point Load ($r = 2.0 - 1.0 = 1.0\\text{ m}$):</strong><br>Substituting PYQ values ($Q = 200\\text{ kN}, z = 2.5\\text{ m}, r = 1.0\\text{ m}$):<br>$$\\sigma_{z,\\text{point}} = \\frac{3 \\times 200}{2\\pi (2.5)^2} \\left[\\frac{1}{1 + (1.0/2.5)^2}\\right]^{5/2} = 15.279 \\times (1.16)^{-2.5} = \\mathbf{10.54\\text{ kPa}}$$</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Case B — Point $P$ Lies on Opposite Side of Line Load ($r = 2.0 + 1.0 = 3.0\\text{ m}$):</strong><br>Substituting PYQ values ($r = 3.0\\text{ m}$):<br>$$\\sigma_{z,\\text{point}} = \\frac{3 \\times 200}{2\\pi (2.5)^2} \\left[\\frac{1}{1 + (3.0/2.5)^2}\\right]^{5/2} = 15.279 \\times (2.44)^{-2.5} = \\mathbf{1.64\\text{ kPa}}$$</li>\n</ul>\n<div class=\"sol-heading\">3. Principle of Superposition:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Resultant Vertical Stress Formula:</strong> $\\sigma_z = \\sigma_{z,\\text{line}} + \\sigma_{z,\\text{point}}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Substituting PYQ Values:</strong><br>&bull; Case A (Between Loads): $\\sigma_z = 15.14 + 10.54 = \\mathbf{25.68\\text{ kPa}}$.<br>&bull; Case B (Opposite Side): $\\sigma_z = 15.14 + 1.64 = \\mathbf{16.78\\text{ kPa}}$.</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">σz = 25.68 kPa (between loads) | 16.78 kPa (opposite side)</span></li>\n</ul>"
   },
   {
     "id": "geo1_textural_hrb_classification",
@@ -492,34 +707,14 @@
       2024
     ],
     "total_marks": 7,
-    "rep_frequency": "Single Paper (1/3 Papers)",
+    "rep_frequency": "Single Paper (1/4 Papers)",
     "repeat_multiplier": "1x",
     "is_repeated": false,
     "priority": "NORMAL",
     "questions": [
       "2024-Q1d"
     ],
-    "master_solution": "<div class=\"sol-heading\">1. Textural Classification System (USDA Triangular Chart):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Basis:</strong> Classifies soils purely by relative percentages of <strong>Sand ($2.0 - 0.05\\text{ mm}$)</strong>, <strong>Silt ($0.05 - 0.002\\text{ mm}$)</strong>, and <strong>Clay ($< 0.002\\text{ mm}$)</strong> plotted on an equilateral triangle.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Use &amp; Limitation:</strong> Gives descriptive names (Sandy Loam, Silty Clay, Clay, etc.). Neglects plasticity and gravel (&gt;2 mm), so it is unsuitable alone for structural foundations.</li>\n</ul>\n<div class=\"sol-heading\">2. Highway Research Board (HRB / AASHTO) Classification:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Basis:</strong> Used primarily for highway subgrades based on sieve analysis ($2.0\\text{ mm}$, $0.425\\text{ mm}$, $75\\,\\mu\\text{m}$) and Atterberg limits ($w_L, I_p$).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Groups (A-1 to A-8):</strong><br>&bull; <strong>Granular Soils ($\\le 35\\%$ passing $75\\,\\mu\\text{m}$):</strong> <strong>A-1</strong> (stone/gravel-sand), <strong>A-3</strong> (fine sand), <strong>A-2</strong> (silty/clayey gravel and sand: A-2-4 to A-2-7).<br>&bull; <strong>Silt-Clay Soils (&gt;$35\\%$ passing $75\\,\\mu\\text{m}$):</strong> <strong>A-4, A-5</strong> (silty), <strong>A-6, A-7</strong> (clayey), and <strong>A-8</strong> (peat/muck).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Group Index ($GI$):</strong> Evaluates subgrade quality ($GI = 0$ excellent, $GI \\ge 20$ very poor):<br>$$GI = 0.2a + 0.005ac + 0.01bd$$<br>where $a = F - 35$ ($0 \\le a \\le 40$), $b = F - 15$ ($0 \\le b \\le 40$), $c = w_L - 40$ ($0 \\le c \\le 20$), $d = I_p - 10$ ($0 \\le d \\le 20$).</li>\n</ul>"
-  },
-  {
-    "id": "geo1_index_properties_list",
-    "unit": 2,
-    "unit_name": "Phase Relationships, Index Properties & Consistency",
-    "title": "Key Index Properties of Soils",
-    "type": "Theory",
-    "co": "CO2",
-    "years": [
-      2023
-    ],
-    "total_marks": 2,
-    "rep_frequency": "Single Paper (1/3 Papers)",
-    "repeat_multiplier": "1x",
-    "is_repeated": false,
-    "priority": "NORMAL",
-    "questions": [
-      "2023-Q2b"
-    ],
-    "master_solution": "<div class=\"sol-heading\">Five Important Index Properties of Soil:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Water / Moisture Content ($w$)</strong> — affects unit weight, consistency, and compaction.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Specific Gravity of Solids ($G_s$)</strong> — essential for phase relationships and hydrometer calculations.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Particle Size Distribution (Gradation: $C_u, C_c$)</strong> — governs coarse-grained classification.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Consistency / Atterberg Limits ($w_L, w_P, w_S$)</strong> — governs fine-grained classification and compressibility.</li>\n  <li><span class=\"sol-item-num\">5.</span> <strong>In-Situ Unit Weight / Relative Density ($I_D$)</strong> — controls compactness and shear resistance of cohesionless soils.</li>\n</ul>"
+    "master_solution": "<div class=\"sol-heading\">1. Textural Classification System (U.S. Bureau of Soils / USDA Triangular Chart):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Basis &amp; Size Fractions:</strong> Classifies soils purely by relative percentages (summing to $100\\%$ after removing gravel $> 2.0\\text{ mm}$) of <strong>Sand ($2.0 - 0.05\\text{ mm}$)</strong>, <strong>Silt ($0.05 - 0.002\\text{ mm}$)</strong>, and <strong>Clay ($< 0.002\\text{ mm}$)</strong>.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Reading the Triangular Chart:</strong> Three sides of an equilateral triangle represent $0–100\\%$ of Sand, Silt, and Clay; lines drawn parallel to the three sides intersect at a unique point naming the soil (e.g., <strong>Sandy Loam, Silty Clay Loam, Clay</strong>).</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Limitations:</strong> Ignores particle shape, clay mineralogy, and plasticity characteristics, so two soils with the same texture may behave very differently in foundations.</li>\n</ul>\n<div class=\"sol-heading\">2. Highway Research Board (HRB / AASHTO) Classification System:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Basis:</strong> Developed specifically for highway subgrades using sieve analysis ($2.0\\text{ mm}$, $0.425\\text{ mm}$, and $75\\,\\mu\\text{m}$ sieves) and Atterberg limits ($w_L$ and $I_p$).</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Major Soil Groups (A-1 to A-8):</strong></li>\n</ul>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Group</th><th>Fines (&lt;75 &mu;m)</th><th>Typical Material &amp; Subgrade Quality</th></tr></thead><tbody><tr><td><strong>A-1 (A-1-a, A-1-b)</strong></td><td>$\\le 15–25\\%$</td><td>Stone fragments, gravel and coarse sand — <strong>Excellent</strong> subgrade</td></tr><tr><td><strong>A-3</strong></td><td>$\\le 10\\%$ (NP)</td><td>Fine clean sand — <strong>Excellent to Good</strong> subgrade</td></tr><tr><td><strong>A-2 (A-2-4 to A-2-7)</strong></td><td>$\\le 35\\%$</td><td>Silty or clayey gravel and sand — <strong>Good to Fair</strong> subgrade</td></tr><tr><td><strong>A-4, A-5</strong></td><td>$&gt; 35\\%$ ($I_p \\le 10$)</td><td>Silty soils (A-5 elastic/micaceous, $w_L \\ge 41\\%$) — <strong>Fair to Poor</strong></td></tr><tr><td><strong>A-6, A-7 (A-7-5, A-7-6)</strong></td><td>$&gt; 35\\%$ ($I_p \\ge 11$)</td><td>Plastic clayey soils — <strong>Poor</strong> subgrade</td></tr><tr><td><strong>A-8</strong></td><td>Organic</td><td>Peat and highly organic muck — <strong>Unsuitable</strong></td></tr></tbody></table></div>\n<ul class=\"sol-list\">\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">3.</span> <strong>Group Index ($GI$):</strong> Evaluates relative subgrade quality within a group ($GI = 0$ excellent, $GI \\ge 20$ very poor):<br>$$GI = 0.2a + 0.005ac + 0.01bd$$<br>where $a = (F - 35)$ [$0 \\le a \\le 40$], $b = (F - 15)$ [$0 \\le b \\le 40$], $c = (w_L - 40)$ [$0 \\le c \\le 20$], $d = (I_p - 10)$ [$0 \\le d \\le 20$], and $F = \\%$ passing $75\\,\\mu\\text{m}$.<span class=\"sol-badge-safe\">Complete Textural &amp; HRB/AASHTO Systems Explained</span></li>\n</ul>"
   },
   {
     "id": "geo1_insitu_density_methods",
@@ -532,14 +727,194 @@
       2024
     ],
     "total_marks": 7,
-    "rep_frequency": "Single Paper (1/3 Papers)",
+    "rep_frequency": "Single Paper (1/4 Papers)",
     "repeat_multiplier": "1x",
     "is_repeated": false,
     "priority": "NORMAL",
     "questions": [
       "2024-Q2d"
     ],
-    "master_solution": "<div class=\"sol-heading\">1. Methods of Finding In-Situ Density:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Core Cutter Method (IS 2720 Part XXIX):</strong> Cylindrical steel cutter ($100\\text{ mm}$ dia, $130\\text{ mm}$ high, $V \\approx 1000\\text{ cm}^3$) is driven into cohesive/soft fine-grained soil with a dolly and rammer; trimmed soil mass divided by cutter volume gives $\\rho_t$. Unsuitable for gravelly/stony soils.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Sand Replacement Method (IS 2720 Part XXVIII):</strong> Suitable for all soils (including gravelly/sandy). A calibrated hole is excavated ($10\\text{ cm}$ dia $\\times 15\\text{ cm}$ deep), excavated wet soil weighed, and hole volume determined by filling it with calibrated uniform dry sand from a sand-pouring cylinder.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Water Displacement / Rubber Balloon Method:</strong> Excavated chunk coated in paraffin wax (for cohesive soils) or hole lined with rubber membrane filled with water to measure volume $V$.</li>\n</ul>\n<div class=\"sol-heading\">2. Different Terms Associated with Density &amp; Proof:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Bulk ($\\rho_t$), Dry ($\\rho_d$), Saturated ($\\rho_{\\text{sat}}$), Solids ($\\rho_s$), and Submerged ($\\rho'$):</strong><br>&bull; $\\rho_t = \\frac{(G + Se)\\rho_w}{1+e}$, $\\quad \\rho_d = \\frac{G \\rho_w}{1+e}$, $\\quad \\rho_{\\text{sat}} = \\frac{(G+e)\\rho_w}{1+e}$, $\\quad \\rho' = \\rho_{\\text{sat}} - \\rho_w = \\frac{(G - 1)\\rho_w}{1+e}$.</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">2.</span> <strong>Proof that Submerged Density ($\\rho'$) is Lowest:</strong> Comparing numerators for the common denominator $(1+e)$:<br>Since $G \\approx 2.65$, $(G - 1) \\approx 1.65 < G < (G + Se) < (G + e)$, we have:<br>$$\\rho' < \\rho_d < \\rho_t < \\rho_{\\text{sat}} < \\rho_s$$<span class=\"sol-badge-safe\">Hence Proved: Submerged density ρ' is lowest</span></li>\n</ul>"
+    "master_solution": "<div class=\"sol-heading\">1. Methods of Determining In-Situ Density:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Core Cutter Method (IS 2720 Part XXIX):</strong> A cylindrical steel cutter ($100\\text{ mm}$ dia $\\times 130\\text{ mm}$ height, $V \\approx 1000\\text{ cm}^3$) is driven vertically into soft/cohesive soil using a dolly and rammer; trimmed soil mass divided by cutter volume gives $\\rho_t = M_t / V$. Unsuitable for stony or gravelly soils.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Sand Replacement Method (IS 2720 Part XXVIII):</strong> Suitable for all soils (including gravelly/stiff soils). Excavate a cylindrical hole ($10\\text{ cm}$ dia $\\times 15\\text{ cm}$ deep), weigh excavated wet soil ($M_t$), and find hole volume $V = M_{\\text{sand}} / \\rho_{\\text{sand}}$ by filling the hole from a pre-calibrated sand-pouring cylinder.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Water Displacement &amp; Rubber Balloon Methods:</strong> Coat an undisturbed cohesive lump with paraffin wax and submerge in water (Archimedes displacement) to find $V$, or line the excavated pit with a flexible rubber balloon filled with water under measured volume.</li>\n</ul>\n<div class=\"sol-heading\">2. Density Terms &amp; Proof That Submerged Density ($\\rho'$) Is Lowest:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Five Standard Density Definitions:</strong><br>&bull; <strong>Bulk Density:</strong> $\\rho_t = \\frac{M}{V} = \\frac{(G_s + Se)\\rho_w}{1 + e}$<br>&bull; <strong>Dry Density:</strong> $\\rho_d = \\frac{M_s}{V} = \\frac{G_s \\rho_w}{1 + e}$<br>&bull; <strong>Saturated Density ($S=1$):</strong> $\\rho_{\\text{sat}} = \\frac{(G_s + e)\\rho_w}{1 + e}$<br>&bull; <strong>Solids (Grain) Density:</strong> $\\rho_s = \\frac{M_s}{V_s} = G_s \\rho_w$<br>&bull; <strong>Submerged (Buoyant) Density:</strong> $\\rho' = \\rho_{\\text{sat}} - \\rho_w = \\frac{(G_s - 1)\\rho_w}{1 + e}$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-item-num\">2.</span> <strong>Proof That $\\rho'$ Is Lowest:</strong> Since $G_s \\approx 2.65 > 1$, $e > 0$, and $0 \\le S \\le 1$, comparing all numerators over common denominator $(1 + e)$:<br>$$(G_s - 1) < G_s \\le (G_s + Se) \\le (G_s + e) < G_s(1 + e)$$<br>Multiplying by $\\frac{\\rho_w}{1+e}$ gives strictly:<br>$$\\rho' < \\rho_d \\le \\rho_t \\le \\rho_{\\text{sat}} < \\rho_s$$<span class=\"sol-badge-safe\">Hence Proved: Submerged density ρ' is always the lowest</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_index_properties_list",
+    "unit": 2,
+    "unit_name": "Phase Relationships, Index Properties & Consistency",
+    "title": "Key Index Properties of Soils",
+    "type": "Theory",
+    "co": "CO2",
+    "years": [
+      2023
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2023-Q2b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Five Important Index Properties of Soil:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Water / Moisture Content ($w$)</strong> — governs unit weight, consistency, and compaction behaviour.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Specific Gravity of Solids ($G_s$)</strong> — essential for phase calculations and sedimentation analysis.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Particle Size Distribution (Gradation: $C_u, C_c$)</strong> — classifies coarse-grained soils and filter criteria.</li>\n  <li><span class=\"sol-item-num\">4.</span> <strong>Atterberg Consistency Limits ($w_L, w_P, w_S$)</strong> — classifies fine-grained soils and predicts compressibility.</li>\n  <li><span class=\"sol-item-num\">5.</span> <strong>In-Situ Unit Weight &amp; Relative Density ($I_D$)</strong> — indicates compactness and shear resistance of granular deposits.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_falling_head_numerical",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Falling Head Permeability Test Numerical",
+    "type": "Numerical",
+    "co": "CO3",
+    "years": [
+      2026
+    ],
+    "total_marks": 4,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2026-Q3b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">1. Coefficient of Permeability ($k$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Data:</strong> $A = 20\\text{ cm}^2$, $L = 12\\text{ cm}$, $a = 1.0\\text{ cm}^2$, $h_1 = 45\\text{ cm}$, $h_2 = 20\\text{ cm}$, $t = 6\\text{ min} = 360\\text{ s}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Falling Head Formula:</strong><br>$$k = \\frac{a L}{A t} \\ln\\left(\\frac{h_1}{h_2}\\right)$$<br>Substituting PYQ values:<br>$$k = \\frac{1.0 \\times 12}{20 \\times 360} \\ln\\left(\\frac{45}{20}\\right) = \\frac{12}{7200} \\times 0.81093 = \\mathbf{1.352 \\times 10^{-3}\\text{ cm/s}}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Darcy Velocity ($v$) &amp; Seepage Velocity ($v_s$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Darcy (Superficial) Velocity ($v$):</strong><br>Formula: $$v = k \\cdot i$$<br>Substituting PYQ values ($k = 1.3516 \\times 10^{-3}\\text{ cm/s}, i = 0.65$):<br>$$v = (1.3516 \\times 10^{-3}) \\times 0.65 = 8.785 \\times 10^{-4}\\text{ cm/s}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Seepage (Actual) Velocity ($v_s$):</strong><br>Formula: $$v_s = \\frac{v}{n}$$<br>Substituting PYQ values ($n = 0.40$):<br>$$v_s = \\frac{8.785 \\times 10^{-4}}{0.40} = \\mathbf{2.196 \\times 10^{-3}\\text{ cm/s}}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">k = 1.352 × 10⁻³ cm/s | Seepage Velocity vs = 2.196 × 10⁻³ cm/s</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_flow_net_sheet_pile",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Sheet Pile Flow Net, Seepage Loss, Exit Gradient & Piping Safety",
+    "type": "Numerical",
+    "co": "CO3",
+    "years": [
+      2025
+    ],
+    "total_marks": 4,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2025-Q3d"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/sheet_pile_flow_net.svg\" alt=\"Flow Net Under Sheet Pile Wall\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Flow Net Around Sheet Pile Wall Embedded 3 m in 8 m Permeable Stratum</span></div><div class=\"sol-heading\">1. Seepage Loss per Meter Length (Part i):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Given Flow Net Data:</strong> $H = 4\\text{ m}$, $N_f = 5$, $N_d = 12$, $k = 5 \\times 10^{-5}\\text{ m/s}$, embedment $d = 3\\text{ m}$, stratum depth $T = 8\\text{ m}$.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Flow Net Discharge ($q$):</strong><br>Formula: $$q = k \\cdot H \\cdot \\frac{N_f}{N_d}$$<br>Substituting PYQ values:<br>$$q = (5 \\times 10^{-5}) \\times 4 \\times \\frac{5}{12} = \\mathbf{8.333 \\times 10^{-5}\\text{ m}^3/\\text{s/m}} = \\mathbf{7.20\\text{ m}^3/\\text{day/m}}$$</li>\n</ul>\n<div class=\"sol-heading\">2. Exit Gradient &amp; Factor of Safety Against Piping (Part ii):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Head Drop per Equipotential Interval ($\\Delta h$):</strong><br>Formula: $$\\Delta h = \\frac{H}{N_d}$$<br>Substituting PYQ values:<br>$$\\Delta h = \\frac{4}{12} = 0.3333\\text{ m}$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Exit Gradient ($i_e$) &amp; Factor of Safety ($FS$, given $i_c = 1.2$):</strong><br>Formulas: $$i_e = \\frac{\\Delta h}{l_{\\text{exit}}}, \\qquad i_{e,\\text{analytical}} \\approx \\frac{H}{\\pi d}, \\qquad FS = \\frac{i_c}{i_e}$$<br>Substituting PYQ values (since the exit flow-field length $l_{\\text{exit}}$ is not plotted on the exam sheet):<br>&bull; <strong>Using Flow Net Exit Element (assuming square exit field $l_{\\text{exit}} = 1.0\\text{ m}$, i.e., $d/3$ along the $3\\text{ m}$ exit face):</strong><br>$$i_e = \\frac{0.3333}{1.0} = \\mathbf{0.333} \\implies FS = \\frac{1.2}{0.3333} = \\mathbf{3.60}$$<br>&bull; <strong>Using Analytical Single Sheet-Pile Formula:</strong><br>$$i_e = \\frac{4}{\\pi \\times 3} = \\mathbf{0.424} \\implies FS = \\frac{1.2}{0.4244} = \\mathbf{2.83}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">q = 8.33 × 10⁻⁵ m³/s/m (7.20 m³/day/m) | ie = 0.333 (or 0.424), FS = 3.60 (or 2.83) — Safe against piping</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_permeability_seepage_capillary_diff",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Difference Between Permeability, Seepage & Capillary Action",
+    "type": "Theory",
+    "co": "CO3",
+    "years": [
+      2026
+    ],
+    "total_marks": 3,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2026-Q3a"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Comparison of Permeability, Seepage &amp; Capillary Action:</div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Parameter</th><th>Permeability ($k$)</th><th>Seepage</th><th>Capillary Action</th></tr></thead><tbody><tr><td>Physical Meaning</td><td>Intrinsic soil property measuring ease of water flow through interconnected pores.</td><td>Actual flow process of gravitational water through soil under a hydraulic gradient.</td><td>Upward rise of water above the water table into small soil pores against gravity.</td></tr><tr><td>Driving Force</td><td>Soil pore geometry &amp; fluid properties ($k \\propto D_{10}^2 \\gamma_w / \\mu$).</td><td>Hydraulic head difference ($\\Delta h$, gradient $i = \\Delta h / L$).</td><td>Surface tension ($T_s$) at air–water–solid meniscus interface.</td></tr><tr><td>Pore Water Pressure</td><td>Soil property (independent of $u$).</td><td>Positive pore water pressure ($u > 0$).</td><td>Negative pore pressure / tension ($u = -\\gamma_w h_c < 0$).</td></tr><tr><td>Effect on Effective Stress</td><td>Governs rate of pore pressure dissipation (consolidation).</td><td>Exerts seepage force $j = i \\gamma_w$ (reduces $\\sigma'$ in upward flow, increases in downward flow).</td><td>Increases effective stress ($\\sigma' = \\sigma + \\gamma_w h_c$) — produces apparent cohesion.</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "geo1_capillary_rise_numerical",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Capillary Rise Numerical (Allen Hazen Approximation)",
+    "type": "Numerical",
+    "co": "CO3",
+    "years": [
+      2023
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2023-Q3b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Capillary Rise Calculation (Hazen's Formula):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Governing Formulas:</strong> Since void ratio $e$ and constant $C$ are identical for both soils:<br>$$h_c = \\frac{C}{e D_{10}} \\implies h_{c,A} \\cdot D_{10,A} = h_{c,B} \\cdot D_{10,B} \\implies h_{c,B} = h_{c,A} \\left(\\frac{D_{10,A}}{D_{10,B}}\\right)$$</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Substituting PYQ Values ($h_{c,A} = 75\\text{ cm}, D_{10,A} = 0.075\\text{ mm}, D_{10,B} = 0.25\\text{ mm}$):</strong><br>$$h_{c,B} = 75 \\times \\left(\\frac{0.075}{0.25}\\right) = \\mathbf{22.50\\text{ cm}}$$</li>\n  <li class=\"sol-item-final\"><span class=\"sol-ans-tag\"><span class=\"sol-ans-tag-dot\"></span>Ans</span> <span class=\"sol-badge-safe\">Capillary Rise hc,B = 22.50 cm</span></li>\n</ul>"
+  },
+  {
+    "id": "geo1_capillary_rise_theory",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Capillary Rise Phenomenon in Soils",
+    "type": "Theory",
+    "co": "CO3",
+    "years": [
+      2024
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2024-Q3a"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Capillary Rise in Soils:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Phenomenon:</strong> Upward rise of groundwater above the phreatic surface into fine interconnected soil pores against gravity, driven by surface tension ($T_s$) and adhesion between water and mineral surfaces.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Governing Equations &amp; Stress Effect:</strong> $h_c = \\frac{4 T_s \\cos\\alpha}{\\gamma_w d}$ (Hazen approximation: $h_c = \\frac{C}{e D_{10}}$). Capillary water carries negative pore pressure ($u = -\\gamma_w h_c$), increasing effective stress ($\\sigma' = \\sigma + \\gamma_w h_c$) and creating apparent cohesion.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_define_permeability",
+    "unit": 3,
+    "unit_name": "Permeability, Capillarity & Effective Stress",
+    "title": "Definition & Significance of Soil Permeability",
+    "type": "Theory",
+    "co": "CO3",
+    "years": [
+      2024
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2024-Q3b"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Definition of Permeability:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Permeability:</strong> The engineering property of a porous soil mass that allows water (or other fluids) to flow through its interconnected void spaces under a hydraulic gradient.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Coefficient of Permeability ($k$):</strong> Defined from Darcy's law ($v = k \\cdot i$) as the superficial discharge velocity of water under a <strong>unit hydraulic gradient ($i = 1$)</strong>, expressed in $\\text{cm/s}$ or $\\text{m/day}$.</li>\n</ul>"
+  },
+  {
+    "id": "geo1_compression_coefficients",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Coefficient of Compressibility (av) & Compression Index (Cc)",
+    "type": "Theory",
+    "co": "CO4",
+    "years": [
+      2024
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2024-Q4a"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Compressibility Parameters:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Coefficient of Compressibility ($a_v$):</strong> Slope of the linear void ratio vs effective stress ($e$–$\\sigma'$) curve: $a_v = -\\frac{\\Delta e}{\\Delta \\sigma'}$ (units: $\\text{m}^2/\\text{kN}$); decreases with increasing effective stress.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Compression Index ($C_c$):</strong> Slope of the straight-line virgin compression portion on a semi-log $e$–$\\log_{10}\\sigma'$ plot: $C_c = \\frac{e_1 - e_2}{\\log_{10}(\\sigma'_2/\\sigma'_1)}$ (dimensionless; constant for normally consolidated clay).</li>\n</ul>"
+  },
+  {
+    "id": "geo1_consolidation_soil_types",
+    "unit": 4,
+    "unit_name": "Soil Compaction & Consolidation",
+    "title": "Types of Soils Based on Consolidation Pressure (NC, OC, UC)",
+    "type": "Theory",
+    "co": "CO4",
+    "years": [
+      2023
+    ],
+    "total_marks": 2,
+    "rep_frequency": "Single Paper (1/4 Papers)",
+    "repeat_multiplier": "1x",
+    "is_repeated": false,
+    "priority": "NORMAL",
+    "questions": [
+      "2023-Q4c_OR"
+    ],
+    "master_solution": "<div class=\"sol-heading\">Classification of Soils by Consolidation Stress History ($OCR = \\sigma'_c / \\sigma'_0$):</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Normally Consolidated (NC, $OCR = 1$):</strong> Present effective overburden stress $\\sigma'_0$ equals the maximum past effective stress $\\sigma'_c$ experienced by the deposit.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Overconsolidated (OC, $OCR > 1$):</strong> Present overburden $\\sigma'_0 < \\sigma'_c$ (caused by erosion, glacier retreat, or excavation); stiffer and less compressible below $\\sigma'_c$.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Underconsolidated ($OCR < 1$):</strong> Newly deposited soils (e.g., fresh marine/hydraulic fills) still consolidating under self-weight with excess pore pressure $u > 0$.</li>\n</ul>"
   },
   {
     "id": "geo1_contact_pressure_distribution",
@@ -552,13 +927,13 @@
       2024
     ],
     "total_marks": 2,
-    "rep_frequency": "Single Paper (1/3 Papers)",
+    "rep_frequency": "Single Paper (1/4 Papers)",
     "repeat_multiplier": "1x",
     "is_repeated": false,
     "priority": "NORMAL",
     "questions": [
       "2024-Q5a"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\">\n  <div class=\"sol-diagram-title\">Figure: Contact Pressure Distribution Under Rigid &amp; Flexible Footings</div>\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 205\" class=\"sol-diagram-svg\" width=\"100%\" style=\"max-width:740px;height:auto;display:block;\">\n    <!-- Panel 1: Flexible -->\n    <g transform=\"translate(15, 10)\">\n      <rect x=\"0\" y=\"0\" width=\"220\" height=\"185\" fill=\"var(--card)\" stroke=\"var(--pastel-sky-foreground)\" stroke-width=\"1.3\" rx=\"6\" />\n      <text x=\"110\" y=\"22\" fill=\"var(--foreground)\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">Flexible Footing (All Soils)</text>\n      <rect x=\"40\" y=\"65\" width=\"140\" height=\"16\" fill=\"var(--pastel-sky-bg)\" stroke=\"var(--foreground)\" stroke-width=\"1.3\" />\n      <rect x=\"40\" y=\"81\" width=\"140\" height=\"40\" fill=\"var(--pastel-sage-bg)\" stroke=\"var(--pastel-sage-foreground)\" stroke-width=\"1.4\" />\n      <text x=\"110\" y=\"106\" fill=\"var(--foreground)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">Uniform q</text>\n      <text x=\"110\" y=\"152\" fill=\"var(--muted-foreground)\" font-size=\"8.5\" text-anchor=\"middle\">Clay: dishes at center; Sand: dishes at edges</text>\n    </g>\n    <!-- Panel 2: Rigid on Clay -->\n    <g transform=\"translate(260, 10)\">\n      <rect x=\"0\" y=\"0\" width=\"220\" height=\"185\" fill=\"var(--card)\" stroke=\"var(--pastel-peach-foreground)\" stroke-width=\"1.3\" rx=\"6\" />\n      <text x=\"110\" y=\"22\" fill=\"var(--foreground)\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">Rigid Footing on Clay</text>\n      <rect x=\"40\" y=\"60\" width=\"140\" height=\"22\" fill=\"var(--pastel-peach-bg)\" stroke=\"var(--foreground)\" stroke-width=\"1.4\" />\n      <path d=\"M 40 82 L 40 135 Q 110 95 180 135 L 180 82 Z\" fill=\"var(--pastel-peach-bg)\" stroke=\"var(--pastel-peach-foreground)\" stroke-width=\"1.5\" />\n      <text x=\"110\" y=\"155\" fill=\"var(--muted-foreground)\" font-size=\"8.5\" text-anchor=\"middle\">Min at center, Max (∞ elastic) at edges</text>\n    </g>\n    <!-- Panel 3: Rigid on Sand -->\n    <g transform=\"translate(505, 10)\">\n      <rect x=\"0\" y=\"0\" width=\"220\" height=\"185\" fill=\"var(--card)\" stroke=\"var(--pastel-sage-foreground)\" stroke-width=\"1.3\" rx=\"6\" />\n      <text x=\"110\" y=\"22\" fill=\"var(--foreground)\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">Rigid Footing on Sand</text>\n      <rect x=\"40\" y=\"60\" width=\"140\" height=\"22\" fill=\"var(--pastel-sage-bg)\" stroke=\"var(--foreground)\" stroke-width=\"1.4\" />\n      <path d=\"M 40 82 Q 110 148 180 82 Z\" fill=\"var(--pastel-sage-bg)\" stroke=\"var(--pastel-sage-foreground)\" stroke-width=\"1.5\" />\n      <text x=\"110\" y=\"155\" fill=\"var(--muted-foreground)\" font-size=\"8.5\" text-anchor=\"middle\">Zero/min at edges, Parabolic Max at center</text>\n    </g>\n  </svg>\n</div><div class=\"sol-heading\">Contact Pressure Distribution:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Definition:</strong> The upward reactive pressure exerted by the supporting soil at the interface (base) of a loaded foundation.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Flexible Footings (Sand &amp; Clay):</strong> Contact pressure is <strong>uniform</strong> ($q$) everywhere; settlement dishes downward at the center in clay and at the edges in sand.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Rigid Footings:</strong> Uniform settlement everywhere, causing non-uniform pressure: <strong>minimum at center, high at edges</strong> on cohesive clay; <strong>maximum (parabolic) at center, zero/min at edges</strong> on cohesionless sand.</li>\n</ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/geotech-1/contact_pressure.svg\" alt=\"Contact Pressure and Settlement Distribution Under Flexible and Rigid Footings\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Contact Pressure &amp; Settlement Profiles for Flexible and Rigid Footings on Clay &amp; Sand</span></div>\n<div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Footing Rigidity</th><th>Soil Type</th><th>Contact Pressure Distribution</th><th>Settlement Profile</th></tr></thead><tbody><tr><td><strong>Flexible Footing</strong></td><td>Clay (Cohesive)</td><td>Uniform across base ($p = q$)</td><td>Non-uniform: maximum at center (dish/bowl shape)</td></tr><tr><td><strong>Flexible Footing</strong></td><td>Sand (Cohesionless)</td><td>Uniform across base ($p = q$)</td><td>Non-uniform: maximum at edges, minimum at center</td></tr><tr><td><strong>Rigid Footing</strong></td><td>Clay (Cohesive)</td><td>Minimum at center, high at edges</td><td>Uniform (flat)</td></tr><tr><td><strong>Rigid Footing</strong></td><td>Sand (Cohesionless)</td><td>Maximum (parabolic) at center, zero/min at edges</td><td>Uniform (flat)</td></tr></tbody></table></div><div class=\"sol-heading\">Contact Pressure Distribution:</div>\n<ul class=\"sol-list\">\n  <li><span class=\"sol-item-num\">1.</span> <strong>Definition:</strong> Contact pressure is the upward reactive pressure exerted by the supporting soil on the underside of a loaded footing.</li>\n  <li><span class=\"sol-item-num\">2.</span> <strong>Flexible Footings (Sand &amp; Clay):</strong> Contact pressure is <strong>uniform</strong> ($p = q$) everywhere; settlement dishes downward at the center in clay and at the edges in sand.</li>\n  <li><span class=\"sol-item-num\">3.</span> <strong>Rigid Footings:</strong> Settlement is uniform everywhere, causing non-uniform contact pressure: <strong>minimum at center, high at edges</strong> on cohesive clay; <strong>maximum (parabolic) at center, zero/min at edges</strong> on cohesionless sand.</li>\n</ul>"
   }
 ]

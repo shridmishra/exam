@@ -1,25 +1,25 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { filterSpringTransition } from "@/lib/motion";
 
 interface YearPillsProps {
   years: string[];
   counts: Record<string, { done: number; total: number }>;
-  activeYear: string;
-  onSelectYear: (year: string) => void;
+  hiddenYears: string[];
+  onToggleYear: (year: string) => void;
 }
 
 export const YearPills = React.memo(function YearPills({
   years,
   counts,
-  activeYear,
-  onSelectYear,
+  hiddenYears,
+  onToggleYear,
 }: YearPillsProps) {
+  const hiddenSet = React.useMemo(() => new Set(hiddenYears), [hiddenYears]);
+
   const getBadgeVariant = (year: string) => {
     switch (year) {
       case "2026":
@@ -42,34 +42,46 @@ export const YearPills = React.memo(function YearPills({
     <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0 relative">
       {years.map((year) => {
         const stats = counts[year] || { done: 0, total: 0 };
-        const isActive = activeYear === year;
+        const isHidden = hiddenSet.has(year);
+        const isIncluded = !isHidden;
 
         return (
           <Button
             key={year}
             type="button"
             variant="ghost"
-            onClick={() => onSelectYear(year)}
+            aria-pressed={isIncluded}
+            onClick={() => onToggleYear(year)}
             className={cn(
-              "relative h-auto flex items-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-2.5 py-1 text-xs shrink-0 whitespace-nowrap transition-colors focus:outline-none focus:ring-2 focus:ring-ring select-none",
-              isActive
-                ? "font-semibold text-foreground bg-transparent"
-                : "bg-transparent text-muted-foreground hover:bg-secondary/60"
+              "relative h-auto flex items-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-2.5 py-1 text-xs shrink-0 whitespace-nowrap transition-all focus:outline-none focus:ring-2 focus:ring-ring select-none cursor-pointer",
+              isIncluded
+                ? "font-semibold text-foreground bg-secondary shadow-2xs ring-1 ring-border/20 hover:bg-secondary/80"
+                : "bg-transparent text-muted-foreground opacity-45 hover:opacity-75 hover:bg-secondary/40"
             )}
-            title={`View ${year} examination paper`}
+            title={
+              isHidden
+                ? `Click to show ${year} questions`
+                : `Click to hide ${year} questions`
+            }
           >
-            {isActive && (
-              <motion.div
-                layoutId="checklist-year-pills-active"
-                className="absolute inset-0 rounded-full bg-secondary shadow-2xs ring-1 ring-border/20"
-                transition={filterSpringTransition}
-              />
-            )}
             <span className="relative z-10 flex items-center gap-1 sm:gap-1.5">
-              <Badge variant={getBadgeVariant(year)} className="font-heading text-[11px] sm:text-xs px-1.5 sm:px-2 py-0.5">
+              <Badge
+                variant={getBadgeVariant(year)}
+                className={cn(
+                  "font-heading text-[11px] sm:text-xs px-1.5 sm:px-2 py-0.5 transition-opacity",
+                  isHidden && "opacity-65 line-through"
+                )}
+              >
                 {year}
               </Badge>
-              <span className="font-heading tabular-nums text-xs sm:text-[13px] text-foreground/80">
+              <span
+                className={cn(
+                  "font-heading tabular-nums text-xs sm:text-[13px]",
+                  isHidden
+                    ? "text-muted-foreground line-through"
+                    : "text-foreground/80"
+                )}
+              >
                 {stats.done}/{stats.total}
               </span>
             </span>

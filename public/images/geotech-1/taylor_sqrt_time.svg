@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="480" fill="#ffffff" />
+
+  <text x="410" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Taylor's Square-Root-of-Time Fitting Method (Determination of Cᵥ)</text>
+
+  <!-- Subtle Grid -->
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="95" y1="80" x2="755" y2="80" />
+    <line x1="95" y1="150" x2="755" y2="150" />
+    <line x1="95" y1="220" x2="755" y2="220" />
+    <line x1="95" y1="290" x2="755" y2="290" />
+    <line x1="95" y1="360" x2="755" y2="360" />
+    <line x1="227" y1="55" x2="227" y2="410" />
+    <line x1="359" y1="55" x2="359" y2="410" />
+    <line x1="491" y1="55" x2="491" y2="410" />
+    <line x1="623" y1="55" x2="623" y2="410" />
+    <line x1="755" y1="55" x2="755" y2="410" />
+  </g>
+
+  <!-- Axes -->
+  <line x1="95" y1="55" x2="95" y2="418" stroke="#0f172a" stroke-width="2" />
+  <line x1="88" y1="410" x2="768" y2="410" stroke="#0f172a" stroke-width="2" marker-end="url(#ax)" />
+
+  <g font-size="11.5" fill="#475569" text-anchor="middle">
+    <text x="95" y="431">0</text>
+    <text x="227" y="431">2</text>
+    <text x="359" y="431">4</text>
+    <text x="491" y="431">6</text>
+    <text x="623" y="431">8</text>
+    <text x="745" y="431">10</text>
+  </g>
+  <text x="430" y="460" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Square Root of Elapsed Time, √t (min¹/²)</text>
+  <text x="28" y="232" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a" transform="rotate(-90 28 232)">Dial Gauge Reading, R (Compression ↓)</text>
+
+  <!-- Corrected Zero Line R0 = (95, 100) -->
+  <line x1="95" y1="100" x2="420" y2="100" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 4" />
+  <text x="86" y="104" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">R₀</text>
+  <circle cx="95" cy="100" r="4.5" fill="#1d4ed8" />
+
+  <!-- Straight Line AB: from (95, 100) through (359, 320) -> slope dy/dx = 220/264 = 0.8333 -->
+  <line x1="95" y1="100" x2="435" y2="383" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="296" y="220" font-size="12" font-weight="600" fill="#b45309">Line AB (Initial Linear Tangent)</text>
+
+  <!-- 1.15x Line AC: at y = 320, x_AB - 95 = 264 -> x_AC - 95 = 1.15 * 264 = 303.6 -> x = 398.6 -->
+  <line x1="95" y1="100" x2="485" y2="383" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 3" />
+  <text x="456" y="330" font-size="12" font-weight="700" fill="#0f766e">Line AC (Abscissa = 1.15 × AB)</text>
+
+  <!-- Experimental Dial Reading vs sqrt(t) Curve -->
+  <!-- Starts slightly below R0 due to initial compression, follows AB closely up to ~60%, then bends to secondary tail -->
+  <path d="M 95 78 C 102 88, 120 120, 155 150 C 215 200, 290 262, 345 304 C 390 335, 425 352, 485 366 C 565 381, 650 388, 735 393"
+        fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Intersection of Line AC with Experimental Curve at R90 ≈ (425, 340) -->
+  <!-- Wait: let's compute intersection of line from (95,100) to (485,383): at x=425, y = 100 + (425-95)*(283/390) = 100 + 239.5 = 339.5 -->
+  <circle cx="425" cy="340" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5" />
+  <line x1="95" y1="340" x2="425" y2="340" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 3" />
+  <line x1="425" y1="340" x2="425" y2="410" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 3" />
+
+  <text x="86" y="344" text-anchor="end" font-size="13" font-weight="700" fill="#0f766e">R₉₀</text>
+  <text x="425" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">√t₉₀</text>
+
+  <!-- 1.15x callout bar at y = 265 (dy=165 -> dx_AB=198 -> x_AB=293; x_AC=95+227.7=322.7) -->
+  <line x1="95" y1="265" x2="323" y2="265" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" />
+  <text x="200" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">OB</text>
+  <text x="309" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">OC = 1.15 OB</text>
+
+  <!-- Formula Summary Pill -->
+  <rect x="485" y="72" width="255" height="66" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="612" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">At U = 90%: T₉₀ = 0.848</text>
+  <text x="612" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Cᵥ = (0.848 × d²) / t₉₀</text>
+</svg>

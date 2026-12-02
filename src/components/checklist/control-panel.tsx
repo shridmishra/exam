@@ -88,12 +88,17 @@ export const ControlPanel = React.memo(function ControlPanel({
   availableYears,
 }: ControlPanelProps) {
   const yearOptions = ["all", ...(availableYears || ["2025", "2024", "2023", "2022"])];
-  const has5x = Boolean(availableYears && availableYears.length >= 5);
-  const repeatTiers = has5x
-    ? ["5x", "4x", "3x", "2x"]
-    : availableYears && availableYears.length <= 3
-    ? ["3x", "2x"]
-    : ["4x", "3x", "2x"];
+  const yearCount = availableYears ? availableYears.length : 4;
+  const repeatTiers =
+    yearCount >= 5
+      ? ["5x", "4x", "3x", "2x"]
+      : yearCount === 4
+      ? ["4x", "3x", "2x"]
+      : yearCount === 3
+      ? ["3x", "2x"]
+      : yearCount === 2
+      ? ["2x"]
+      : [];
 
   const hasActiveFilters =
     filters.year !== "all" ||
@@ -102,7 +107,8 @@ export const ControlPanel = React.memo(function ControlPanel({
     filters.type !== "all" ||
     filters.marks !== "all" ||
     filters.status !== "all" ||
-    filters.search !== "";
+    filters.search !== "" ||
+    Boolean(filters.hiddenYears && filters.hiddenYears.length > 0);
 
   return (
     <div className="rounded-2xl bg-card p-3.5 sm:p-5 shadow-xs transition-all">

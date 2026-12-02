@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="ax-up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 9 L 5 1 L 8 9 z" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="430" fill="#ffffff" />
+
+  <text x="410" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Atterberg Consistency States &amp; Shrinkage Curve (Volume vs Water Content)</text>
+
+  <!-- State background zones along X (x=95..755) -->
+  <!-- Solid: 95..245, Semi-Solid: 245..410, Plastic: 410..595, Liquid: 595..755 -->
+  <rect x="95" y="64" width="150" height="286" fill="#f1f5f9" fill-opacity="0.7" />
+  <rect x="245" y="64" width="165" height="286" fill="#fef3c7" fill-opacity="0.45" />
+  <rect x="410" y="64" width="185" height="286" fill="#ccfbf1" fill-opacity="0.48" />
+  <rect x="595" y="64" width="160" height="286" fill="#dbeafe" fill-opacity="0.52" />
+
+  <!-- State divider dashed lines -->
+  <line x1="245" y1="64" x2="245" y2="350" stroke="#92400e" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="410" y1="64" x2="410" y2="350" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1="595" y1="64" x2="595" y2="350" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6 4" />
+
+  <!-- Zone Title Headers -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="170" y="88" fill="#334155">SOLID</text>
+    <text x="327" y="88" fill="#92400e">SEMI-SOLID</text>
+    <text x="502" y="88" fill="#0f766e">PLASTIC</text>
+    <text x="675" y="88" fill="#1e40af">LIQUID</text>
+  </g>
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="170" y="105">No volume change</text>
+    <text x="327" y="105">Brittle / crumbles</text>
+    <text x="502" y="105">Moldable without cracks</text>
+    <text x="675" y="105">Flows like viscous fluid</text>
+  </g>
+
+  <!-- Axes -->
+  <line x1="95" y1="350" x2="95" y2="56" stroke="#0f172a" stroke-width="2" marker-end="url(#ax-up)" />
+  <line x1="95" y1="350" x2="770" y2="350" stroke="#0f172a" stroke-width="2" marker-end="url(#ax)" />
+
+  <!-- Total Volume vs Water Content curve:
+       Constant Vd = y=282 from x=95 to wS=245, then linear rise through (410, 212) -> (595, 134) -> (725, 79) -->
+  <polyline points="95,282 245,282 725,79" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Saturated extension dashed back to zero water -->
+  <line x1="245" y1="282" x2="95" y2="345" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" />
+
+  <!-- Minimum Dry Volume Vd label -->
+  <text x="86" y="286" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Vd</text>
+  <text x="170" y="272" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Volume = constant (Vd)</text>
+
+  <!-- Key points on curve -->
+  <circle cx="245" cy="282" r="5" fill="#92400e" stroke="#ffffff" stroke-width="1.5" />
+  <circle cx="410" cy="212" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />
+  <circle cx="595" cy="134" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+
+  <!-- Limit Tags on X-axis -->
+  <text x="245" y="370" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">wS (Shrinkage)</text>
+  <text x="410" y="370" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">wP (Plastic)</text>
+  <text x="595" y="370" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">wL (Liquid)</text>
+
+  <!-- Plasticity Index Ip bracket -->
+  <line x1="410" y1="308" x2="595" y2="308" stroke="#0f766e" stroke-width="2" />
+  <line x1="410" y1="301" x2="410" y2="315" stroke="#0f766e" stroke-width="2" />
+  <line x1="595" y1="301" x2="595" y2="315" stroke="#0f766e" stroke-width="2" />
+  <rect x="444" y="297" width="118" height="21" rx="4" fill="#0f766e" />
+  <text x="503" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Ip = wL − wP</text>
+
+  <text x="430" y="405" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Water Content, w (%) →</text>
+  <text x="38" y="212" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a" transform="rotate(-90 38 212)">Total Soil Volume, V</text>
+</svg>

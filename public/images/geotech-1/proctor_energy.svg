@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="ax-up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 9 L 5 1 L 8 9 z" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#ffffff" />
+
+  <text x="400" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Effect of Compactive Effort on Compaction Curve (Standard vs Modified Proctor)</text>
+
+  <!-- Axes -->
+  <line x1="95" y1="375" x2="95" y2="55" stroke="#0f172a" stroke-width="2" marker-end="url(#ax-up)" />
+  <line x1="95" y1="375" x2="730" y2="375" stroke="#0f172a" stroke-width="2" marker-end="url(#ax)" />
+
+  <text x="415" y="425" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Water Content, w (%)</text>
+  <text x="44" y="218" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a" transform="rotate(-90 44 218)">Dry Unit Weight, γd (kN/m³)</text>
+
+  <!-- ZAVL theoretical envelope -->
+  <path d="M 330 82 Q 495 190 675 305" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" />
+  <text x="585" y="214" font-size="12" font-weight="700" fill="#dc2626">Zero Air Voids Line</text>
+  <text x="585" y="230" font-size="11.5" fill="#dc2626">(S = 100%, theoretical limit)</text>
+  <line x1="578" y1="218" x2="542" y2="225" stroke="#dc2626" stroke-width="1.2" />
+
+  <!-- Compaction Curves (Highest Effort -> Upper Left) -->
+  <!-- Curve 3: High Effort (Modified Proctor) peak at (260, 145) -->
+  <path d="M 140 245 C 185 182, 225 145, 260 145 C 300 145, 360 185, 420 240" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" />
+  <!-- Curve 2: Medium Effort (Standard Proctor) peak at (320, 212) -->
+  <path d="M 185 305 C 235 250, 280 212, 320 212 C 365 212, 425 250, 485 298" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+  <!-- Curve 1: Low Effort peak at (380, 275) -->
+  <path d="M 240 352 C 292 310, 338 275, 380 275 C 425 275, 482 308, 540 348" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Line of Optimums passing cleanly through (260,145), (320,212), (380,275) -->
+  <line x1="230" y1="112" x2="415" y2="312" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" />
+  <text x="200" y="96" font-size="12.5" font-weight="700" fill="#b45309">Line of Optimums (~S ≈ 80–85%)</text>
+
+  <!-- Peak points -->
+  <circle cx="260" cy="145" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" />
+  <circle cx="320" cy="212" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" />
+  <circle cx="380" cy="275" r="5" fill="#64748b" stroke="#ffffff" stroke-width="1.4" />
+
+  <!-- Drop lines to OMC and MDD -->
+  <line x1="95" y1="145" x2="260" y2="145" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 3" />
+  <line x1="95" y1="212" x2="320" y2="212" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="3 3" />
+  <line x1="260" y1="145" x2="260" y2="375" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 3" />
+  <line x1="320" y1="212" x2="320" y2="375" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="3 3" />
+
+  <text x="86" y="149" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">MDD₂</text>
+  <text x="86" y="216" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e">MDD₁</text>
+  <text x="260" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">OMC₂</text>
+  <text x="320" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">OMC₁</text>
+
+  <!-- Legend / Shift Summary Box -->
+  <rect x="495" y="68" width="278" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+  <text x="510" y="90" font-size="12.5" font-weight="700" fill="#0f172a">Higher Compactive Effort:</text>
+  <text x="510" y="110" font-size="12" font-weight="600" fill="#1d4ed8">• Modified Proctor: ↑ MDD, ↓ OMC</text>
+  <text x="510" y="130" font-size="12" font-weight="600" fill="#0f766e">• Standard Proctor (Light)</text>
+  <text x="510" y="150" font-size="11.5" fill="#475569">• Curves converge along wet side</text>
+</svg>

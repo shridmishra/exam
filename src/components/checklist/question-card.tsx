@@ -53,6 +53,8 @@ interface QuestionCardProps {
   personalNote?: string;
   onOpenNotesEditor: () => void;
   repeatYears?: string[];
+  repeatMultiplier?: string;
+  hasHiddenYears?: boolean;
 }
 
 function htmlToPlainText(html: string): string {
@@ -101,6 +103,8 @@ export const QuestionCard = React.memo(
     personalNote,
     onOpenNotesEditor,
     repeatYears,
+    repeatMultiplier,
+    hasHiddenYears = false,
   }: QuestionCardProps) {
     const [isFigModalOpen, setIsFigModalOpen] = React.useState(false);
     const [isCopied, setIsCopied] = React.useState(false);
@@ -161,6 +165,9 @@ export const QuestionCard = React.memo(
     const isRepeated = sortedRepeatYears.length > 1;
 
     const effectiveRepeatMultiplier = React.useMemo(() => {
+      if (repeatMultiplier !== undefined) {
+        return repeatMultiplier.toLowerCase() !== "1x" ? repeatMultiplier : undefined;
+      }
       const mult = question.repeat_multiplier?.toLowerCase();
       if (mult && mult !== "1x") {
         return question.repeat_multiplier;
@@ -169,7 +176,7 @@ export const QuestionCard = React.memo(
         return `${sortedRepeatYears.length}x`;
       }
       return undefined;
-    }, [question.repeat_multiplier, sortedRepeatYears.length]);
+    }, [repeatMultiplier, question.repeat_multiplier, sortedRepeatYears.length]);
 
     const getYearBadgeVariant = (year: string) => {
       if (year.startsWith("2026")) return "year2025";
@@ -416,7 +423,9 @@ export const QuestionCard = React.memo(
                       variant={getRepeatBadgeVariant(effectiveRepeatMultiplier)}
                       className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-bold shrink-0 cursor-help select-none hover:opacity-90 transition-opacity"
                       title={
-                        question.rep_frequency
+                        hasHiddenYears
+                          ? `Repeated across: ${sortedRepeatYears.join(", ")} (${effectiveRepeatMultiplier})`
+                          : question.rep_frequency
                           ? `Repeated across: ${sortedRepeatYears.join(", ")} (${effectiveRepeatMultiplier})`
                           : `${effectiveRepeatMultiplier} Repeated`
                       }
@@ -459,7 +468,10 @@ export const QuestionCard = React.memo(
                       })}
                     </div>
                     <p className="text-[10px] text-muted-foreground leading-tight">
-                      Frequency: {question.rep_frequency || `${sortedRepeatYears.length} papers`}
+                      Frequency:{" "}
+                      {hasHiddenYears
+                        ? `${sortedRepeatYears.length} active papers`
+                        : question.rep_frequency || `${sortedRepeatYears.length} papers`}
                     </p>
                   </div>
                 </TooltipContent>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <rect width="800" height="460" fill="#ffffff" />
+
+  <text x="400" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">USDA Textural Classification Chart &amp; HRB (AASHTO) System</text>
+
+  <!-- Left: Equilateral Ternary Triangle
+       Top = (250, 75), Bottom-Left = (85, 361), Bottom-Right = (415, 361) (side = 330, h = 285.8) -->
+  <polygon points="250,75 85,361 415,361" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2" />
+
+  <!-- Textural Zone Subdivision Lines (standard USDA boundaries) -->
+  <!-- Clay (>=40% clay -> y = 361 - 0.40*286 = 246.6): 40% clay horizontal across interior -->
+  <line x1="151" y1="247" x2="349" y2="247" stroke="#64748b" stroke-width="1.4" />
+  <!-- Silt Loam / Silt lower right (<50% silt vs >80% silt) -->
+  <line x1="278" y1="247" x2="344" y2="361" stroke="#64748b" stroke-width="1.3" />
+  <line x1="336" y1="276" x2="372" y2="361" stroke="#64748b" stroke-width="1.3" />
+  <!-- Sandy Clay / Sandy Loam / Sand on left -->
+  <line x1="201" y1="160" x2="180" y2="298" stroke="#64748b" stroke-width="1.3" />
+  <line x1="180" y1="298" x2="121" y2="298" stroke="#64748b" stroke-width="1.3" />
+  <line x1="180" y1="298" x2="278" y2="298" stroke="#64748b" stroke-width="1.3" />
+  <line x1="278" y1="247" x2="278" y2="298" stroke="#64748b" stroke-width="1.3" />
+  <line x1="128" y1="361" x2="144" y2="332" stroke="#64748b" stroke-width="1.3" />
+
+  <!-- Textural Labels Inside Triangle -->
+  <g font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">
+    <text x="250" y="185">Clay</text>
+    <text x="172" y="276" font-size="10.5">Sandy Clay</text>
+    <text x="234" y="276" font-size="10.5">Clay Loam</text>
+    <text x="310" y="276" font-size="10.5">Silty Clay</text>
+    <text x="234" y="324" font-size="11">Loam</text>
+    <text x="155" y="330" font-size="10.5">Sandy Loam</text>
+    <text x="315" y="324" font-size="10.5">Silt Loam</text>
+    <text x="115" y="352" font-size="10">Sand</text>
+    <text x="378" y="352" font-size="10">Silt</text>
+  </g>
+
+  <!-- Vertex Labels & Axis Reading Directions -->
+  <text x="250" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">100% Clay (&lt; 0.002 mm)</text>
+  <text x="80" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">100% Sand (2.0–0.05 mm)</text>
+  <text x="415" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">100% Silt (0.05–0.002 mm)</text>
+
+  <!-- Axis percentage direction labels -->
+  <text x="135" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" transform="rotate(-60 135 210)">% Clay (0 → 100) →</text>
+  <text x="366" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8" transform="rotate(60 366 210)">← % Silt (0 → 100)</text>
+  <text x="250" y="405" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">← % Sand (0 → 100)</text>
+
+  <!-- Right Panel: HRB / AASHTO System Card -->
+  <rect x="462" y="75" width="312" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="618" y="102" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">HRB (AASHTO) Subgrade Classification</text>
+  <line x1="480" y1="115" x2="756" y2="115" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <g font-size="12" fill="#334155">
+    <text x="480" y="140" font-weight="700" fill="#0f766e">Granular Materials (≤ 35% passing 75 μm):</text>
+    <text x="490" y="160">• A-1 : Well-graded gravel/sand (subbase)</text>
+    <text x="490" y="179">• A-3 : Fine sand (non-plastic)</text>
+    <text x="490" y="198">• A-2 : Silty/clayey gravel &amp; sand (A-2-4..7)</text>
+
+    <text x="480" y="230" font-weight="700" fill="#b45309">Silt-Clay Materials (&gt; 35% passing 75 μm):</text>
+    <text x="490" y="250">• A-4, A-5 : Silty subgrade soils</text>
+    <text x="490" y="269">• A-6, A-7 : Clayey soils (poor drainage)</text>
+    <text x="490" y="288">• A-8 : Peat &amp; highly organic muck</text>
+
+    <text x="480" y="320" font-weight="700" fill="#0f172a">Group Index (Subgrade Quality):</text>
+    <rect x="480" y="330" width="276" height="34" rx="6" fill="#0f172a" />
+    <text x="618" y="352" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">GI = 0.2a + 0.005ac + 0.01bd</text>
+    <text x="618" y="384" text-anchor="middle" font-size="11" fill="#475569">GI = 0 (Excellent)  →  GI ≥ 20 (Very Poor)</text>
+  </g>
+</svg>

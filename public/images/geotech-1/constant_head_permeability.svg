@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 9 2 L 1 5 L 9 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-b-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <pattern id="soil-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#92400e" opacity="0.5" />
+      <circle cx="9" cy="8" r="1" fill="#78350f" opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <rect width="820" height="430" fill="#ffffff" />
+  <text x="410" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Constant Head Permeameter Test (Darcy's Law Apparatus)</text>
+
+  <!-- Inlet Constant-Head Tank (Left) -->
+  <rect x="65" y="75" width="95" height="90" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8" />
+  <line x1="65" y1="95" x2="160" y2="95" stroke="#1d4ed8" stroke-width="2" />
+  <text x="112" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Constant</text>
+  <text x="112" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Head Supply</text>
+  <!-- Overflow pipe from supply -->
+  <polyline points="65,95 45,95 45,145" fill="none" stroke="#1d4ed8" stroke-width="2" />
+  <text x="45" y="162" text-anchor="middle" font-size="10.5" fill="#475569">Overflow</text>
+
+  <!-- Supply tube to permeameter top -->
+  <polyline points="160,138 228,138 228,195 275,195" fill="none" stroke="#3b82f6" stroke-width="6" />
+  <polyline points="160,138 228,138 228,195 275,195" fill="none" stroke="#0f172a" stroke-width="1.5" />
+
+  <!-- Permeameter Soil Sample Cylinder (Horizontal or Vertical - Vertical shown cleanly) -->
+  <!-- Cylinder frame x=260..390, y=185..345 -->
+  <rect x="260" y="185" width="130" height="160" fill="#f8fafc" stroke="#0f172a" stroke-width="2" />
+  <!-- Top & bottom porous discs -->
+  <rect x="262" y="205" width="126" height="14" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.4" />
+  <rect x="262" y="311" width="126" height="14" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.4" />
+  <!-- Soil sample between discs -->
+  <rect x="262" y="219" width="126" height="92" fill="#fde68a" stroke="#0f172a" stroke-width="1.4" />
+  <rect x="262" y="219" width="126" height="92" fill="url(#soil-dots)" />
+  <text x="325" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Soil Sample</text>
+  <text x="325" y="279" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">(Area = A)</text>
+
+  <!-- Piezometer 1 (Upper tap y=236) & Piezometer 2 (Lower tap y=294) -->
+  <!-- Tapped at right wall x=390 -> standpipes at x=435 and x=485 -->
+  <polyline points="390,236 435,236 435,78" fill="none" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="435" y1="236" x2="435" y2="108" stroke="#3b82f6" stroke-width="6" />
+  <polyline points="390,294 485,294 485,78" fill="none" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="485" y1="294" x2="485" y2="188" stroke="#3b82f6" stroke-width="6" />
+
+  <!-- Tap spacing L dimension on left of piezometers -->
+  <line x1="406" y1="236" x2="406" y2="294" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="399" y1="236" x2="413" y2="236" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="399" y1="294" x2="413" y2="294" stroke="#0f172a" stroke-width="1.4" />
+  <text x="415" y="270" font-size="13" font-weight="700" fill="#0f172a">L</text>
+
+  <!-- Head loss Δh = h1 - h2 -->
+  <line x1="435" y1="108" x2="548" y2="108" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3" />
+  <line x1="485" y1="188" x2="548" y2="188" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3" />
+  <line x1="538" y1="112" x2="538" y2="184" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-b-s)" marker-end="url(#arr-b-e)" />
+  <text x="550" y="152" font-size="13.5" font-weight="700" fill="#1d4ed8">Δh = h₁ − h₂</text>
+
+  <!-- Outlet drain to collection flask -->
+  <polyline points="325,345 325,375 495,375 495,345 535,345" fill="none" stroke="#3b82f6" stroke-width="5" />
+  <polyline points="325,345 325,375 495,375 495,345 535,345" fill="none" stroke="#0f172a" stroke-width="1.4" />
+  <rect x="538" y="348" width="64" height="58" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+  <rect x="540" y="372" width="60" height="32" fill="#bae6fd" />
+  <text x="615" y="376" font-size="12" font-weight="700" fill="#0f172a">Collected Flow</text>
+  <text x="615" y="393" font-size="11.5" fill="#334155">Volume Q in time t</text>
+
+  <!-- Darcy Formula Card -->
+  <rect x="555" y="218" width="235" height="106" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.4" />
+  <text x="672" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Darcy's Law (i = Δh / L)</text>
+  <text x="672" y="268" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">k = (Q · L) / (A · Δh · t)</text>
+  <text x="672" y="292" text-anchor="middle" font-size="12" fill="#334155">v = k · i   |   vs = v / n</text>
+  <text x="672" y="311" text-anchor="middle" font-size="11" fill="#64748b">Used for coarse-grained soils</text>
+</svg>

@@ -8,9 +8,26 @@ import { QuestionCard } from "./question-card";
 import { PersonalNotesEditor } from "./personal-notes-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronsDownIcon,
+  ChevronsUpIcon,
+} from "@/components/ui/icons";
 import { toast } from "@/components/ui/sonner";
 import { Question, ChecklistFilters, TopicCluster } from "@/types";
 import { EXAM_YEARS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+
+function getYearBadgeVariant(year: string) {
+  const y = String(year);
+  if (y.startsWith("2026") || y.startsWith("2025")) return "year2025" as const;
+  if (y.startsWith("2024")) return "year2024" as const;
+  if (y.startsWith("2023")) return "year2023" as const;
+  if (y.startsWith("2022")) return "year2022" as const;
+  if (y.startsWith("2019")) return "year2019" as const;
+  return "secondary" as const;
+}
 
 interface ChecklistViewProps {
   questions: Question[];
@@ -34,6 +51,7 @@ export function ChecklistView({
   const STORAGE_KEY_LATER = `${storagePrefix}_later_questions`;
   const STORAGE_KEY_NOTES = `${storagePrefix}_custom_notes`;
   const STORAGE_KEY_FILTERS = `${storagePrefix}_checklist_filters`;
+  const STORAGE_KEY_COLLAPSED_SETS = `${storagePrefix}_collapsed_repeat_sets`;
 
   // 1. Storage-synced states (clean slate for SSR & fresh users; loaded purely from user's own browser localStorage)
   const [completed, setCompleted] = useState<Set<string>>(() => new Set());
@@ -49,6 +67,7 @@ export function ChecklistView({
     marks: "all",
     status: "all",
     search: "",
+    hiddenYears: [],
   });
 
   const hasHydratedRef = useRef(false);
@@ -156,9 +175,34 @@ export function ChecklistView({
       const savedFilters = localStorage.getItem(STORAGE_KEY_FILTERS);
       if (savedFilters) {
         try {
-          setFilters(JSON.parse(savedFilters));
+          const parsed = JSON.parse(savedFilters);
+          setFilters({
+            year: "all",
+            unit: "all",
+            repeated: "all",
+            type: "all",
+            marks: "all",
+            status: "all",
+            search: "",
+            ...parsed,
+            hiddenYears: Array.isArray(parsed?.hiddenYears)
+              ? parsed.hiddenYears
+              : [],
+          });
         } catch (e) {
           console.warn("Error parsing filters:", e);
+        }
+      }
+
+      const savedCollapsedSets = localStorage.getItem(STORAGE_KEY_COLLAPSED_SETS);
+      if (savedCollapsedSets) {
+        try {
+          const parsed = JSON.parse(savedCollapsedSets);
+          if (Array.isArray(parsed)) {
+            setCollapsedTopicSets(new Set(parsed.filter((k) => typeof k === "string")));
+          }
+        } catch (e) {
+          console.warn("Error parsing collapsed sets:", e);
         }
       }
     } catch (e) {
@@ -174,6 +218,7 @@ export function ChecklistView({
     STORAGE_KEY_LATER,
     STORAGE_KEY_NOTES,
     STORAGE_KEY_FILTERS,
+    STORAGE_KEY_COLLAPSED_SETS,
   ]);
 
   // Notify parent of notes count
@@ -198,6 +243,9 @@ export function ChecklistView({
 
   // Accordion state
   const [openCards, setOpenCards] = useState<Set<string>>(new Set());
+  const [collapsedTopicSets, setCollapsedTopicSets] = useState<Set<string>>(
+    () => new Set()
+  );
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
 
   // Question map for quick lookup and toast metadata
@@ -380,22 +428,45 @@ export function ChecklistView({
 
   const isLaterFilter = filters.status === "later";
 
-  // Total completed questions belonging strictly to this subject (excluding postponed questions)
+  const hiddenYears = useMemo(
+    () => filters.hiddenYears ?? [],
+    [filters.hiddenYears]
+  );
+  const hiddenYearsSet = useMemo(() => new Set(hiddenYears), [hiddenYears]);
+  const hasHiddenYears = hiddenYearsSet.size > 0;
+
+  const visibleYears = useMemo(
+    () => years.filter((y) => !hiddenYearsSet.has(y)),
+    [years, hiddenYearsSet]
+  );
+
+  // Active-year questions (excluding questions belonging to toggled-off years)
+  const visibleYearQuestions = useMemo(
+    () =>
+      hiddenYearsSet.size === 0
+        ? questions
+        : questions.filter((q) => !hiddenYearsSet.has(String(q.year))),
+    [questions, hiddenYearsSet]
+  );
+
+  // Total completed questions belonging strictly to this subject (excluding postponed and hidden-year questions)
   const completedCount = useMemo(
-    () => questions.filter((q) => !later.has(q.id) && completed.has(q.id)).length,
-    [questions, completed, later]
+    () =>
+      visibleYearQuestions.filter((q) => !later.has(q.id) && completed.has(q.id))
+        .length,
+    [visibleYearQuestions, completed, later]
   );
 
-  // Active question count excluding questions postponed for later
+  // Active question count excluding questions postponed for later and hidden years
   const activeQuestionsCount = useMemo(
-    () => questions.filter((q) => !later.has(q.id)).length,
-    [questions, later]
+    () => visibleYearQuestions.filter((q) => !later.has(q.id)).length,
+    [visibleYearQuestions, later]
   );
 
-  // Total questions saved for later
+  // Total questions saved for later (within visible years)
   const laterCount = useMemo(
-    () => questions.filter((q) => later.has(q.id)).length,
-    [questions, later]
+    () => visibleYearQuestions.filter((q) => later.has(q.id)).length,
+    [visibleYearQuestions, later]
   );
 
   const yearCounts = useMemo(() => {
@@ -421,110 +492,6 @@ export function ChecklistView({
     }
     return counts;
   }, [years, questions, completed, later, isLaterFilter]);
-
-  // Deferred search value to ensure responsive 60fps/120fps input typing
-  const deferredSearch = useDeferredValue(filters.search);
-
-  // Pre-computed lowercase searchable index for sub-millisecond filtering without string allocations
-  const searchableTextMap = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const q of questions) {
-      map.set(
-        q.id,
-        `${q.q_no} ${q.question} ${q.topic} ${q.unit_name} ${q.solution || q.formatted_solution || ""}`.toLowerCase()
-      );
-    }
-    return map;
-  }, [questions]);
-
-  // Filtered questions
-  const filteredQuestions = useMemo(() => {
-    const searchQuery = deferredSearch ? deferredSearch.toLowerCase().trim() : "";
-
-    return questions.filter((q) => {
-      // 1. Year filter
-      if (filters.year !== "all" && q.year !== filters.year) return false;
-
-      // 2. Unit filter
-      if (filters.unit !== "all" && String(q.unit) !== filters.unit)
-        return false;
-
-      // 3. Repeated filter
-      const qMult = (
-        q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
-          ? q.repeat_multiplier
-          : q.repeat_years && q.repeat_years.length > 1
-          ? `${q.repeat_years.length}x`
-          : "1x"
-      ).toLowerCase();
-      if (filters.repeated === "repeated") {
-        if (!q.repeated && qMult === "1x") return false;
-      } else if (filters.repeated !== "all") {
-        if (qMult !== filters.repeated.toLowerCase()) return false;
-      }
-
-      // 4. Type filter
-      if (
-        filters.type !== "all" &&
-        !q.type.toLowerCase().includes(filters.type.toLowerCase())
-      )
-        return false;
-
-      // 5. Marks filter
-      if (filters.marks === "2" && q.marks !== 2) return false;
-      if (filters.marks === "3" && q.marks !== 3 && q.marks !== 4) return false;
-      if (filters.marks === "7" && q.marks !== 7 && q.marks !== 6 && q.marks !== 8) return false;
-      if (filters.marks === "14" && (q.marks < 10 || q.marks === undefined)) return false;
-
-      // 6. Status filter
-      if (filters.status === "later") {
-        // In "later" view, show only questions marked for later
-        if (!later.has(q.id)) return false;
-      } else {
-        // In all checklist views, questions marked for later are excluded
-        if (later.has(q.id)) return false;
-
-        if (filters.status === "incomplete" && completed.has(q.id)) return false;
-        if (filters.status === "completed" && !completed.has(q.id)) return false;
-        if (filters.status === "starred" && !starred.has(q.id)) return false;
-      }
-
-      // 7. Search filter (using fast index lookup)
-      if (searchQuery) {
-        const text = searchableTextMap.get(q.id) || "";
-        if (!text.includes(searchQuery)) return false;
-      }
-
-      return true;
-    });
-  }, [questions, filters, deferredSearch, completed, starred, later, searchableTextMap]);
-
-  const allVisibleExpanded =
-    filteredQuestions.length > 0 &&
-    filteredQuestions.every((q) => openCards.has(q.id));
-
-  const handleToggleExpandAll = useCallback(() => {
-    if (allVisibleExpanded) {
-      setOpenCards(new Set());
-      toast.info("Collapsed all questions");
-    } else {
-      setOpenCards(new Set(filteredQuestions.map((q) => q.id)));
-      toast.info(`Expanded ${filteredQuestions.length} questions`);
-    }
-  }, [allVisibleExpanded, filteredQuestions]);
-
-  const handleResetFilters = useCallback(() => {
-    setFilters({
-      year: "all",
-      unit: "all",
-      repeated: "all",
-      type: "all",
-      marks: "all",
-      status: "all",
-      search: "",
-    });
-    toast.info("Filters reset to default");
-  }, []);
 
   // Precompute map of cluster_id -> sorted repeated years array
   const clusterYearsMap = useMemo(() => {
@@ -571,6 +538,211 @@ export function ChecklistView({
     return map;
   }, [loadedClusters, questions]);
 
+  // Recompute per-question repeat years & multiplier dynamically when any year is hidden
+  const effectiveRepeatMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { repeatYears: string[]; multiplier: string; isRepeated: boolean }
+    >();
+
+    for (const q of questions) {
+      const rawYears =
+        q.repeat_years && q.repeat_years.length > 0
+          ? q.repeat_years
+          : q.cluster_id
+          ? clusterYearsMap.get(q.cluster_id) || [q.year]
+          : [q.year];
+
+      const uniqueSortedRaw = Array.from(new Set(rawYears.map(String))).sort(
+        (a, b) => Number(b) - Number(a)
+      );
+
+      const activeYears =
+        hiddenYearsSet.size === 0
+          ? uniqueSortedRaw
+          : uniqueSortedRaw.filter((y) => !hiddenYearsSet.has(y));
+
+      const rawMult =
+        q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
+          ? q.repeat_multiplier
+          : uniqueSortedRaw.length > 1
+          ? `${uniqueSortedRaw.length}x`
+          : "1x";
+
+      const wasAffectedByHide =
+        hiddenYearsSet.size > 0 && activeYears.length < uniqueSortedRaw.length;
+
+      const multiplier = wasAffectedByHide
+        ? activeYears.length > 1
+          ? `${activeYears.length}x`
+          : "1x"
+        : rawMult;
+
+      const isRepeated = wasAffectedByHide
+        ? activeYears.length > 1
+        : Boolean(q.repeated) || multiplier.toLowerCase() !== "1x";
+
+      map.set(q.id, {
+        repeatYears: activeYears.length > 0 ? activeYears : [String(q.year)],
+        multiplier,
+        isRepeated,
+      });
+    }
+
+    return map;
+  }, [questions, clusterYearsMap, hiddenYearsSet]);
+
+  // Deferred search value to ensure responsive 60fps/120fps input typing
+  const deferredSearch = useDeferredValue(filters.search);
+
+  // Pre-computed lowercase searchable index for sub-millisecond filtering without string allocations
+  const searchableTextMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const q of questions) {
+      map.set(
+        q.id,
+        `${q.q_no} ${q.question} ${q.topic} ${q.unit_name} ${q.solution || q.formatted_solution || ""}`.toLowerCase()
+      );
+    }
+    return map;
+  }, [questions]);
+
+  // Filtered questions
+  const filteredQuestions = useMemo(() => {
+    const searchQuery = deferredSearch ? deferredSearch.toLowerCase().trim() : "";
+
+    return questions.filter((q) => {
+      // 0. Hidden years toggle
+      if (hiddenYearsSet.has(String(q.year))) return false;
+
+      // 1. Year filter
+      if (filters.year !== "all" && q.year !== filters.year) return false;
+
+      // 2. Unit filter
+      if (filters.unit !== "all" && String(q.unit) !== filters.unit)
+        return false;
+
+      // 3. Repeated filter (using active-year-adjusted repeat info)
+      const repeatInfo = effectiveRepeatMap.get(q.id);
+      const qMult = (repeatInfo?.multiplier || "1x").toLowerCase();
+      const qIsRepeated = repeatInfo?.isRepeated ?? false;
+      if (filters.repeated === "repeated") {
+        if (!qIsRepeated && qMult === "1x") return false;
+      } else if (filters.repeated !== "all") {
+        if (qMult !== filters.repeated.toLowerCase()) return false;
+      }
+
+      // 4. Type filter
+      if (
+        filters.type !== "all" &&
+        !q.type.toLowerCase().includes(filters.type.toLowerCase())
+      )
+        return false;
+
+      // 5. Marks filter
+      if (filters.marks === "2" && q.marks !== 2) return false;
+      if (filters.marks === "3" && q.marks !== 3 && q.marks !== 4) return false;
+      if (filters.marks === "7" && q.marks !== 7 && q.marks !== 6 && q.marks !== 8) return false;
+      if (filters.marks === "14" && (q.marks < 10 || q.marks === undefined)) return false;
+
+      // 6. Status filter
+      if (filters.status === "later") {
+        // In "later" view, show only questions marked for later
+        if (!later.has(q.id)) return false;
+      } else {
+        // In all checklist views, questions marked for later are excluded
+        if (later.has(q.id)) return false;
+
+        if (filters.status === "incomplete" && completed.has(q.id)) return false;
+        if (filters.status === "completed" && !completed.has(q.id)) return false;
+        if (filters.status === "starred" && !starred.has(q.id)) return false;
+      }
+
+      // 7. Search filter (using fast index lookup)
+      if (searchQuery) {
+        const text = searchableTextMap.get(q.id) || "";
+        if (!text.includes(searchQuery)) return false;
+      }
+
+      return true;
+    });
+  }, [
+    questions,
+    filters,
+    deferredSearch,
+    completed,
+    starred,
+    later,
+    searchableTextMap,
+    hiddenYearsSet,
+    effectiveRepeatMap,
+  ]);
+
+  const allVisibleExpanded =
+    filteredQuestions.length > 0 &&
+    filteredQuestions.every((q) => openCards.has(q.id));
+
+  const handleToggleExpandAll = useCallback(() => {
+    if (allVisibleExpanded) {
+      setOpenCards(new Set());
+      toast.info("Collapsed all questions");
+    } else {
+      setOpenCards(new Set(filteredQuestions.map((q) => q.id)));
+      toast.info(`Expanded ${filteredQuestions.length} questions`);
+    }
+  }, [allVisibleExpanded, filteredQuestions]);
+
+  const handleToggleHiddenYear = useCallback(
+    (year: string) => {
+      setFilters((prev) => {
+        const prevHidden = prev.hiddenYears ?? [];
+        const isCurrentlyHidden = prevHidden.includes(year);
+        const nextHidden = isCurrentlyHidden
+          ? prevHidden.filter((y) => y !== year)
+          : [...prevHidden, year];
+
+        const remainingYearsCount = years.filter(
+          (y) => !nextHidden.includes(y)
+        ).length;
+
+        let nextYear = prev.year;
+        if (!isCurrentlyHidden && nextYear === year) {
+          nextYear = "all";
+        }
+
+        let nextRepeated = prev.repeated;
+        if (nextRepeated !== "all" && nextRepeated !== "repeated") {
+          const tierNum = parseInt(nextRepeated, 10);
+          if (!Number.isNaN(tierNum) && tierNum > remainingYearsCount) {
+            nextRepeated = remainingYearsCount >= 2 ? "repeated" : "all";
+          }
+        }
+
+        return {
+          ...prev,
+          hiddenYears: nextHidden,
+          year: nextYear,
+          repeated: nextRepeated,
+        };
+      });
+    },
+    [years]
+  );
+
+  const handleResetFilters = useCallback(() => {
+    setFilters({
+      year: "all",
+      unit: "all",
+      repeated: "all",
+      type: "all",
+      marks: "all",
+      status: "all",
+      search: "",
+      hiddenYears: [],
+    });
+    toast.info("Filters reset to default");
+  }, []);
+
   // Check if "Most Repeated" mode is active
   const isRepeatedMode = filters.repeated !== "all";
 
@@ -592,6 +764,7 @@ export function ChecklistView({
         unitNum: number;
         unitTitle: string;
         topics: {
+          topicKey: string;
           cluster: TopicCluster | null;
           title: string;
           questions: Question[];
@@ -625,11 +798,7 @@ export function ChecklistView({
 
       const tierQuestions = filteredQuestions.filter((q) => {
         const qMult = (
-          q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
-            ? q.repeat_multiplier
-            : q.repeat_years && q.repeat_years.length > 1
-            ? `${q.repeat_years.length}x`
-            : "1x"
+          effectiveRepeatMap.get(q.id)?.multiplier || "1x"
         ).toLowerCase();
         return qMult === cfg.mult.toLowerCase();
       });
@@ -661,6 +830,7 @@ export function ChecklistView({
             // Sort questions chronologically 2025 -> 2024 -> 2023 -> 2022
             qList.sort((a, b) => Number(b.year) - Number(a.year));
             return {
+              topicKey: `${cfg.mult}::${uNum}::${key}`,
               cluster,
               title,
               questions: qList,
@@ -682,13 +852,83 @@ export function ChecklistView({
     }
 
     return tiers;
-  }, [isRepeatedMode, filteredQuestions, loadedClusters, unitTitles, filters.repeated]);
+  }, [
+    isRepeatedMode,
+    filteredQuestions,
+    loadedClusters,
+    unitTitles,
+    filters.repeated,
+    effectiveRepeatMap,
+  ]);
+
+  const collapsibleTopicKeys = useMemo(() => {
+    if (!repeatedTierSections) return [];
+    const keys: string[] = [];
+    for (const tier of repeatedTierSections) {
+      for (const u of tier.units) {
+        for (const t of u.topics) {
+          if (t.questions.length > 1) keys.push(t.topicKey);
+        }
+      }
+    }
+    return keys;
+  }, [repeatedTierSections]);
+
+  const allSetsCollapsed =
+    collapsibleTopicKeys.length > 0 &&
+    collapsibleTopicKeys.every((k) => collapsedTopicSets.has(k));
+
+  const persistCollapsedSets = useCallback(
+    (next: Set<string>) => {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_COLLAPSED_SETS,
+          JSON.stringify([...next])
+        );
+      } catch (e) {
+        console.warn("Error saving collapsed sets:", e);
+      }
+    },
+    [STORAGE_KEY_COLLAPSED_SETS]
+  );
+
+  const toggleTopicSet = useCallback(
+    (topicKey: string) => {
+      setCollapsedTopicSets((prev) => {
+        const next = new Set(prev);
+        if (next.has(topicKey)) next.delete(topicKey);
+        else next.add(topicKey);
+        persistCollapsedSets(next);
+        return next;
+      });
+    },
+    [persistCollapsedSets]
+  );
+
+  const toggleTierSets = useCallback(
+    (keys: string[], currentlyAllCollapsed: boolean) => {
+      setCollapsedTopicSets((prev) => {
+        const next = new Set(prev);
+        for (const k of keys) {
+          if (currentlyAllCollapsed) next.delete(k);
+          else next.add(k);
+        }
+        persistCollapsedSets(next);
+        return next;
+      });
+    },
+    [persistCollapsedSets]
+  );
+
+  const toggleAllTopicSets = useCallback(() => {
+    toggleTierSets(collapsibleTopicKeys, allSetsCollapsed);
+  }, [toggleTierSets, collapsibleTopicKeys, allSetsCollapsed]);
 
   // Chronological Year -> Unit organization for normal mode (single-pass O(N) grouping)
   const chronologicalSections = useMemo(() => {
     if (isRepeatedMode) return null;
 
-    const activeYears = filters.year === "all" ? years : [filters.year];
+    const activeYears = filters.year === "all" ? visibleYears : [filters.year];
     const allowedYears = new Set(activeYears);
 
     // Single-pass O(N) grouping: year -> unit -> questions
@@ -729,7 +969,30 @@ export function ChecklistView({
     }
 
     return sections;
-  }, [isRepeatedMode, filteredQuestions, filters.year, unitTitles, years]);
+  }, [isRepeatedMode, filteredQuestions, filters.year, unitTitles, visibleYears]);
+
+  const renderQuestionCard = (q: Question) => {
+    const qRepeat = effectiveRepeatMap.get(q.id);
+    return (
+      <QuestionCard
+        key={q.id}
+        question={q}
+        repeatYears={qRepeat?.repeatYears}
+        repeatMultiplier={qRepeat?.multiplier}
+        hasHiddenYears={hasHiddenYears}
+        isOpen={openCards.has(q.id)}
+        onToggleOpen={() => toggleCard(q.id)}
+        isCompleted={completed.has(q.id)}
+        onToggleComplete={() => toggleComplete(q.id)}
+        isStarred={starred.has(q.id)}
+        onToggleStar={() => toggleStar(q.id)}
+        isLater={later.has(q.id)}
+        onToggleLater={() => toggleLater(q.id)}
+        personalNote={notes[q.id]}
+        onOpenNotesEditor={() => setEditingQuestion(q)}
+      />
+    );
+  };
 
   return (
     <div className="space-y-6">
@@ -777,13 +1040,8 @@ export function ChecklistView({
           <YearPills
             years={years}
             counts={yearCounts}
-            activeYear={filters.year}
-            onSelectYear={(y) =>
-              setFilters((prev) => ({
-                ...prev,
-                year: prev.year === y ? "all" : y,
-              }))
-            }
+            hiddenYears={hiddenYears}
+            onToggleYear={handleToggleHiddenYear}
           />
         </div>
       </div>
@@ -797,19 +1055,23 @@ export function ChecklistView({
         allExpanded={allVisibleExpanded}
         onToggleExpandAll={handleToggleExpandAll}
         onResetFilters={handleResetFilters}
-        availableYears={years}
+        availableYears={visibleYears}
       />
 
       {/* Zero Matches Empty State */}
       {filteredQuestions.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
           <p className="text-base font-semibold text-foreground">
-            {filters.status === "later"
+            {visibleYears.length === 0
+              ? "All exam years are hidden"
+              : filters.status === "later"
               ? "No questions saved for later"
               : "No questions match your current filters"}
           </p>
           <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-            {filters.status === "later"
+            {visibleYears.length === 0
+              ? "Click any year pill above to show its questions again, or reset filters."
+              : filters.status === "later"
               ? "Questions you bookmark with the clock icon to study later will appear here."
               : "Try adjusting your search query or reset filter dimensions to view questions."}
           </p>
@@ -827,69 +1089,181 @@ export function ChecklistView({
       {/* Repeated Mode: Organized by Tier -> Unit -> Canonical Concept */}
       {isRepeatedMode && repeatedTierSections && (
         <div className="space-y-10">
-          {repeatedTierSections.map((tier) => (
-            <div key={tier.tierMultiplier} className="space-y-6">
-              {/* Tier Header */}
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Badge variant={tier.badgeVariant} className="text-xs font-bold px-2.5 py-0.5">
-                  {tier.tierMultiplier}
-                </Badge>
-                <span className="text-xs text-muted-foreground">
-                  {tier.units.reduce(
-                    (acc, u) =>
-                      acc +
-                      u.topics.reduce((tAcc, t) => tAcc + t.questions.length, 0),
-                    0
-                  )}{" "}
-                  questions
-                </span>
-              </div>
+          {collapsibleTopicKeys.length > 0 && (
+            <div className="flex items-center justify-between gap-2 -mb-4">
+              <span className="font-heading text-xs text-muted-foreground">
+                {collapsibleTopicKeys.length} repeated{" "}
+                {collapsibleTopicKeys.length === 1 ? "set" : "sets"}
+              </span>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={toggleAllTopicSets}
+                className="font-heading h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium text-foreground hover:bg-secondary/80"
+              >
+                {allSetsCollapsed ? (
+                  <>
+                    <ChevronsDownIcon className="h-3.5 w-3.5" />
+                    <span>Expand All Sets</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronsUpIcon className="h-3.5 w-3.5" />
+                    <span>Collapse All Sets</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
 
-              {/* Units within Tier */}
-              {tier.units.map((u) => (
-                <div key={u.unitNum} className="space-y-4 pl-1 sm:pl-3">
+          {repeatedTierSections.map((tier) => {
+            const tierQuestionCount = tier.units.reduce(
+              (acc, u) =>
+                acc + u.topics.reduce((tAcc, t) => tAcc + t.questions.length, 0),
+              0
+            );
+            const tierCollapsibleKeys = tier.units.flatMap((u) =>
+              u.topics.filter((t) => t.questions.length > 1).map((t) => t.topicKey)
+            );
+            const tierAllCollapsed =
+              tierCollapsibleKeys.length > 0 &&
+              tierCollapsibleKeys.every((k) => collapsedTopicSets.has(k));
+
+            return (
+              <div key={tier.tierMultiplier} className="space-y-6">
+                {/* Tier Header */}
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-border/40">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      Unit {u.unitNum} &bull; {u.unitTitle}
+                    <Badge
+                      variant={tier.badgeVariant}
+                      className="text-xs font-bold px-2.5 py-0.5"
+                    >
+                      {tier.tierMultiplier}
+                    </Badge>
+                    <span className="text-xs text-muted-foreground">
+                      {tierQuestionCount} questions
                     </span>
                   </div>
 
-                  {/* Topics within Unit */}
-                  {u.topics.map((t, idx) => (
-                    <div key={idx} className="space-y-3 pt-2">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-foreground/90 font-heading">
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                        <span>{t.title}</span>
-                      </div>
-
-                      <div className="space-y-2.5">
-                        {t.questions.map((q) => (
-                          <QuestionCard
-                            key={q.id}
-                            question={q}
-                            repeatYears={
-                              q.repeat_years ||
-                              (q.cluster_id ? clusterYearsMap.get(q.cluster_id) : undefined)
-                            }
-                            isOpen={openCards.has(q.id)}
-                            onToggleOpen={() => toggleCard(q.id)}
-                            isCompleted={completed.has(q.id)}
-                            onToggleComplete={() => toggleComplete(q.id)}
-                            isStarred={starred.has(q.id)}
-                            onToggleStar={() => toggleStar(q.id)}
-                            isLater={later.has(q.id)}
-                            onToggleLater={() => toggleLater(q.id)}
-                            personalNote={notes[q.id]}
-                            onOpenNotesEditor={() => setEditingQuestion(q)}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                  {tierCollapsibleKeys.length > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() =>
+                        toggleTierSets(tierCollapsibleKeys, tierAllCollapsed)
+                      }
+                      className="font-heading h-7 gap-1 rounded-md px-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                    >
+                      {tierAllCollapsed ? (
+                        <>
+                          <ChevronsDownIcon className="h-3.5 w-3.5" />
+                          <span>Expand sets</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronsUpIcon className="h-3.5 w-3.5" />
+                          <span>Collapse sets</span>
+                        </>
+                      )}
+                    </Button>
+                  )}
                 </div>
-              ))}
-            </div>
-          ))}
+
+                {/* Units within Tier */}
+                {tier.units.map((u) => (
+                  <div key={u.unitNum} className="space-y-4 pl-1 sm:pl-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Unit {u.unitNum} &bull; {u.unitTitle}
+                      </span>
+                    </div>
+
+                    {/* Topics within Unit */}
+                    {u.topics.map((t) => {
+                      const isCollapsible = t.questions.length > 1;
+                      const isSetCollapsed =
+                        isCollapsible && collapsedTopicSets.has(t.topicKey);
+                      const collapsedYears = isSetCollapsed
+                        ? Array.from(new Set(t.questions.map((q) => String(q.year))))
+                        : [];
+
+                      return (
+                        <div
+                          key={t.topicKey}
+                          className={cn(isSetCollapsed ? "pt-1" : "space-y-3 pt-2")}
+                        >
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            onClick={() =>
+                              isCollapsible && toggleTopicSet(t.topicKey)
+                            }
+                            aria-expanded={!isSetCollapsed}
+                            className={cn(
+                              "h-auto w-full justify-start gap-2 rounded-xl text-left text-sm font-semibold text-foreground/90 font-heading whitespace-normal transition-colors",
+                              isCollapsible
+                                ? isSetCollapsed
+                                  ? "cursor-pointer bg-card px-3.5 py-2.5 hover:bg-secondary/70 shadow-xs"
+                                  : "cursor-pointer px-2 py-1.5 -ml-2 hover:bg-secondary/60 hover:text-foreground"
+                                : "px-2 py-1.5 -ml-2 cursor-default hover:bg-transparent pointer-events-none"
+                            )}
+                            title={
+                              isCollapsible
+                                ? isSetCollapsed
+                                  ? `Expand all ${t.questions.length} questions in "${t.title}"`
+                                  : `Collapse "${t.title}"`
+                                : undefined
+                            }
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                            <span className="flex-1 leading-snug">{t.title}</span>
+                            {isCollapsible && (
+                              <span className="inline-flex flex-wrap items-center justify-end gap-1.5 shrink-0 text-xs font-medium text-muted-foreground">
+                                {isSetCollapsed && (
+                                  <span className="hidden sm:inline-flex items-center gap-1">
+                                    {collapsedYears.map((yr) => (
+                                      <Badge
+                                        key={yr}
+                                        variant={getYearBadgeVariant(yr)}
+                                        className="px-1.5 py-0 text-[10px] font-medium"
+                                      >
+                                        {yr}
+                                      </Badge>
+                                    ))}
+                                  </span>
+                                )}
+                                <Badge
+                                  variant="subtle"
+                                  className="px-1.5 py-0 text-[11px] tabular-nums"
+                                >
+                                  {isSetCollapsed
+                                    ? `${t.questions.length} collapsed`
+                                    : t.questions.length}
+                                </Badge>
+                                {isSetCollapsed ? (
+                                  <ChevronRightIcon className="h-3.5 w-3.5" />
+                                ) : (
+                                  <ChevronDownIcon className="h-3.5 w-3.5" />
+                                )}
+                              </span>
+                            )}
+                          </Button>
+
+                          {!isSetCollapsed && (
+                            <div className="space-y-2.5">
+                              {t.questions.map(renderQuestionCard)}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -929,26 +1303,7 @@ export function ChecklistView({
                   </div>
 
                   <div className="space-y-2.5">
-                    {u.questions.map((q) => (
-                      <QuestionCard
-                        key={q.id}
-                        question={q}
-                        repeatYears={
-                          q.repeat_years ||
-                          (q.cluster_id ? clusterYearsMap.get(q.cluster_id) : undefined)
-                        }
-                        isOpen={openCards.has(q.id)}
-                        onToggleOpen={() => toggleCard(q.id)}
-                        isCompleted={completed.has(q.id)}
-                        onToggleComplete={() => toggleComplete(q.id)}
-                        isStarred={starred.has(q.id)}
-                        onToggleStar={() => toggleStar(q.id)}
-                        isLater={later.has(q.id)}
-                        onToggleLater={() => toggleLater(q.id)}
-                        personalNote={notes[q.id]}
-                        onOpenNotesEditor={() => setEditingQuestion(q)}
-                      />
-                    ))}
+                    {u.questions.map(renderQuestionCard)}
                   </div>
                 </div>
               ))}

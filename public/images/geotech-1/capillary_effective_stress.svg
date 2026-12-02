@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="820" height="440" fill="#ffffff" />
+  <text x="410" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Capillary Rise &amp; Effective Stress Profile (σ' = σ − u)</text>
+  <line x1="28" y1="50" x2="792" y2="50" stroke="#e2e8f0" stroke-width="1.2" />
+  <line x1="335" y1="62" x2="335" y2="424" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- LEFT PANEL: Capillary Rise Mechanism -->
+  <text x="180" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">(a) Capillary Rise Above GWT</text>
+
+  <!-- Free Water Reservoir (bottom) -->
+  <rect x="65" y="305" width="230" height="72" fill="#dbeafe" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="50" y1="305" x2="310" y2="305" stroke="#1d4ed8" stroke-width="2" />
+  <text x="82" y="296" font-size="11.5" font-weight="700" fill="#1d4ed8">▽ GWT (u = 0)</text>
+
+  <!-- Capillary Glass Tube (x=166..194, height y=130..335) -->
+  <rect x="166" y="130" width="28" height="205" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+  <!-- Rising water column inside tube with concave meniscus at y=160 -->
+  <path d="M 167 160 Q 180 172 193 160 L 193 334 L 167 334 Z" fill="#60a5fa" />
+  <path d="M 167 160 Q 180 172 193 160" fill="none" stroke="#1e40af" stroke-width="2" />
+
+  <!-- hc Height Dimension -->
+  <line x1="208" y1="164" x2="208" y2="305" stroke="#0f766e" stroke-width="1.8" />
+  <line x1="200" y1="164" x2="216" y2="164" stroke="#0f766e" stroke-width="1.5" />
+  <line x1="200" y1="305" x2="216" y2="305" stroke="#0f766e" stroke-width="1.5" />
+  <text x="218" y="232" font-size="13.5" font-weight="700" fill="#0f766e">hc</text>
+  <text x="218" y="250" font-size="11" fill="#334155">Negative pore</text>
+  <text x="218" y="264" font-size="11" fill="#334155">pressure:</text>
+  <text x="218" y="280" font-size="11.5" font-weight="700" fill="#0f766e">u = −γw·hc</text>
+
+  <!-- Meniscus Ts label -->
+  <text x="158" y="156" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e40af">Ts (α)</text>
+  <line x1="160" y1="158" x2="170" y2="163" stroke="#1e40af" stroke-width="1.3" />
+
+  <text x="180" y="398" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">hc = 4Ts·cos α / (γw·d)</text>
+  <text x="180" y="416" text-anchor="middle" font-size="11.5" fill="#475569">Soil approx (Hazen): hc = C / (e·D₁₀)</text>
+
+  <!-- RIGHT PANEL: Layered Subsoil Stress Profile (σ, u, σ') -->
+  <text x="575" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">(b) Depth Profile: Total (σ), Pore (u) &amp; Effective (σ') Stress</text>
+
+  <!-- Soil Column (x=360..445, GL y=108, Top Capillary y=148, WT y=218, Bottom y=365) -->
+  <rect x="360" y="108" width="85" height="40" fill="#fef3c7" stroke="#0f172a" stroke-width="1.4" />
+  <text x="402" y="132" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">Dry Soil</text>
+  <rect x="360" y="148" width="85" height="70" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.4" />
+  <text x="402" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Capillary</text>
+  <text x="402" y="196" text-anchor="middle" font-size="10" fill="#0369a1">Zone (hc)</text>
+  <rect x="360" y="218" width="85" height="147" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4" />
+  <text x="402" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Saturated</text>
+  <text x="402" y="309" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Subsoil</text>
+
+  <!-- Datum horizon dashed lines -->
+  <line x1="355" y1="108" x2="788" y2="108" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="355" y1="148" x2="788" y2="148" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="355" y1="218" x2="788" y2="218" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="355" y1="365" x2="788" y2="365" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="355" y="103" font-size="10.5" font-weight="700" fill="#0f172a">GL</text>
+  <text x="348" y="222" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="end">WT</text>
+
+  <!-- 1. Total Stress σ (x0 = 478) -->
+  <line x1="478" y1="102" x2="478" y2="375" stroke="#0f172a" stroke-width="1.6" />
+  <polygon points="478,108 492,148 518,218 575,365 478,365" fill="#fde68a" fill-opacity="0.5" stroke="#b45309" stroke-width="2" />
+  <text x="515" y="388" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Total Stress (σ)</text>
+
+  <!-- 2. Pore Pressure u (x0 = 625, negative to left above WT, positive to right below WT) -->
+  <line x1="625" y1="102" x2="625" y2="375" stroke="#0f172a" stroke-width="1.6" />
+  <polygon points="625,148 602,148 625,218" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+  <polygon points="625,218 672,365 625,365" fill="#93c5fd" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="2" />
+  <text x="598" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">−γw·hc</text>
+  <text x="645" y="388" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Pore (u)</text>
+
+  <!-- 3. Effective Stress σ' = σ - u (x0 = 710) -->
+  <line x1="710" y1="102" x2="710" y2="375" stroke="#0f172a" stroke-width="1.6" />
+  <!-- Note jump/increase at top of capillary zone from +γw*hc tension! -->
+  <polygon points="710,108 724,148 746,148 750,218 776,365 710,365" fill="#ccfbf1" fill-opacity="0.7" stroke="#0f766e" stroke-width="2" />
+  <text x="748" y="388" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Effective (σ')</text>
+
+  <text x="575" y="416" text-anchor="middle" font-size="11.5" fill="#475569">Note: Capillary tension (−u) increases effective stress σ' = σ + γw·hc</text>
+</svg>

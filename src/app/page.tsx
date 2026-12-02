@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Header } from "@/components/header";
 import { ChecklistView } from "@/components/checklist/checklist-view";
 import { MobileNav } from "@/components/common/mobile-nav";
+import { VisitorCounter } from "@/components/common/visitor-counter";
 import { toast } from "@/components/ui/sonner";
 import {
   ChecklistSkeleton,
@@ -355,11 +356,11 @@ export default function Home() {
 
       <footer className="py-6 pb-20 md:pb-8 text-center text-xs text-muted-foreground">
         <div className="container">
-          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-heading">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-heading">
             <span>
               {currentSubject.name} ({currentSubject.code})
             </span>
-            <span className="text-muted-foreground/40 select-none">&bull;</span>
+            <span className="text-muted-foreground/40 select-none" aria-hidden="true">&bull;</span>
             <span className="inline-flex items-center">
               <span>Made with</span>
               <span className="heart-badge" aria-label="love">
@@ -383,7 +384,8 @@ export default function Home() {
                 Shrid Mishra
               </a>
             </span>
-          </p>
+            <VisitorCounter />
+          </div>
         </div>
       </footer>
 

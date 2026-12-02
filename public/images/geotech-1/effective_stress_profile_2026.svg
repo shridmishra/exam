@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="820" height="430" fill="#ffffff" />
+
+  <text x="410" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">Total ($\sigma$), Neutral ($u$), and Effective ($\sigma'$) Stress Distribution (2026 Q.3c OR)</text>
+  <!-- Clean plain text title without LaTeX -->
+  <rect x="0" y="6" width="820" height="36" fill="#ffffff" />
+  <text x="410" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">Total (σ), Neutral (u), and Effective (σ') Stress Distribution (Case i: WT at 3 m)</text>
+
+  <!-- Soil Profile Column (x=50 to 210, y=75 to 375 -> 300px for 8m => 37.5 px/m) -->
+  <!-- Sand: 0-3m -> y=75 to 187.5 -->
+  <rect x="50" y="75" width="160" height="112.5" fill="#fef3c7" stroke="#78350f" stroke-width="1.5" />
+  <text x="130" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Dry Sand (3 m)</text>
+  <text x="130" y="142" text-anchor="middle" font-size="11.5" fill="#92400e">γ = 18 kN/m³</text>
+
+  <!-- Clay: 3-8m -> y=187.5 to 375 -->
+  <rect x="50" y="187.5" width="160" height="187.5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+  <text x="130" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Saturated Clay (5 m)</text>
+  <text x="130" y="292" text-anchor="middle" font-size="11.5" fill="#1d4ed8">γ_sat = 20 kN/m³</text>
+
+  <!-- Water Table Triangle at z=3m (y=187.5) -->
+  <line x1="40" y1="187.5" x2="225" y2="187.5" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3" />
+  <polygon points="212,179 224,179 218,187.5" fill="#0284c7" />
+  <text x="18" y="80" font-size="11" font-weight="700" fill="#334155">0 m</text>
+  <text x="18" y="191" font-size="11" font-weight="700" fill="#0284c7">3 m</text>
+  <text x="18" y="379" font-size="11" font-weight="700" fill="#334155">8 m</text>
+
+  <!-- Reference horizontal lines across all diagrams -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3">
+    <line x1="210" y1="75" x2="790" y2="75" />
+    <line x1="210" y1="187.5" x2="790" y2="187.5" />
+    <line x1="210" y1="375" x2="790" y2="375" />
+  </g>
+
+  <!-- 1. Total Stress Diagram (axis x=275, max 154 kPa -> scale 0.85 px/kPa -> 131px) -->
+  <line x1="275" y1="68" x2="275" y2="385" stroke="#0f172a" stroke-width="1.8" />
+  <text x="330" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Total Stress (σ)</text>
+  <polygon points="275,75 320.9,187.5 405.9,375 275,375" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="2.2" />
+  <text x="328" y="183" font-size="12" font-weight="700" fill="#b91c1c">54.0 kPa</text>
+  <text x="398" y="395" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">154.0 kPa</text>
+
+  <!-- 2. Pore Water Pressure Diagram (axis x=485, max 49.05 kPa -> scale 1.4 px/kPa -> 69px) -->
+  <line x1="485" y1="68" x2="485" y2="385" stroke="#0f172a" stroke-width="1.8" />
+  <text x="530" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Pore Pressure (u)</text>
+  <polygon points="485,187.5 553.7,375 485,375" fill="#dbeafe" fill-opacity="0.8" stroke="#0284c7" stroke-width="2.2" />
+  <text x="493" y="183" font-size="12" font-weight="700" fill="#0284c7">0</text>
+  <text x="554" y="395" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">49.05 kPa</text>
+
+  <!-- 3. Effective Stress Diagram (axis x=645, max 104.95 kPa -> scale 1.05 px/kPa -> 110px) -->
+  <line x1="645" y1="68" x2="645" y2="385" stroke="#0f172a" stroke-width="1.8" />
+  <text x="705" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Effective Stress (σ')</text>
+  <polygon points="645,75 701.7,187.5 755.2,375 645,375" fill="#dcfce7" fill-opacity="0.8" stroke="#15803d" stroke-width="2.2" />
+  <text x="708" y="183" font-size="12" font-weight="700" fill="#15803d">54.0 kPa</text>
+  <text x="755" y="395" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">104.95 kPa</text>
+</svg>

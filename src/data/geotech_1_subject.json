@@ -12,7 +12,7 @@
   "branch": "Civil Engineering",
   "semester": "5th Semester / III Year",
   "academic_year": "2026",
-  "description": "Previous Year Questions analysis, repeat trends, formula guides, and step-by-step solutions for Geotechnical Engineering - I (2023, 2024 & 2026).",
+  "description": "Previous Year Questions analysis, repeat trends, formula guides, and step-by-step solutions for Geotechnical Engineering - I (2023, 2024, 2025 & 2026).",
   "storage_prefix": "geotech_1",
   "unit_titles": {
     "1": "Soil Origin, Clay Minerals & Classification",
@@ -55,6 +55,7 @@
   ],
   "exam_years": [
     2026,
+    2025,
     2024,
     2023
   ],

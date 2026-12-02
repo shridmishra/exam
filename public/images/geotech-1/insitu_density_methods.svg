@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <pattern id="soil-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#92400e" opacity="0.5" />
+      <circle cx="9" cy="8" r="1" fill="#78350f" opacity="0.4" />
+    </pattern>
+  </defs>
+  <rect width="800" height="430" fill="#ffffff" />
+  <text x="400" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Field In-Situ Soil Density Methods (Core Cutter vs Sand Replacement)</text>
+  <line x1="28" y1="50" x2="772" y2="50" stroke="#e2e8f0" stroke-width="1.2" />
+  <line x1="400" y1="62" x2="400" y2="414" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- LEFT: Core Cutter Method -->
+  <text x="200" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1. Core Cutter Method (IS 2720-XXIX)</text>
+
+  <!-- Rammer falling rod & drop weight -->
+  <rect x="193" y="92" width="14" height="82" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5" />
+  <rect x="172" y="106" width="56" height="44" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="1.8" />
+  <text x="236" y="128" font-size="11.5" font-weight="700" fill="#334155">Drop Rammer (14 kg)</text>
+
+  <!-- Steel Dolly -->
+  <rect x="150" y="176" width="100" height="24" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" />
+  <text x="258" y="192" font-size="11.5" font-weight="700" fill="#334155">Steel Dolly (25 mm)</text>
+
+  <!-- Ground surface y=236 -->
+  <rect x="55" y="236" width="290" height="106" fill="#fde68a" fill-opacity="0.45" />
+  <rect x="55" y="236" width="290" height="106" fill="url(#soil-dots)" />
+  <line x1="48" y1="236" x2="352" y2="236" stroke="#78350f" stroke-width="2" />
+
+  <!-- Core Cutter cylinder driven into ground (100 mm dia x 130 mm high) -->
+  <rect x="150" y="200" width="100" height="118" fill="#fef3c7" stroke="#0f172a" stroke-width="2.2" />
+  <rect x="150" y="236" width="100" height="82" fill="url(#soil-dots)" />
+  <text x="200" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Core Cutter</text>
+  <text x="200" y="291" text-anchor="middle" font-size="11" fill="#334155">100 × 130 mm</text>
+  <text x="200" y="306" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">V ≈ 1000 cm³</text>
+
+  <text x="200" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">ρt = (M_wet) / V_cutter</text>
+  <text x="200" y="390" text-anchor="middle" font-size="11.5" fill="#475569">Cohesive/fine soils only (fails in gravel)</text>
+
+  <!-- RIGHT: Sand Replacement Method -->
+  <text x="600" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2. Sand Replacement Method (IS 2720-XXVIII)</text>
+
+  <!-- Sand Pouring Cylinder -->
+  <rect x="555" y="96" width="90" height="94" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8" />
+  <rect x="557" y="124" width="86" height="64" fill="#fde68a" />
+  <text x="600" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Calibrated</text>
+  <text x="600" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Dry Sand</text>
+  <!-- Shutter valve -->
+  <line x1="538" y1="190" x2="662" y2="190" stroke="#dc2626" stroke-width="2.5" />
+  <text x="668" y="194" font-size="11" font-weight="700" fill="#dc2626">Shutter</text>
+  <!-- Pouring cone -->
+  <polygon points="578,190 622,190 648,236 552,236" fill="#fef3c7" stroke="#0f172a" stroke-width="1.8" />
+
+  <!-- Ground surface & Metal Tray at y=236 -->
+  <rect x="455" y="236" width="290" height="106" fill="#fde68a" fill-opacity="0.45" />
+  <rect x="455" y="236" width="290" height="106" fill="url(#soil-dots)" />
+  <line x1="448" y1="236" x2="752" y2="236" stroke="#78350f" stroke-width="2" />
+  <rect x="502" y="228" width="50" height="8" fill="#64748b" stroke="#0f172a" stroke-width="1.3" />
+  <rect x="648" y="228" width="50" height="8" fill="#64748b" stroke="#0f172a" stroke-width="1.3" />
+
+  <!-- Excavated Pit filled with sand (10 cm x 15 cm) -->
+  <rect x="556" y="236" width="88" height="82" rx="4" fill="#fef3c7" stroke="#0f172a" stroke-width="2" />
+  <text x="600" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Excavated Hole</text>
+  <text x="600" y="291" text-anchor="middle" font-size="11" fill="#334155">10 × 15 cm</text>
+
+  <text x="600" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">V_hole = (M_sand_in_hole) / ρ_sand</text>
+  <text x="600" y="390" text-anchor="middle" font-size="11.5" fill="#475569">Universal method (suitable for sands &amp; gravels)</text>
+</svg>

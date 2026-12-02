@@ -136,6 +136,7 @@ export interface ChecklistFilters {
   marks: string;     // 'all' | '2' | '3' | '7' | '14'
   status: string;    // 'all' | 'incomplete' | 'completed' | 'starred' | 'later'
   search: string;
+  hiddenYears?: string[];
 }
 
 export interface UserPersonalNote {

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 5 9 L 9 2 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="440" fill="#ffffff" />
+  <text x="410" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Vertical Stress Distribution: Boussinesq Pressure Bulb vs 2:1 Dispersion</text>
+  <line x1="28" y1="50" x2="792" y2="50" stroke="#e2e8f0" stroke-width="1.2" />
+  <line x1="410" y1="62" x2="410" y2="424" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- LEFT PANEL: Boussinesq Point Load & Pressure Bulb -->
+  <text x="205" y="78" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">(a) Boussinesq Point Load &amp; Stress Isobars</text>
+
+  <!-- Ground surface -->
+  <line x1="45" y1="128" x2="365" y2="128" stroke="#0f172a" stroke-width="2" />
+  <!-- Load Q -->
+  <line x1="205" y1="90" x2="205" y2="122" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-d)" />
+  <text x="218" y="108" font-size="13.5" font-weight="700" fill="#dc2626">Load Q</text>
+
+  <!-- Vertical centerline z -->
+  <line x1="205" y1="128" x2="205" y2="375" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3" />
+
+  <!-- Stress Isobars (Pressure Bulbs) -->
+  <path d="M 205 128 C 245 142, 245 186, 205 198 C 165 186, 165 142, 205 128 Z" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.6" />
+  <path d="M 205 128 C 282 158, 275 245, 205 262 C 135 245, 128 158, 205 128 Z" fill="#ccfbf1" fill-opacity="0.3" stroke="#0d9488" stroke-width="1.7" />
+  <path d="M 205 128 C 328 175, 310 310, 205 332 C 100 310, 82 175, 205 128 Z" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 3" />
+
+  <!-- Isobar Value Labels -->
+  <text x="205" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">0.2 Q/z₀²</text>
+  <text x="205" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">0.1 Q/z₀²</text>
+  <text x="205" y="321" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">0.05 Q/z₀²</text>
+
+  <!-- Target Point P(r, z) with R vector -->
+  <circle cx="315" cy="245" r="4.5" fill="#dc2626" />
+  <line x1="205" y1="128" x2="315" y2="245" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="205" y1="245" x2="315" y2="245" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="3 2" />
+  <text x="262" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">r</text>
+  <text x="193" y="206" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">z</text>
+  <text x="272" y="182" font-size="12" font-weight="700" fill="#0f172a">R = √(r²+z²)</text>
+  <text x="324" y="249" font-size="12" font-weight="700" fill="#dc2626">P(r, z)</text>
+
+  <!-- Boussinesq equation pill -->
+  <rect x="44" y="372" width="322" height="44" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+  <text x="205" y="399" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">σz = (3Q / 2πz²) · [1 + (r/z)²]^(−5/2)</text>
+
+  <!-- RIGHT PANEL: 2:1 Approximate Dispersion Method -->
+  <text x="615" y="78" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">(b) 2:1 Approximate Stress Dispersion</text>
+
+  <!-- Ground surface -->
+  <line x1="450" y1="142" x2="780" y2="142" stroke="#0f172a" stroke-width="2" />
+  <!-- Footing B x L carrying uniform q -->
+  <rect x="555" y="122" width="120" height="20" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.8" />
+  <text x="615" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B × L (q kPa)</text>
+  <line x1="615" y1="90" x2="615" y2="117" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-d)" />
+  <text x="626" y="106" font-size="12.5" font-weight="700" fill="#dc2626">Q = q·B·L</text>
+
+  <!-- 2V : 1H Dispersion Frustum down to depth z=305 (dz = 163 => dx = 81.5 on each side!) -->
+  <polygon points="555,142 675,142 756,305 474,305" fill="#ccfbf1" fill-opacity="0.48" stroke="#0f766e" stroke-width="2.2" />
+
+  <!-- Slope triangle indicator on left -->
+  <polyline points="502,248 532,248 532,188" fill="none" stroke="#0f172a" stroke-width="1.5" />
+  <text x="517" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1 (H)</text>
+  <text x="540" y="222" font-size="11" font-weight="700" fill="#0f172a">2 (V)</text>
+
+  <!-- Depth z dimension on right -->
+  <line x1="766" y1="142" x2="766" y2="305" stroke="#0f172a" stroke-width="1.5" />
+  <line x1="759" y1="142" x2="773" y2="142" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="759" y1="305" x2="773" y2="305" stroke="#0f172a" stroke-width="1.4" />
+  <text x="777" y="228" font-size="13" font-weight="700" fill="#0f172a">z</text>
+
+  <!-- Enlarged loaded width (B + z) at depth z -->
+  <line x1="474" y1="326" x2="756" y2="326" stroke="#0f766e" stroke-width="1.8" />
+  <line x1="474" y1="319" x2="474" y2="333" stroke="#0f766e" stroke-width="1.6" />
+  <line x1="756" y1="319" x2="756" y2="333" stroke="#0f766e" stroke-width="1.6" />
+  <rect x="542" y="315" width="146" height="22" rx="4" fill="#ffffff" />
+  <text x="615" y="330" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Width = (B + z) × (L + z)</text>
+
+  <text x="615" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Load spreads</text>
+  <text x="615" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">at 2V : 1H</text>
+
+  <!-- 2:1 Formula Pill -->
+  <rect x="454" y="372" width="322" height="44" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3" />
+  <text x="615" y="399" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">σz,2:1 = (q · B · L) / [(B + z)(L + z)]</text>
+</svg>

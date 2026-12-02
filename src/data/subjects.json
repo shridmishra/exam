@@ -68,7 +68,7 @@
     ],
     "status": "ready",
     "question_count": 122,
-    "canonical_count": 21,
+    "canonical_count": 27,
     "formula_count": 17,
     "exam_years": [
       2026,
@@ -115,11 +115,12 @@
       "CE31517"
     ],
     "status": "ready",
-    "question_count": 72,
-    "canonical_count": 24,
-    "formula_count": 13,
+    "question_count": 93,
+    "canonical_count": 42,
+    "formula_count": 14,
     "exam_years": [
       2026,
+      2025,
       2024,
       2023
     ]
