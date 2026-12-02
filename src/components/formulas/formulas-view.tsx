@@ -56,7 +56,7 @@ const FormulaCard = React.memo(function FormulaCard({
   onCopy,
 }: FormulaCardProps) {
   return (
-    <Card className="shadow-xs card-content-visibility">
+    <Card className="card-content-visibility">
       <CardHeader className="p-3.5 sm:p-5 pb-2">
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-1.5">
           <Badge variant="subtle" className="text-xs">
@@ -124,7 +124,7 @@ const FormulaCard = React.memo(function FormulaCard({
                     {p.name}
                   </span>
                   {p.unit && (
-                    <span className="shrink-0 self-start text-[11px] sm:text-xs text-muted-foreground/90 bg-secondary px-2 py-0.5 rounded-md font-mono tabular-nums">
+                    <span className="shrink-0 self-start text-[11px] sm:text-xs text-muted-foreground/90 bg-secondary px-2 py-0.5 rounded-md font-mono tabular-nums badge-sheen">
                       {p.unit}
                     </span>
                   )}
@@ -162,7 +162,8 @@ function getRepeatBadgeVariant(rep?: string) {
 }
 
 function getYearBadgeVariant(year: string) {
-  if (year.startsWith("2026") || year.startsWith("2025")) return "year2025";
+  if (year.startsWith("2026")) return "year2026";
+  if (year.startsWith("2025")) return "year2025";
   if (year.startsWith("2024")) return "year2024";
   if (year.startsWith("2023")) return "year2023";
   if (year.startsWith("2022")) return "year2022";
@@ -283,7 +284,7 @@ const PlaybookCard = React.memo(function PlaybookCard({
         "group rounded-xl transition-all duration-200",
         isOpen
           ? "bg-transparent shadow-none"
-          : "bg-card shadow-xs hover:shadow-sm card-content-visibility"
+          : "surface-card-interactive card-content-visibility"
       )}
     >
       {/* Collapsible Header */}
@@ -356,14 +357,14 @@ const PlaybookCard = React.memo(function PlaybookCard({
 
             <Button
               type="button"
-              variant="outline"
+              variant={isCopied ? "ghost" : "outline"}
               size="sm"
               onClick={handleCopyPlaybook}
               className={cn(
-                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none active:scale-95 transition-colors",
                 isCopied
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+                  ? "badge-sheen bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
+                  : "text-muted-foreground hover:text-foreground"
               )}
               title="Copy step-by-step formulas & edge cases"
               aria-label="Copy formula steps"
@@ -383,16 +384,16 @@ const PlaybookCard = React.memo(function PlaybookCard({
 
             <Button
               type="button"
-              variant="outline"
+              variant={isEditing ? "default" : hasEdits ? "ghost" : "outline"}
               size="sm"
               onClick={handleToggleEdit}
               className={cn(
-                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none active:scale-95 transition-colors",
                 isEditing
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  ? ""
                   : hasEdits
-                  ? "bg-[var(--pastel-sage-bg)] text-[var(--pastel-sage-foreground)] hover:opacity-90"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+                  ? "badge-sheen bg-[var(--pastel-sage-bg)] text-[var(--pastel-sage-foreground)] hover:opacity-90"
+                  : "text-muted-foreground hover:text-foreground"
               )}
               title={
                 isEditing
@@ -448,8 +449,8 @@ const PlaybookCard = React.memo(function PlaybookCard({
             className={cn(
               "font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
               isOpen
-                ? "bg-secondary text-foreground shadow-2xs hover:bg-secondary"
-                : "text-muted-foreground bg-secondary/50 group-hover:bg-secondary group-hover:text-foreground"
+                ? "pill-3d-active text-foreground"
+                : "btn-surface-3d text-muted-foreground group-hover:text-foreground"
             )}
           >
             <span>{isOpen ? "Hide Formula Steps" : "View Formula Steps"}</span>
@@ -481,13 +482,13 @@ const PlaybookCard = React.memo(function PlaybookCard({
             <div className="mt-4 pt-1 flex flex-wrap items-center justify-between gap-2">
               <Button
                 type="button"
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 onClick={(e) => {
                   e.stopPropagation();
                   onToggleOpen();
                 }}
-                className="font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
+                className="font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
                 aria-label="Hide formula steps"
               >
                 <span>Hide Formula Steps</span>
@@ -496,14 +497,12 @@ const PlaybookCard = React.memo(function PlaybookCard({
 
               <Button
                 type="button"
-                variant="ghost"
+                variant={isEditing ? "default" : "secondary"}
                 size="sm"
                 onClick={handleToggleEdit}
                 className={cn(
                   "font-heading h-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
-                  isEditing
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground"
+                  !isEditing && "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {isEditing ? (
@@ -682,7 +681,7 @@ function FormulaPlaybooksView({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Control Panel */}
-      <div className="rounded-2xl bg-card p-3 sm:p-4 shadow-xs space-y-3">
+      <div className="rounded-2xl surface-card p-3 sm:p-4 space-y-3">
         {/* Top Row: Search, Counter, Expand All, Reset */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px]">
@@ -693,7 +692,7 @@ function FormulaPlaybooksView({
               aria-label="Search repeated formula playbooks"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="font-heading h-9 rounded-xl border-0 bg-secondary/50 pl-9 pr-8 text-xs sm:text-[13px] shadow-2xs transition-all hover:bg-secondary/70 focus:bg-secondary/90"
+              className="font-heading h-9 rounded-xl border-0 bg-secondary/50 pl-9 pr-8 text-xs sm:text-[13px] transition-all hover:bg-secondary/70 focus:bg-secondary/90"
             />
             {searchQuery && (
               <Button
@@ -721,10 +720,10 @@ function FormulaPlaybooksView({
           {filteredPlaybooks.length > 0 && (
             <Button
               type="button"
-              variant="ghost"
+              variant="secondary"
               size="sm"
               onClick={handleToggleExpandAll}
-              className="font-heading h-9 shrink-0 gap-1.5 rounded-xl bg-secondary/60 px-2.5 sm:px-3 text-xs font-medium text-foreground hover:bg-secondary"
+              className="font-heading h-9 shrink-0 gap-1.5 rounded-xl px-2.5 sm:px-3 text-xs font-medium text-foreground"
             >
               {allExpanded ? (
                 <>
@@ -759,7 +758,7 @@ function FormulaPlaybooksView({
             <span className="font-heading w-12 shrink-0 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80 select-none">
               Unit
             </span>
-            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain">
+            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 track-3d-recessed overscroll-x-contain">
               {["all", "1", "2", "3", "4", "5"].map((u) => {
                 const isActive = selectedUnit === u;
                 return (
@@ -772,14 +771,14 @@ function FormulaPlaybooksView({
                     className={cn(
                       "relative font-heading h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium select-none transition-colors",
                       isActive
-                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent hover:bg-transparent"
                         : "bg-transparent text-muted-foreground hover:bg-card/40 dark:hover:bg-card/50 hover:text-foreground"
                     )}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="playbooks-unit-pill"
-                        className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+                        className="absolute inset-0 rounded-md pill-3d-active text-foreground dark:text-filter-active-foreground"
                         transition={filterSpringTransition}
                       />
                     )}
@@ -796,7 +795,7 @@ function FormulaPlaybooksView({
             <span className="font-heading w-12 shrink-0 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80 select-none">
               Repeat
             </span>
-            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain">
+            <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 track-3d-recessed overscroll-x-contain">
               {["all", "5x", "4x", "3x"].map((tier) => {
                 const isActive = selectedTier === tier;
                 return (
@@ -809,14 +808,14 @@ function FormulaPlaybooksView({
                     className={cn(
                       "relative font-heading h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium select-none transition-colors",
                       isActive
-                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+                        ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent hover:bg-transparent"
                         : "bg-transparent text-muted-foreground hover:bg-card/40 dark:hover:bg-card/50 hover:text-foreground"
                     )}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="playbooks-tier-pill"
-                        className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+                        className="absolute inset-0 rounded-md pill-3d-active text-foreground dark:text-filter-active-foreground"
                         transition={filterSpringTransition}
                       />
                     )}
@@ -833,7 +832,7 @@ function FormulaPlaybooksView({
 
       {/* Empty State */}
       {filteredPlaybooks.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
+        <div className="flex flex-col items-center justify-center rounded-2xl surface-card p-10 text-center">
           <p className="text-sm font-semibold text-foreground">
             No repeated formula playbooks match your filters
           </p>
@@ -934,13 +933,13 @@ export function FormulasView({
       </div>
 
       {/* Refined Minimal Control Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-card p-3 sm:p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl surface-card p-3 sm:p-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Left: Unit Pills Segmented Control */}
         <div className="flex min-w-0 items-center gap-2">
           <span className="font-heading w-10 shrink-0 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80 select-none">
             Unit
           </span>
-          <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain">
+          <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 track-3d-recessed overscroll-x-contain">
             {["all", "1", "2", "3", "4", "5"].map((u) => {
               const isActive = selectedUnit === u;
               return (
@@ -953,14 +952,14 @@ export function FormulasView({
                   className={cn(
                     "relative font-heading h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium select-none transition-colors",
                     isActive
-                      ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+                      ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent hover:bg-transparent"
                       : "bg-transparent text-muted-foreground hover:bg-card/40 dark:hover:bg-card/50 hover:text-foreground"
                   )}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="formulas-unit-pill"
-                      className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+                      className="absolute inset-0 rounded-md pill-3d-active text-foreground dark:text-filter-active-foreground"
                       transition={filterSpringTransition}
                     />
                   )}
@@ -983,7 +982,7 @@ export function FormulasView({
               aria-label="Search formulas"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="font-heading h-9 rounded-xl border-0 bg-secondary/50 pl-9 pr-8 text-xs sm:text-[13px] shadow-2xs transition-all hover:bg-secondary/70 focus:bg-secondary/90"
+              className="font-heading h-9 rounded-xl border-0 bg-secondary/50 pl-9 pr-8 text-xs sm:text-[13px] transition-all hover:bg-secondary/70 focus:bg-secondary/90"
             />
             {searchQuery && (
               <Button
@@ -1024,7 +1023,7 @@ export function FormulasView({
 
       {/* Zero match empty state */}
       {filteredFormulas.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
+        <div className="flex flex-col items-center justify-center rounded-2xl surface-card p-10 text-center">
           <p className="text-sm font-semibold text-foreground">
             No formulas match your filters
           </p>

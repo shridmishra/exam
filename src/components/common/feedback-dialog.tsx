@@ -116,7 +116,7 @@ export function FeedbackDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md p-5 rounded-2xl border-0 bg-card shadow-2xl">
+      <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md p-5 rounded-2xl border-0">
         <DialogHeader className="space-y-1 text-left">
           <DialogTitle className="font-heading text-base font-semibold text-foreground flex items-center gap-2">
             Feedback & Suggestions
@@ -125,7 +125,7 @@ export function FeedbackDialog({
 
         <form onSubmit={handleSubmit} className="space-y-3 mt-1">
           {/* Category Selector (Pure Background Separation, Zero Borders) */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-secondary/60">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-secondary/60 track-3d-recessed">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               const isSelected = type === cat.id;
@@ -139,7 +139,7 @@ export function FeedbackDialog({
                   className={cn(
                     "flex items-center justify-center gap-1.5 h-8 rounded-lg text-xs font-medium transition-all border-0",
                     isSelected
-                      ? "bg-card text-foreground font-semibold shadow-2xs"
+                      ? "pill-3d-active text-foreground font-semibold"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
                   )}
                 >
@@ -188,17 +188,17 @@ export function FeedbackDialog({
             <div className="flex items-center gap-1.5 shrink-0">
               <Button
                 type="button"
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 onClick={() => onOpenChange(false)}
                 disabled={isSubmitting}
-                className="h-8 px-3 rounded-lg text-xs text-muted-foreground hover:text-foreground bg-secondary/40 hover:bg-secondary/70 border-0"
+                className="h-8 px-3 rounded-lg text-xs text-muted-foreground hover:text-foreground border-0"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                variant="default"
+                variant="blue"
                 size="sm"
                 disabled={isSubmitting || !message.trim()}
                 className="h-8 px-3.5 rounded-lg gap-1.5 text-xs font-semibold border-0"

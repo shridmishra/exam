@@ -172,6 +172,10 @@ const config: Config = {
   				'2025': {
   					bg: 'var(--badge-year-2025-bg)',
   					fg: 'var(--badge-year-2025-fg)'
+  				},
+  				'2026': {
+  					bg: 'var(--badge-year-2026-bg)',
+  					fg: 'var(--badge-year-2026-fg)'
   				}
   			}
   		},

@@ -78,12 +78,12 @@ export const PersonalNotesEditor = React.memo(function PersonalNotesEditor({
           <TabsList className="grid w-full grid-cols-2 relative p-1">
             <TabsTrigger
               value="edit"
-              className="relative gap-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:shadow-none select-none"
+              className="relative gap-1.5 text-xs data-[state=active]:!bg-transparent data-[state=active]:!shadow-none data-[state=active]:![background-image:none] select-none"
             >
               {activeTab === "edit" && (
                 <motion.div
                   layoutId="notes-editor-tab-pill"
-                  className="absolute inset-0 rounded-md bg-background shadow-xs ring-1 ring-border/20"
+                  className="absolute inset-0 rounded-md pill-3d-active"
                   transition={tabSpringTransition}
                 />
               )}
@@ -94,12 +94,12 @@ export const PersonalNotesEditor = React.memo(function PersonalNotesEditor({
             </TabsTrigger>
             <TabsTrigger
               value="preview"
-              className="relative gap-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:shadow-none select-none"
+              className="relative gap-1.5 text-xs data-[state=active]:!bg-transparent data-[state=active]:!shadow-none data-[state=active]:![background-image:none] select-none"
             >
               {activeTab === "preview" && (
                 <motion.div
                   layoutId="notes-editor-tab-pill"
-                  className="absolute inset-0 rounded-md bg-background shadow-xs ring-1 ring-border/20"
+                  className="absolute inset-0 rounded-md pill-3d-active"
                   transition={tabSpringTransition}
                 />
               )}
@@ -159,6 +159,7 @@ export const PersonalNotesEditor = React.memo(function PersonalNotesEditor({
             </Button>
             <Button
               type="button"
+              variant="blue"
               size="sm"
               onClick={handleSave}
               className="text-xs gap-1.5"

@@ -37,10 +37,10 @@ export function BackToTop() {
 
   return (
     <Button
-      variant="default"
+      variant="blue"
       size="icon"
       onClick={scrollToTop}
-      className="fixed bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-8 right-4 sm:right-8 z-50 h-10 w-10 sm:h-11 sm:w-11 rounded-full shadow-lg transition-all hover:scale-105"
+      className="fixed bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-8 right-4 sm:right-8 z-50 h-10 w-10 sm:h-11 sm:w-11 rounded-full transition-all hover:scale-105"
       aria-label="Back to top"
       title="Back to top"
     >

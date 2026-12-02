@@ -21,7 +21,8 @@ import { cn } from "@/lib/utils";
 
 function getYearBadgeVariant(year: string) {
   const y = String(year);
-  if (y.startsWith("2026") || y.startsWith("2025")) return "year2025" as const;
+  if (y.startsWith("2026")) return "year2026" as const;
+  if (y.startsWith("2025")) return "year2025" as const;
   if (y.startsWith("2024")) return "year2024" as const;
   if (y.startsWith("2023")) return "year2023" as const;
   if (y.startsWith("2022")) return "year2022" as const;
@@ -1060,7 +1061,7 @@ export function ChecklistView({
 
       {/* Zero Matches Empty State */}
       {filteredQuestions.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-card p-10 text-center shadow-xs">
+        <div className="flex flex-col items-center justify-center rounded-2xl surface-card p-10 text-center">
           <p className="text-base font-semibold text-foreground">
             {visibleYears.length === 0
               ? "All exam years are hidden"
@@ -1205,7 +1206,7 @@ export function ChecklistView({
                               "h-auto w-full justify-start gap-2 rounded-xl text-left text-sm font-semibold text-foreground/90 font-heading whitespace-normal transition-colors",
                               isCollapsible
                                 ? isSetCollapsed
-                                  ? "cursor-pointer bg-card px-3.5 py-2.5 hover:bg-secondary/70 shadow-xs"
+                                  ? "cursor-pointer surface-card-interactive px-3.5 py-2.5"
                                   : "cursor-pointer px-2 py-1.5 -ml-2 hover:bg-secondary/60 hover:text-foreground"
                                 : "px-2 py-1.5 -ml-2 cursor-default hover:bg-transparent pointer-events-none"
                             )}
@@ -1276,8 +1277,8 @@ export function ChecklistView({
               <div className="flex items-center justify-between pb-1.5 pt-2 border-b border-border/30">
                 <div className="flex items-center gap-2.5">
                   <Badge
-                    variant={(["2025", "2024", "2023", "2022", "2019"].includes(String(sec.year)) ? `year${sec.year}` : "secondary") as any}
-                    className="text-xs px-2.5 py-0.5 font-bold shadow-2xs"
+                    variant={(["2026", "2025", "2024", "2023", "2022", "2019"].includes(String(sec.year)) ? `year${sec.year}` : "secondary") as any}
+                    className="text-xs px-2.5 py-0.5 font-bold"
                   >
                     {sec.year}
                   </Badge>

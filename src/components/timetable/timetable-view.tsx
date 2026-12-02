@@ -470,28 +470,28 @@ export function TimetableView({ presets = defaultPresets }: TimetableProps) {
               label: "All",
               count: totalCount,
               className: "tab-pill tab-pill-all",
-              activePillClass: "bg-foreground text-background",
+              activePillClass: "btn-primary-3d text-background",
             },
             {
               id: "regular" as const,
               label: "Regular",
               count: regCount,
               className: "tab-pill tab-pill-regular",
-              activePillClass: "bg-[#205c36] dark:bg-[#059669] text-white",
+              activePillClass: "bg-[var(--timetable-regular-active-bg)] badge-sheen text-white",
             },
             {
               id: "old" as const,
               label: "Backlog",
               count: oldCount,
               className: "tab-pill tab-pill-old",
-              activePillClass: "bg-[#9a4318] dark:bg-[#ea580c] text-white",
+              activePillClass: "bg-[var(--timetable-old-active-bg)] badge-sheen text-white",
             },
             {
               id: "done" as const,
               label: "Done",
               count: doneCount,
               className: "tab-pill tab-pill-done",
-              activePillClass: "bg-[#64748b] dark:bg-[#52525b] text-white",
+              activePillClass: "bg-[var(--timetable-done-active-bg)] badge-sheen text-white",
             },
           ].map((tab) => {
             const isActive = activeFilter === tab.id;
@@ -556,7 +556,7 @@ export function TimetableView({ presets = defaultPresets }: TimetableProps) {
                   {isActive && (
                     <motion.div
                       layoutId="timetable-view-pill"
-                      className="absolute inset-0 rounded-full bg-card dark:bg-[#27272a] shadow-xs"
+                      className="absolute inset-0 rounded-full pill-3d-active"
                       transition={tabSpringTransition}
                     />
                   )}
@@ -980,15 +980,7 @@ export function TimetableView({ presets = defaultPresets }: TimetableProps) {
                     gap: "10px",
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      background: "hsl(var(--secondary))",
-                      padding: "4px 10px",
-                      borderRadius: "9999px",
-                    }}
-                  >
+                  <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold badge-sheen">
                     {item.gap}
                   </span>
                   <span
@@ -1202,7 +1194,7 @@ export function TimetableView({ presets = defaultPresets }: TimetableProps) {
                       Cancel Edit
                     </Button>
                   )}
-                  <Button type="submit" size="sm" className="text-xs font-semibold">
+                  <Button type="submit" variant="blue" size="sm" className="text-xs font-semibold">
                     {editingItem ? "Save Changes" : "Add Subject"}
                   </Button>
                 </div>

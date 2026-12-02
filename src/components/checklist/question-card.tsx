@@ -179,7 +179,7 @@ export const QuestionCard = React.memo(
     }, [repeatMultiplier, question.repeat_multiplier, sortedRepeatYears.length]);
 
     const getYearBadgeVariant = (year: string) => {
-      if (year.startsWith("2026")) return "year2025";
+      if (year.startsWith("2026")) return "year2026";
       if (year.startsWith("2025")) return "year2025";
       if (year.startsWith("2024")) return "year2024";
       if (year.startsWith("2023")) return "year2023";
@@ -273,7 +273,7 @@ export const QuestionCard = React.memo(
         className={`group rounded-xl transition-all duration-200 ${
           isOpen
             ? "bg-transparent shadow-none"
-            : "bg-card shadow-xs hover:shadow-sm card-content-visibility"
+            : "surface-card-interactive card-content-visibility"
         }`}
       >
       {/* Header Row */}
@@ -353,8 +353,7 @@ export const QuestionCard = React.memo(
                             variant={getYearBadgeVariant(yr)}
                             className={cn(
                               "text-[10.5px] px-2 py-0.5 font-medium transition-all",
-                              isCurrent &&
-                                "ring-1.5 ring-foreground/40 font-bold shadow-2xs"
+                              isCurrent && "font-bold"
                             )}
                           >
                             {yr}
@@ -455,8 +454,7 @@ export const QuestionCard = React.memo(
                             variant={getYearBadgeVariant(yr)}
                             className={cn(
                               "text-[10.5px] px-2 py-0.5 font-medium transition-all",
-                              isCurrent &&
-                                "ring-1.5 ring-foreground/40 font-bold shadow-2xs"
+                              isCurrent && "font-bold"
                             )}
                           >
                             {yr}
@@ -481,14 +479,14 @@ export const QuestionCard = React.memo(
             {/* Copy Question & Answer Button */}
             <Button
               type="button"
-              variant="outline"
+              variant={isCopied ? "ghost" : "outline"}
               size="sm"
               onClick={handleCopyQA}
               className={cn(
-                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none shadow-2xs active:scale-95 transition-colors",
+                "h-5 sm:h-5.5 px-1.5 py-0 gap-1 rounded-md text-[10.5px] sm:text-xs font-medium border-none cursor-pointer shrink-0 select-none active:scale-95 transition-colors",
                 isCopied
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/80 hover:bg-secondary"
+                  ? "badge-sheen bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
+                  : "text-muted-foreground hover:text-foreground"
               )}
               title="Copy question and answer"
               aria-label="Copy question and answer"
@@ -687,8 +685,8 @@ export const QuestionCard = React.memo(
             className={cn(
               "font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
               isOpen
-                ? "bg-secondary text-foreground shadow-2xs"
-                : "text-muted-foreground bg-secondary/50 group-hover:bg-secondary group-hover:text-foreground"
+                ? "pill-3d-active text-foreground"
+                : "btn-surface-3d text-muted-foreground group-hover:text-foreground"
             )}
             onClick={(e) => {
               e.stopPropagation();
@@ -747,7 +745,7 @@ export const QuestionCard = React.memo(
             {/* Bottom Hide Answer Affordance Button */}
             <div className="mt-4 pt-1 flex items-center">
               <span
-                className="font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground bg-secondary/60 hover:bg-secondary hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
+                className="font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground btn-surface-3d hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onToggleOpen();

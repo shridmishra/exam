@@ -114,7 +114,7 @@ export function VisitorCounter() {
       <span className="text-muted-foreground/40 select-none" aria-hidden="true">
         &bull;
       </span>
-      <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums">
+      <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums badge-sheen">
         <ViewIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         {formattedCount !== null ? (
           <span>

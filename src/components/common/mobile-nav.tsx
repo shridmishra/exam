@@ -37,7 +37,7 @@ export const MobileNav = React.memo(function MobileNav({ activeTab, setActiveTab
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-card/95 backdrop-blur-md border-0 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-2px_10px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.4)]"
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden surface-bottom-nav backdrop-blur-md border-0 pb-[env(safe-area-inset-bottom,0px)]"
       aria-label="Mobile Navigation"
     >
       <div className="flex h-14 items-center justify-around px-2 relative">
@@ -54,7 +54,7 @@ export const MobileNav = React.memo(function MobileNav({ activeTab, setActiveTab
               className={cn(
                 "relative flex flex-1 flex-col items-center justify-center gap-1 h-11 py-1 rounded-xl transition-colors select-none active:scale-95 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0 font-heading",
                 isActive
-                  ? "text-foreground font-semibold"
+                  ? "text-foreground font-semibold hover:bg-transparent"
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
               )}
               aria-label={tab.label}
@@ -63,7 +63,7 @@ export const MobileNav = React.memo(function MobileNav({ activeTab, setActiveTab
               {isActive && (
                 <motion.div
                   layoutId="mobile-nav-active-pill"
-                  className="absolute inset-0 rounded-xl bg-secondary shadow-2xs ring-1 ring-border/20"
+                  className="absolute inset-0 rounded-xl pill-3d-active"
                   transition={tabSpringTransition}
                 />
               )}

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -20,21 +19,22 @@ export const YearPills = React.memo(function YearPills({
 }: YearPillsProps) {
   const hiddenSet = React.useMemo(() => new Set(hiddenYears), [hiddenYears]);
 
-  const getBadgeVariant = (year: string) => {
+  const getYearColorClass = (year: string) => {
     switch (year) {
       case "2026":
+        return "bg-[var(--badge-year-2026-bg)] text-[var(--badge-year-2026-fg)]";
       case "2025":
-        return "year2025";
+        return "bg-[var(--badge-year-2025-bg)] text-[var(--badge-year-2025-fg)]";
       case "2024":
-        return "year2024";
+        return "bg-[var(--badge-year-2024-bg)] text-[var(--badge-year-2024-fg)]";
       case "2023":
-        return "year2023";
+        return "bg-[var(--badge-year-2023-bg)] text-[var(--badge-year-2023-fg)]";
       case "2022":
-        return "year2022";
+        return "bg-[var(--badge-year-2022-bg)] text-[var(--badge-year-2022-fg)]";
       case "2019":
-        return "year2019";
+        return "bg-[var(--badge-year-2019-bg)] text-[var(--badge-year-2019-fg)]";
       default:
-        return "secondary";
+        return "bg-secondary text-secondary-foreground";
     }
   };
 
@@ -53,10 +53,13 @@ export const YearPills = React.memo(function YearPills({
             aria-pressed={isIncluded}
             onClick={() => onToggleYear(year)}
             className={cn(
-              "relative h-auto flex items-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-2.5 py-1 text-xs shrink-0 whitespace-nowrap transition-all focus:outline-none focus:ring-2 focus:ring-ring select-none cursor-pointer",
+              "relative h-auto inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 text-xs shrink-0 whitespace-nowrap transition-all focus:outline-none focus:ring-2 focus:ring-ring select-none cursor-pointer active:scale-[0.985]",
               isIncluded
-                ? "font-semibold text-foreground bg-secondary shadow-2xs ring-1 ring-border/20 hover:bg-secondary/80"
-                : "bg-transparent text-muted-foreground opacity-45 hover:opacity-75 hover:bg-secondary/40"
+                ? cn(
+                    "font-semibold badge-sheen hover:brightness-95 dark:hover:brightness-110",
+                    getYearColorClass(year)
+                  )
+                : "bg-secondary/45 text-muted-foreground opacity-50 line-through hover:opacity-80 hover:bg-secondary/70 hover:text-foreground"
             )}
             title={
               isHidden
@@ -64,26 +67,16 @@ export const YearPills = React.memo(function YearPills({
                 : `Click to hide ${year} questions`
             }
           >
-            <span className="relative z-10 flex items-center gap-1 sm:gap-1.5">
-              <Badge
-                variant={getBadgeVariant(year)}
-                className={cn(
-                  "font-heading text-[11px] sm:text-xs px-1.5 sm:px-2 py-0.5 transition-opacity",
-                  isHidden && "opacity-65 line-through"
-                )}
-              >
-                {year}
-              </Badge>
-              <span
-                className={cn(
-                  "font-heading tabular-nums text-xs sm:text-[13px]",
-                  isHidden
-                    ? "text-muted-foreground line-through"
-                    : "text-foreground/80"
-                )}
-              >
-                {stats.done}/{stats.total}
-              </span>
+            <span className="font-heading font-semibold tracking-tight">
+              {year}
+            </span>
+            <span
+              className={cn(
+                "font-heading tabular-nums text-[11px] sm:text-xs font-medium",
+                isIncluded ? "opacity-80" : "opacity-75"
+              )}
+            >
+              {stats.done}/{stats.total}
             </span>
           </Button>
         );

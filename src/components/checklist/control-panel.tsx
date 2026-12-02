@@ -37,7 +37,7 @@ interface FilterButtonProps {
 }
 
 const pillTrackClassName =
-  "no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 ring-1 ring-border/25 overscroll-x-contain";
+  "no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 track-3d-recessed overscroll-x-contain";
 
 const FilterButton = React.memo(function FilterButton({
   active,
@@ -57,7 +57,7 @@ const FilterButton = React.memo(function FilterButton({
       className={cn(
         "relative font-heading h-7 px-2 text-xs font-medium rounded-md transition-colors select-none shrink-0 whitespace-nowrap",
         active
-          ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent"
+          ? "text-foreground dark:text-filter-active-foreground font-semibold bg-transparent hover:bg-transparent"
           : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-card/40 dark:hover:bg-card/50",
         className
       )}
@@ -65,12 +65,12 @@ const FilterButton = React.memo(function FilterButton({
       {active && layoutId && (
         <motion.div
           layoutId={layoutId}
-          className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20"
+          className="absolute inset-0 rounded-md pill-3d-active text-foreground dark:text-filter-active-foreground"
           transition={filterSpringTransition}
         />
       )}
       {active && !layoutId && (
-        <div className="absolute inset-0 rounded-md bg-card text-foreground dark:bg-filter-active dark:text-filter-active-foreground shadow-2xs ring-1 ring-border/20" />
+        <div className="absolute inset-0 rounded-md pill-3d-active text-foreground dark:text-filter-active-foreground" />
       )}
       <span className="relative z-10">{children}</span>
     </Button>
@@ -111,7 +111,7 @@ export const ControlPanel = React.memo(function ControlPanel({
     Boolean(filters.hiddenYears && filters.hiddenYears.length > 0);
 
   return (
-    <div className="rounded-2xl bg-card p-3.5 sm:p-5 shadow-xs transition-all">
+    <div className="rounded-2xl surface-card p-3.5 sm:p-5 transition-all">
       {/* Top Utility & Search Toolbar */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-64 md:w-72">
@@ -155,7 +155,7 @@ export const ControlPanel = React.memo(function ControlPanel({
               variant="secondary"
               size="sm"
               onClick={onToggleExpandAll}
-              className="font-heading h-9 gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-medium text-foreground hover:bg-secondary/80"
+              className="font-heading h-9 gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-medium text-foreground"
             >
               {allExpanded ? (
                 <>

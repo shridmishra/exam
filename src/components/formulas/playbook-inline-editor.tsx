@@ -74,7 +74,7 @@ function InlineNoteComposer({
             className={cn(
               "h-6 px-2 text-[11px] gap-1 rounded-md",
               showPreview
-                ? "bg-card text-foreground shadow-2xs"
+                ? "pill-3d-active text-foreground"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -140,6 +140,7 @@ function InlineNoteComposer({
           </Button>
           <Button
             type="button"
+            variant="blue"
             size="sm"
             disabled={!value.trim()}
             onClick={handleSave}
@@ -518,6 +519,7 @@ export const PlaybookInlineBody = React.memo(function PlaybookInlineBody({
             )}
             <Button
               type="button"
+              variant="blue"
               size="sm"
               onClick={onFinishEditing}
               className="h-7 px-3 text-xs gap-1"
@@ -612,6 +614,7 @@ export const PlaybookInlineBody = React.memo(function PlaybookInlineBody({
                       </Button>
                       <Button
                         type="button"
+                        variant="blue"
                         size="sm"
                         disabled={!headingDraft.trim()}
                         onClick={() => handleSaveHeading(stepIdx)}

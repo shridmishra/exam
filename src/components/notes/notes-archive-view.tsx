@@ -49,7 +49,7 @@ export function NotesArchiveView({
   const [scratchpadPreview, setScratchpadPreview] = useState(false);
 
   const getYearBadgeVariant = (year: string) => {
-    if (year.startsWith("2026")) return "year2025";
+    if (year.startsWith("2026")) return "year2026";
     if (year.startsWith("2025")) return "year2025";
     if (year.startsWith("2024")) return "year2024";
     if (year.startsWith("2023")) return "year2023";
@@ -275,14 +275,14 @@ export function NotesArchiveView({
       </div>
 
       {/* General Scratchpad Card */}
-      <Card className="shadow-sm">
+      <Card>
         <CardHeader className="p-4 pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
               <Note01Icon className="h-4 w-4" />
               General Revision Scratchpad
             </CardTitle>
-            <div className="no-scrollbar inline-flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5 relative">
+            <div className="no-scrollbar inline-flex items-center gap-0.5 rounded-lg bg-secondary/70 p-0.5 track-3d-recessed relative">
               <Button
                 type="button"
                 variant="ghost"
@@ -290,13 +290,13 @@ export function NotesArchiveView({
                 onClick={() => setScratchpadPreview(false)}
                 className={cn(
                   "relative h-7 px-2.5 text-xs font-medium rounded-md transition-colors select-none",
-                  !scratchpadPreview ? "text-foreground font-semibold bg-transparent" : "bg-transparent text-muted-foreground hover:text-foreground"
+                  !scratchpadPreview ? "text-foreground font-semibold bg-transparent hover:bg-transparent" : "bg-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
                 {!scratchpadPreview && (
                   <motion.div
                     layoutId="scratchpad-toggle-pill"
-                    className="absolute inset-0 rounded-md bg-card shadow-2xs ring-1 ring-border/20"
+                    className="absolute inset-0 rounded-md pill-3d-active"
                     transition={filterSpringTransition}
                   />
                 )}
@@ -312,13 +312,13 @@ export function NotesArchiveView({
                 onClick={() => setScratchpadPreview(true)}
                 className={cn(
                   "relative h-7 px-2.5 text-xs font-medium rounded-md transition-colors select-none",
-                  scratchpadPreview ? "text-foreground font-semibold bg-transparent" : "bg-transparent text-muted-foreground hover:text-foreground"
+                  scratchpadPreview ? "text-foreground font-semibold bg-transparent hover:bg-transparent" : "bg-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
                 {scratchpadPreview && (
                   <motion.div
                     layoutId="scratchpad-toggle-pill"
-                    className="absolute inset-0 rounded-md bg-card shadow-2xs ring-1 ring-border/20"
+                    className="absolute inset-0 rounded-md pill-3d-active"
                     transition={filterSpringTransition}
                   />
                 )}
@@ -359,7 +359,7 @@ export function NotesArchiveView({
         </h2>
 
         {savedNotesList.length === 0 ? (
-          <div className="rounded-2xl bg-card p-8 text-center text-muted-foreground text-sm shadow-xs">
+          <div className="rounded-2xl surface-card p-8 text-center text-muted-foreground text-sm">
             You haven&apos;t saved any personal notes on questions yet. Click the note
             icon on any question card in the Checklist to add one!
           </div>
@@ -368,7 +368,7 @@ export function NotesArchiveView({
             {savedNotesList.map((item) => {
               const q = item.question;
               return (
-                <Card key={item.questionId} className="shadow-sm">
+                <Card key={item.questionId}>
                   <CardHeader className="p-4 pb-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -409,8 +409,7 @@ export function NotesArchiveView({
                                         variant={getYearBadgeVariant(yr)}
                                         className={cn(
                                           "text-[9.5px] px-1.5 py-0.5",
-                                          yr === q.year &&
-                                            "ring-1 ring-foreground/40 font-bold"
+                                          yr === q.year && "font-bold"
                                         )}
                                       >
                                         {yr}

@@ -135,9 +135,9 @@ export const Header = React.memo(function Header({
       <header
         onFocusCapture={() => setIsVisible(true)}
         className={cn(
-          "sticky top-0 z-40 w-full bg-card/90 backdrop-blur-md supports-[backdrop-filter]:bg-card/80 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
+          "sticky top-0 z-40 w-full surface-header backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
           isVisible
-            ? "translate-y-0 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_1px_2px_rgba(0,0,0,0.02)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+            ? "translate-y-0"
             : "-translate-y-full pointer-events-none shadow-none"
         )}
       >
@@ -148,8 +148,8 @@ export const Header = React.memo(function Header({
               <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
                 <DropdownMenuTrigger asChild>
                   <Button
-                    variant="ghost"
-                    className="group flex h-auto max-w-full items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-left font-bold tracking-tight text-foreground transition-all bg-secondary hover:bg-secondary/80 data-[state=open]:bg-secondary/80 rounded-lg outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0"
+                    variant="secondary"
+                    className="group flex h-auto max-w-full items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-left font-bold tracking-tight text-foreground transition-all rounded-lg outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0"
                     title="Switch subject"
                     aria-label="Switch subject"
                   >
@@ -200,14 +200,14 @@ export const Header = React.memo(function Header({
                                 {sub.name}
                               </span>
                               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1 font-heading">
-                                <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80">
+                                <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80 badge-sheen">
                                   {sub.code}
                                 </span>
-                                <span className="px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80">
+                                <span className="px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80 badge-sheen">
                                   {sub.short_name}
                                 </span>
                                 {sub.question_count ? (
-                                  <span className="px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80">
+                                  <span className="px-1.5 py-0.5 rounded bg-muted/80 dark:bg-card text-foreground/80 badge-sheen">
                                     {sub.question_count} Qs
                                   </span>
                                 ) : null}
@@ -238,7 +238,7 @@ export const Header = React.memo(function Header({
 
         {/* Navigation Tabs (Desktop centered island, hidden on mobile in favor of bottom nav) */}
         <nav
-          className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 sm:gap-1.5 z-10"
+          className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-xl bg-secondary/65 dark:bg-secondary/50 p-1 track-3d-recessed z-10"
           aria-label="Main Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -251,7 +251,7 @@ export const Header = React.memo(function Header({
                 size="sm"
                 onClick={() => setActiveTab(item.id)}
                 className={cn(
-                  "relative flex items-center gap-1.5 font-heading text-xs sm:text-[14.5px] font-medium outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0 transition-colors px-3 py-1.5 rounded-lg select-none",
+                  "relative flex items-center gap-1.5 font-heading text-xs sm:text-[14.5px] font-medium outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0 transition-colors px-3 py-1.5 rounded-lg select-none hover:bg-transparent",
                   isActive
                     ? "text-foreground font-semibold"
                     : "text-muted-foreground hover:text-foreground"
@@ -261,7 +261,7 @@ export const Header = React.memo(function Header({
                 {isActive && (
                   <motion.div
                     layoutId="header-active-nav-pill"
-                    className="absolute inset-0 rounded-lg bg-secondary shadow-2xs ring-1 ring-border/20"
+                    className="absolute inset-0 rounded-lg pill-3d-active"
                     transition={tabSpringTransition}
                   />
                 )}
@@ -277,10 +277,10 @@ export const Header = React.memo(function Header({
         {/* Dark / Light Mode Toggle */}
         <div className="flex items-center z-10 shrink-0">
           <Button
-            variant="ghost"
+            variant="secondary"
             size="icon"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full p-0 transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0 bg-secondary hover:bg-secondary/80 text-foreground/80 hover:text-foreground cursor-pointer select-none"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full p-0 transition-all duration-200 hover:scale-105 active:scale-95 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-0 text-foreground/80 hover:text-foreground cursor-pointer select-none"
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
