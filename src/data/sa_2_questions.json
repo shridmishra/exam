@@ -12,7 +12,7 @@
     "pi": "1.1.1",
     "topic": "Two-Hinged Semicircular Arch - Horizontal Thrust",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_semicircular_arch",
     "repeat_years": [
@@ -37,7 +37,7 @@
     "pi": "1.1.1",
     "topic": "Two-Hinged Arch - Temperature, Rib Shortening & Yielding Effects",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_semicircular_arch",
     "repeat_years": [
@@ -62,7 +62,7 @@
     "pi": "1.1.1",
     "topic": "Reaction Locus for Two-Hinged Semicircular Arch",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_semicircular_arch",
     "repeat_years": [
@@ -87,7 +87,7 @@
     "pi": "1.1.1",
     "topic": "Two-Hinged Parabolic Arch - Horizontal Thrust & Max BM",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -114,7 +114,7 @@
     "pi": "1.1.1",
     "topic": "Two-Hinged Parabolic Arch - Normal Thrust & Radial Shear",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -141,7 +141,7 @@
     "pi": "1.1.1",
     "topic": "Force Method vs Displacement Method",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_force_vs_displacement",
     "repeat_years": [
@@ -166,7 +166,7 @@
     "pi": "1.1.1",
     "topic": "Moment Distribution Method - Rigid Frame Analysis",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -193,7 +193,7 @@
     "pi": "1.1.1",
     "topic": "Slope Deflection Method - Continuous Beam with Support Settlement",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_slope_deflection_method",
     "repeat_years": [
@@ -220,7 +220,7 @@
     "pi": "1.1.1",
     "topic": "Flexibility Matrix Method vs Stiffness Matrix Method",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_matrix_comparisons",
     "repeat_years": [
@@ -246,7 +246,7 @@
     "pi": "1.1.1",
     "topic": "Stiffness Matrix Method - Continuous Beam Analysis & BMD",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_stiffness_matrix_method",
     "repeat_years": [
@@ -271,7 +271,7 @@
     "pi": "1.1.1",
     "topic": "Flexibility Matrix Method - Continuous Beam Analysis & BMD",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_flexibility_matrix_beams",
     "repeat_years": [
@@ -297,7 +297,7 @@
     "pi": "1.1.1",
     "topic": "Influence Line Diagrams for Two-Hinged Parabolic Arch",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_ild_arches",
     "repeat_years": [
@@ -322,7 +322,7 @@
     "pi": "1.1.1",
     "topic": "Influence Line Diagrams for Continuous Beam Reactions & Bending Moments",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_ild_continuous_beams",
     "repeat_years": [
@@ -349,7 +349,7 @@
     "pi": "1.1.1",
     "topic": "Shape Factor for Rectangular and Circular Sections",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_shape_factor_sections",
     "repeat_years": [
@@ -375,7 +375,7 @@
     "pi": "1.1.1",
     "topic": "Plastic Collapse Load for Portal Frame",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_plastic_collapse_frames",
     "repeat_years": [
@@ -402,7 +402,7 @@
     "pi": "1.1.1",
     "topic": "Plastic Section Modulus & Shape Factor of T-Section",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_shape_factor_sections",
     "repeat_years": [
@@ -428,7 +428,7 @@
     "pi": "1.1.1",
     "topic": "Plastic Analysis Concepts & Finite Element Method",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_fem_formulation",
     "repeat_years": [
@@ -454,7 +454,7 @@
     "pi": "1.1.1",
     "topic": "Fixed End Moments for Beam Formulations",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -481,7 +481,7 @@
     "pi": "3.5.1",
     "topic": "Slope Deflection Analysis of Rigid Portal Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_slope_deflection_method",
     "repeat_years": [
@@ -508,7 +508,7 @@
     "pi": "3.5.1",
     "topic": "Moment Distribution Analysis of Rigid Frames with Sway",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -535,7 +535,7 @@
     "pi": "3.5.1",
     "topic": "Kani's Rotation Contribution Method for Sway Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -562,7 +562,7 @@
     "pi": "2.4.1",
     "topic": "Derivation of Horizontal Thrust for Two-Hinged Semicircular Arch",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_semicircular_arch",
     "repeat_years": [
@@ -587,7 +587,7 @@
     "pi": "2.4.1",
     "topic": "Horizontal Thrust of Two-Hinged Semicircular Arch under Full UDL",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_semicircular_arch",
     "repeat_years": [
@@ -612,7 +612,7 @@
     "pi": "2.4.1",
     "topic": "Normal Thrust and Radial Shear in Two-Hinged Parabolic Arch",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -639,7 +639,7 @@
     "pi": "2.4.1",
     "topic": "Rib Shortening, Temperature & Support Yield in Two-Hinged Parabolic Arch",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -666,7 +666,7 @@
     "pi": "3.5.1",
     "topic": "Stiffness Matrix Analysis of Two-Span Continuous Beam",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_stiffness_matrix_method",
     "repeat_years": [
@@ -691,7 +691,7 @@
     "pi": "3.5.1",
     "topic": "Column Analogy Method for Fixed-Base Portal Frame",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_column_analogy",
     "repeat_years": [
@@ -717,7 +717,7 @@
     "pi": "3.5.1",
     "topic": "Influence Line Diagram for Horizontal Thrust of Semicircular Arch",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_ild_arches",
     "repeat_years": [
@@ -742,7 +742,7 @@
     "pi": "3.5.1",
     "topic": "Müller-Breslau Influence Line Diagram for Reaction in Continuous Beam",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_ild_continuous_beams",
     "repeat_years": [
@@ -769,7 +769,7 @@
     "pi": "3.5.1",
     "topic": "Influence Line Diagram for Bending Moment & Max Moments for Parabolic Arch",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_ild_arches",
     "repeat_years": [
@@ -794,7 +794,7 @@
     "pi": "3.5.1",
     "topic": "Plastic Collapse Load for Portal Frame under Combined Loading",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_plastic_collapse_frames",
     "repeat_years": [
@@ -821,7 +821,7 @@
     "pi": "2.4.1",
     "topic": "Shape Factor and Plastic Moment for Hollow Rectangular Section",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_shape_factor_sections",
     "repeat_years": [
@@ -847,7 +847,7 @@
     "pi": "1.6.1",
     "topic": "Advanced Theoretical Concepts in Plastic Analysis and Matrix Structural Mechanics",
     "repeated": true,
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa2_force_vs_displacement",
     "repeat_years": [
@@ -872,7 +872,7 @@
     "pi": "3.5.1",
     "topic": "Slope Deflection Method - Rigid Portal Frame Analysis",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_slope_deflection_method",
     "repeat_years": [
@@ -899,7 +899,7 @@
     "pi": "3.5.1",
     "topic": "Moment Distribution Method - Sway Portal Frame",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -926,7 +926,7 @@
     "pi": "3.5.1",
     "topic": "Two Hinged Parabolic Arch Analysis & Radial Shear",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -953,7 +953,7 @@
     "pi": "3.5.1",
     "topic": "Flexibility Matrix Method - Continuous Beam BMD",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_flexibility_matrix_beams",
     "repeat_years": [
@@ -979,7 +979,7 @@
     "pi": "3.5.1",
     "topic": "Column Analogy Method - Portal Frame Analysis",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_column_analogy",
     "repeat_years": [
@@ -1005,7 +1005,7 @@
     "pi": "3.5.1",
     "topic": "Influence Line Diagram for Support Reaction of Continuous Beam",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_ild_continuous_beams",
     "repeat_years": [
@@ -1032,7 +1032,7 @@
     "pi": "3.5.1",
     "topic": "Shape Factor & Load Factor for ISLB 300 Beam",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_plastic_collapse_frames",
     "repeat_years": [
@@ -1059,7 +1059,7 @@
     "pi": "3.5.1",
     "topic": "Length of Plastic Zone in Rectangular Beam",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_shape_factor_sections",
     "repeat_years": [
@@ -1085,7 +1085,7 @@
     "pi": "1.6.1",
     "topic": "Finite Element Method - Description & Systematic Steps",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_fem_formulation",
     "repeat_years": [
@@ -1111,7 +1111,7 @@
     "pi": "1.6.1",
     "topic": "Reason for Symmetry of Flexibility and Stiffness Matrices",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_matrix_comparisons",
     "repeat_years": [
@@ -1137,7 +1137,7 @@
     "pi": "3.5.1",
     "topic": "Slope Deflection Method - Portal Frame with Column UDL",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_slope_deflection_method",
     "repeat_years": [
@@ -1164,7 +1164,7 @@
     "pi": "3.5.1",
     "topic": "Moment Distribution Method - Portal Frame with Column UDL",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_moment_distribution_frame",
     "repeat_years": [
@@ -1191,7 +1191,7 @@
     "pi": "3.5.1",
     "topic": "Two Hinged Parabolic Arch with Quarter Point Load & Right UDL",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_two_hinged_parabolic_arch",
     "repeat_years": [
@@ -1218,7 +1218,7 @@
     "pi": "1.6.1",
     "topic": "Flexibility Matrix Method - Fixed-End Beam Analysis",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_flexibility_matrix_beams",
     "repeat_years": [
@@ -1244,7 +1244,7 @@
     "pi": "3.5.1",
     "topic": "Column Analogy Method - Portal Frame with Load on Beam",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_column_analogy",
     "repeat_years": [
@@ -1270,7 +1270,7 @@
     "pi": "3.5.1",
     "topic": "Influence Line Diagram for Midspan Bending Moment in Continuous Beam",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_ild_continuous_beams",
     "repeat_years": [
@@ -1297,7 +1297,7 @@
     "pi": "3.5.1",
     "topic": "Collapse Load of Gable / Portal Frame",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa2_plastic_collapse_frames",
     "repeat_years": [
@@ -1324,7 +1324,7 @@
     "pi": "1.6.1",
     "topic": "Finite Element Method Analysis - Enumerate Steps",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_fem_formulation",
     "repeat_years": [
@@ -1350,7 +1350,7 @@
     "pi": "1.6.1",
     "topic": "Compare Flexibility and Stiffness Matrix Methods",
     "repeated": true,
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa2_matrix_comparisons",
     "repeat_years": [

@@ -257,7 +257,11 @@ export const ControlPanel = React.memo(function ControlPanel({
                     marks: "all",
                   }))
                 }
-                title="All repeated questions (4x, 3x, 2x)"
+                title={
+                  repeatTiers.length > 0
+                    ? `All repeated questions (${repeatTiers.join(", ")})`
+                    : "All repeated questions"
+                }
                 layoutId="cp-filter-repeated"
               >
                 Most Repeated

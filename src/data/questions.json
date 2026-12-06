@@ -777,7 +777,7 @@
     "pi": "1.4.1",
     "topic": "At-Rest Earth Pressure Coefficient Derivation (K0 = mu / (1 - mu))",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u1-at-rest-derivation",
     "repeat_years": [
@@ -828,7 +828,7 @@
     "pi": "2.1.2",
     "topic": "Battered Retaining Wall with Sloping Backfill Numerical (Coulomb Wedge Theory)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u1-battered-coulomb-wall",
     "repeat_years": [
@@ -852,7 +852,7 @@
     "pi": "1.4.1",
     "topic": "Factors Affecting Factor of Safety of Infinite Slope in Clay",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-infinite-slope-clay-factors",
     "repeat_years": [
@@ -929,7 +929,7 @@
     "pi": "2.1.2",
     "topic": "Methods for Improving Stability of Slopes & Remedial Measures",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-slope-stabilization",
     "repeat_years": [
@@ -953,7 +953,7 @@
     "pi": "2.1.2",
     "topic": "Triaxial Test Axial & Volumetric Strain with Mohr-Coulomb Parameters (50mm x 100mm Specimen)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-triaxial-effective-strain-numerical",
     "repeat_years": [
@@ -1003,7 +1003,7 @@
     "pi": "1.4.1",
     "topic": "Settlement of Foundations (Immediate Elastic, Consolidation & Permissible Limits)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-settlement-foundation-theory",
     "repeat_years": [
@@ -1027,7 +1027,7 @@
     "pi": "1.4.1",
     "topic": "Modes of Failure in Shallow Foundations (Bearing Capacity, Differential Settlement & Structural)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-shallow-foundation-failures",
     "repeat_years": [
@@ -1051,7 +1051,7 @@
     "pi": "2.1.2",
     "topic": "Plate Load Test Procedure & Housel's Two-Plate Method (Q = Am + Pn)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-plate-load-housel",
     "repeat_years": [
@@ -1102,7 +1102,7 @@
     "pi": "1.4.1",
     "topic": "Group Action of Piles (Block Failure vs Individual Failure & Efficiency)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-pile-group-action",
     "repeat_years": [
@@ -1126,7 +1126,7 @@
     "pi": "1.4.1",
     "topic": "Under-Reamed Pile Foundations for Expansive Soils (Black Cotton Soils)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-under-reamed-piles",
     "repeat_years": [
@@ -1150,7 +1150,7 @@
     "pi": "1.4.1",
     "topic": "Open Caisson (Well Foundation) Components, Forces, & Cutting Edge Sketches",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-open-caisson-well",
     "repeat_years": [
@@ -1199,7 +1199,7 @@
     "pi": "2.1.2",
     "topic": "Optimum Spacing Derivation for Square Pile Group in Soft Clay (s = d + 2d / (pi * alpha))",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-optimum-spacing-derivation",
     "repeat_years": [
@@ -1248,7 +1248,7 @@
     "pi": "1.4.1",
     "topic": "Borelog Preparation & Subsoil Profile Documentation",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u5-borelog-features",
     "repeat_years": [
@@ -1297,7 +1297,7 @@
     "pi": "1.4.1",
     "topic": "Significant Depth of Exploration for Foundations & Structures",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2024)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u5-depth-of-exploration",
     "repeat_years": [
@@ -2062,7 +2062,7 @@
     "pi": "1.4.1",
     "topic": "Depth of Tension Cracks & Critical Depth of Unsupported Cut in Cohesive Soil",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u1-tension-crack-cut",
     "repeat_years": [
@@ -2086,7 +2086,7 @@
     "pi": "1.4.1",
     "topic": "Active Earth Pressure Intensity Increase Due to Uniform Surcharge (Ka * q)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u1-surcharge-retaining-wall",
     "repeat_years": [
@@ -2188,7 +2188,7 @@
     "pi": "1.4.1",
     "topic": "Direct Box Shear Test vs Triaxial Shear Test Comparison",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-direct-shear-vs-triaxial",
     "repeat_years": [
@@ -2239,7 +2239,7 @@
     "pi": "2.1.2",
     "topic": "Vane Shear Test Formula & Shear Strength in Soft Clay Numerical",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-vane-shear",
     "repeat_years": [
@@ -2263,7 +2263,7 @@
     "pi": "2.1.2",
     "topic": "CD Triaxial Test on Normally Consolidated Clay (sigma3 = 250 kPa, sigmad = 275 kPa)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-triaxial-cd-clay-numerical",
     "repeat_years": [
@@ -2287,7 +2287,7 @@
     "pi": "2.1.2",
     "topic": "Infinite Slope Stability in Granular Soil with Seepage & Water Table Numerical",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u2-infinite-slope-granular",
     "repeat_years": [
@@ -2311,7 +2311,7 @@
     "pi": "1.4.1",
     "topic": "Terzaghi's Bearing Capacity Theory: Assumptions & Factors Affecting Bearing Capacity",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-terzaghi-assumptions",
     "repeat_years": [
@@ -2335,7 +2335,7 @@
     "pi": "1.4.1",
     "topic": "Terzaghi's Bearing Capacity Theory: Assumptions & Factors Affecting Bearing Capacity",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-terzaghi-assumptions",
     "repeat_years": [
@@ -2412,7 +2412,7 @@
     "pi": "2.1.2",
     "topic": "Circular Footing Diameter Determination on Saturated Stiff Clay (Q = 600 kN, qu = 250 kPa)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u3-circular-footing-clay",
     "repeat_years": [
@@ -2436,7 +2436,7 @@
     "pi": "1.4.1",
     "topic": "Functions and Classification of Pile Foundations",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-pile-functions",
     "repeat_years": [
@@ -2460,7 +2460,7 @@
     "pi": "1.4.1",
     "topic": "Bearing Capacity Computation: Shallow vs Deep Foundations (Skin Friction vs End Bearing Mechanisms)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-shallow-vs-deep-computation",
     "repeat_years": [
@@ -2484,7 +2484,7 @@
     "pi": "2.1.2",
     "topic": "Single Pile Frictional Resistance in Uniform Clay Deposit Numerical (Qs = alpha * cu * As)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-single-pile-clay-friction",
     "repeat_years": [
@@ -2508,7 +2508,7 @@
     "pi": "2.1.2",
     "topic": "Single Pile Static Ultimate Load Capacity in Sand Deposit (Qu = Qb + Qs, phi = 40 deg)",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u4-single-pile-sand-capacity",
     "repeat_years": [
@@ -2557,7 +2557,7 @@
     "pi": "1.4.1",
     "topic": "Laboratory and Field Tests for Soil Investigation Work",
     "repeated": false,
-    "rep_frequency": "1 of 4 Papers (2022)",
+    "rep_frequency": "",
     "repeat_multiplier": "1x",
     "cluster_id": "u5-lab-field-tests-investigation",
     "repeat_years": [

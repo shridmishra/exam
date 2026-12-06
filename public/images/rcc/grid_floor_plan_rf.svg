@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="860" height="410" fill="#ffffff" />
+  <text x="430.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">RC Grid / Waffle Floor: Rib Grid Plan, Load Partition &amp; T-Beam R/F Detail</text>
+
+  <g transform="translate(18,46)">
+    <rect x="0" y="0" width="405" height="345" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="202" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Grid Floor Plan (Rankine-Grashoff Action)</text>
+    <!-- Outer boundary -->
+    <rect x="52" y="54" width="290" height="205" fill="#eff6ff" stroke="#0f172a" stroke-width="2.4" />
+    <!-- Vertical ribs (Short span Lx) -->
+    <line x1="110" y1="54" x2="110" y2="259" stroke="#dc2626" stroke-width="2.4" />
+    <line x1="168" y1="54" x2="168" y2="259" stroke="#dc2626" stroke-width="2.4" />
+    <line x1="226" y1="54" x2="226" y2="259" stroke="#dc2626" stroke-width="2.4" />
+    <line x1="284" y1="54" x2="284" y2="259" stroke="#dc2626" stroke-width="2.4" />
+    <!-- Horizontal ribs (Long span Ly) -->
+    <line x1="52" y1="105" x2="342" y2="105" stroke="#1d4ed8" stroke-width="2.2" />
+    <line x1="52" y1="156" x2="342" y2="156" stroke="#1d4ed8" stroke-width="2.2" />
+    <line x1="52" y1="208" x2="342" y2="208" stroke="#1d4ed8" stroke-width="2.2" />
+    <!-- Spacing callout -->
+    <line x1="110" y1="42" x2="168" y2="42" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="139" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">sx</text>
+    <line x1="358" y1="54" x2="358" y2="259" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="374" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Lx</text>
+    <line x1="52" y1="274" x2="342" y2="274" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="197" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Long Span (Ly)</text>
+    <text x="202" y="314" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Short Ribs Carry: qx = q · Ly⁴ / (Lx⁴ + Ly⁴)</text>
+    <text x="202" y="330" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Long Ribs Carry: qy = q · Lx⁴ / (Lx⁴ + Ly⁴)</text>
+  </g>
+
+  <g transform="translate(437,46)">
+    <rect x="0" y="0" width="405" height="345" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="202" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ribbed T-Beam Cross-Section Reinforcement</text>
+    <!-- T-beam section -->
+    <polygon points="48,74 356,74 356,102 224,102 224,254 180,254 180,102 48,102" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+    <!-- Topping slab mesh -->
+    <line x1="54" y1="88" x2="350" y2="88" stroke="#1d4ed8" stroke-width="2" />
+    <circle cx="85" cy="88" r="2.8" fill="#1d4ed8" />
+    <circle cx="135" cy="88" r="2.8" fill="#1d4ed8" />
+    <circle cx="268" cy="88" r="2.8" fill="#1d4ed8" />
+    <circle cx="318" cy="88" r="2.8" fill="#1d4ed8" />
+    <!-- Stirrup inside rib -->
+    <rect x="186" y="84" width="32" height="162" rx="3" fill="none" stroke="#15803d" stroke-width="2" />
+    <!-- Hanger bars -->
+    <circle cx="192" cy="90" r="3.5" fill="#0f172a" />
+    <circle cx="212" cy="90" r="3.5" fill="#0f172a" />
+    <!-- Main bottom tension bars -->
+    <circle cx="191" cy="238" r="4.5" fill="#dc2626" />
+    <circle cx="202" cy="238" r="4.5" fill="#dc2626" />
+    <circle cx="213" cy="238" r="4.5" fill="#dc2626" />
+    <!-- Flange width -->
+    <line x1="48" y1="60" x2="356" y2="60" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="202" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Effective Flange bf = sx (Spacing)</text>
+    <text x="168" y="135" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4ed8">Topping Slab (80–100 mm)</text>
+    <text x="168" y="150" text-anchor="end" font-size="9" fill="#334155">Two-way mesh: 8 mm φ bars</text>
+    <text x="242" y="168" font-size="10" font-weight="700" fill="#15803d">2-Legged Stirrups</text>
+    <text x="242" y="182" font-size="9" fill="#334155">Closer at support shear</text>
+    <text x="242" y="236" font-size="10" font-weight="700" fill="#dc2626">Main Tension Steel (Ast)</text>
+    <text x="242" y="250" font-size="9" fill="#334155">20–25 mm φ bars at bottom</text>
+    <text x="202" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Neutral Axis inside Flange (xu &lt; Df) • Cover = 25–30 mm</text>
+  </g>
+
+</svg>

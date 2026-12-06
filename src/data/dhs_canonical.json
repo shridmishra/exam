@@ -38,7 +38,7 @@
       "2022"
     ],
     "total_marks": 24,
-    "rep_frequency": "4 of 4 Papers",
+    "rep_frequency": "3 of 4 Papers",
     "is_repeated": true,
     "master_solution": "<strong>Engineering Solution for Q.1 (a) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Earthen Dam Phreatic Line (Casagrande's Method) & Seepage under Earthen & Rockfill Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for earthen dam phreatic line (casagrande's method) & seepage as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "The details for a Homogenous Earthen Dam with a Horizontal Filter are given below: (i) Top Width: 6 m, (ii) Free Board: 2 m, (iii) U/s Slope: 4 H to 1 V, (iv) D/s Slope: 3 H to 1 V, (v) Height of Dam: 20 m, (vi) Length of filter at Toe: 20 m. Determine the Phreatic Line using Cassagrande's Method. If the Coefficient of Permeability of the Dam Material is 6 x 10^-4 cm/sec, Find the seepage flow per unit length of the Dam."
@@ -108,7 +108,7 @@
       "2022"
     ],
     "total_marks": 18,
-    "rep_frequency": "4 of 4 Papers",
+    "rep_frequency": "3 of 4 Papers",
     "is_repeated": true,
     "master_solution": "<strong>Engineering Solution for Q.1 (c) [OR] (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Earth Dam Failures & Safety Measures under Earthen & Rockfill Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for earth dam failures & safety measures as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "Discuss various Failures in an Earth Dam. How safety of dam is ensured against them."
@@ -143,7 +143,7 @@
       "2022"
     ],
     "total_marks": 24,
-    "rep_frequency": "3 of 4 Papers",
+    "rep_frequency": "2 of 4 Papers",
     "is_repeated": true,
     "master_solution": "<strong>Engineering Solution for Q.2 (a) (14M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Barrage Waterways & Crest Levels Design under Diversion Headworks & Weirs/Barrages.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for barrage waterways & crest levels design as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "Fix the crest levels and waterways for Barrage as well as under sluice portion at the location of a Diversion Headwork constructed on a river having high flood discharge of 10000 Cumecs from the following data: (i) Average Bed level of the River: 400 m, (ii) HFL before construction of Barrage: 405.5 m, (iii) Permissible Afflux: 1.0 m, (iv) Pond level: 403.5 m, (v) Lacey's silt factor: 1.0. Also, Draw a neat sketch and mention your result on the same."
@@ -381,7 +381,7 @@
       "2022"
     ],
     "total_marks": 21,
-    "rep_frequency": "4 of 4 Papers",
+    "rep_frequency": "3 of 4 Papers",
     "is_repeated": true,
     "master_solution": "<strong>Engineering Solution for Q.4 (a) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Energy Dissipating Devices Classification under Spillways & Energy Dissipators.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for energy dissipating devices classification as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "What is an Energy Dissipating device? Explain its significance. Give classification of Energy Dissipater."
@@ -783,7 +783,7 @@
       "2022"
     ],
     "total_marks": 52,
-    "rep_frequency": "4 of 4 Papers",
+    "rep_frequency": "3 of 4 Papers",
     "is_repeated": true,
     "master_solution": "<strong>Engineering Solution for Q.5 (a) (14M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Gravity Dam Stability Analysis (FOS Overturning, Sliding, SFF) under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for gravity dam stability analysis (fos overturning, sliding, sff) as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "Perform the suitable calculations Under Reservoir full and Normal-uplift condition for the Gravity dam shown in figure-1 and calculate Factor-of safety against Overturning, Sliding and Shear Friction Factor. (Figure-1: Dam top El. 152.00 m, MWL 150.00 m, base El. 100.00 m, TWL 110.00 m, top width 10.0 m, base width 7.50 m + 10.0 m + 38.50 m + 10.0 m = 66.0 m)."

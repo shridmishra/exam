@@ -166,23 +166,47 @@ FULL_BACKLOG_SCHEDULE = [
     }
 ]
 
+def build_cluster_year_map(canon_clusters, raw_qs, total_papers):
+    """Derive exact per-question cluster repeat metadata from actual question years."""
+    q_map = {q["id"]: q for q in raw_qs}
+    cluster_year_map = {}
+    for c in canon_clusters:
+        raw_q_ids = c.get("question_ids") or c.get("questions") or []
+        q_ids = [item["id"] if isinstance(item, dict) else item for item in raw_q_ids]
+        matched_years = [str(q_map[qid]["year"]) for qid in q_ids if qid in q_map]
+        raw_years = matched_years if matched_years else (c.get("years") or [])
+        years = sorted(
+            {str(y) for y in raw_years},
+            key=lambda x: int(x) if str(x).isdigit() else 0,
+            reverse=True,
+        )
+        y_count = len(years)
+        mult = f"{y_count}x" if y_count > 1 else "1x"
+        rep_freq = f"{y_count} of {total_papers} Papers" if y_count > 1 else ""
+        if "years" in c or y_count > 0:
+            c["years"] = [str(y) for y in years]
+        if "repeat_count_str" in c:
+            c["repeat_count_str"] = mult
+        if "repeat_multiplier" in c:
+            c["repeat_multiplier"] = mult
+        if "is_repeated" in c:
+            c["is_repeated"] = y_count > 1
+        if "repeated" in c:
+            c["repeated"] = y_count > 1
+        if "rep_frequency" in c and rep_freq:
+            c["rep_frequency"] = rep_freq
+        for qid in q_ids:
+            cluster_year_map[qid] = (c.get("id"), y_count, mult, years, rep_freq)
+    return cluster_year_map
+
+
 def export_geotech():
     ctx = load_subject("geotech-2")
     raw_qs = ctx.raw_questions
     
     # Calculate repeat multiplier
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 4)
 
     math_enhancer = (
         getattr(ctx.formula_module, 'enhance_solution_math', None)
@@ -192,11 +216,12 @@ def export_geotech():
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = format_solution(q.get("solution", ""), math_enhancer=math_enhancer)
         exported_qs.append({
             "id": q.get("id"),
@@ -210,11 +235,11 @@ def export_geotech():
             "bl": q.get("bl"),
             "pi": q.get("pi"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", ""),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": rep_freq if in_cluster else q.get("rep_frequency", ""),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -262,25 +287,16 @@ def export_dhs():
     raw_qs = ctx.raw_questions
     
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 4)
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -294,11 +310,11 @@ def export_dhs():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", ""),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", ""),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": rep_freq if in_cluster else q.get("rep_frequency", ""),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -331,17 +347,7 @@ def export_rcc():
     raw_qs = ctx.raw_questions
     
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 5)
 
     math_enhancer = (
         getattr(ctx.formula_module, 'enhance_solution_math', None)
@@ -351,11 +357,12 @@ def export_rcc():
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""), math_enhancer=math_enhancer)
         exported_qs.append({
             "id": q.get("id"),
@@ -369,11 +376,11 @@ def export_rcc():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.1.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 5 Papers"),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": (rep_freq or "1 of 5 Papers") if in_cluster else q.get("rep_frequency", "1 of 5 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -406,25 +413,16 @@ def export_sa2():
     raw_qs = ctx.raw_questions
     
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 4)
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -438,11 +436,11 @@ def export_sa2():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.1.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 4 Papers"),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": (rep_freq or "1 of 4 Papers") if in_cluster else q.get("rep_frequency", "1 of 4 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -475,25 +473,16 @@ def export_sa1():
     raw_qs = ctx.raw_questions
     
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 5)
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -507,11 +496,11 @@ def export_sa1():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.1.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 5 Papers"),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": (rep_freq or "1 of 5 Papers") if in_cluster else q.get("rep_frequency", "1 of 5 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -553,25 +542,16 @@ def export_geotech1():
     raw_qs = ctx.raw_questions
 
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 4 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 4)
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -585,11 +565,11 @@ def export_geotech1():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.2.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 4 Papers"),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": (rep_freq or "1 of 4 Papers") if in_cluster else q.get("rep_frequency", "1 of 4 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
@@ -631,25 +611,16 @@ def export_water():
     raw_qs = ctx.raw_questions
 
     canon_clusters = ctx.canonical_topics
-    q_map = {q['id']: q for q in raw_qs}
-    cluster_year_map = {}
-    for c in canon_clusters:
-        raw_q_ids = c.get("question_ids") or c.get("questions") or []
-        q_ids = [q['id'] if isinstance(q, dict) else q for q in raw_q_ids]
-        raw_years = c.get("years") or sorted(list(set(str(q_map[qid]['year']) for qid in q_ids if qid in q_map)), reverse=True)
-        years = sorted(list(set(str(y) for y in raw_years)), key=lambda x: int(x) if str(x).isdigit() else 0, reverse=True)
-        mult = c.get("repeat_multiplier") or c.get("repeat_count_str") or (f"{len(years)}x" if len(years) > 1 else "1x")
-        rep_freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "")
-        for qid in q_ids:
-            cluster_year_map[qid] = (c.get("id"), len(years), mult, years, rep_freq)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 5)
 
     exported_qs = []
     for q in raw_qs:
+        in_cluster = q.get("id") in cluster_year_map
         cid, y_count, rep_str, rep_years, rep_freq = cluster_year_map.get(
             q.get("id"),
-            (q.get("cluster_id") or q.get("topic_id"), 1, q.get("repeat_multiplier") or q.get("rep_count") or "1x", [str(q.get("year"))], q.get("rep_frequency", ""))
+            (q.get("cluster_id") or q.get("topic_id"), 1, "1x", [str(q.get("year"))], "")
         )
-        final_mult = rep_str if (y_count > 1 or rep_str != "1x") else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
+        final_mult = rep_str if in_cluster else (q.get("repeat_multiplier") or q.get("rep_count") or "1x")
         formatted_html = q.get("formatted_solution") or format_solution(q.get("solution", ""))
         exported_qs.append({
             "id": q.get("id"),
@@ -663,11 +634,11 @@ def export_water():
             "bl": q.get("bl", "BL2"),
             "pi": q.get("pi", "1.2.1"),
             "topic": q.get("topic"),
-            "repeated": bool(q.get("repeated", False) or y_count > 1 or final_mult != "1x"),
-            "rep_frequency": rep_freq or q.get("rep_frequency", "1 of 5 Papers"),
+            "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
+            "rep_frequency": (rep_freq or "1 of 5 Papers") if in_cluster else q.get("rep_frequency", "1 of 5 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
-            "repeat_years": rep_years if (y_count > 1 or len(rep_years) > 1) else [str(q.get("year"))],
+            "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="780" height="330" fill="#ffffff" />
+  <text x="390.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Spherical Dome: Meridional Compression &amp; Hoop Stress Transition (θ = 51° 49')</text>
+
+  <g transform="translate(18,44)">
+    <rect x="0" y="0" width="744" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <path d="M 65 132 A 170 170 0 0 1 355 132" fill="none" stroke="#0f172a" stroke-width="5" />
+    <path d="M 76 117 A 170 170 0 0 1 344 117" fill="none" stroke="#15803d" stroke-width="7" opacity="0.65" />
+    <circle cx="210" cy="222" r="3" fill="#0f172a" />
+    <line x1="210" y1="52" x2="210" y2="226" stroke="#64748b" stroke-dasharray="4 3" />
+    <line x1="210" y1="222" x2="344" y2="117" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" />
+    <line x1="210" y1="222" x2="76" y2="117" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" />
+    <text x="235" y="182" font-size="11" font-weight="700" fill="#dc2626">θ = 51°49'</text>
+    <text x="210" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Crown (θ=0): T1 = T2 = wR/2 (Compression)</text>
+    <text x="48" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Hoop Tension</text>
+    <text x="48" y="167" text-anchor="middle" font-size="9" fill="#dc2626">(θ &gt; 51°49')</text>
+    <text x="210" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Radius of Sphere R = (r² + h²) / 2h</text>
+
+    <g transform="translate(392,20)">
+      <rect x="0" y="0" width="332" height="228" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="16" y="26" font-size="11.5" font-weight="700" fill="#0f172a">1. Meridional Thrust (T1):</text>
+      <text x="24" y="46" font-size="11" font-weight="700" fill="#15803d">T1 = w · R / (1 + cos θ)</text>
+      <text x="24" y="64" font-size="9.5" fill="#334155">Always COMPRESSIVE for all θ (0° to 90°).</text>
+      <text x="16" y="96" font-size="11.5" font-weight="700" fill="#0f172a">2. Hoop Force (T2):</text>
+      <text x="24" y="116" font-size="11" font-weight="700" fill="#1d4ed8">T2 = w · R · [ cos θ - 1 / (1 + cos θ) ]</text>
+      <text x="24" y="138" font-size="9.5" fill="#15803d">• θ &lt; 51°49': Pure Hoop Compression</text>
+      <text x="24" y="156" font-size="9.5" fill="#dc2626">• θ &gt; 51°49': Hoop Tension (Ring Steel Needed)</text>
+      <text x="24" y="174" font-size="9.5" fill="#0f172a">• Neutral Plane: cos²θ + cosθ - 1 = 0</text>
+      <text x="24" y="204" font-size="9.5" font-weight="600" fill="#475569">Tank domes keep θ ≤ 45° so entire shell is in compression.</text>
+    </g>
+  </g>
+
+</svg>

@@ -12,7 +12,7 @@
     "pi": "1.1.1",
     "topic": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_static_kinematic_indeterminacy",
     "repeat_years": [
@@ -40,7 +40,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -67,7 +67,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -94,7 +94,7 @@
     "pi": "1.1.2",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -121,7 +121,7 @@
     "pi": "1.1.2",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -148,7 +148,7 @@
     "pi": "1.1.2",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -175,7 +175,7 @@
     "pi": "1.1.2",
     "topic": "Moment Area Method (Mohr's Theorems) for Indeterminate Beams",
     "repeated": false,
-    "rep_frequency": "Core Syllabus Topic",
+    "rep_frequency": "1 of 5 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "sa1_moment_area_method",
     "repeat_years": [
@@ -199,7 +199,7 @@
     "pi": "1.1.2",
     "topic": "Clapeyron's Three Moment Equation for Continuous Beams",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_three_moment_equation",
     "repeat_years": [
@@ -226,7 +226,7 @@
     "pi": "1.1.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -254,7 +254,7 @@
     "pi": "1.1.2",
     "topic": "Rolling Wheel Load Trains & Absolute Maximum Bending Moment",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_rolling_point_loads_wheel_trains",
     "repeat_years": [
@@ -280,7 +280,7 @@
     "pi": "1.1.2",
     "topic": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_influence_line_diagrams_trusses",
     "repeat_years": [
@@ -306,9 +306,9 @@
     "bl": "BL2",
     "pi": "1.1.1",
     "topic": "Three-Hinged Semicircular Arches (Point Loads & Geometry)",
-    "repeated": true,
-    "rep_frequency": "Core Syllabus Topic",
-    "repeat_multiplier": "2x",
+    "repeated": false,
+    "rep_frequency": "1 of 5 Papers",
+    "repeat_multiplier": "1x",
     "cluster_id": "sa1_three_hinged_semicircular_arches",
     "repeat_years": [
       "2026"
@@ -330,9 +330,9 @@
     "bl": "BL3",
     "pi": "1.1.2",
     "topic": "Three-Hinged Semicircular Arches (Point Loads & Geometry)",
-    "repeated": true,
-    "rep_frequency": "Core Syllabus Topic",
-    "repeat_multiplier": "2x",
+    "repeated": false,
+    "rep_frequency": "1 of 5 Papers",
+    "repeat_multiplier": "1x",
     "cluster_id": "sa1_three_hinged_semicircular_arches",
     "repeat_years": [
       "2026"
@@ -355,7 +355,7 @@
     "pi": "1.1.2",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -383,7 +383,7 @@
     "pi": "1.1.1",
     "topic": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_static_kinematic_indeterminacy",
     "repeat_years": [
@@ -411,7 +411,7 @@
     "pi": "1.1.2",
     "topic": "Deflection of Rigid Bent Columns & Lamp Posts (Unit Load / Strain Energy)",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_deflection_frames_lamp_post",
     "repeat_years": [
@@ -436,7 +436,7 @@
     "pi": "1.1.2",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -463,7 +463,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -490,7 +490,7 @@
     "pi": "1.1.1",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -517,7 +517,7 @@
     "pi": "1.1.2",
     "topic": "Clapeyron's Three Moment Equation for Continuous Beams",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_three_moment_equation",
     "repeat_years": [
@@ -544,7 +544,7 @@
     "pi": "1.1.2",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -571,7 +571,7 @@
     "pi": "1.1.2",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -598,7 +598,7 @@
     "pi": "1.1.2",
     "topic": "Influence Lines for Reactions, Shear Force & BM in Girders",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_influence_line_diagrams_beams_girders",
     "repeat_years": [
@@ -624,7 +624,7 @@
     "pi": "1.1.2",
     "topic": "Maximum Bending Moment Under Moving UDL (Derivation & Criteria)",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_moving_loads_max_bm_derivation",
     "repeat_years": [
@@ -650,7 +650,7 @@
     "pi": "1.1.2",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -678,7 +678,7 @@
     "pi": "1.1.2",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -706,7 +706,7 @@
     "pi": "1.1.1",
     "topic": "General Cable Theorem & Mechanics of Flexible Cables",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_general_cable_theorem_behavior",
     "repeat_years": [
@@ -732,7 +732,7 @@
     "pi": "1.1.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -760,7 +760,7 @@
     "pi": "1.1.2",
     "topic": "Cables Supported at Different Elevations",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_cable_supports_different_levels",
     "repeat_years": [
@@ -785,7 +785,7 @@
     "pi": "1.1.1",
     "topic": "Pulley and Saddle Supports for Suspension Bridge Towers",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_pulley_saddle_anchor_cables",
     "repeat_years": [
@@ -810,7 +810,7 @@
     "pi": "1.1.1",
     "topic": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_static_kinematic_indeterminacy",
     "repeat_years": [
@@ -838,7 +838,7 @@
     "pi": "1.2.1",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -865,7 +865,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -892,7 +892,7 @@
     "pi": "1.3.1",
     "topic": "Clapeyron's Three Moment Equation for Continuous Beams",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_three_moment_equation",
     "repeat_years": [
@@ -919,7 +919,7 @@
     "pi": "1.2.1",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -946,7 +946,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -973,7 +973,7 @@
     "pi": "1.4.1",
     "topic": "Rolling Wheel Load Trains & Absolute Maximum Bending Moment",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_rolling_point_loads_wheel_trains",
     "repeat_years": [
@@ -999,7 +999,7 @@
     "pi": "1.4.2",
     "topic": "Influence Lines for Reactions, Shear Force & BM in Girders",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_influence_line_diagrams_beams_girders",
     "repeat_years": [
@@ -1025,7 +1025,7 @@
     "pi": "1.4.2",
     "topic": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_influence_line_diagrams_trusses",
     "repeat_years": [
@@ -1052,7 +1052,7 @@
     "pi": "1.5.1",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -1080,7 +1080,7 @@
     "pi": "1.5.1",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -1108,7 +1108,7 @@
     "pi": "1.5.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1136,7 +1136,7 @@
     "pi": "1.5.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1164,7 +1164,7 @@
     "pi": "1.5.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1192,7 +1192,7 @@
     "pi": "1.1.1",
     "topic": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_static_kinematic_indeterminacy",
     "repeat_years": [
@@ -1220,7 +1220,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -1247,7 +1247,7 @@
     "pi": "1.1.2",
     "topic": "Method of Consistent Deformation (Propped Cantilevers, Continuous Beams & Frames)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_consistent_deformation_beams_frames",
     "repeat_years": [
@@ -1274,7 +1274,7 @@
     "pi": "1.1.1",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -1301,7 +1301,7 @@
     "pi": "1.1.2",
     "topic": "Clapeyron's Three Moment Equation for Continuous Beams",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_three_moment_equation",
     "repeat_years": [
@@ -1328,7 +1328,7 @@
     "pi": "1.1.2",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -1355,7 +1355,7 @@
     "pi": "1.1.2",
     "topic": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_influence_line_diagrams_trusses",
     "repeat_years": [
@@ -1382,7 +1382,7 @@
     "pi": "1.1.2",
     "topic": "Maximum Bending Moment Under Moving UDL (Derivation & Criteria)",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_moving_loads_max_bm_derivation",
     "repeat_years": [
@@ -1408,7 +1408,7 @@
     "pi": "1.1.1",
     "topic": "Rolling Wheel Load Trains & Absolute Maximum Bending Moment",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_rolling_point_loads_wheel_trains",
     "repeat_years": [
@@ -1434,7 +1434,7 @@
     "pi": "1.1.1",
     "topic": "General Cable Theorem & Mechanics of Flexible Cables",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_general_cable_theorem_behavior",
     "repeat_years": [
@@ -1460,7 +1460,7 @@
     "pi": "1.1.2",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -1488,7 +1488,7 @@
     "pi": "1.1.1",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1516,7 +1516,7 @@
     "pi": "1.1.2",
     "topic": "Cables Supported at Different Elevations",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_cable_supports_different_levels",
     "repeat_years": [
@@ -1541,7 +1541,7 @@
     "pi": "1.1.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1569,7 +1569,7 @@
     "pi": "1.1.1",
     "topic": "Static and Kinematic Indeterminacy of Beams, Trusses & Frames",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_static_kinematic_indeterminacy",
     "repeat_years": [
@@ -1597,7 +1597,7 @@
     "pi": "1.1.2",
     "topic": "Deflection of Rigid Bent Columns & Lamp Posts (Unit Load / Strain Energy)",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_deflection_frames_lamp_post",
     "repeat_years": [
@@ -1622,7 +1622,7 @@
     "pi": "1.1.2",
     "topic": "Strain Energy & Principle of Least Work (Castigliano's Second Theorem)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_strain_energy_least_work",
     "repeat_years": [
@@ -1649,7 +1649,7 @@
     "pi": "1.1.2",
     "topic": "Deflection & Member Forces of Pin-Jointed Trusses (Unit Load Method)",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_truss_deflection_strain_energy",
     "repeat_years": [
@@ -1676,7 +1676,7 @@
     "pi": "1.1.2",
     "topic": "Maximum Bending Moment Under Moving UDL (Derivation & Criteria)",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_moving_loads_max_bm_derivation",
     "repeat_years": [
@@ -1702,7 +1702,7 @@
     "pi": "1.1.2",
     "topic": "Influence Lines for Reactions, Shear Force & BM in Girders",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_influence_line_diagrams_beams_girders",
     "repeat_years": [
@@ -1728,7 +1728,7 @@
     "pi": "1.1.2",
     "topic": "Influence Line Diagrams for Forces in Pin-Jointed Trusses",
     "repeated": true,
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "sa1_influence_line_diagrams_trusses",
     "repeat_years": [
@@ -1755,7 +1755,7 @@
     "pi": "1.1.1",
     "topic": "Pulley and Saddle Supports for Suspension Bridge Towers",
     "repeated": true,
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "sa1_pulley_saddle_anchor_cables",
     "repeat_years": [
@@ -1780,7 +1780,7 @@
     "pi": "1.1.2",
     "topic": "Suspension Bridges with Three-Hinged Stiffening Girders",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_suspension_bridges_stiffening_girders",
     "repeat_years": [
@@ -1808,7 +1808,7 @@
     "pi": "1.1.2",
     "topic": "Three-Hinged Parabolic Arches (Reactions, Thrust, Radial Shear & ILD)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (5/5 Papers)",
+    "rep_frequency": "5 of 5 Papers",
     "repeat_multiplier": "5x",
     "cluster_id": "sa1_three_hinged_parabolic_arches",
     "repeat_years": [
@@ -1836,7 +1836,7 @@
     "pi": "1.1.1",
     "topic": "General Cable Theorem & Mechanics of Flexible Cables",
     "repeated": true,
-    "rep_frequency": "60% High Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "sa1_general_cable_theorem_behavior",
     "repeat_years": [

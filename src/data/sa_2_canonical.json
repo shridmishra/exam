@@ -13,13 +13,13 @@
       "2023-Q3"
     ],
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "4x",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeated": true
   },
   {
@@ -35,11 +35,11 @@
       "2025-Q2b"
     ],
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "repeat_multiplier": "2x",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeated": true
   },
   {
@@ -56,13 +56,13 @@
       "2023-Q2"
     ],
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "4x",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeated": true
   },
   {
@@ -77,13 +77,13 @@
       "2023-Q1"
     ],
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "4x",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeated": true
   },
   {
@@ -97,12 +97,12 @@
       "2023-Q4"
     ],
     "years": [
-      2026,
-      2024,
-      2023
+      "2026",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "3x",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeated": true
   },
   {
@@ -115,11 +115,11 @@
       "2025-Q3"
     ],
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "repeat_multiplier": "2x",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeated": true
   },
   {
@@ -133,12 +133,12 @@
       "2023-Q8b"
     ],
     "years": [
-      2026,
-      2024,
-      2023
+      "2026",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "3x",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeated": true
   },
   {
@@ -152,12 +152,12 @@
       "2023-Q5"
     ],
     "years": [
-      2025,
-      2024,
-      2023
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "3x",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeated": true
   },
   {
@@ -172,13 +172,13 @@
       "2023-Q6"
     ],
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "4x",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeated": true
   },
   {
@@ -192,11 +192,11 @@
       "2025-Q4b_OR"
     ],
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "repeat_multiplier": "2x",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeated": true
   },
   {
@@ -211,12 +211,12 @@
       "2024-Q7b"
     ],
     "years": [
-      2026,
-      2025,
-      2024
+      "2026",
+      "2025",
+      "2024"
     ],
     "repeat_multiplier": "3x",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeated": true
   },
   {
@@ -231,13 +231,13 @@
       "2023-Q7"
     ],
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "4x",
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeated": true
   },
   {
@@ -250,11 +250,11 @@
       "2025-Q5_OR"
     ],
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "repeat_multiplier": "2x",
-    "rep_frequency": "50% Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeated": true
   },
   {
@@ -268,12 +268,12 @@
       "2023-Q8a"
     ],
     "years": [
-      2026,
-      2024,
-      2023
+      "2026",
+      "2024",
+      "2023"
     ],
     "repeat_multiplier": "3x",
-    "rep_frequency": "75% High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeated": true
   }
 ]

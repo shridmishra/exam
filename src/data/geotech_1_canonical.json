@@ -7,13 +7,13 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "total_marks": 23,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -33,13 +33,13 @@
     "type": "Theory",
     "co": "CO2",
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "total_marks": 12,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -59,13 +59,13 @@
     "type": "Numerical",
     "co": "CO4",
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "total_marks": 20,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -85,13 +85,13 @@
     "type": "Numerical / Theory",
     "co": "CO5",
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "total_marks": 17,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -112,13 +112,13 @@
     "type": "Theory",
     "co": "CO5",
     "years": [
-      2026,
-      2025,
-      2024,
-      2023
+      "2026",
+      "2025",
+      "2024",
+      "2023"
     ],
     "total_marks": 12,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -138,12 +138,12 @@
     "type": "Numerical",
     "co": "CO2",
     "years": [
-      2026,
-      2025,
-      2024
+      "2026",
+      "2025",
+      "2024"
     ],
     "total_marks": 14,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -162,12 +162,12 @@
     "type": "Derivation",
     "co": "CO2",
     "years": [
-      2026,
-      2025,
-      2023
+      "2026",
+      "2025",
+      "2023"
     ],
     "total_marks": 11,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -186,12 +186,12 @@
     "type": "Numerical / Theory",
     "co": "CO3",
     "years": [
-      2026,
-      2025,
-      2023
+      "2026",
+      "2025",
+      "2023"
     ],
     "total_marks": 21,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -212,12 +212,12 @@
     "type": "Numerical",
     "co": "CO3",
     "years": [
-      2026,
-      2024,
-      2023
+      "2026",
+      "2024",
+      "2023"
     ],
     "total_marks": 18,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -236,12 +236,12 @@
     "type": "Derivation / Theory",
     "co": "CO4",
     "years": [
-      2026,
-      2025,
-      2023
+      "2026",
+      "2025",
+      "2023"
     ],
     "total_marks": 17,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -260,12 +260,12 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2026,
-      2025,
-      2023
+      "2026",
+      "2025",
+      "2023"
     ],
     "total_marks": 15,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "is_repeated": true,
     "priority": "HIGH",
@@ -286,11 +286,11 @@
     "type": "Numerical",
     "co": "CO1",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 13,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -308,11 +308,11 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2026,
-      2023
+      "2026",
+      "2023"
     ],
     "total_marks": 7,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -330,11 +330,11 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 7,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -352,11 +352,11 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 7,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -374,11 +374,11 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 6,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -396,11 +396,11 @@
     "type": "Numerical",
     "co": "CO1",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 4,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -418,11 +418,11 @@
     "type": "Numerical",
     "co": "CO2",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 11,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -440,11 +440,11 @@
     "type": "Numerical",
     "co": "CO2",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 11,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -462,11 +462,11 @@
     "type": "Theory",
     "co": "CO2",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 6,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -484,11 +484,11 @@
     "type": "Derivation",
     "co": "CO3",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 11,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -506,11 +506,11 @@
     "type": "Theory",
     "co": "CO3",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 7,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -528,11 +528,11 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 10,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -550,11 +550,11 @@
     "type": "Numerical",
     "co": "CO4",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 10,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -572,11 +572,11 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 5,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -594,11 +594,11 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 4,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -616,11 +616,11 @@
     "type": "Derivation",
     "co": "CO5",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 13,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -638,11 +638,11 @@
     "type": "Numerical",
     "co": "CO5",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 12,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -660,11 +660,11 @@
     "type": "Numerical",
     "co": "CO5",
     "years": [
-      2024,
-      2023
+      "2024",
+      "2023"
     ],
     "total_marks": 11,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -682,11 +682,11 @@
     "type": "Numerical",
     "co": "CO5",
     "years": [
-      2026,
-      2025
+      "2026",
+      "2025"
     ],
     "total_marks": 10,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "is_repeated": true,
     "priority": "MEDIUM",
@@ -704,7 +704,7 @@
     "type": "Theory",
     "co": "CO1",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 7,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -724,7 +724,7 @@
     "type": "Theory",
     "co": "CO2",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 7,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -744,7 +744,7 @@
     "type": "Theory",
     "co": "CO2",
     "years": [
-      2023
+      "2023"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -764,7 +764,7 @@
     "type": "Numerical",
     "co": "CO3",
     "years": [
-      2026
+      "2026"
     ],
     "total_marks": 4,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -784,7 +784,7 @@
     "type": "Numerical",
     "co": "CO3",
     "years": [
-      2025
+      "2025"
     ],
     "total_marks": 4,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -804,7 +804,7 @@
     "type": "Theory",
     "co": "CO3",
     "years": [
-      2026
+      "2026"
     ],
     "total_marks": 3,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -824,7 +824,7 @@
     "type": "Numerical",
     "co": "CO3",
     "years": [
-      2023
+      "2023"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -844,7 +844,7 @@
     "type": "Theory",
     "co": "CO3",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -864,7 +864,7 @@
     "type": "Theory",
     "co": "CO3",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -884,7 +884,7 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -904,7 +904,7 @@
     "type": "Theory",
     "co": "CO4",
     "years": [
-      2023
+      "2023"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",
@@ -924,7 +924,7 @@
     "type": "Theory",
     "co": "CO5",
     "years": [
-      2024
+      "2024"
     ],
     "total_marks": 2,
     "rep_frequency": "Single Paper (1/4 Papers)",

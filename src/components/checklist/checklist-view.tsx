@@ -494,14 +494,48 @@ export function ChecklistView({
     return counts;
   }, [years, questions, completed, later, isLaterFilter]);
 
-  // Precompute map of cluster_id -> sorted repeated years array
+  // Precompute map of cluster_id -> sorted distinct question years
   const clusterYearsMap = useMemo(() => {
     const map = new Map<string, string[]>();
     const qMap = new Map(questions.map((q) => [q.id, q]));
 
-    // First index from loadedClusters
+    // 1. Derive directly from actual questions sharing a cluster_id
+    const liveClusterYears = new Map<string, Set<string>>();
+    for (const q of questions) {
+      if (!q.cluster_id || !q.year) continue;
+      let ySet = liveClusterYears.get(q.cluster_id);
+      if (!ySet) {
+        ySet = new Set<string>();
+        liveClusterYears.set(q.cluster_id, ySet);
+      }
+      ySet.add(String(q.year));
+    }
+    for (const [cid, ySet] of liveClusterYears.entries()) {
+      map.set(
+        cid,
+        Array.from(ySet).sort((a, b) => Number(b) - Number(a))
+      );
+    }
+
+    // 2. Fill any remaining clusters from loadedClusters
     if (loadedClusters && loadedClusters.length > 0) {
       for (const c of loadedClusters) {
+        if (map.has(c.id)) continue;
+        if (c.questions && c.questions.length > 0) {
+          const ySet = new Set<string>();
+          for (const item of c.questions) {
+            const qid = typeof item === "string" ? item : item.id;
+            const matched = qMap.get(qid);
+            if (matched?.year) ySet.add(String(matched.year));
+          }
+          if (ySet.size > 0) {
+            map.set(
+              c.id,
+              Array.from(ySet).sort((a, b) => Number(b) - Number(a))
+            );
+            continue;
+          }
+        }
         if (c.years && c.years.length > 0) {
           map.set(
             c.id,
@@ -509,30 +543,7 @@ export function ChecklistView({
               (a, b) => Number(b) - Number(a)
             )
           );
-        } else if (c.questions && c.questions.length > 0) {
-          const ySet = new Set<string>();
-          for (const item of c.questions) {
-            const qid = typeof item === "string" ? item : item.id;
-            const matched = qMap.get(qid);
-            if (matched?.year) ySet.add(String(matched.year));
-          }
-          map.set(
-            c.id,
-            Array.from(ySet).sort((a, b) => Number(b) - Number(a))
-          );
         }
-      }
-    }
-
-    // Also index from questions directly
-    for (const q of questions) {
-      if (q.cluster_id && !map.has(q.cluster_id) && q.repeat_years && q.repeat_years.length > 0) {
-        map.set(
-          q.cluster_id,
-          Array.from(new Set(q.repeat_years.map(String))).sort(
-            (a, b) => Number(b) - Number(a)
-          )
-        );
       }
     }
 
@@ -547,12 +558,16 @@ export function ChecklistView({
     >();
 
     for (const q of questions) {
-      const rawYears =
-        q.repeat_years && q.repeat_years.length > 0
-          ? q.repeat_years
-          : q.cluster_id
-          ? clusterYearsMap.get(q.cluster_id) || [q.year]
-          : [q.year];
+      const clusterYears = q.cluster_id
+        ? clusterYearsMap.get(q.cluster_id)
+        : undefined;
+      const hasClusterSource = Boolean(clusterYears && clusterYears.length > 0);
+
+      const rawYears = hasClusterSource
+        ? clusterYears!
+        : q.repeat_years && q.repeat_years.length > 0
+        ? q.repeat_years
+        : [q.year];
 
       const uniqueSortedRaw = Array.from(new Set(rawYears.map(String))).sort(
         (a, b) => Number(b) - Number(a)
@@ -563,25 +578,25 @@ export function ChecklistView({
           ? uniqueSortedRaw
           : uniqueSortedRaw.filter((y) => !hiddenYearsSet.has(y));
 
+      const rawMultNum = parseInt(q.repeat_multiplier || "", 10);
       const rawMult =
-        q.repeat_multiplier && q.repeat_multiplier.toLowerCase() !== "1x"
-          ? q.repeat_multiplier
+        !Number.isNaN(rawMultNum) && rawMultNum > 1
+          ? `${Math.min(rawMultNum, visibleYears.length)}x`
           : uniqueSortedRaw.length > 1
-          ? `${uniqueSortedRaw.length}x`
+          ? `${Math.min(uniqueSortedRaw.length, visibleYears.length)}x`
           : "1x";
 
-      const wasAffectedByHide =
-        hiddenYearsSet.size > 0 && activeYears.length < uniqueSortedRaw.length;
+      const canDeriveFromActive =
+        hasClusterSource || uniqueSortedRaw.length > 1 || hiddenYearsSet.size > 0;
 
-      const multiplier = wasAffectedByHide
-        ? activeYears.length > 1
-          ? `${activeYears.length}x`
+      const activeCount = Math.min(activeYears.length, visibleYears.length);
+      const multiplier = canDeriveFromActive
+        ? activeCount > 1
+          ? `${activeCount}x`
           : "1x"
         : rawMult;
 
-      const isRepeated = wasAffectedByHide
-        ? activeYears.length > 1
-        : Boolean(q.repeated) || multiplier.toLowerCase() !== "1x";
+      const isRepeated = multiplier.toLowerCase() !== "1x";
 
       map.set(q.id, {
         repeatYears: activeYears.length > 0 ? activeYears : [String(q.year)],
@@ -591,7 +606,7 @@ export function ChecklistView({
     }
 
     return map;
-  }, [questions, clusterYearsMap, hiddenYearsSet]);
+  }, [questions, clusterYearsMap, hiddenYearsSet, visibleYears.length]);
 
   // Deferred search value to ensure responsive 60fps/120fps input typing
   const deferredSearch = useDeferredValue(filters.search);

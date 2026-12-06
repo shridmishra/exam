@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="860" height="410" fill="#ffffff" />
+  <text x="430.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Cylindrical Silo: Janssen's Differential Slice &amp; Wall Reinforcement Detail</text>
+
+  <g transform="translate(18,46)">
+    <rect x="0" y="0" width="398" height="345" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="199" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Janssen's Element Equilibrium (Slice dh)</text>
+    <!-- Silo shaft -->
+    <rect x="105" y="56" width="130" height="224" fill="url(#grain)" />
+    <line x1="105" y1="50" x2="105" y2="284" stroke="#0f172a" stroke-width="3" />
+    <line x1="235" y1="50" x2="235" y2="284" stroke="#0f172a" stroke-width="3" />
+    <!-- Differential slice -->
+    <rect x="105" y="138" width="130" height="34" fill="#fde68a" stroke="#dc2626" stroke-width="1.8" />
+    <text x="250" y="159" font-size="10" font-weight="700" fill="#dc2626">dh</text>
+    <!-- Vertical pressure arrows -->
+    <line x1="145" y1="112" x2="145" y2="136" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" />
+    <line x1="195" y1="112" x2="195" y2="136" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" />
+    <text x="170" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">pv · A</text>
+    <line x1="145" y1="198" x2="145" y2="174" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" />
+    <line x1="195" y1="198" x2="195" y2="174" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" />
+    <text x="170" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">(pv + dpv) · A</text>
+    <!-- Weight arrow -->
+    <line x1="170" y1="144" x2="170" y2="168" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="184" y="160" font-size="9.5" font-weight="700" fill="#0f172a">w·A·dh</text>
+    <!-- Wall friction upward -->
+    <line x1="96" y1="170" x2="96" y2="140" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)" />
+    <line x1="244" y1="170" x2="244" y2="140" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)" />
+    <text x="52" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">μ'·ph·U·dh</text>
+    <text x="199" y="302" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">ph = (w·r / μ') · [1 - exp(-μ'·K·h / r)]</text>
+    <text x="199" y="320" text-anchor="middle" font-size="9.5" fill="#475569">Hydraulic Radius r = A / U = D / 4</text>
+  </g>
+
+  <g transform="translate(432,46)">
+    <rect x="0" y="0" width="410" height="345" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="205" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Silo Wall &amp; Conical Hopper Reinforcement</text>
+    <rect x="74" y="50" width="38" height="162" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="70" y="212" width="46" height="24" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6" />
+    <polygon points="74,236 106,236 172,298 144,298" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <!-- Vertical compression steel + hoop dots -->
+    <line x1="82" y1="56" x2="82" y2="230" stroke="#15803d" stroke-width="2" />
+    <line x1="104" y1="56" x2="104" y2="230" stroke="#15803d" stroke-width="2" />
+    <line x1="90" y1="226" x2="158" y2="294" stroke="#dc2626" stroke-width="2.2" />
+    <circle cx="82" cy="82" r="3" fill="#1d4ed8" />
+    <circle cx="82" cy="118" r="3.5" fill="#1d4ed8" />
+    <circle cx="82" cy="154" r="3.8" fill="#1d4ed8" />
+    <circle cx="82" cy="190" r="3.8" fill="#1d4ed8" />
+    <circle cx="104" cy="82" r="3" fill="#1d4ed8" />
+    <circle cx="104" cy="118" r="3.5" fill="#1d4ed8" />
+    <circle cx="104" cy="154" r="3.8" fill="#1d4ed8" />
+    <circle cx="104" cy="190" r="3.8" fill="#1d4ed8" />
+    <text x="132" y="88" font-size="10" font-weight="700" fill="#1d4ed8">Hoop Tension Rings (2 Faces)</text>
+    <text x="132" y="103" font-size="9.5" fill="#475569">Designed for 1.35 × ph (Emptying)</text>
+    <text x="132" y="146" font-size="10" font-weight="700" fill="#15803d">Vertical Axial Steel (≥ 0.3%)</text>
+    <text x="132" y="161" font-size="9.5" fill="#475569">Carries wall friction compression</text>
+    <text x="132" y="226" font-size="10" font-weight="700" fill="#0f172a">Bottom Ring Girder</text>
+    <text x="180" y="272" font-size="10" font-weight="700" fill="#dc2626">Conical Hopper Meridional Steel</text>
+    <text x="180" y="287" font-size="9.5" fill="#475569">+ Circumferential Hoop Rings</text>
+    <text x="205" y="328" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Min Wall Thickness t ≥ 150 mm (IS 4995)</text>
+  </g>
+
+</svg>

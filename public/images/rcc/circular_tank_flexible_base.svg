@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="860" height="390" fill="#ffffff" />
+  <text x="430.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Circular Tank (Flexible / Sliding Base): Pure Hoop Action &amp; Sliding Joint Detail</text>
+
+  <g transform="translate(18,46)">
+    <rect x="0" y="0" width="398" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="199" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Pure Triangular Hoop Tension (Mbase = 0)</text>
+    <rect x="52" y="58" width="16" height="186" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="32" y="248" width="110" height="18" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="68" y="72" width="66" height="172" fill="url(#water)" />
+    <line x1="68" y1="72" x2="134" y2="72" stroke="#1d4ed8" stroke-width="1.5" />
+    <line x1="184" y1="72" x2="184" y2="244" stroke="#0f172a" stroke-width="1.5" />
+    <polygon points="184,72 288,244 184,244" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2" />
+    <text x="240" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Tmax = γw · H · R</text>
+    <text x="240" y="280" text-anchor="middle" font-size="9.5" fill="#475569">Decreases linearly toward top</text>
+    <text x="240" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Vertical Moment M = 0</text>
+  </g>
+
+  <g transform="translate(432,46)">
+    <rect x="0" y="0" width="410" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="205" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Wall Section &amp; Sliding Joint Detail</text>
+    <rect x="92" y="50" width="48" height="148" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="87" y="198" width="58" height="8" fill="#334155" />
+    <path d="M 32 206 L 87 206 L 87 218 L 145 218 L 145 206 L 200 206 L 200 242 L 32 242 Z" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="112" y="182" width="8" height="34" rx="2" fill="#dc2626" />
+    <circle cx="116" cy="200" r="5" fill="#dc2626" />
+    <line x1="101" y1="58" x2="101" y2="193" stroke="#1d4ed8" stroke-width="2" />
+    <line x1="131" y1="58" x2="131" y2="193" stroke="#1d4ed8" stroke-width="2" />
+    <circle cx="101" cy="86" r="3" fill="#0f172a" />
+    <circle cx="101" cy="120" r="3.5" fill="#0f172a" />
+    <circle cx="101" cy="154" r="4" fill="#0f172a" />
+    <circle cx="101" cy="184" r="4" fill="#0f172a" />
+    <circle cx="131" cy="86" r="3" fill="#0f172a" />
+    <circle cx="131" cy="120" r="3.5" fill="#0f172a" />
+    <circle cx="131" cy="154" r="4" fill="#0f172a" />
+    <circle cx="131" cy="184" r="4" fill="#0f172a" />
+    <text x="162" y="84" font-size="10" font-weight="700" fill="#0f172a">Hoop Rings (Both Faces)</text>
+    <text x="162" y="99" font-size="9.5" fill="#475569">Clear cover = 35 mm</text>
+    <text x="162" y="130" font-size="10" font-weight="700" fill="#1d4ed8">Vertical Dist. Bars (0.24%)</text>
+    <text x="162" y="176" font-size="10" font-weight="700" fill="#dc2626">Central Rubber/PVC Waterstop</text>
+    <text x="206" y="203" font-size="9.5" font-weight="700" fill="#334155">12 mm Bitumen / Neoprene Pad</text>
+    <text x="206" y="220" font-size="9.5" fill="#475569">+ Mastic Sealant Groove</text>
+    <text x="205" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Permits free radial dilation (δ = T·R / E·t)</text>
+    <text x="205" y="295" text-anchor="middle" font-size="9.5" fill="#15803d">Uncracked check: σct = Tmax / [1000t + (m-1)Ast] ≤ σct,perm</text>
+  </g>
+
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="820" height="340" fill="#ffffff" />
+  <text x="410.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Grid Slab: Rigorous Plate Theory (Torsion) &amp; IS 456 Deflection Criteria</text>
+
+  <g transform="translate(18,44)">
+    <rect x="0" y="0" width="382" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="191" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Orthotropic Plate Theory (Torsion Coupling)</text>
+    <rect x="44" y="48" width="294" height="122" fill="#eff6ff" stroke="#0f172a" stroke-width="1.8" />
+    <line x1="142" y1="48" x2="142" y2="170" stroke="#94a3b8" stroke-width="1.5" />
+    <line x1="240" y1="48" x2="240" y2="170" stroke="#94a3b8" stroke-width="1.5" />
+    <line x1="44" y1="109" x2="338" y2="109" stroke="#94a3b8" stroke-width="1.5" />
+    <!-- Diagonal torsional load shedding arrows -->
+    <line x1="191" y1="109" x2="66" y2="64" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)" />
+    <line x1="191" y1="109" x2="316" y2="64" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)" />
+    <line x1="191" y1="109" x2="66" y2="154" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)" />
+    <line x1="191" y1="109" x2="316" y2="154" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)" />
+    <text x="191" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Torsion Rigidity 2H = GJx/sy + GJy/sx</text>
+    <text x="191" y="218" text-anchor="middle" font-size="9.5" fill="#334155">• Twisting moments Mxy shed load into corners</text>
+    <text x="191" y="234" text-anchor="middle" font-size="9.5" fill="#15803d">• Reduces mid-span bending by 15%–20%</text>
+    <text x="191" y="250" text-anchor="middle" font-size="9.5" fill="#334155">• Requires closed stirrups in edge/corner ribs</text>
+  </g>
+
+  <g transform="translate(418,44)">
+    <rect x="0" y="0" width="384" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="192" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Serviceability Deflection Check (IS 456 Cl. 23.2)</text>
+    <!-- Deflected beam profile -->
+    <line x1="42" y1="90" x2="342" y2="90" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.4" />
+    <path d="M 42 90 Q 192 152 342 90" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+    <polygon points="36,104 48,104 42,90" fill="#0f172a" />
+    <polygon points="336,104 348,104 342,90" fill="#0f172a" />
+    <line x1="192" y1="90" x2="192" y2="121" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)" />
+    <text x="210" y="114" font-size="10.5" font-weight="700" fill="#dc2626">δmax</text>
+    <text x="192" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">δ = 5 · wx · Lx⁴ / (384 · Ec · Ieff)</text>
+    <text x="26" y="198" font-size="10" font-weight="700" fill="#0f172a">1. Total Deflection Limit: δtotal ≤ Span / 250</text>
+    <text x="26" y="218" font-size="10" font-weight="700" fill="#dc2626">2. Post-Partition Limit: δfin ≤ Span / 350 or 20 mm</text>
+    <text x="26" y="238" font-size="10" font-weight="700" fill="#15803d">3. Span-to-Depth Check: Basic L/d = 20 to 24</text>
+    <text x="26" y="256" font-size="9.5" fill="#475569">(Modified by steel percentage &amp; T-flange factor)</text>
+  </g>
+
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 395" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="860" height="395" fill="#ffffff" />
+  <text x="430.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Overhead Cylindrical Tank: Staging System &amp; Wall Hoop Reinforcement Section</text>
+
+  <g transform="translate(18,46)">
+    <rect x="0" y="0" width="398" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="199" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Components of Staging System</text>
+    <rect x="65" y="48" width="118" height="78" fill="url(#water)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="60" y="126" width="128" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="65" y="140" width="12" height="128" fill="url(#conc)" stroke="#0f172a" stroke-width="1.4" />
+    <rect x="118" y="140" width="12" height="128" fill="url(#conc)" stroke="#0f172a" stroke-width="1.4" />
+    <rect x="171" y="140" width="12" height="128" fill="url(#conc)" stroke="#0f172a" stroke-width="1.4" />
+    <rect x="65" y="180" width="118" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2" />
+    <rect x="65" y="224" width="118" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2" />
+    <rect x="46" y="268" width="156" height="16" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <line x1="25" y1="268" x2="215" y2="268" stroke="#78350f" stroke-width="1.6" />
+    <text x="206" y="136" font-size="10" font-weight="700" fill="#0f172a">1. Top Ring Girder / Cap</text>
+    <text x="206" y="166" font-size="10" font-weight="700" fill="#1d4ed8">2. Vertical Columns</text>
+    <text x="206" y="192" font-size="10" font-weight="700" fill="#15803d">3. Horizontal Ring Braces</text>
+    <text x="206" y="206" font-size="9" fill="#475569">(Spaced 3.0–4.5 m c/c)</text>
+    <text x="206" y="276" font-size="10" font-weight="700" fill="#b45309">4. Annular Raft / Pile Cap</text>
+    <text x="199" y="312" text-anchor="middle" font-size="9.5" fill="#334155">Designed for Gravity + Wind/Seismic Lateral Shears</text>
+  </g>
+
+  <g transform="translate(432,46)">
+    <rect x="0" y="0" width="410" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="205" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Wall Section: Hoop Bars, Vertical Bars &amp; Cover</text>
+    <rect x="86" y="48" width="52" height="206" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="58" y="254" width="112" height="22" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <line x1="96" y1="54" x2="96" y2="265" stroke="#15803d" stroke-width="2" />
+    <line x1="128" y1="54" x2="128" y2="265" stroke="#15803d" stroke-width="2" />
+    <circle cx="92" cy="74" r="2.8" fill="#1d4ed8" />
+    <circle cx="92" cy="108" r="3.2" fill="#1d4ed8" />
+    <circle cx="92" cy="142" r="3.5" fill="#1d4ed8" />
+    <circle cx="92" cy="172" r="4" fill="#dc2626" />
+    <circle cx="92" cy="198" r="4" fill="#dc2626" />
+    <circle cx="92" cy="222" r="4" fill="#dc2626" />
+    <circle cx="92" cy="244" r="4" fill="#dc2626" />
+    <circle cx="132" cy="74" r="2.8" fill="#1d4ed8" />
+    <circle cx="132" cy="108" r="3.2" fill="#1d4ed8" />
+    <circle cx="132" cy="142" r="3.5" fill="#1d4ed8" />
+    <circle cx="132" cy="172" r="4" fill="#dc2626" />
+    <circle cx="132" cy="198" r="4" fill="#dc2626" />
+    <circle cx="132" cy="222" r="4" fill="#dc2626" />
+    <circle cx="132" cy="244" r="4" fill="#dc2626" />
+    <text x="46" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Liquid</text>
+    <text x="46" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Face</text>
+    <text x="158" y="80" font-size="10" font-weight="700" fill="#1d4ed8">Upper Zone Hoop Rings</text>
+    <text x="158" y="94" font-size="9.5" fill="#475569">(Wider spacing near top)</text>
+    <text x="158" y="138" font-size="10" font-weight="700" fill="#15803d">Vertical Dist. Bars (0.24%)</text>
+    <text x="158" y="152" font-size="9.5" fill="#475569">Inside hoop rings on both faces</text>
+    <text x="158" y="196" font-size="10" font-weight="700" fill="#dc2626">Bottom Zone Hoop Rings</text>
+    <text x="158" y="210" font-size="9.5" fill="#475569">Max T = γw·H·R (Closer spacing)</text>
+    <text x="158" y="242" font-size="10" font-weight="700" fill="#0f172a">Clear Cover = 35–45 mm</text>
+    <text x="205" y="308" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Stagger hoop laps by ≥ 1.5 m (Lap length = 50φ)</text>
+  </g>
+
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#15803d" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#fef3c7" fill-opacity="0.55" />
+      <line x1="2" y1="12" x2="6" y2="8" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <line x1="8" y1="5" x2="12" y2="1" stroke="#b45309" stroke-width="0.9" opacity="0.6" />
+      <circle cx="11" cy="11" r="0.8" fill="#b45309" opacity="0.55" />
+    </pattern>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" fill-opacity="0.75" />
+      <circle cx="2" cy="3" r="0.9" fill="#d97706" opacity="0.65" />
+      <circle cx="7" cy="7" r="0.9" fill="#b45309" opacity="0.65" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="water" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#dbeafe" fill-opacity="0.65" />
+      <path d="M 0 5 Q 4 3 8 5 T 16 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="860" height="420" fill="#ffffff" />
+  <text x="430.0" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Flat Slab: Column &amp; Middle Strips and Critical Shear Planes (IS 456 Cl. 31)</text>
+
+  <g transform="translate(18,46)">
+    <rect x="0" y="0" width="405" height="355" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="202" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Plan: Column Strip, Middle Strip &amp; Punching Perimeters</text>
+    <!-- Panel outline -->
+    <rect x="52" y="54" width="290" height="230" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+    <!-- Column strip bands (top & bottom = 0.25 L2 each) -->
+    <rect x="52" y="54" width="290" height="58" fill="#dbeafe" fill-opacity="0.55" />
+    <rect x="52" y="226" width="290" height="58" fill="#dbeafe" fill-opacity="0.55" />
+    <line x1="52" y1="112" x2="342" y2="112" stroke="#1d4ed8" stroke-dasharray="5 3" stroke-width="1.4" />
+    <line x1="52" y1="226" x2="342" y2="226" stroke="#1d4ed8" stroke-dasharray="5 3" stroke-width="1.4" />
+    <!-- Drop panel at top-left column -->
+    <rect x="52" y="54" width="84" height="72" fill="#fde68a" fill-opacity="0.7" stroke="#b45309" stroke-width="1.6" />
+    <!-- Critical Plane 2 at d/2 from drop panel -->
+    <rect x="52" y="54" width="96" height="84" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2" />
+    <!-- Column head + Critical Plane 1 at d/2 from column head -->
+    <path d="M 52 90 A 36 36 0 0 0 88 54" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6" />
+    <path d="M 52 104 A 50 50 0 0 0 102 54" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2" />
+    <!-- Column -->
+    <circle cx="52" cy="54" r="14" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+    <circle cx="342" cy="54" r="12" fill="#475569" />
+    <circle cx="52" cy="284" r="12" fill="#475569" />
+    <circle cx="342" cy="284" r="12" fill="#475569" />
+    <!-- Labels -->
+    <text x="235" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Column Strip (0.25 L2)</text>
+    <text x="202" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Middle Strip (L2 - CS)</text>
+    <text x="235" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Column Strip (0.25 L2)</text>
+    <text x="202" y="308" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Plane 1 (Red): d/2 from Column Head</text>
+    <text x="202" y="324" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Plane 2 (Green): d/2 from Drop Panel Edge</text>
+    <text x="202" y="340" text-anchor="middle" font-size="9.5" fill="#475569">One-Way Beam Shear: d from Drop/Capital Edge</text>
+  </g>
+
+  <g transform="translate(437,46)">
+    <rect x="0" y="0" width="405" height="355" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="202" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Section: Drop Panel, Capital &amp; Shear Cones</text>
+    <!-- Slab + drop + capital + column -->
+    <polygon points="30,80 375,80 375,118 286,118 286,144 252,144 222,180 222,275 182,275 182,180 152,144 118,144 118,118 30,118" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+    <!-- Plane 1 punch lines -->
+    <line x1="152" y1="144" x2="132" y2="80" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2" />
+    <line x1="252" y1="144" x2="272" y2="80" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2" />
+    <!-- Plane 2 punch lines -->
+    <line x1="118" y1="118" x2="98" y2="80" stroke="#15803d" stroke-width="2.2" stroke-dasharray="4 2" />
+    <line x1="286" y1="118" x2="306" y2="80" stroke="#15803d" stroke-width="2.2" stroke-dasharray="4 2" />
+    <!-- Dimension callouts -->
+    <line x1="118" y1="164" x2="286" y2="164" stroke="#b45309" stroke-width="1.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+    <text x="115" y="180" text-anchor="end" font-size="9.5" font-weight="700" fill="#b45309">Drop ≥ L/3</text>
+    <line x1="152" y1="196" x2="252" y2="196" stroke="#0f172a" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="148" y="210" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a">Dc ≤ L/4</text>
+    <text x="202" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Plane 1: b0 = π(Dc + ddrop)</text>
+    <text x="330" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Plane 2</text>
+    <text x="330" y="151" text-anchor="middle" font-size="9" fill="#15803d">(at dslab/2)</text>
+    <text x="202" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Punching Shear Capacity: τc = ks · 0.25 √fck</text>
+    <text x="202" y="326" text-anchor="middle" font-size="9.5" fill="#475569">ks = 0.5 + βc ≤ 1.0 (1.0 for square/circular columns)</text>
+  </g>
+
+</svg>

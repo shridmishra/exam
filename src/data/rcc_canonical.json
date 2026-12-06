@@ -12,6 +12,13 @@
       "rcc_2023_q4",
       "rcc_2022_q1_b",
       "rcc_2019_q3"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2019"
     ]
   },
   {
@@ -26,6 +33,12 @@
       "rcc_2024_q4_i",
       "rcc_2023_q2",
       "rcc_2019_q2"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2019"
     ]
   },
   {
@@ -39,6 +52,11 @@
       "rcc_2025_q1_d",
       "rcc_2024_q4_ii",
       "rcc_2022_q1_a"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2022"
     ]
   },
   {
@@ -51,19 +69,38 @@
     "questions": [
       "rcc_2024_q5_c",
       "rcc_2023_q5_b"
+    ],
+    "years": [
+      "2024",
+      "2023"
     ]
   },
   {
-    "id": "rcc_water_tank_classification_codes",
-    "title": "Water Tank Classification, Shapes & IS Codes",
-    "topic": "Water Tank Classification, Shapes & IS Codes",
+    "id": "rcc_tank_types_comparison",
+    "title": "Classification of Water Tanks (Underground, Ground & Overhead)",
+    "topic": "Classification of Water Tanks (Underground, Ground & Overhead)",
     "unit": 1,
     "repeat_count_str": "1x",
     "is_repeated": false,
     "questions": [
-      "rcc_2025_q1_a",
-      "rcc_2025_q2_a",
+      "rcc_2025_q1_a"
+    ],
+    "years": [
+      "2025"
+    ]
+  },
+  {
+    "id": "rcc_is_codes_water_tanks_bins",
+    "title": "IS Codes for Water Retaining Structures, Bunkers & Silos",
+    "topic": "IS Codes for Water Retaining Structures, Bunkers & Silos",
+    "unit": 1,
+    "repeat_count_str": "1x",
+    "is_repeated": false,
+    "questions": [
       "rcc_2019_q5_b"
+    ],
+    "years": [
+      "2019"
     ]
   },
   {
@@ -79,19 +116,41 @@
       "rcc_2023_q1_main",
       "rcc_2022_q2",
       "rcc_2019_q1_main"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2019"
     ]
   },
   {
-    "id": "rcc_overhead_tank_staging_girder_dome",
-    "title": "Overhead Tank Staging, Ring Girder & Dome Stresses",
-    "topic": "Overhead Tank Staging, Ring Girder & Dome Stresses",
+    "id": "rcc_circular_vs_rectangular_tanks",
+    "title": "Advantages of Circular Tanks Over Rectangular Tanks",
+    "topic": "Advantages of Circular Tanks Over Rectangular Tanks",
     "unit": 2,
     "repeat_count_str": "1x",
     "is_repeated": false,
     "questions": [
-      "rcc_2025_q2_c",
-      "rcc_2022_q3_c",
-      "rcc_2019_q5_d"
+      "rcc_2025_q2_a"
+    ],
+    "years": [
+      "2025"
+    ]
+  },
+  {
+    "id": "rcc_overhead_tank_staging_components",
+    "title": "Components of Overhead Tank Staging System",
+    "topic": "Components of Overhead Tank Staging System",
+    "unit": 2,
+    "repeat_count_str": "1x",
+    "is_repeated": false,
+    "questions": [
+      "rcc_2025_q2_c"
+    ],
+    "years": [
+      "2025"
     ]
   },
   {
@@ -103,19 +162,37 @@
     "is_repeated": false,
     "questions": [
       "rcc_2025_q2_d"
+    ],
+    "years": [
+      "2025"
     ]
   },
   {
-    "id": "rcc_bunker_vs_silos_differences",
-    "title": "Differences Between Bunkers and Silos",
-    "topic": "Differences Between Bunkers and Silos",
-    "unit": 3,
-    "repeat_count_str": "3x",
-    "is_repeated": true,
+    "id": "rcc_intze_bottom_circular_girder",
+    "title": "Bottom Circular Ring Girder Design of Intze Tank",
+    "topic": "Bottom Circular Ring Girder Design of Intze Tank",
+    "unit": 2,
+    "repeat_count_str": "1x",
+    "is_repeated": false,
     "questions": [
-      "rcc_2024_q5_a",
-      "rcc_2023_q5_a",
-      "rcc_2022_q3_a"
+      "rcc_2022_q3_c"
+    ],
+    "years": [
+      "2022"
+    ]
+  },
+  {
+    "id": "rcc_spherical_dome_stresses",
+    "title": "Spherical Dome Membrane Stresses Under Dead Load",
+    "topic": "Spherical Dome Membrane Stresses Under Dead Load",
+    "unit": 2,
+    "repeat_count_str": "1x",
+    "is_repeated": false,
+    "questions": [
+      "rcc_2019_q5_d"
+    ],
+    "years": [
+      "2019"
     ]
   },
   {
@@ -130,32 +207,66 @@
       "rcc_2024_q1_or1_a",
       "rcc_2023_q1_or1",
       "rcc_2019_q1_or1"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2019"
+    ]
+  },
+  {
+    "id": "rcc_bunker_vs_silos_differences",
+    "title": "Differences Between Bunkers and Silos",
+    "topic": "Differences Between Bunkers and Silos",
+    "unit": 3,
+    "repeat_count_str": "3x",
+    "is_repeated": true,
+    "questions": [
+      "rcc_2024_q5_a",
+      "rcc_2023_q5_a",
+      "rcc_2022_q3_a"
+    ],
+    "years": [
+      "2024",
+      "2023",
+      "2022"
     ]
   },
   {
     "id": "rcc_silo_design_janssen",
-    "title": "RCC Silo Design & Janssen's Theory Derivation",
-    "topic": "RCC Silo Design & Janssen's Theory Derivation",
+    "title": "RCC Silo Design & Procedure (Janssen's Theory)",
+    "topic": "RCC Silo Design & Procedure (Janssen's Theory)",
     "unit": 3,
     "repeat_count_str": "3x",
     "is_repeated": true,
     "questions": [
       "rcc_2025_q3_a",
-      "rcc_2024_q1_or1_b",
+      "rcc_2024_q5_b",
       "rcc_2022_q3_d"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2022"
     ]
   },
   {
-    "id": "rcc_silo_bin_theories_airy",
-    "title": "Airy's Bin Height Derivation & Lateral Pressure Theories",
-    "topic": "Airy's Bin Height Derivation & Lateral Pressure Theories",
+    "id": "rcc_bin_lateral_pressure_theories",
+    "title": "Bin Lateral Pressure Theories (Janssen's & Airy's)",
+    "topic": "Bin Lateral Pressure Theories (Janssen's & Airy's)",
     "unit": 3,
-    "repeat_count_str": "1x",
-    "is_repeated": false,
+    "repeat_count_str": "3x",
+    "is_repeated": true,
     "questions": [
-      "rcc_2024_q5_b",
+      "rcc_2024_q1_or1_b",
       "rcc_2022_q3_b",
       "rcc_2019_q5_a"
+    ],
+    "years": [
+      "2024",
+      "2022",
+      "2019"
     ]
   },
   {
@@ -171,6 +282,13 @@
       "rcc_2023_q3",
       "rcc_2022_q4_b",
       "rcc_2019_q1_or2"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2019"
     ]
   },
   {
@@ -185,6 +303,11 @@
       "rcc_2025_q4_c",
       "rcc_2023_q5_c",
       "rcc_2022_q4_a"
+    ],
+    "years": [
+      "2025",
+      "2023",
+      "2022"
     ]
   },
   {
@@ -196,6 +319,9 @@
     "is_repeated": false,
     "questions": [
       "rcc_2019_q5_e"
+    ],
+    "years": [
+      "2019"
     ]
   },
   {
@@ -211,6 +337,13 @@
       "rcc_2023_q1_or2",
       "rcc_2022_q5",
       "rcc_2019_q4"
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2019"
     ]
   },
   {
@@ -222,6 +355,9 @@
     "is_repeated": false,
     "questions": [
       "rcc_2025_q5_b"
+    ],
+    "years": [
+      "2025"
     ]
   },
   {
@@ -233,6 +369,9 @@
     "is_repeated": false,
     "questions": [
       "rcc_2019_q5_c"
+    ],
+    "years": [
+      "2019"
     ]
   }
 ]

@@ -4,7 +4,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Breakpoint Chlorination: 4 Stages, Chemistry & Graph",
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "4 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -26,7 +26,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Plain Sedimentation Tank Design Numerical (Water)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -46,7 +46,7 @@
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Slow Sand vs Rapid Sand Filter: Mechanism, Comparison & Design Criteria",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2023",
@@ -67,7 +67,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Disinfection by Ozone (Ozonization Chemistry & Advantages)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",
@@ -87,7 +87,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Types & Stages of Chlorination (Plain, Pre, Post, Double, Super)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2026",
@@ -107,7 +107,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Differentiate Low Rate, High Rate & Super Rate Trickling Filters",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -127,7 +127,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Design of Primary Circular Sewage Sedimentation Tank",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -147,7 +147,7 @@
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Activated Sludge Process Variables (HRT, MCRT/Sludge Age, F/M, OLR)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2024",
@@ -167,7 +167,7 @@
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Sequencing Batch Reactor (SBR): Principle, Operating Cycles & Parameters",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "3 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2024",
@@ -188,7 +188,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Stokes' Law Assumptions & Discrete Settling Velocity Numericals",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -207,7 +207,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Short-Circuiting in Sedimentation Tank",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",
@@ -225,7 +225,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Water Intake Screening Process & Classification (Coarse vs Fine)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2026",
@@ -243,7 +243,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Rapid Mixing Devices Classification & 20 MLD Flash Mixer Design",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2022",
@@ -261,7 +261,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Relative Power of Coagulation (Schulze–Hardy Rule)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2022",
@@ -279,7 +279,7 @@
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Rapid Sand Filter (RSF) Unit Design Numerical (5% Backwash)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -297,7 +297,7 @@
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Alum Coagulation Sludge Solids & Volume Numerical (0.5 m³/s)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -315,7 +315,7 @@
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Coagulation Aids & Polyelectrolytes",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",
@@ -333,7 +333,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Difference Between Sterilisation and Disinfection",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2026",
@@ -351,7 +351,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Mechanisms & Factors Affecting Efficiency of Chlorination",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2023",
@@ -369,7 +369,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Tests for Residual Chlorine (Orthotolidine, OTA, DPD & Starch-Iodide)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2026",
@@ -387,7 +387,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Trickling Filter Definition, Working Principle & Microbiology",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",
@@ -405,7 +405,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "NRC Equations & Standard-Rate Trickling Filter Design",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -423,7 +423,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Design Criteria & Schematic of Grit Chamber",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2023",
@@ -441,7 +441,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Aerated & Vortex Type Grit Chambers",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2022",
@@ -459,7 +459,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Wastewater Bar Screens: Plan/Section, Head Loss & Screenings Quantity",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",
@@ -477,7 +477,7 @@
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Conventional Activated Sludge Process (ASP) Design Numerical (50,000 m³/d)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "HIGH",
     "years": [
       "2026",
@@ -495,7 +495,7 @@
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Sludge Volume Index (SVI), SDI & Return Sludge Ratio",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "2 of 5 Papers",
     "priority": "MEDIUM",
     "years": [
       "2024",

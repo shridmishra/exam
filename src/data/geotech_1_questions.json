@@ -12,7 +12,7 @@
     "pi": "1.2.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_iscs_classification_theory",
     "repeat_years": [
@@ -37,7 +37,7 @@
     "pi": "1.4.1",
     "topic": "Plasticity Chart, A-Line & U-Line in Soil Classification",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_plasticity_chart",
     "repeat_years": [
@@ -62,7 +62,7 @@
     "pi": "1.3.1",
     "topic": "Clay Minerals (Kaolinite, Illite & Montmorillonite)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_clay_minerals",
     "repeat_years": [
@@ -89,7 +89,7 @@
     "pi": "1.4.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_sieve_iscs_activity_numerical",
     "repeat_years": [
@@ -114,7 +114,7 @@
     "pi": "1.2.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consistency_limits_indices_theory",
     "repeat_years": [
@@ -141,7 +141,7 @@
     "pi": "1.3.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_derivations",
     "repeat_years": [
@@ -167,7 +167,7 @@
     "pi": "1.3.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_numerical",
     "repeat_years": [
@@ -193,7 +193,7 @@
     "pi": "2.2.2",
     "topic": "Stokes' Law & Sedimentation (Hydrometer) Analysis",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_hydrometer_analysis_numerical",
     "repeat_years": [
@@ -218,7 +218,7 @@
     "pi": "1.2.1",
     "topic": "Capillary Rise & Surface Tension in Soils",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_permeability_seepage_capillary_diff",
     "repeat_years": [
@@ -242,7 +242,7 @@
     "pi": "1.3.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_falling_head_numerical",
     "repeat_years": [
@@ -266,7 +266,7 @@
     "pi": "1.3.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_darcy_law_seepage",
     "repeat_years": [
@@ -292,7 +292,7 @@
     "pi": "1.3.1",
     "topic": "Effective Stress Profile & Quick Sand Phenomenon",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_subsoil_effective_stress_numerical",
     "repeat_years": [
@@ -318,7 +318,7 @@
     "pi": "1.2.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_primary_vs_secondary_consolidation",
     "repeat_years": [
@@ -343,7 +343,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_proctor_energy_zavl",
     "repeat_years": [
@@ -369,7 +369,7 @@
     "pi": "2.2.2",
     "topic": "Consolidation Settlement & Time-Rate Calculations",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consolidation_time_rate",
     "repeat_years": [
@@ -396,7 +396,7 @@
     "pi": "1.3.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_terzaghi_consolidation_theory_derivation",
     "repeat_years": [
@@ -422,7 +422,7 @@
     "pi": "1.2.1",
     "topic": "Elastic Theory Assumptions (Boussinesq vs Westergaard)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_elastic_theory_boussinesq_westergaard",
     "repeat_years": [
@@ -449,7 +449,7 @@
     "pi": "1.3.1",
     "topic": "Newmark's Influence Chart",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_newmark_influence_chart",
     "repeat_years": [
@@ -476,7 +476,7 @@
     "pi": "1.3.1",
     "topic": "Vertical Stress Under Circular & Rectangular Loaded Areas",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_rectangular_footing_2_to_1",
     "repeat_years": [
@@ -501,7 +501,7 @@
     "pi": "2.2.2",
     "topic": "Boussinesq Point & Line Load Superposition Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_boussinesq_line_point_superposition",
     "repeat_years": [
@@ -526,7 +526,7 @@
     "pi": "1.3.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_derivations",
     "repeat_years": [
@@ -552,7 +552,7 @@
     "pi": "1.3.1",
     "topic": "Clay Minerals (Kaolinite, Illite & Montmorillonite)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_clay_minerals",
     "repeat_years": [
@@ -579,7 +579,7 @@
     "pi": "1.4.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_sieve_iscs_activity_numerical",
     "repeat_years": [
@@ -604,7 +604,7 @@
     "pi": "1.2.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consistency_limits_indices_theory",
     "repeat_years": [
@@ -631,7 +631,7 @@
     "pi": "1.4.1",
     "topic": "Plasticity Chart, A-Line & U-Line in Soil Classification",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_plasticity_chart",
     "repeat_years": [
@@ -656,7 +656,7 @@
     "pi": "1.3.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_numerical",
     "repeat_years": [
@@ -682,7 +682,7 @@
     "pi": "2.2.2",
     "topic": "Stokes' Law & Sedimentation (Hydrometer) Analysis",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_hydrometer_analysis_numerical",
     "repeat_years": [
@@ -707,7 +707,7 @@
     "pi": "1.3.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_darcy_law_seepage",
     "repeat_years": [
@@ -733,7 +733,7 @@
     "pi": "1.2.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_darcy_law_seepage",
     "repeat_years": [
@@ -759,7 +759,7 @@
     "pi": "1.3.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_darcy_law_seepage",
     "repeat_years": [
@@ -785,7 +785,7 @@
     "pi": "2.1.2",
     "topic": "Flow Net Seepage Loss, Exit Gradient & Piping Safety",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_flow_net_sheet_pile",
     "repeat_years": [
@@ -809,7 +809,7 @@
     "pi": "1.2.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_primary_vs_secondary_consolidation",
     "repeat_years": [
@@ -834,7 +834,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_proctor_energy_zavl",
     "repeat_years": [
@@ -860,7 +860,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_proctor_energy_zavl",
     "repeat_years": [
@@ -886,7 +886,7 @@
     "pi": "2.2.2",
     "topic": "Consolidation Settlement & Time-Rate Calculations",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consolidation_time_rate",
     "repeat_years": [
@@ -913,7 +913,7 @@
     "pi": "1.3.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_terzaghi_consolidation_theory_derivation",
     "repeat_years": [
@@ -939,7 +939,7 @@
     "pi": "1.2.1",
     "topic": "Elastic Theory Assumptions (Boussinesq vs Westergaard)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_elastic_theory_boussinesq_westergaard",
     "repeat_years": [
@@ -966,7 +966,7 @@
     "pi": "1.2.1",
     "topic": "Newmark's Influence Chart",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_newmark_influence_chart",
     "repeat_years": [
@@ -993,7 +993,7 @@
     "pi": "1.3.1",
     "topic": "Newmark's Influence Chart",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_newmark_influence_chart",
     "repeat_years": [
@@ -1020,7 +1020,7 @@
     "pi": "2.2.2",
     "topic": "Boussinesq Point & Line Load Superposition Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_boussinesq_line_point_superposition",
     "repeat_years": [
@@ -1045,7 +1045,7 @@
     "pi": "1.3.1",
     "topic": "Vertical Stress Under Circular & Rectangular Loaded Areas",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_rectangular_footing_2_to_1",
     "repeat_years": [
@@ -1070,7 +1070,7 @@
     "pi": "1.2.1",
     "topic": "Soil Structures (Single-Grained, Honeycomb & Flocculent)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_soil_structures",
     "repeat_years": [
@@ -1095,7 +1095,7 @@
     "pi": "1.2.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_uscs_classification_numerical",
     "repeat_years": [
@@ -1120,7 +1120,7 @@
     "pi": "1.2.1",
     "topic": "Scope of Geotechnical Engineering in Civil Works",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_scope_geotechnical_engineering",
     "repeat_years": [
@@ -1145,7 +1145,7 @@
     "pi": "1.4.1",
     "topic": "Textural & HRB (AASHTO) Soil Classification Systems",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_textural_hrb_classification",
     "repeat_years": [
@@ -1169,7 +1169,7 @@
     "pi": "1.4.1",
     "topic": "Clay Minerals (Kaolinite, Illite & Montmorillonite)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_clay_minerals",
     "repeat_years": [
@@ -1196,7 +1196,7 @@
     "pi": "1.3.1",
     "topic": "Stokes' Law & Sedimentation (Hydrometer) Analysis",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_stokes_law_theory",
     "repeat_years": [
@@ -1221,7 +1221,7 @@
     "pi": "1.4.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consistency_limits_indices_theory",
     "repeat_years": [
@@ -1248,7 +1248,7 @@
     "pi": "1.2.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_numerical",
     "repeat_years": [
@@ -1274,7 +1274,7 @@
     "pi": "1.3.1",
     "topic": "In-Situ Density Methods & Density Terms",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_insitu_density_methods",
     "repeat_years": [
@@ -1298,7 +1298,7 @@
     "pi": "1.3.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_shrinkage_limit_ratio_numerical",
     "repeat_years": [
@@ -1323,7 +1323,7 @@
     "pi": "1.2.1",
     "topic": "Capillary Rise & Surface Tension in Soils",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_capillary_rise_theory",
     "repeat_years": [
@@ -1347,7 +1347,7 @@
     "pi": "1.2.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_define_permeability",
     "repeat_years": [
@@ -1371,7 +1371,7 @@
     "pi": "1.2.1",
     "topic": "Effective Stress Profile & Quick Sand Phenomenon",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_effective_stress_quicksand_theory",
     "repeat_years": [
@@ -1396,7 +1396,7 @@
     "pi": "1.2.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_falling_head_derivation",
     "repeat_years": [
@@ -1421,7 +1421,7 @@
     "pi": "1.3.1",
     "topic": "Effective Stress Profile & Quick Sand Phenomenon",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_subsoil_effective_stress_numerical",
     "repeat_years": [
@@ -1447,7 +1447,7 @@
     "pi": "1.2.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_compression_coefficients",
     "repeat_years": [
@@ -1471,7 +1471,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_light_vs_heavy_compaction",
     "repeat_years": [
@@ -1496,7 +1496,7 @@
     "pi": "1.4.1",
     "topic": "Consolidation Settlement & Time-Rate Calculations",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consolidation_time_rate",
     "repeat_years": [
@@ -1523,7 +1523,7 @@
     "pi": "1.3.1",
     "topic": "Casagrande Logarithm of Time Fitting Method",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_casagrande_log_time_fitting",
     "repeat_years": [
@@ -1548,7 +1548,7 @@
     "pi": "1.4.1",
     "topic": "Embankment & Borrow Pit Earthwork Cost Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_embankment_borrow_pit",
     "repeat_years": [
@@ -1573,7 +1573,7 @@
     "pi": "1.3.1",
     "topic": "Contact Pressure Distribution Under Footings",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_contact_pressure_distribution",
     "repeat_years": [
@@ -1597,7 +1597,7 @@
     "pi": "1.2.1",
     "topic": "Elastic Theory Assumptions (Boussinesq vs Westergaard)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_elastic_theory_boussinesq_westergaard",
     "repeat_years": [
@@ -1624,7 +1624,7 @@
     "pi": "1.2.1",
     "topic": "Newmark's Influence Chart",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_newmark_influence_chart",
     "repeat_years": [
@@ -1651,7 +1651,7 @@
     "pi": "1.4.1",
     "topic": "Boussinesq Point & Line Load Superposition Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_boussinesq_point_load_numerical",
     "repeat_years": [
@@ -1676,7 +1676,7 @@
     "pi": "1.3.1",
     "topic": "Vertical Stress Under Circular & Rectangular Loaded Areas",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_circular_area_stress_derivation",
     "repeat_years": [
@@ -1701,7 +1701,7 @@
     "pi": "1.2.1",
     "topic": "Scope of Geotechnical Engineering in Civil Works",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_scope_geotechnical_engineering",
     "repeat_years": [
@@ -1726,7 +1726,7 @@
     "pi": "1.2.1",
     "topic": "Soil Structures (Single-Grained, Honeycomb & Flocculent)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_soil_structures",
     "repeat_years": [
@@ -1751,7 +1751,7 @@
     "pi": "1.2.1",
     "topic": "Clay Minerals (Kaolinite, Illite & Montmorillonite)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_clay_minerals",
     "repeat_years": [
@@ -1778,7 +1778,7 @@
     "pi": "1.2.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_iscs_classification_theory",
     "repeat_years": [
@@ -1803,7 +1803,7 @@
     "pi": "1.4.1",
     "topic": "Soil Classification System (USCS / ISCS)",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_uscs_classification_numerical",
     "repeat_years": [
@@ -1828,7 +1828,7 @@
     "pi": "1.4.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_shrinkage_limit_ratio_numerical",
     "repeat_years": [
@@ -1853,7 +1853,7 @@
     "pi": "1.2.1",
     "topic": "Three-Phase Soil System & Phase Relationships",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_three_phase_derivations",
     "repeat_years": [
@@ -1879,7 +1879,7 @@
     "pi": "1.3.1",
     "topic": "Stokes' Law & Sedimentation (Hydrometer) Analysis",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_stokes_law_theory",
     "repeat_years": [
@@ -1904,7 +1904,7 @@
     "pi": "1.3.1",
     "topic": "Consistency Limits, Indices & Shrinkage Factors",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consistency_limits_indices_theory",
     "repeat_years": [
@@ -1931,7 +1931,7 @@
     "pi": "1.2.1",
     "topic": "Index Properties of Soils",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_index_properties_list",
     "repeat_years": [
@@ -1955,7 +1955,7 @@
     "pi": "1.2.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_falling_head_derivation",
     "repeat_years": [
@@ -1980,7 +1980,7 @@
     "pi": "1.2.1",
     "topic": "Effective Stress Profile & Quick Sand Phenomenon",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_effective_stress_quicksand_theory",
     "repeat_years": [
@@ -2005,7 +2005,7 @@
     "pi": "1.2.1",
     "topic": "Permeability Tests (Falling Head, Constant Head) & Darcy's Law",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_darcy_law_seepage",
     "repeat_years": [
@@ -2031,7 +2031,7 @@
     "pi": "1.4.1",
     "topic": "Effective Stress Profile & Quick Sand Phenomenon",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_subsoil_effective_stress_numerical",
     "repeat_years": [
@@ -2057,7 +2057,7 @@
     "pi": "1.3.1",
     "topic": "Capillary Rise & Surface Tension in Soils",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_capillary_rise_numerical",
     "repeat_years": [
@@ -2081,7 +2081,7 @@
     "pi": "1.2.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_terzaghi_consolidation_theory_derivation",
     "repeat_years": [
@@ -2107,7 +2107,7 @@
     "pi": "1.4.1",
     "topic": "Consolidation Settlement & Time-Rate Calculations",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_consolidation_time_rate",
     "repeat_years": [
@@ -2134,7 +2134,7 @@
     "pi": "1.3.1",
     "topic": "Casagrande Logarithm of Time Fitting Method",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_casagrande_log_time_fitting",
     "repeat_years": [
@@ -2159,7 +2159,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_proctor_energy_zavl",
     "repeat_years": [
@@ -2185,7 +2185,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "High Probability (3/4 Papers)",
+    "rep_frequency": "3 of 4 Papers",
     "repeat_multiplier": "3x",
     "cluster_id": "geo1_proctor_energy_zavl",
     "repeat_years": [
@@ -2211,7 +2211,7 @@
     "pi": "1.4.1",
     "topic": "Embankment & Borrow Pit Earthwork Cost Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_embankment_borrow_pit",
     "repeat_years": [
@@ -2236,7 +2236,7 @@
     "pi": "1.2.1",
     "topic": "Proctor Compaction, OMC/MDD & Zero Air Voids Line",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_light_vs_heavy_compaction",
     "repeat_years": [
@@ -2261,7 +2261,7 @@
     "pi": "1.2.1",
     "topic": "Terzaghi's 1D Consolidation Theory & Soil Types",
     "repeated": false,
-    "rep_frequency": "Single Paper (1/4 Papers)",
+    "rep_frequency": "1 of 4 Papers",
     "repeat_multiplier": "1x",
     "cluster_id": "geo1_consolidation_soil_types",
     "repeat_years": [
@@ -2285,7 +2285,7 @@
     "pi": "1.2.1",
     "topic": "Elastic Theory Assumptions (Boussinesq vs Westergaard)",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_elastic_theory_boussinesq_westergaard",
     "repeat_years": [
@@ -2312,7 +2312,7 @@
     "pi": "1.2.1",
     "topic": "Newmark's Influence Chart",
     "repeated": true,
-    "rep_frequency": "100% Guaranteed (4/4 Papers)",
+    "rep_frequency": "4 of 4 Papers",
     "repeat_multiplier": "4x",
     "cluster_id": "geo1_newmark_influence_chart",
     "repeat_years": [
@@ -2339,7 +2339,7 @@
     "pi": "1.4.1",
     "topic": "Boussinesq Point & Line Load Superposition Numericals",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_boussinesq_point_load_numerical",
     "repeat_years": [
@@ -2364,7 +2364,7 @@
     "pi": "1.3.1",
     "topic": "Vertical Stress Under Circular & Rectangular Loaded Areas",
     "repeated": true,
-    "rep_frequency": "Frequently Repeated (2/4 Papers)",
+    "rep_frequency": "2 of 4 Papers",
     "repeat_multiplier": "2x",
     "cluster_id": "geo1_circular_area_stress_derivation",
     "repeat_years": [
