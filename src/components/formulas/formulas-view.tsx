@@ -612,6 +612,12 @@ function FormulaPlaybooksView({
     [persistEditsMap]
   );
 
+  const availableTiers = useMemo(() => {
+    const present = new Set(playbooks.map((pb) => pb.repeat_multiplier));
+    const ordered = ["5x", "4x", "3x", "2x"].filter((t) => present.has(t));
+    return ["all", ...ordered];
+  }, [playbooks]);
+
   const filteredPlaybooks = useMemo(() => {
     const q = deferredSearch ? deferredSearch.toLowerCase().trim() : "";
     const tierRank = (rep: string) =>
@@ -796,7 +802,7 @@ function FormulaPlaybooksView({
               Repeat
             </span>
             <div className="no-scrollbar inline-flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 dark:bg-secondary/50 p-0.5 track-3d-recessed overscroll-x-contain">
-              {["all", "5x", "4x", "3x"].map((tier) => {
+              {availableTiers.map((tier) => {
                 const isActive = selectedTier === tier;
                 return (
                   <Button

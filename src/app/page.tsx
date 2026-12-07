@@ -105,17 +105,19 @@ async function fetchSubjectDataset(subjectId: string): Promise<SubjectDataset | 
   }
 
   if (subjectId === "rcc") {
-    const [sub, q, f, c] = await Promise.all([
+    const [sub, q, f, c, p] = await Promise.all([
       import("@/data/rcc_subject.json"),
       import("@/data/rcc_questions.json"),
       import("@/data/rcc_formulas.json"),
       import("@/data/rcc_canonical.json"),
+      import("@/data/rcc_formula_playbooks.json"),
     ]);
     const dataset: SubjectDataset = {
       subject: sub.default as SubjectMeta,
       questions: q.default as unknown as Question[],
       formulas: f.default as MasterFormula[],
       clusters: c.default as unknown as TopicCluster[],
+      formulaPlaybooks: p.default as unknown as FormulaPlaybook[],
     };
     loadedSubjectsCache["rcc"] = dataset;
     return dataset;
