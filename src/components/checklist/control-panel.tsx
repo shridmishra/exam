@@ -88,7 +88,9 @@ export const ControlPanel = React.memo(function ControlPanel({
   availableYears,
 }: ControlPanelProps) {
   const yearOptions = ["all", ...(availableYears || ["2025", "2024", "2023", "2022"])];
-  const yearCount = availableYears ? availableYears.length : 4;
+  const yearCount = availableYears
+    ? availableYears.filter((y) => /^\d{4}$/.test(y)).length
+    : 4;
   const repeatTiers =
     yearCount >= 5
       ? ["5x", "4x", "3x", "2x"]

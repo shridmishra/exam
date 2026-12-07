@@ -33,6 +33,8 @@ export const YearPills = React.memo(function YearPills({
         return "bg-[var(--badge-year-2022-bg)] text-[var(--badge-year-2022-fg)]";
       case "2019":
         return "bg-[var(--badge-year-2019-bg)] text-[var(--badge-year-2019-fg)]";
+      case "Practice":
+        return "bg-[var(--badge-practice-bg)] text-[var(--badge-practice-fg)]";
       default:
         return "bg-secondary text-secondary-foreground";
     }

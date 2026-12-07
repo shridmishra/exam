@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="8" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 9 4 L 6 4 z" fill="#94a3b8" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="480" fill="#ffffff" />
+  <text x="450" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+    Flat Plate Interior Panel (5.5 m × 5.5 m, No Drop &amp; No Column Head) — IS 456:2000 Detailing
+  </text>
+
+  <!-- LEFT CARD: PLAN REINFORCEMENT DETAILING -->
+  <g transform="translate(16, 40)">
+    <rect x="0" y="0" width="470" height="424" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="235" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+      Plan: Column &amp; Middle Strip Reinforcement Layout (all dims in mm)
+    </text>
+
+    <!-- Top Strip Headers -->
+    <text x="122" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Column Strip</text>
+    <text x="232" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Middle Strip</text>
+    <text x="342" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Column Strip</text>
+
+    <!-- Left Strip Headers (rotated) -->
+    <text x="22" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" transform="rotate(-90 22 106)">Column Strip</text>
+    <text x="22" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e" transform="rotate(-90 22 216)">Middle Strip</text>
+    <text x="22" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" transform="rotate(-90 22 326)">Column Strip</text>
+
+    <!-- Panel Base (67..397 => 330x330; 110px per 2750mm strip) -->
+    <rect x="67" y="51" width="330" height="330" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+
+    <!-- Column Strip Shading -->
+    <rect x="67" y="51" width="110" height="330" fill="#dbeafe" fill-opacity="0.28" />
+    <rect x="287" y="51" width="110" height="330" fill="#dbeafe" fill-opacity="0.28" />
+    <rect x="67" y="51" width="330" height="110" fill="#dbeafe" fill-opacity="0.28" />
+    <rect x="67" y="271" width="330" height="110" fill="#dbeafe" fill-opacity="0.28" />
+
+    <!-- Strip Division Lines -->
+    <line x1="177" y1="46" x2="177" y2="386" stroke="#64748b" stroke-width="1" />
+    <line x1="287" y1="46" x2="287" y2="386" stroke="#64748b" stroke-width="1" />
+    <line x1="62" y1="161" x2="402" y2="161" stroke="#64748b" stroke-width="1" />
+    <line x1="62" y1="271" x2="402" y2="271" stroke="#64748b" stroke-width="1" />
+
+    <!-- Column Centerlines (dashed) -->
+    <line x1="122" y1="51" x2="122" y2="381" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" />
+    <line x1="342" y1="51" x2="342" y2="381" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" />
+    <line x1="67" y1="106" x2="397" y2="106" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" />
+    <line x1="67" y1="326" x2="397" y2="326" stroke="#475569" stroke-width="1" stroke-dasharray="6 4" />
+
+    <!-- 4 Square Columns (500x500 mm => 20x20 px) -->
+    <rect x="112" y="96" width="20" height="20" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="332" y="96" width="20" height="20" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="112" y="316" width="20" height="20" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="332" y="316" width="20" height="20" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+
+    <!-- Top Negative Bars over Columns (Red dashed: 12 phi @ 140 c/c) -->
+    <!-- Top-left column X & Y -->
+    <g stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3.5 2.5">
+      <line x1="72" y1="74" x2="174" y2="74" />
+      <line x1="72" y1="81" x2="174" y2="81" />
+      <line x1="72" y1="88" x2="174" y2="88" />
+      <line x1="142" y1="56" x2="142" y2="172" />
+      <line x1="149" y1="56" x2="149" y2="172" />
+      <line x1="156" y1="56" x2="156" y2="172" />
+      <!-- Top-right column X & Y -->
+      <line x1="290" y1="74" x2="392" y2="74" />
+      <line x1="290" y1="81" x2="392" y2="81" />
+      <line x1="290" y1="88" x2="392" y2="88" />
+      <line x1="308" y1="56" x2="308" y2="172" />
+      <line x1="315" y1="56" x2="315" y2="172" />
+      <line x1="322" y1="56" x2="322" y2="172" />
+      <!-- Middle Strip Negative X across right column line (12 phi @ 275) -->
+      <line x1="290" y1="186" x2="392" y2="186" stroke="#dc2626" />
+      <line x1="290" y1="194" x2="392" y2="194" stroke="#dc2626" />
+    </g>
+
+    <!-- Bottom Positive Bars in Column Strip (Blue solid: 12 phi @ 275 c/c) -->
+    <g stroke="#1d4ed8" stroke-width="1.6">
+      <!-- Top Column Strip horizontal bottom bars -->
+      <line x1="148" y1="138" x2="318" y2="138" />
+      <line x1="148" y1="146" x2="318" y2="146" />
+      <line x1="148" y1="154" x2="318" y2="154" />
+      <!-- Bottom Column Strip horizontal bottom bars -->
+      <line x1="148" y1="278" x2="318" y2="278" />
+      <line x1="148" y1="286" x2="318" y2="286" />
+      <line x1="148" y1="294" x2="318" y2="294" />
+      <!-- Vertical column strip stubs at edges -->
+      <line x1="67" y1="138" x2="90" y2="138" />
+      <line x1="67" y1="146" x2="90" y2="146" />
+      <line x1="374" y1="138" x2="397" y2="138" />
+      <line x1="374" y1="146" x2="397" y2="146" />
+      <line x1="67" y1="286" x2="90" y2="286" />
+      <line x1="67" y1="294" x2="90" y2="294" />
+      <line x1="374" y1="286" x2="397" y2="286" />
+      <line x1="374" y1="294" x2="397" y2="294" />
+      <!-- Middle Strip Negative vertical stubs at top/bottom edges -->
+      <line x1="224" y1="51" x2="224" y2="74" />
+      <line x1="232" y1="51" x2="232" y2="74" />
+      <line x1="240" y1="51" x2="240" y2="74" />
+      <line x1="224" y1="358" x2="224" y2="381" />
+      <line x1="232" y1="358" x2="232" y2="381" />
+      <line x1="240" y1="358" x2="240" y2="381" />
+    </g>
+
+    <!-- Bottom Positive Bars in Middle Strip (Teal solid: 10 phi @ 275 c/c) -->
+    <g stroke="#0f766e" stroke-width="1.6">
+      <!-- Horizontal middle strip bars -->
+      <line x1="164" y1="208" x2="300" y2="208" />
+      <line x1="164" y1="216" x2="300" y2="216" />
+      <line x1="164" y1="224" x2="300" y2="224" />
+      <!-- Vertical middle strip bars -->
+      <line x1="224" y1="126" x2="224" y2="306" />
+      <line x1="232" y1="126" x2="232" y2="306" />
+      <line x1="240" y1="126" x2="240" y2="306" />
+    </g>
+
+    <!-- Callout Pills & Arrows -->
+    <!-- 12@140 CS Top -->
+    <rect x="70" y="55" width="76" height="15" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#fecaca" stroke-width="0.8" />
+    <text x="108" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">12φ @ 140 (Top)</text>
+    <line x1="112" y1="70" x2="112" y2="80" stroke="#dc2626" stroke-width="1" marker-end="url(#arr-red)" />
+    <line x1="126" y1="70" x2="141" y2="100" stroke="#dc2626" stroke-width="1" marker-end="url(#arr-red)" />
+
+    <!-- 12@275 CS Bot -->
+    <rect x="192" y="114" width="80" height="15" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#bfdbfe" stroke-width="0.8" />
+    <text x="232" y="125" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">12φ @ 275 (Bot)</text>
+    <line x1="252" y1="129" x2="264" y2="137" stroke="#1d4ed8" stroke-width="1" marker-end="url(#arr-blue)" />
+
+    <!-- 10@275 MS Bot -->
+    <rect x="250" y="168" width="80" height="15" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#99f6e4" stroke-width="0.8" />
+    <text x="290" y="179" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">10φ @ 275 (Bot)</text>
+    <line x1="264" y1="183" x2="242" y2="195" stroke="#0f766e" stroke-width="1" marker-end="url(#arr-teal)" />
+    <line x1="286" y1="183" x2="274" y2="207" stroke="#0f766e" stroke-width="1" marker-end="url(#arr-teal)" />
+
+    <!-- 12@275 MS Top & CS Bot -->
+    <rect x="192" y="302" width="80" height="15" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#bfdbfe" stroke-width="0.8" />
+    <text x="232" y="313" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">12φ @ 275 (CS/MS)</text>
+    <line x1="210" y1="302" x2="200" y2="295" stroke="#1d4ed8" stroke-width="1" marker-end="url(#arr-blue)" />
+    <line x1="246" y1="317" x2="241" y2="360" stroke="#1d4ed8" stroke-width="1" marker-end="url(#arr-blue)" />
+
+    <!-- Bottom Dimension Lines (2750 | 2750 | 2750) -->
+    <line x1="67" y1="395" x2="177" y2="395" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <line x1="177" y1="395" x2="287" y2="395" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <line x1="287" y1="395" x2="397" y2="395" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <rect x="104" y="388" width="36" height="13" fill="#f8fafc" />
+    <rect x="214" y="388" width="36" height="13" fill="#f8fafc" />
+    <rect x="324" y="388" width="36" height="13" fill="#f8fafc" />
+    <text x="122" y="398" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+    <text x="232" y="398" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+    <text x="342" y="398" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+    <text x="232" y="414" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Column c/c Spacing L₁ = 5500 mm (5.5 m)</text>
+
+    <!-- Right Dimension Lines (2750 | 2750 | 2750) -->
+    <line x1="418" y1="51" x2="418" y2="161" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <line x1="418" y1="161" x2="418" y2="271" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <line x1="418" y1="271" x2="418" y2="381" stroke="#0f172a" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <text x="442" y="109" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+    <text x="442" y="219" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+    <text x="442" y="329" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">2750</text>
+  </g>
+
+  <!-- RIGHT CARD: CROSS-SECTION & CRITICAL PUNCHING SHEAR -->
+  <g transform="translate(500, 40)">
+    <rect x="0" y="0" width="384" height="424" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="192" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+      Section &amp; Punching Shear Check (No Drop / Head)
+    </text>
+
+    <!-- Cross Section Elevation -->
+    <text x="192" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">
+      Cross-Section Through Column Strip (D = 210 mm, d = 174 mm)
+    </text>
+    <!-- Slab + Two Columns -->
+    <polygon points="24,66 360,66 360,98 296,98 296,152 272,152 272,98 112,98 112,152 88,152 88,98 24,98"
+             fill="url(#conc)" stroke="#0f172a" stroke-width="1.5" />
+    <!-- Top negative bars (0.30 L1 = 1650 mm) -->
+    <line x1="28" y1="73" x2="148" y2="73" stroke="#dc2626" stroke-width="2.4" />
+    <line x1="236" y1="73" x2="356" y2="73" stroke="#dc2626" stroke-width="2.4" />
+    <!-- Bottom positive bars -->
+    <line x1="34" y1="91" x2="350" y2="91" stroke="#1d4ed8" stroke-width="2.2" />
+    <!-- Labels -->
+    <rect x="163" y="53" width="58" height="13" rx="3" fill="#f8fafc" />
+    <text x="192" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">12φ @ 140 (Top)</text>
+    <rect x="118" y="106" width="148" height="14" rx="3" fill="#ffffff" fill-opacity="0.95" />
+    <text x="192" y="116" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">Bot: 12φ @ 275 (CS) / 10φ @ 275 (MS)</text>
+    <text x="100" y="165" text-anchor="middle" font-size="8.5" font-weight="600" fill="#0f172a">500×500 Col</text>
+    <text x="284" y="165" text-anchor="middle" font-size="8.5" font-weight="600" fill="#0f172a">500×500 Col</text>
+    <line x1="100" y1="176" x2="284" y2="176" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+    <rect x="136" y="169" width="112" height="13" fill="#f8fafc" />
+    <text x="192" y="179" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">L₁ = 5.5 m (Ln = 5.0 m)</text>
+
+    <!-- Divider -->
+    <line x1="20" y1="196" x2="364" y2="196" stroke="#cbd5e1" stroke-width="1" />
+
+    <!-- Punching Shear Detail -->
+    <text x="192" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">
+      Two-Way Punching Shear Perimeter (davg/2 = 84 mm)
+    </text>
+
+    <!-- Square Column + Critical Section -->
+    <rect x="82" y="232" width="220" height="96" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <rect x="136" y="238" width="84" height="84" fill="#ecfdf5" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3" />
+    <rect x="153" y="255" width="50" height="50" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <text x="178" y="283" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">500×500</text>
+    <text x="228" y="274" font-size="8.5" font-weight="700" fill="#15803d">668×668 mm</text>
+    <text x="228" y="286" font-size="8" fill="#15803d">(davg/2 from face)</text>
+
+    <!-- Summary Results Card -->
+    <rect x="20" y="338" width="344" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="32" y="356" font-size="9.5" font-weight="700" fill="#0f172a">Design Summary (M25, Fe 415, Moderate Cover = 30 mm):</text>
+    <text x="32" y="374" font-size="9" fill="#334155">• Thickness: D = 210 mm, d = 174 mm (davg = 168 mm), αc = 3.86 &gt; αc,min</text>
+    <text x="32" y="390" font-size="9" font-weight="700" fill="#15803d">• Punching Shear: b₀ = 2672 mm, τv = 1.021 MPa &lt; 1.25 MPa [Safe]</text>
+    <text x="32" y="405" font-size="9" font-weight="700" fill="#15803d">• One-Way Shear: τv = 0.213 MPa &lt; τc = 0.46 MPa (Table 19) [Safe]</text>
+  </g>
+</svg>

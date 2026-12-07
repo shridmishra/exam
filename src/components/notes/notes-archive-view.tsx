@@ -49,6 +49,7 @@ export function NotesArchiveView({
   const [scratchpadPreview, setScratchpadPreview] = useState(false);
 
   const getYearBadgeVariant = (year: string) => {
+    if (year.toLowerCase() === "practice") return "practice";
     if (year.startsWith("2026")) return "year2026";
     if (year.startsWith("2025")) return "year2025";
     if (year.startsWith("2024")) return "year2024";
@@ -383,7 +384,9 @@ export function NotesArchiveView({
                                   variant={getYearBadgeVariant(q.year)}
                                   className="text-[10px] cursor-help select-none"
                                   title={
-                                    q.repeat_years && q.repeat_years.length > 1
+                                    q.year.toLowerCase() === "practice"
+                                      ? "Practice Question (Not from PYQ)"
+                                      : q.repeat_years && q.repeat_years.length > 1
                                       ? `Repeated in: ${q.repeat_years.join(", ")}`
                                       : `${q.year} Examination Paper`
                                   }
@@ -419,7 +422,9 @@ export function NotesArchiveView({
                                 </div>
                               ) : (
                                 <span className="text-[10.5px]">
-                                  {q.year} Examination Paper (Not repeated)
+                                  {q.year.toLowerCase() === "practice"
+                                    ? "Practice Question (Not from PYQ)"
+                                    : `${q.year} Examination Paper (Not repeated)`}
                                 </span>
                               )}
                             </TooltipContent>

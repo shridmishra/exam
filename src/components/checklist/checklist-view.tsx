@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 function getYearBadgeVariant(year: string) {
   const y = String(year);
+  if (y.toLowerCase() === "practice") return "practice" as const;
   if (y.startsWith("2026")) return "year2026" as const;
   if (y.startsWith("2025")) return "year2025" as const;
   if (y.startsWith("2024")) return "year2024" as const;
@@ -441,6 +442,11 @@ export function ChecklistView({
     [years, hiddenYearsSet]
   );
 
+  const visibleExamYears = useMemo(
+    () => visibleYears.filter((y) => /^\d{4}$/.test(y)),
+    [visibleYears]
+  );
+
   // Active-year questions (excluding questions belonging to toggled-off years)
   const visibleYearQuestions = useMemo(
     () =>
@@ -581,15 +587,15 @@ export function ChecklistView({
       const rawMultNum = parseInt(q.repeat_multiplier || "", 10);
       const rawMult =
         !Number.isNaN(rawMultNum) && rawMultNum > 1
-          ? `${Math.min(rawMultNum, visibleYears.length)}x`
+          ? `${Math.min(rawMultNum, visibleExamYears.length)}x`
           : uniqueSortedRaw.length > 1
-          ? `${Math.min(uniqueSortedRaw.length, visibleYears.length)}x`
+          ? `${Math.min(uniqueSortedRaw.length, visibleExamYears.length)}x`
           : "1x";
 
       const canDeriveFromActive =
         hasClusterSource || uniqueSortedRaw.length > 1 || hiddenYearsSet.size > 0;
 
-      const activeCount = Math.min(activeYears.length, visibleYears.length);
+      const activeCount = Math.min(activeYears.length, visibleExamYears.length);
       const multiplier = canDeriveFromActive
         ? activeCount > 1
           ? `${activeCount}x`
@@ -606,7 +612,7 @@ export function ChecklistView({
     }
 
     return map;
-  }, [questions, clusterYearsMap, hiddenYearsSet, visibleYears.length]);
+  }, [questions, clusterYearsMap, hiddenYearsSet, visibleExamYears.length]);
 
   // Deferred search value to ensure responsive 60fps/120fps input typing
   const deferredSearch = useDeferredValue(filters.search);
@@ -1292,13 +1298,15 @@ export function ChecklistView({
               <div className="flex items-center justify-between pb-1.5 pt-2 border-b border-border/30">
                 <div className="flex items-center gap-2.5">
                   <Badge
-                    variant={(["2026", "2025", "2024", "2023", "2022", "2019"].includes(String(sec.year)) ? `year${sec.year}` : "secondary") as any}
+                    variant={getYearBadgeVariant(sec.year)}
                     className="text-xs px-2.5 py-0.5 font-bold"
                   >
                     {sec.year}
                   </Badge>
                   <h2 className="font-heading text-base sm:text-lg font-semibold tracking-tight text-foreground">
-                    Examination Paper
+                    {sec.year.toLowerCase() === "practice"
+                      ? "Practice & Example Questions"
+                      : "Examination Paper"}
                   </h2>
                   <Badge variant="subtle" className="text-xs tabular-nums text-muted-foreground font-medium">
                     {yearCounts[sec.year]?.done || 0}/{yearCounts[sec.year]?.total || 0} Done

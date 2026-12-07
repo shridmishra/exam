@@ -15,6 +15,7 @@ export interface Question {
   repeat_multiplier: string;
   cluster_id: string | null;
   repeat_years?: string[];
+  tag?: string | null;
   question: string;
   solution: string;
   formatted_solution?: string;

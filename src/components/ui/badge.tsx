@@ -22,6 +22,7 @@ const badgeVariants = cva(
         year2023: "bg-[var(--badge-year-2023-bg)] text-[var(--badge-year-2023-fg)]",
         year2022: "bg-[var(--badge-year-2022-bg)] text-[var(--badge-year-2022-fg)]",
         year2019: "bg-[var(--badge-year-2019-bg)] text-[var(--badge-year-2019-fg)]",
+        practice: "bg-[var(--badge-practice-bg)] text-[var(--badge-practice-fg)]",
         repeat5x: "bg-[var(--badge-repeat-5x-bg)] text-[var(--badge-repeat-5x-fg)]",
         repeat4x: "bg-[var(--badge-repeat-4x-bg)] text-[var(--badge-repeat-4x-fg)]",
         repeat3x: "bg-[var(--badge-repeat-3x-bg)] text-[var(--badge-repeat-3x-fg)]",

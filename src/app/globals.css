@@ -195,6 +195,9 @@
     --badge-year-2019-bg: #fef2f2;
     --badge-year-2019-fg: #b91c1c;
 
+    --badge-practice-bg: #eef2ff;
+    --badge-practice-fg: #3730a3;
+
     /* Repeat badges */
     --badge-repeat-5x-bg: #fdf2f8;
     --badge-repeat-5x-fg: #be185d;
@@ -350,6 +353,9 @@
 
     --badge-year-2019-bg: rgba(185, 28, 28, 0.3);
     --badge-year-2019-fg: #fca5a5;
+
+    --badge-practice-bg: rgba(67, 56, 202, 0.32);
+    --badge-practice-fg: #a5b4fc;
 
     /* Repeat badges */
     --badge-repeat-5x-bg: rgba(190, 24, 93, 0.3);

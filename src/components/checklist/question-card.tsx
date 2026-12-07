@@ -179,6 +179,7 @@ export const QuestionCard = React.memo(
     }, [repeatMultiplier, question.repeat_multiplier, sortedRepeatYears.length]);
 
     const getYearBadgeVariant = (year: string) => {
+      if (year.toLowerCase() === "practice") return "practice";
       if (year.startsWith("2026")) return "year2026";
       if (year.startsWith("2025")) return "year2025";
       if (year.startsWith("2024")) return "year2024";
@@ -187,6 +188,8 @@ export const QuestionCard = React.memo(
       if (year.startsWith("2019")) return "year2019";
       return "secondary";
     };
+
+    const isPracticeQuestion = question.year.toLowerCase() === "practice";
 
     const getRepeatBadgeVariant = (rep?: string) => {
       switch (rep?.toLowerCase()) {
@@ -317,7 +320,9 @@ export const QuestionCard = React.memo(
                     variant={getYearBadgeVariant(question.year)}
                     className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 shrink-0 select-none cursor-help hover:opacity-90 transition-opacity"
                     title={
-                      isRepeated
+                      isPracticeQuestion
+                        ? "Practice Question (Not from PYQ paper)"
+                        : isRepeated
                         ? `Repeated in: ${sortedRepeatYears.join(", ")}`
                         : `${question.year} Examination Paper (Not repeated)`
                     }
@@ -331,7 +336,22 @@ export const QuestionCard = React.memo(
                 align="start"
                 className="max-w-[280px] p-2.5"
               >
-                {isRepeated ? (
+                {isPracticeQuestion ? (
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground/90">
+                      <Badge
+                        variant="practice"
+                        className="text-[10.5px] px-1.5 py-0.5 font-bold"
+                      >
+                        Practice
+                      </Badge>
+                      <span>{question.tag || "Worked Example"}</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Additional solved practice question (not from a university PYQ paper).
+                    </p>
+                  </div>
+                ) : isRepeated ? (
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-3 text-[11px] font-semibold text-foreground/90">
                       <span>Repeated in {sortedRepeatYears.length} Exam Papers</span>
@@ -410,6 +430,16 @@ export const QuestionCard = React.memo(
             >
               {question.marks}M
             </Badge>
+
+            {question.tag && (
+              <Badge
+                variant="practice"
+                className="text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-medium shrink-0"
+                title={`Tag: ${question.tag} (Non-PYQ)`}
+              >
+                {question.tag}
+              </Badge>
+            )}
 
             {effectiveRepeatMultiplier && (
               <Tooltip>
