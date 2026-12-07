@@ -1044,8 +1044,8 @@
 }
 
 .sol-math-block {
-  margin: 0.7rem 0;
-  padding: 0.4rem 0 0.4rem 0.5rem;
+  margin: 1.25rem 0;
+  padding: 0.55rem 0 0.55rem 0.65rem;
   background-color: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -1056,8 +1056,12 @@
   overscroll-behavior-x: contain;
   max-width: 100%;
   font-size: 1.25rem;
-  line-height: 1.75;
+  line-height: 1.8;
   color: hsl(var(--foreground) / 0.96);
+}
+
+.sol-math-block + .sol-math-block {
+  margin-top: 1.35rem;
 }
 
 .sol-math-block .katex {
@@ -1065,7 +1069,7 @@
 }
 
 .sol-math-block .katex-display {
-  margin: 0.2rem 0 !important;
+  margin: 0.35rem 0 !important;
   overflow: visible !important;
   text-align: left !important;
 }
@@ -1384,12 +1388,16 @@
   }
 
   .sol-math-block {
-    margin: 0.45rem 0;
-    padding: 0.15rem 0;
+    margin: 0.95rem 0;
+    padding: 0.35rem 0;
     font-size: 1.125rem;
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
+  }
+
+  .sol-math-block + .sol-math-block {
+    margin-top: 1.05rem;
   }
 
   .sol-table {

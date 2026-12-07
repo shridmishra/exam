@@ -167,7 +167,7 @@
 }
 
 .answer-content .sol-sublist:has(.mfrac) {
-  gap: 1.3rem;
+  gap: 1.55rem;
 }
 
 .answer-content .sol-sublist > li {
@@ -203,12 +203,12 @@
 
 .answer-content .sol-eq-line {
   display: block;
-  margin-top: 0.55rem;
+  margin-top: 0.9rem;
   padding-left: 0.15rem;
 }
 
 .answer-content .sol-eq-line + .sol-eq-line {
-  margin-top: 0.65rem;
+  margin-top: 1.1rem;
 }
 
 .answer-content .sol-inline-note {
@@ -283,23 +283,23 @@
 }
 
 .answer-content .sol-math-block {
-  margin: 0.55rem 0 0.45rem 0;
-  padding: 0.2rem 0 0.2rem 1rem;
+  margin: 1.15rem 0 1.05rem 0;
+  padding: 0.4rem 0 0.4rem 1rem;
   border-left: none !important;
   font-size: var(--ans-math-block);
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--ans-math-color);
   text-align: left !important;
 }
 
 .answer-content .sol-math-block + .sol-math-block {
-  margin-top: 0.35rem;
+  margin-top: 1.25rem;
 }
 
 .answer-content .sol-math-block .katex-display,
 .answer-content .sol-math-block .katex-display > .katex {
   text-align: left !important;
-  margin: 0.15rem 0 !important;
+  margin: 0.35rem 0 !important;
 }
 
 .answer-content .sol-math-block .katex {
@@ -401,7 +401,11 @@
   }
 
   .answer-content .sol-math-block {
-    margin: 0.55rem 0 0.4rem 0;
-    padding: 0.2rem 0 0.2rem 0.7rem;
+    margin: 0.95rem 0 0.85rem 0;
+    padding: 0.3rem 0 0.3rem 0.7rem;
+  }
+
+  .answer-content .sol-math-block + .sol-math-block {
+    margin-top: 1.05rem;
   }
 }
