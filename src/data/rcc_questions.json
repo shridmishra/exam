@@ -1549,12 +1549,16 @@
     "bl": "BL4",
     "pi": "1.4.1",
     "topic": "Flat Plate Design (Without Drop & Column Head, 5.5m × 5.5m)",
-    "repeated": false,
-    "rep_frequency": "Practice Example",
-    "repeat_multiplier": "1x",
-    "cluster_id": "rcc_practice_flat_plate_interior",
+    "repeated": true,
+    "rep_frequency": "5 of 5 Papers",
+    "repeat_multiplier": "5x",
+    "cluster_id": "rcc_flat_slab_interior_design",
     "repeat_years": [
-      "Practice"
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2019"
     ],
     "tag": "Example",
     "question": "Design a flat plate (without drop and column head) supported on columns spaced at 5.5 m in both directions. The size of the column is 500 mm x 500 mm and the imposed load on the panel is 4 kN/m^2. The height of each floor is 3.5 m. The floor slab is exposed to moderate environment. Assume floor finishing load to be 1 kN/m^2 and use M25 concrete and Fe 415 grade steel (per IS 456:2000).",

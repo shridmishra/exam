@@ -158,7 +158,7 @@ export const QuestionCard = React.memo(
           ? question.repeat_years
           : [question.year];
       return Array.from(new Set(yrs.map(String))).sort(
-        (a, b) => Number(b) - Number(a)
+        (a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0)
       );
     }, [repeatYears, question.repeat_years, question.year]);
 

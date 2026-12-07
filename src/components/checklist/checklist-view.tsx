@@ -505,10 +505,11 @@ export function ChecklistView({
     const map = new Map<string, string[]>();
     const qMap = new Map(questions.map((q) => [q.id, q]));
 
-    // 1. Derive directly from actual questions sharing a cluster_id
+    // 1. Derive directly from actual exam questions (4-digit years) sharing a cluster_id
     const liveClusterYears = new Map<string, Set<string>>();
     for (const q of questions) {
       if (!q.cluster_id || !q.year) continue;
+      if (!/^\d{4}$/.test(String(q.year))) continue;
       let ySet = liveClusterYears.get(q.cluster_id);
       if (!ySet) {
         ySet = new Set<string>();
@@ -849,8 +850,13 @@ export function ChecklistView({
           const topics = Object.entries(topicMap).map(([key, qList]) => {
             const cluster = clusterMap.get(key) || null;
             const title = cluster?.title || qList[0].topic;
-            // Sort questions chronologically 2025 -> 2024 -> 2023 -> 2022
-            qList.sort((a, b) => Number(b.year) - Number(a.year));
+            // Sort questions chronologically 2025 -> 2024 -> 2023 -> 2022, with Practice after exam years
+            qList.sort((a, b) => {
+              const numA = parseInt(a.year, 10) || 0;
+              const numB = parseInt(b.year, 10) || 0;
+              if (numB !== numA) return numB - numA;
+              return String(a.year).localeCompare(String(b.year));
+            });
             return {
               topicKey: `${cfg.mult}::${uNum}::${key}`,
               cluster,

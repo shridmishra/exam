@@ -9998,7 +9998,7 @@ questions = [ { 'bl': 'BL2',
     'unit_name': 'Grid Floors / Grid Slabs',
     'year': 2019},
   { 'bl': 'BL4',
-    'cluster_id': None,
+    'cluster_id': 'rcc_flat_slab_interior_design',
     'co': 'CO5',
     'exam_session': 'Practice Example',
     'figure_caption': None,
@@ -10205,10 +10205,10 @@ questions = [ { 'bl': 'BL2',
                 'directions. The size of the column is 500 mm x 500 mm and the imposed load on the panel is 4 kN/m^2. '
                 'The height of each floor is 3.5 m. The floor slab is exposed to moderate environment. Assume floor '
                 'finishing load to be 1 kN/m^2 and use M25 concrete and Fe 415 grade steel (per IS 456:2000).',
-    'rep_count': '1x',
-    'rep_frequency': 'Practice Example',
-    'repeat_multiplier': '1x',
-    'repeated': False,
+    'rep_count': '5x',
+    'rep_frequency': '5 of 5 Papers',
+    'repeat_multiplier': '5x',
+    'repeated': True,
     'solution': '<div class="sol-diagram-box"><img src="/images/rcc/flat_plate_interior_detailing.svg" alt="Flat Plate '
                 'Interior Panel Reinforcement Detailing and Punching Shear Check" class="sol-diagram-img" '
                 'loading="lazy" /><span class="sol-diagram-caption">Figure: Flat Plate Interior Panel (5.5 m × 5.5 m, '

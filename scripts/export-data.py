@@ -173,7 +173,11 @@ def build_cluster_year_map(canon_clusters, raw_qs, total_papers):
     for c in canon_clusters:
         raw_q_ids = c.get("question_ids") or c.get("questions") or []
         q_ids = [item["id"] if isinstance(item, dict) else item for item in raw_q_ids]
-        matched_years = [str(q_map[qid]["year"]) for qid in q_ids if qid in q_map]
+        matched_years = [
+            str(q_map[qid]["year"])
+            for qid in q_ids
+            if qid in q_map and str(q_map[qid].get("year", "")).isdigit()
+        ]
         raw_years = matched_years if matched_years else (c.get("years") or [])
         years = sorted(
             {str(y) for y in raw_years},
