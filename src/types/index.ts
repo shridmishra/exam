@@ -21,6 +21,8 @@ export interface Question {
   formatted_solution?: string;
   figure_image?: string | null;
   figure_caption?: string | null;
+  pdf_url?: string | null;
+  pdf_label?: string | null;
 }
 
 export interface TopicCluster {

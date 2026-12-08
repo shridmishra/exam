@@ -248,7 +248,9 @@ def export_geotech():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -324,7 +326,9 @@ def export_dhs():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -391,7 +395,9 @@ def export_rcc():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -461,7 +467,9 @@ def export_sa2():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -522,7 +530,9 @@ def export_sa1():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -592,7 +602,9 @@ def export_geotech1():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON
@@ -662,7 +674,9 @@ def export_water():
             "question": q.get("question"),
             "solution": formatted_html or q.get("solution", ""),
             "figure_image": q.get("figure_image"),
-            "figure_caption": q.get("figure_caption")
+            "figure_caption": q.get("figure_caption"),
+            "pdf_url": q.get("pdf_url"),
+            "pdf_label": q.get("pdf_label")
         })
 
     # 1. Questions JSON

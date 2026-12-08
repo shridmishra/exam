@@ -251,7 +251,9 @@
       "rcc_2023_q1_or2",
       "rcc_2022_q5",
       "rcc_2019_q4",
-      "rcc_practice_flat_plate_interior"
+      "rcc_practice_flat_plate_interior",
+      "rcc_practice_flat_slab_drop_panel",
+      "rcc_practice_flat_slab_drop_column_head"
     ]
   },
   {

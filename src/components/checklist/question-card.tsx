@@ -10,6 +10,7 @@ import {
   Copy01Icon,
   Tick02Icon,
   Cancel01Icon,
+  Task01Icon,
 } from "@/components/ui/icons";
 import { toast } from "@/components/ui/sonner";
 import {
@@ -31,7 +32,7 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import { Badge, badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
@@ -441,6 +442,23 @@ export const QuestionCard = React.memo(
               </Badge>
             )}
 
+            {question.pdf_url && (
+              <a
+                href={question.pdf_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className={cn(
+                  badgeVariants({ variant: "sky" }),
+                  "gap-1 text-[10.5px] sm:text-xs px-1.5 sm:px-2 py-0.5 font-medium shrink-0 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer select-none"
+                )}
+                title={`Open ${question.pdf_label || "Solution PDF"} in new tab`}
+              >
+                <Task01Icon className="h-3 w-3 shrink-0" />
+                <span>{question.pdf_label || "Solution PDF"}</span>
+              </a>
+            )}
+
             {effectiveRepeatMultiplier && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -773,7 +791,7 @@ export const QuestionCard = React.memo(
             </div>
 
             {/* Bottom Hide Answer Affordance Button */}
-            <div className="mt-4 pt-1 flex items-center">
+            <div className="mt-4 pt-1 flex flex-wrap items-center gap-2">
               <span
                 className="font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-muted-foreground btn-surface-3d hover:text-foreground transition-all duration-150 select-none cursor-pointer active:scale-[0.98]"
                 onClick={(e) => {
@@ -794,6 +812,23 @@ export const QuestionCard = React.memo(
                 <span>Hide Answer</span>
                 <ChevronDownIcon className="h-3.5 w-3.5 rotate-180" />
               </span>
+
+              {question.pdf_url && (
+                <a
+                  href={question.pdf_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={cn(
+                    badgeVariants({ variant: "sky" }),
+                    "gap-1.5 px-2.5 py-1 text-xs font-medium hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer select-none"
+                  )}
+                  title={`Open ${question.pdf_label || "Solution PDF"}`}
+                >
+                  <Task01Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Open {question.pdf_label || "Solution PDF"}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
