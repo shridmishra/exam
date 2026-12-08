@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 520" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect width="660" height="520" fill="#ffffff" />
+  <text x="330" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Exam Sketch — Ext. &amp; Int. Panel Plan Detailing (7.2 m × 6.4 m, Drop 2.6 × 2.4 m)</text>
+  <line x1="128.0" y1="42" x2="128.0" y2="56" stroke="#0f172a" stroke-width="1" />
+  <line x1="212.0" y1="42" x2="212.0" y2="56" stroke="#0f172a" stroke-width="1" />
+  <line x1="376.0" y1="42" x2="376.0" y2="56" stroke="#0f172a" stroke-width="1" />
+  <line x1="500.0" y1="42" x2="500.0" y2="56" stroke="#0f172a" stroke-width="1" />
+  <text x="170.0" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Ext. Half-CS</text>
+  <text x="294.0" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Middle strip</text>
+  <text x="438.0" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Int. CS</text>
+  <line x1="88" y1="74.0" x2="106" y2="74.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="88" y1="192.0" x2="106" y2="192.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="88" y1="310.0" x2="106" y2="310.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="88" y1="428.0" x2="106" y2="428.0" stroke="#0f172a" stroke-width="1" />
+  <text x="102" y="133.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" transform="rotate(-90 102 133.0)">Column strip</text>
+  <text x="102" y="251.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" transform="rotate(-90 102 251.0)">Middle strip</text>
+  <text x="102" y="369.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" transform="rotate(-90 102 369.0)">Column strip</text>
+  <text x="119" y="251.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626" transform="rotate(-90 119 251.0)">EXTERIOR EDGE</text>
+  <path d="M 128.0 74.0 L 286.0 74.0 L 290.0 67.0 L 298.0 81.0 L 302.0 74.0 L 500.0 74.0 L 500.0 243.0 L 507.0 247.0 L 493.0 255.0 L 500.0 259.0 L 500.0 428.0 L 302.0 428.0 L 298.0 435.0 L 290.0 421.0 L 286.0 428.0 L 128.0 428.0 L 128.0 74.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+  <line x1="212.0" y1="74.0" x2="212.0" y2="428.0" stroke="#0f172a" stroke-width="0.9" />
+  <line x1="376.0" y1="74.0" x2="376.0" y2="428.0" stroke="#0f172a" stroke-width="0.9" />
+  <line x1="128.0" y1="192.0" x2="500.0" y2="192.0" stroke="#0f172a" stroke-width="0.9" />
+  <line x1="128.0" y1="310.0" x2="500.0" y2="310.0" stroke="#0f172a" stroke-width="0.9" />
+  <g stroke="#334155" stroke-width="0.9" stroke-dasharray="10 5">
+    <line x1="146.0" y1="74.0" x2="146.0" y2="428.0" />
+    <line x1="438.0" y1="74.0" x2="438.0" y2="428.0" />
+    <line x1="128.0" y1="133.0" x2="500.0" y2="133.0" />
+    <line x1="128.0" y1="369.0" x2="500.0" y2="369.0" />
+  </g>
+  <rect x="128.0" y="101.0" width="46" height="64" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+  <circle cx="146.0" cy="133.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="142.0" y1="133.0" x2="150.0" y2="133.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="146.0" y1="129.0" x2="146.0" y2="137.0" stroke="#0f172a" stroke-width="1" />
+  <rect x="128.0" y="337.0" width="46" height="64" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+  <circle cx="146.0" cy="369.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="142.0" y1="369.0" x2="150.0" y2="369.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="146.0" y1="365.0" x2="146.0" y2="373.0" stroke="#0f172a" stroke-width="1" />
+  <rect x="406.0" y="101.0" width="64" height="64" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+  <circle cx="438.0" cy="133.0" r="18" fill="none" stroke="#475569" stroke-width="1" />
+  <circle cx="438.0" cy="133.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="434.0" y1="133.0" x2="442.0" y2="133.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="438.0" y1="129.0" x2="438.0" y2="137.0" stroke="#0f172a" stroke-width="1" />
+  <rect x="406.0" y="337.0" width="64" height="64" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+  <circle cx="438.0" cy="369.0" r="18" fill="none" stroke="#475569" stroke-width="1" />
+  <circle cx="438.0" cy="369.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+  <line x1="434.0" y1="369.0" x2="442.0" y2="369.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="438.0" y1="365.0" x2="438.0" y2="373.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="156.0" y1="133.0" x2="420.0" y2="133.0" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+  <rect x="254.0" y="119.0" width="68" height="14" fill="#ffffff" />
+  <text x="288.0" y="130.0" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Ln = 5400</text>
+  <g stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 3">
+    <line x1="132.0" y1="101.0" x2="220.0" y2="101.0" />
+    <line x1="132.0" y1="108.0" x2="220.0" y2="108.0" />
+    <line x1="132.0" y1="115.0" x2="220.0" y2="115.0" />
+    <line x1="164.0" y1="78.0" x2="164.0" y2="214.0" />
+    <line x1="171.0" y1="78.0" x2="171.0" y2="214.0" />
+    <line x1="178.0" y1="78.0" x2="178.0" y2="214.0" />
+    <line x1="360.0" y1="101.0" x2="496.0" y2="101.0" />
+    <line x1="360.0" y1="108.0" x2="496.0" y2="108.0" />
+    <line x1="360.0" y1="115.0" x2="496.0" y2="115.0" />
+    <line x1="412.0" y1="78.0" x2="412.0" y2="214.0" />
+    <line x1="419.0" y1="78.0" x2="419.0" y2="214.0" />
+    <line x1="426.0" y1="78.0" x2="426.0" y2="214.0" />
+    <line x1="368.0" y1="223.0" x2="496.0" y2="223.0" />
+    <line x1="368.0" y1="231.0" x2="496.0" y2="231.0" />
+  </g>
+  <g stroke="#0f172a" stroke-width="1.35">
+    <line x1="194.0" y1="157.0" x2="394.0" y2="157.0" />
+    <line x1="194.0" y1="165.0" x2="394.0" y2="165.0" />
+    <line x1="194.0" y1="173.0" x2="394.0" y2="173.0" />
+    <line x1="194.0" y1="329.0" x2="394.0" y2="329.0" />
+    <line x1="194.0" y1="337.0" x2="394.0" y2="337.0" />
+    <line x1="194.0" y1="345.0" x2="394.0" y2="345.0" />
+    <line x1="476.0" y1="157.0" x2="500.0" y2="157.0" />
+    <line x1="476.0" y1="165.0" x2="500.0" y2="165.0" />
+    <line x1="476.0" y1="173.0" x2="500.0" y2="173.0" />
+    <line x1="476.0" y1="345.0" x2="500.0" y2="345.0" />
+    <line x1="476.0" y1="337.0" x2="500.0" y2="337.0" />
+    <line x1="476.0" y1="329.0" x2="500.0" y2="329.0" />
+    <line x1="288.0" y1="151.0" x2="288.0" y2="351.0" />
+    <line x1="294.0" y1="151.0" x2="294.0" y2="351.0" />
+    <line x1="300.0" y1="151.0" x2="300.0" y2="351.0" />
+    <line x1="288.0" y1="74.0" x2="288.0" y2="98.0" />
+    <line x1="288.0" y1="404.0" x2="288.0" y2="428.0" />
+    <line x1="294.0" y1="74.0" x2="294.0" y2="98.0" />
+    <line x1="294.0" y1="404.0" x2="294.0" y2="428.0" />
+    <line x1="300.0" y1="74.0" x2="300.0" y2="98.0" />
+    <line x1="300.0" y1="404.0" x2="300.0" y2="428.0" />
+    <line x1="194.0" y1="243.0" x2="394.0" y2="243.0" />
+    <line x1="194.0" y1="251.0" x2="394.0" y2="251.0" />
+    <line x1="194.0" y1="259.0" x2="394.0" y2="259.0" />
+    <line x1="476.0" y1="243.0" x2="500.0" y2="243.0" />
+    <line x1="476.0" y1="251.0" x2="500.0" y2="251.0" />
+    <line x1="476.0" y1="259.0" x2="500.0" y2="259.0" />
+  </g>
+  <rect x="134.0" y="80.0" width="76" height="16" fill="#ffffff" fill-opacity="0.95" />
+  <text x="136.0" y="92.0" font-size="11.5" font-weight="700" fill="#0f172a">#12 at 250</text>
+  <line x1="182.0" y1="94.0" x2="190.0" y2="108.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <rect x="394.0" y="80.0" width="100" height="16" fill="#ffffff" fill-opacity="0.95" />
+  <text x="490.0" y="92.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">#12 at 160 (Int)</text>
+  <line x1="438.0" y1="96.0" x2="419.0" y2="125.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <line x1="452.0" y1="96.0" x2="464.0" y2="108.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <rect x="320.0" y="137.0" width="78" height="16" fill="#ffffff" fill-opacity="0.96" />
+  <text x="359.0" y="149.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">#12 at 190</text>
+  <line x1="342.0" y1="152.0" x2="302.0" y2="161.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <line x1="368.0" y1="153.0" x2="358.0" y2="165.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <rect x="314.0" y="209.0" width="78" height="16" fill="#ffffff" fill-opacity="0.96" />
+  <text x="316.0" y="221.0" font-size="11.5" font-weight="700" fill="#0f172a">#10 at 200</text>
+  <line x1="316.0" y1="223.0" x2="302.0" y2="235.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <line x1="340.0" y1="225.0" x2="322.0" y2="243.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <rect x="320.0" y="361.0" width="78" height="15" fill="#ffffff" fill-opacity="0.96" />
+  <text x="322.0" y="373.0" font-size="11.5" font-weight="700" fill="#0f172a">#10 at 200</text>
+  <line x1="326.0" y1="375.0" x2="302.0" y2="414.0" stroke="#0f172a" stroke-width="1" marker-end="url(#arr)" />
+  <line x1="128.0" y1="442.0" x2="128.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="212.0" y1="442.0" x2="212.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="128.0" y1="447.0" x2="212.0" y2="447.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="152.0" y="439.0" width="36.0" height="15" fill="#ffffff" />
+  <text x="170.0" y="450.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">1600</text>
+  <line x1="212.0" y1="442.0" x2="212.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="376.0" y1="442.0" x2="376.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="212.0" y1="447.0" x2="376.0" y2="447.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="276.0" y="439.0" width="36.0" height="15" fill="#ffffff" />
+  <text x="294.0" y="450.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">4000</text>
+  <line x1="376.0" y1="442.0" x2="376.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="500.0" y1="442.0" x2="500.0" y2="452.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="376.0" y1="447.0" x2="500.0" y2="447.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="420.0" y="439.0" width="36.0" height="15" fill="#ffffff" />
+  <text x="438.0" y="450.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">3200</text>
+  <line x1="516.0" y1="74.0" x2="526.0" y2="74.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="516.0" y1="192.0" x2="526.0" y2="192.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="521.0" y1="74.0" x2="521.0" y2="192.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="512.0" y="117.0" width="18" height="32" fill="#ffffff" />
+  <text x="524.5" y="133.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" transform="rotate(-90 524.5 133.0)">3200</text>
+  <line x1="516.0" y1="192.0" x2="526.0" y2="192.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="516.0" y1="310.0" x2="526.0" y2="310.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="521.0" y1="192.0" x2="521.0" y2="310.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="512.0" y="235.0" width="18" height="32" fill="#ffffff" />
+  <text x="524.5" y="251.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" transform="rotate(-90 524.5 251.0)">3200</text>
+  <line x1="516.0" y1="310.0" x2="526.0" y2="310.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="516.0" y1="428.0" x2="526.0" y2="428.0" stroke="#0f172a" stroke-width="1" />
+  <line x1="521.0" y1="310.0" x2="521.0" y2="428.0" stroke="#0f172a" stroke-width="1.1" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="512.0" y="353.0" width="18" height="32" fill="#ffffff" />
+  <text x="524.5" y="369.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a" transform="rotate(-90 524.5 369.0)">3200</text>
+  <text x="330" y="486" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Long Span L1 = 7200 mm, Short Span L2 = 6400 mm, ts = 230 mm, Drop = 310 mm (M20, Fe 415)</text>
+  <text x="330" y="504" text-anchor="middle" font-size="9.5" fill="#64748b">Dashed lines = Top (Negative) bars over supports  |  Solid lines = Bottom (Positive) bars  |  All dims in mm</text>
+</svg>
