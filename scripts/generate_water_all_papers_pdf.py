@@ -4,7 +4,7 @@ scripts/generate_water_all_papers_pdf.py
 Perspective-crops, straightens, enhances readability (removing shadows, desk
 margins, fingers, and blank paper halves), and combines all Water & Wastewater
 Treatment Technologies (CE 31703) PYQ question paper images in chronological
-descending order (2026 -> 2024 -> 2023 -> 2022 -> 2019) into a zero-wasted-space
+descending order (2026 -> 2025 -> 2024 -> 2023 -> 2022 -> 2019) into a zero-wasted-space
 image-only PDF.
 """
 
@@ -20,7 +20,7 @@ PAPERS_DIR = REPO_ROOT / "subjects" / "water" / "papers"
 OUT_PDF = REPO_ROOT / "public" / "downloads" / "Water_All_PYQ_Papers.pdf"
 OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
 
-# Order: 2026 -> 2024 -> 2023 -> 2022 -> 2019
+# Order: 2026 -> 2025 -> 2024 -> 2023 -> 2022 -> 2019
 # Quads are (TL, TR, BR, BL) in source image pixel coordinates.
 PAGES = [
     {
@@ -48,6 +48,32 @@ PAGES = [
         "gamma": 1.15,
         "max_k": 11,
         "blur_r": 2,
+    },
+    {
+        "file": "2025_p1.jpg",
+        "year": "2025",
+        "exam": "April 2025 Examination",
+        "page_label": "Page 1 of 2",
+        "quad": [(18, 52), (578, 12), (606, 1008), (32, 1008)],
+        "white_cut": 186,
+        "black_cut": 64,
+        "dark_mult": 0.28,
+        "gamma": 1.05,
+        "max_k": 15,
+        "blur_r": 4,
+    },
+    {
+        "file": "2025_p2.jpg",
+        "year": "2025",
+        "exam": "April 2025 Examination",
+        "page_label": "Page 2 of 2",
+        "quad": [(80, 32), (650, 52), (640, 574), (64, 564)],
+        "white_cut": 186,
+        "black_cut": 64,
+        "dark_mult": 0.28,
+        "gamma": 1.05,
+        "max_k": 15,
+        "blur_r": 4,
     },
     {
         "file": "2024_p1.png",
@@ -271,7 +297,7 @@ def main() -> None:
 
     doc.set_metadata(
         {
-            "title": "Water & Wastewater Treatment Technologies (CE 31703) - All PYQ Papers (2026, 2024, 2023, 2022, 2019)",
+            "title": "Water & Wastewater Treatment Technologies (CE 31703) - All PYQ Papers (2026, 2025, 2024, 2023, 2022, 2019)",
             "subject": "CE 31703 Water & Wastewater Treatment Technologies Previous Year Question Papers",
         }
     )

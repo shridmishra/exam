@@ -4,12 +4,13 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Breakpoint Chlorination: 4 Stages, Chemistry & Graph",
-    "rep_frequency": "80% High Probability (4/5 Papers)",
+    "rep_frequency": "83% High Probability (5/6 Papers)",
     "priority": "HIGH",
-    "years": ["2026", "2024", "2023", "2022"],
-    "repeat_multiplier": "4x",
+    "years": ["2026", "2025", "2024", "2023", "2022"],
+    "repeat_multiplier": "5x",
     "questions": [
       "water_2026_q3_d",
+      "water_2025_q3_c",
       "water_2024_q3_d",
       "water_2023_q3_d",
       "water_2022_q3_d"
@@ -21,23 +22,143 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Plain Sedimentation Tank Design Numerical (Water)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
     "priority": "HIGH",
-    "years": ["2026", "2024", "2023"],
-    "repeat_multiplier": "3x",
+    "years": ["2026", "2025", "2024", "2023"],
+    "repeat_multiplier": "4x",
     "questions": [
       "water_2026_q1_e",
+      "water_2025_q1_e",
       "water_2024_q1_e",
       "water_2023_q1_e"
     ],
     "master_solution": "<strong>Plain Sedimentation Tank Design Rules:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Volume &amp; Area:</strong> $V = Q \\cdot t_d$ ($t_d = 4\\text{--}6\\text{ hr}$ plain; $2\\text{--}4\\text{ hr}$ coagulated); $A_s = Q / v_0$ ($\\text{SOR} = 12\\text{--}18\\text{ m}^3/\\text{m}^2/\\text{d}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Geometry Checks:</strong> Rectangular $L = v_h \\cdot t_d$ ($v_h \\le 0.3\\text{ m/min}$, $L:B = 3\\text{--}5$, SWD $= 3.0\\text{--}4.5\\text{ m}$); Circular $D = \\sqrt{4A_s/\\pi}$.</li></ul>"
   },
   {
+    "id": "water_chlorination_stages",
+    "unit": 3,
+    "unit_name": "Disinfection & Chlorination",
+    "title": "Types & Stages of Chlorination (Plain, Pre, Post, Double, Super)",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2024", "2023"],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2026_q3_b",
+      "water_2025_q3_b",
+      "water_2024_q3_b",
+      "water_2023_q3_e"
+    ],
+    "master_solution": "<strong>Chlorination Modes Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Plain:</strong> Sole treatment ($0.5\\text{--}1\\text{ mg/L}$) for clear water. <strong>Pre:</strong> Before settling ($2\\text{--}5\\text{ mg/L}$). <strong>Post:</strong> After filtration ($0.5\\text{--}1.5\\text{ mg/L}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Double:</strong> Pre + Post combined. <strong>Super:</strong> Heavy dose ($5\\text{--}15\\text{ mg/L}$) + dechlorination.</li></ul>"
+  },
+  {
+    "id": "water_primary_circular_pst_design",
+    "unit": 4,
+    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
+    "title": "Design of Primary Circular Sewage Sedimentation Tank",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2024", "2023"],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2026_q4_e",
+      "water_2025_q4_d",
+      "water_2024_q4_e",
+      "water_2023_q4_e"
+    ],
+    "master_solution": "<strong>Primary Circular Sewage Clarifier Design Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>CPHEEO Criteria:</strong> $\\text{SOR} = 35\\text{--}50\\text{ m}^3/\\text{m}^2/\\text{d}$, $t_d = 2.0\\text{--}2.5\\text{ hr}$, $\\text{SWD} = 2.5\\text{--}3.5\\text{ m}$, $\\text{WLR} \\le 125\\text{ m}^3/\\text{m/d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sizing:</strong> $A_s = Q/\\text{SOR}$, $D = \\sqrt{4A_s/\\pi}$, central feedwell + peripheral V-notch launder + central sludge hopper ($1:12$ floor slope).</li></ul>"
+  },
+  {
+    "id": "water_asp_process_variables",
+    "unit": 5,
+    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
+    "title": "Activated Sludge Process Variables (HRT, MCRT/Sludge Age, F/M, Mixing & Flow)",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2025", "2024", "2023", "2019"],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2025_q5_a",
+      "water_2025_q5_b",
+      "water_2024_q5_a",
+      "water_2023_q5_e",
+      "water_2019_q5_b"
+    ],
+    "master_solution": "<strong>ASP Control Variables Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>HRT ($\\theta = V/Q$):</strong> $4\\text{--}8\\text{ hr}$; <strong>MCRT / SRT ($\\theta_c = VX/P_x$):</strong> $5\\text{--}15\\text{ d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>$F/M = \\frac{Q S_0}{V X}$:</strong> $0.2\\text{--}0.5\\text{ d}^{-1}$; <strong>Mixing &amp; Flow:</strong> Plug flow vs CSTR; Conventional, Step Aeration, Contact Stabilization.</li></ul>"
+  },
+  {
+    "id": "water_sbr_process",
+    "unit": 5,
+    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
+    "title": "Sequencing Batch Reactor (SBR): Principle, Operating Cycles & Parameters",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2025", "2024", "2023", "2019"],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2025_q5_e",
+      "water_2024_q5_b",
+      "water_2023_q5_d",
+      "water_2019_q5_a",
+      "water_2019_q5_d"
+    ],
+    "master_solution": "<strong>Sequencing Batch Reactor (SBR) Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Cyclic Operation:</strong> Five phases in $4\\text{--}6\\text{ hr}$ cycle: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Parameters:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
+  },
+  {
+    "id": "water_stokes_settling_velocity",
+    "unit": 1,
+    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
+    "title": "Stokes' Law Assumptions & Discrete Settling Velocity Numericals",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2024"],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q1_d",
+      "water_2025_q1_d",
+      "water_2024_q1_b",
+      "water_2024_q1_d"
+    ],
+    "master_solution": "<strong>Stokes' Law &amp; Settling Velocity:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Equation:</strong> $v_s = \\dfrac{(G_s - 1) g d^2}{18\\nu}$ (valid for spherical discrete particles at $Re = \\frac{v_s d}{\\nu} &lt; 0.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Efficiency:</strong> $\\eta = \\min(1, v_s / v_0) \\times 100\\%$, where $v_0 = Q/A_s$.</li></ul>"
+  },
+  {
+    "id": "water_alum_sludge_numerical",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Alum Coagulation Sludge Solids & Volume Numerical (0.5 m³/s)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2023"],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q2_d",
+      "water_2025_q2_d",
+      "water_2023_q2_d"
+    ],
+    "master_solution": "<strong>Alum Sludge Solids &amp; Volume Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $1\\text{ mg/L}$ alum ($18\\text{H}_2\\text{O}$) yields $0.234\\text{ mg/L}$ $\\text{Al}(\\text{OH})_3$; $M_s = Q[\\Delta\\text{SS} + 0.234\\,D_{\\text{alum}}] = 1312.6\\text{ kg/d}$, $V_s = 0.436\\text{ m}^3/\\text{d}$, $V_{\\text{sludge}} = 43.61\\text{ m}^3/\\text{d}$.</li></ul>"
+  },
+  {
+    "id": "water_rsf_design_numerical",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Rapid Sand Filter (RSF) Unit Design Numerical (5% Backwash)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2024"],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q2_e",
+      "water_2025_q2_e",
+      "water_2024_q2_e"
+    ],
+    "master_solution": "<strong>RSF Sizing Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q_{\\text{filt}} = 1.05\\, Q_{\\text{MDD}}$, $t_{\\text{op}} = 23.5\\text{ hr} = 1410\\text{ min/d}$, $A = Q_{\\text{filt}}/(r_f \\cdot t_{\\text{op}})$, Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$ (+1 standby).</li></ul>"
+  },
+  {
     "id": "water_ssf_vs_rsf_design_criteria",
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Slow Sand vs Rapid Sand Filter: Mechanism, Comparison & Design Criteria",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
     "priority": "HIGH",
     "years": ["2023", "2022", "2019"],
     "repeat_multiplier": "3x",
@@ -54,7 +175,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Disinfection by Ozone (Ozonization Chemistry & Advantages)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2024", "2023", "2019"],
     "repeat_multiplier": "3x",
@@ -66,27 +187,27 @@
     "master_solution": "<strong>Ozonization Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Chemistry:</strong> $3\\text{O}_2 \\to 2\\text{O}_3$; in water $\\text{O}_3 \\to \\text{O}_2 + [\\text{O}]$ and $\\cdot\\text{OH}$ radicals oxidize viruses, cysts, color, and odor without THMs.</li><li><span class=\"sol-item-num\">2.</span> <strong>Limitation:</strong> Leaves no lasting distribution residual; higher power/capital cost.</li></ul>"
   },
   {
-    "id": "water_chlorination_stages",
+    "id": "water_residual_chlorine_tests",
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
-    "title": "Types & Stages of Chlorination (Plain, Pre, Post, Double, Super)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
-    "priority": "MEDIUM",
-    "years": ["2026", "2024", "2023"],
+    "title": "Tests for Residual Chlorine (Orthotolidine, OTA, DPD & Starch-Iodide)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": ["2026", "2025", "2024"],
     "repeat_multiplier": "3x",
     "questions": [
-      "water_2026_q3_b",
-      "water_2024_q3_b",
-      "water_2023_q3_e"
+      "water_2026_q3_e",
+      "water_2025_q3_e",
+      "water_2024_q3_c"
     ],
-    "master_solution": "<strong>Chlorination Modes Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Plain:</strong> Sole treatment ($0.5\\text{--}1\\text{ mg/L}$) for clear water. <strong>Pre:</strong> Before settling ($2\\text{--}5\\text{ mg/L}$). <strong>Post:</strong> After filtration ($0.5\\text{--}1.5\\text{ mg/L}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Double:</strong> Pre + Post combined. <strong>Super:</strong> Heavy dose ($5\\text{--}15\\text{ mg/L}$) + dechlorination.</li></ul>"
+    "master_solution": "<strong>Residual Chlorine Analytical Tests:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Orthotolidine (yellow color disc, total $\\text{Cl}_2$), OTA (separates free/combined + interference), DPD (modern FAS titration), and Starch–Iodide titration.</li></ul>"
   },
   {
     "id": "water_trickling_filter_comparison",
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Differentiate Low Rate, High Rate & Super Rate Trickling Filters",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
     "priority": "HIGH",
     "years": ["2026", "2023", "2019"],
     "repeat_multiplier": "3x",
@@ -98,76 +219,57 @@
     "master_solution": "<strong>Trickling Filter Classification Matrix:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Low Rate:</strong> SLR $1\\text{--}4\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.08\\text{--}0.32\\text{ kg/m}^3/\\text{d}$, $R=0$, depth $1.8\\text{--}3.0\\text{ m}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>High Rate:</strong> SLR $10\\text{--}40\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.32\\text{--}1.0\\text{ kg/m}^3/\\text{d}$, $R=0.5\\text{--}3.0$, depth $0.9\\text{--}2.5\\text{ m}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Super Rate (Roughing):</strong> SLR $40\\text{--}200\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.8\\text{--}6.0\\text{ kg/m}^3/\\text{d}$, plastic media, depth $4.5\\text{--}12\\text{ m}$.</li></ul>"
   },
   {
-    "id": "water_primary_circular_pst_design",
+    "id": "water_wastewater_screening",
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "Design of Primary Circular Sewage Sedimentation Tank",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2026", "2024", "2023"],
+    "title": "Wastewater Bar Screens: Classification, Plan/Section, Head Loss & Screenings Quantity",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2025", "2024", "2022"],
     "repeat_multiplier": "3x",
     "questions": [
-      "water_2026_q4_e",
-      "water_2024_q4_e",
-      "water_2023_q4_e"
+      "water_2025_q4_c",
+      "water_2024_q4_a",
+      "water_2022_q4_c"
     ],
-    "master_solution": "<strong>Primary Circular Sewage Clarifier Design Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>CPHEEO Criteria:</strong> $\\text{SOR} = 35\\text{--}50\\text{ m}^3/\\text{m}^2/\\text{d}$, $t_d = 2.0\\text{--}2.5\\text{ hr}$, $\\text{SWD} = 2.5\\text{--}3.5\\text{ m}$, $\\text{WLR} \\le 125\\text{ m}^3/\\text{m/d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sizing:</strong> $A_s = Q/\\text{SOR}$, $D = \\sqrt{4A_s/\\pi}$, central feedwell + peripheral V-notch launder + central sludge hopper ($1:12$ floor slope).</li></ul>"
+    "master_solution": "<strong>Wastewater Bar Screen Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse ($&gt;50\\text{ mm}$), Medium ($20\\text{--}50\\text{ mm}$), Fine ($&lt;10\\text{ mm}$); bars inclined at $30^\\circ\\text{--}45^\\circ$ with bypass channel; clean $h_L = \\frac{V_s^2 - v_a^2}{2g \\times 0.7} \\le 0.15\\text{ m}$; screenings $0.0015\\text{--}0.015\\text{ m}^3/\\text{ML}$.</li></ul>"
   },
   {
-    "id": "water_asp_process_variables",
-    "unit": 5,
-    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
-    "title": "Activated Sludge Process Variables (HRT, MCRT/Sludge Age, F/M, OLR)",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2024", "2023", "2019"],
-    "repeat_multiplier": "3x",
-    "questions": [
-      "water_2024_q5_a",
-      "water_2023_q5_e",
-      "water_2019_q5_b"
-    ],
-    "master_solution": "<strong>ASP Control Variables Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>HRT ($\\theta = V/Q$):</strong> $4\\text{--}8\\text{ hr}$; <strong>MCRT ($\\theta_c = VX/P_x$):</strong> $5\\text{--}15\\text{ d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>$F/M = \\frac{Q S_0}{V X}$:</strong> $0.2\\text{--}0.5\\text{ d}^{-1}$; <strong>OLR:</strong> $0.3\\text{--}0.7\\text{ kg BOD}_5/\\text{m}^3/\\text{d}$.</li></ul>"
-  },
-  {
-    "id": "water_sbr_process",
-    "unit": 5,
-    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
-    "title": "Sequencing Batch Reactor (SBR): Principle, Operating Cycles & Parameters",
-    "rep_frequency": "60% Medium Probability (3/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2024", "2023", "2019"],
-    "repeat_multiplier": "3x",
-    "questions": [
-      "water_2024_q5_b",
-      "water_2023_q5_d",
-      "water_2019_q5_a",
-      "water_2019_q5_d"
-    ],
-    "master_solution": "<strong>Sequencing Batch Reactor (SBR) Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Cyclic Operation:</strong> Five phases in $4\\text{--}6\\text{ hr}$ cycle: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Parameters:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
-  },
-  {
-    "id": "water_stokes_settling_velocity",
+    "id": "water_aeration",
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
-    "title": "Stokes' Law Assumptions & Discrete Settling Velocity Numericals",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2026", "2024"],
+    "title": "Aeration of Water: Definition & Impurities Removed",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2026", "2025"],
     "repeat_multiplier": "2x",
     "questions": [
-      "water_2026_q1_d",
-      "water_2024_q1_b",
-      "water_2024_q1_d"
+      "water_2026_q1_b",
+      "water_2025_q1_b"
     ],
-    "master_solution": "<strong>Stokes' Law &amp; Settling Velocity:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Equation:</strong> $v_s = \\dfrac{(G_s - 1) g d^2}{18\\nu}$ (valid for spherical discrete particles at $Re = \\frac{v_s d}{\\nu} &lt; 0.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Efficiency:</strong> $\\eta = \\min(1, v_s / v_0) \\times 100\\%$, where $v_0 = Q/A_s$.</li></ul>"
+    "master_solution": "<strong>Water Aeration Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Intimate air–water gas transfer stripping $\\text{H}_2\\text{S}$, excess $\\text{CO}_2$, $\\text{CH}_4$, and VOCs while oxidizing dissolved $\\text{Fe}^{2+}/\\text{Mn}^{2+}$ to insoluble precipitates.</li></ul>"
+  },
+  {
+    "id": "water_horizontal_sedimentation_assumptions",
+    "unit": 1,
+    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
+    "title": "Assumptions for Settling in Horizontal-Flow Sedimentation Tank",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2025", "2023"],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2025_q1_c",
+      "water_2023_q1_c"
+    ],
+    "master_solution": "<strong>Camp–Hazen Ideal Settling Tank Assumptions:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Uniform horizontal plug flow ($v_h = Q/BH$), uniform inlet particle distribution, discrete constant-velocity settling ($v_s$), and permanent bottom capture without scour.</li></ul>"
   },
   {
     "id": "water_short_circuiting",
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Short-Circuiting in Sedimentation Tank",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2024", "2023"],
     "repeat_multiplier": "2x",
@@ -182,7 +284,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Water Intake Screening Process & Classification (Coarse vs Fine)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2026", "2024"],
     "repeat_multiplier": "2x",
@@ -197,7 +299,7 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Rapid Mixing Devices Classification & 20 MLD Flash Mixer Design",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2022", "2019"],
     "repeat_multiplier": "2x",
@@ -208,11 +310,56 @@
     "master_solution": "<strong>Mechanical Flash Mixer Design ($20\\text{ MLD}$):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q = 0.2315\\text{ m}^3/\\text{s}$, $t_d = 45\\text{ s} \\implies V = 10.42\\text{ m}^3$ ($D = 2.25\\text{ m}, H = 2.65\\text{ m}$), $G = 500\\text{ s}^{-1} \\implies P = G^2\\mu V = 2.61\\text{ kW}$.</li></ul>"
   },
   {
+    "id": "water_coagulation_fast_mixing",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Coagulation Tank Working Principle & Need for Fast Mixing",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2026", "2025"],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2026_q2_a",
+      "water_2025_q2_a"
+    ],
+    "master_solution": "<strong>Coagulation Flash-Mixing Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Rapidly disperses coagulant ($30\\text{--}60\\text{ s}$, $G = 300\\text{--}700\\text{ s}^{-1}$) so hydrolyzed $\\text{Al}^{3+}/\\text{Fe}^{3+}$ ions instantaneously neutralize colloid zeta potential before inactive precipitates form.</li></ul>"
+  },
+  {
+    "id": "water_multimedia_filtration",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Multi-Media & Mixed-Media Filtration (Advantages & Disadvantages)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2025", "2023"],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2025_q2_b",
+      "water_2023_q2_c"
+    ],
+    "master_solution": "<strong>Multi-Media Filters (Anthracite + Sand + Garnet):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse-to-fine density stratification achieves in-depth storage, $2\\text{--}3\\times$ higher filtration rates ($150\\text{--}250\\text{ L/m}^2/\\text{min}$), and longer runs; requires higher media cost and air-scour backwash.</li></ul>"
+  },
+  {
+    "id": "water_tapered_flocculation",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Tapered Flocculation (Staged Velocity Gradient)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": ["2025", "2023"],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2025_q2_c",
+      "water_2023_q2_a"
+    ],
+    "master_solution": "<strong>Tapered Flocculation Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Multi-compartment slow mixing stepping $G$ down in stages ($G = 60 \\to 40 \\to 20\\text{ s}^{-1}$) to collide micro-flocs early and grow large, dense flocs without shear breakup.</li></ul>"
+  },
+  {
     "id": "water_coagulation_power",
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Relative Power of Coagulation (Schulze–Hardy Rule)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2022", "2019"],
     "repeat_multiplier": "2x",
@@ -223,41 +370,11 @@
     "master_solution": "<strong>Relative Coagulating Power:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Reciprocal of critical coagulation concentration; increases steeply with counter-ion valence ($\\text{Al}^{3+} : \\text{Ca}^{2+} : \\text{Na}^+ \\approx 1000 : 30 : 1$).</li></ul>"
   },
   {
-    "id": "water_rsf_design_numerical",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Rapid Sand Filter (RSF) Unit Design Numerical (5% Backwash)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2026", "2024"],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q2_e",
-      "water_2024_q2_e"
-    ],
-    "master_solution": "<strong>RSF Sizing Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q_{\\text{filt}} = 1.05\\, Q_{\\text{MDD}}$, $t_{\\text{op}} = 23.5\\text{ hr} = 1410\\text{ min/d}$, $A = Q_{\\text{filt}}/(r_f \\cdot t_{\\text{op}})$, Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$ (+1 standby).</li></ul>"
-  },
-  {
-    "id": "water_alum_sludge_numerical",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Alum Coagulation Sludge Solids & Volume Numerical (0.5 m³/s)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
-    "priority": "HIGH",
-    "years": ["2026", "2023"],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q2_d",
-      "water_2023_q2_d"
-    ],
-    "master_solution": "<strong>Alum Sludge Solids &amp; Volume Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $1\\text{ mg/L}$ alum ($18\\text{H}_2\\text{O}$) yields $0.234\\text{ mg/L}$ $\\text{Al}(\\text{OH})_3$; $M_s = Q[\\Delta\\text{SS} + 0.234\\,D_{\\text{alum}}] = 1312.6\\text{ kg/d}$, $V_s = 0.436\\text{ m}^3/\\text{d}$, $V_{\\text{sludge}} = 43.61\\text{ m}^3/\\text{d}$.</li></ul>"
-  },
-  {
     "id": "water_coagulation_aids_polyelectrolytes",
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Coagulation Aids & Polyelectrolytes",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2024", "2022"],
     "repeat_multiplier": "2x",
@@ -272,7 +389,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Difference Between Sterilisation and Disinfection",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2026", "2023"],
     "repeat_multiplier": "2x",
@@ -287,7 +404,7 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Mechanisms & Factors Affecting Efficiency of Chlorination",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2023", "2019"],
     "repeat_multiplier": "2x",
@@ -298,26 +415,11 @@
     "master_solution": "<strong>Chlorination Efficiency Factors:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Governed by pH ($6.5\\text{--}7.5$ maximizes $\\text{HOCl}$), $C \\cdot t$ product, temperature, turbidity shielding, and interfering $\\text{NH}_3/\\text{Fe}^{2+}/\\text{H}_2\\text{S}$.</li></ul>"
   },
   {
-    "id": "water_residual_chlorine_tests",
-    "unit": 3,
-    "unit_name": "Disinfection & Chlorination",
-    "title": "Tests for Residual Chlorine (Orthotolidine, OTA, DPD & Starch-Iodide)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
-    "priority": "MEDIUM",
-    "years": ["2026", "2024"],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q3_e",
-      "water_2024_q3_c"
-    ],
-    "master_solution": "<strong>Residual Chlorine Analytical Tests:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Orthotolidine (yellow color disc, total $\\text{Cl}_2$), OTA (separates free/combined + interference), DPD (modern FAS titration), and Starch–Iodide titration.</li></ul>"
-  },
-  {
     "id": "water_trickling_filter_principle",
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Trickling Filter Definition, Working Principle & Microbiology",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2024", "2019"],
     "repeat_multiplier": "2x",
@@ -332,7 +434,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "NRC Equations & Standard-Rate Trickling Filter Design",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "HIGH",
     "years": ["2026", "2024"],
     "repeat_multiplier": "2x",
@@ -347,7 +449,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Design Criteria & Schematic of Grit Chamber",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2023", "2022"],
     "repeat_multiplier": "2x",
@@ -362,7 +464,7 @@
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
     "title": "Aerated & Vortex Type Grit Chambers",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2022", "2019"],
     "repeat_multiplier": "2x",
@@ -373,26 +475,11 @@
     "master_solution": "<strong>Mechanized Grit Chambers:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Aerated grit chambers use spiral air roll ($0.3\\text{ m/s}$, $t_d=3\\text{ min}$); Vortex units use tangential swirl ($t_d=20\\text{--}30\\text{ s}$) with optional scum skimming.</li></ul>"
   },
   {
-    "id": "water_wastewater_screening",
-    "unit": 4,
-    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "Wastewater Bar Screens: Plan/Section, Head Loss & Screenings Quantity",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
-    "priority": "MEDIUM",
-    "years": ["2024", "2022"],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2024_q4_a",
-      "water_2022_q4_c"
-    ],
-    "master_solution": "<strong>Wastewater Bar Screen Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Bars inclined at $30^\\circ\\text{--}45^\\circ$ with bypass channel; clean $h_L = \\frac{V_s^2 - v_a^2}{2g \\times 0.7} \\le 0.15\\text{ m}$; screenings $0.0015\\text{--}0.015\\text{ m}^3/\\text{ML}$.</li></ul>"
-  },
-  {
     "id": "water_asp_conventional_design",
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Conventional Activated Sludge Process (ASP) Design Numerical (50,000 m³/d)",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "HIGH",
     "years": ["2026", "2024"],
     "repeat_multiplier": "2x",
@@ -407,7 +494,7 @@
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
     "title": "Sludge Volume Index (SVI), SDI & Return Sludge Ratio",
-    "rep_frequency": "40% Repeated (2/5 Papers)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": ["2024", "2022"],
     "repeat_multiplier": "2x",

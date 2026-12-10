@@ -70,11 +70,12 @@
         "CE 4101"
       ],
       "status": "ready",
-      "question_count": 122,
-      "canonical_count": 27,
+      "question_count": 147,
+      "canonical_count": 32,
       "formula_count": 17,
       "exam_years": [
         2026,
+        2025,
         2024,
         2023,
         2022,

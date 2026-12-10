@@ -4,8 +4,9 @@ Complete Verified Question Bank Dataset for Water & Wastewater Treatment Technol
 Department of Civil Engineering & Applied Mechanics, SGSITS Indore.
 Semester VI / III Year B.Tech (4YDC).
 
-Archive contains all 122 verified questions across 5 examination papers:
+Archive contains all 147 verified questions across 6 examination papers:
   - April 2026 (25 questions - CE31703)
+  - April 2025 (25 questions - CE31703)
   - April 2024 (25 questions - CE31703)
   - April 2023 (25 questions - CE-31703)
   - April 2022 (25 questions - CE-31703)
@@ -20,6 +21,7 @@ _DIR = Path(__file__).resolve().parent
 def _load_questions():
     year_files = [
         "questions_2026.json",
+        "questions_2025.json",
         "questions_2024.json",
         "questions_2023.json",
         "questions_2022.json",
@@ -41,7 +43,7 @@ def _load_questions():
             cid = c["id"]
             years = [str(y) for y in c.get("years", [])]
             mult = c.get("repeat_multiplier") or (f"{len(years)}x" if len(years) > 1 else "1x")
-            freq = c.get("rep_frequency") or (f"{len(years)} of 5 Papers" if len(years) > 1 else "1 of 5 Papers")
+            freq = c.get("rep_frequency") or (f"{len(years)} of 6 Papers" if len(years) > 1 else "1 of 6 Papers")
             for qid in c.get("questions", []):
                 cluster_by_qid[qid] = (cid, years, mult, freq)
 
@@ -58,7 +60,7 @@ def _load_questions():
             q["cluster_id"] = None
             q["repeat_years"] = [str(q["year"])]
             q["repeat_multiplier"] = "1x"
-            q["rep_frequency"] = "1 of 5 Papers"
+            q["rep_frequency"] = "1 of 6 Papers"
             q["repeated"] = False
 
     return all_qs

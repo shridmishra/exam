@@ -5,15 +5,17 @@
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
     "title": "Breakpoint Chlorination: 4 Stages, Chemistry & Residual Control",
-    "repeat_multiplier": "4x",
+    "repeat_multiplier": "5x",
     "years": [
       "2026",
+      "2025",
       "2024",
       "2023",
       "2022"
     ],
     "pyq_refs": [
       "2026 Q.3(d)",
+      "2025 Q.3(c)",
       "2024 Q.3(d)",
       "2023 Q.3(d)",
       "2022 Q.3(d)"
@@ -27,14 +29,16 @@
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Rapid Sand Filter (RSF) Sizing, Bed Count & Backwashing Design Playbook",
-    "repeat_multiplier": "3x",
+    "repeat_multiplier": "4x",
     "years": [
       "2026",
+      "2025",
       "2024",
       "2022"
     ],
     "pyq_refs": [
       "2026 Q.2(e)",
+      "2025 Q.2(e)",
       "2024 Q.2(e)",
       "2022 Q.2(e)"
     ],
@@ -85,14 +89,16 @@
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
     "title": "Stokes' Law & Plain Sedimentation Tank (Rectangular & Circular) Design",
-    "repeat_multiplier": "3x",
+    "repeat_multiplier": "4x",
     "years": [
       "2026",
+      "2025",
       "2024",
       "2023"
     ],
     "pyq_refs": [
       "2026 Q.1(e)",
+      "2025 Q.1(e)",
       "2024 Q.1(e)",
       "2023 Q.1(e)"
     ],

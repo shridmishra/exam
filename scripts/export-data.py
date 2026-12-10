@@ -642,7 +642,7 @@ def export_water():
     raw_qs = ctx.raw_questions
 
     canon_clusters = ctx.canonical_topics
-    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 5)
+    cluster_year_map = build_cluster_year_map(canon_clusters, raw_qs, 6)
 
     exported_qs = []
     for q in raw_qs:
@@ -666,7 +666,7 @@ def export_water():
             "pi": q.get("pi", "1.2.1"),
             "topic": q.get("topic"),
             "repeated": (y_count > 1) if in_cluster else bool(q.get("repeated", False) or final_mult != "1x"),
-            "rep_frequency": (rep_freq or "1 of 5 Papers") if in_cluster else q.get("rep_frequency", "1 of 5 Papers"),
+            "rep_frequency": (rep_freq or "1 of 6 Papers") if in_cluster else q.get("rep_frequency", "1 of 6 Papers"),
             "repeat_multiplier": final_mult,
             "cluster_id": cid,
             "repeat_years": rep_years if y_count > 1 else [str(q.get("year"))],
