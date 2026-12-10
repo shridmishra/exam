@@ -209,8 +209,8 @@
   },
   {
     "id": "water_coagulation_power",
-    "unit": 1,
-    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
     "title": "Relative Power of Coagulation (Schulze–Hardy Rule)",
     "rep_frequency": "40% Repeated (2/5 Papers)",
     "priority": "MEDIUM",

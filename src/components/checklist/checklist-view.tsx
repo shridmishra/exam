@@ -615,6 +615,33 @@ export function ChecklistView({
     return map;
   }, [questions, clusterYearsMap, hiddenYearsSet, visibleExamYears.length]);
 
+  const availableRepeatTiers = useMemo(() => {
+    const present = new Set<string>();
+    for (const q of visibleYearQuestions) {
+      const mult = (effectiveRepeatMap.get(q.id)?.multiplier || "1x").toLowerCase();
+      if (mult !== "1x" && /^\d+x$/.test(mult)) {
+        present.add(mult);
+      }
+    }
+    return Array.from(present).sort(
+      (a, b) => parseInt(b, 10) - parseInt(a, 10)
+    );
+  }, [visibleYearQuestions, effectiveRepeatMap]);
+
+  useEffect(() => {
+    if (!hasHydratedRef.current) return;
+    if (
+      filters.repeated !== "all" &&
+      filters.repeated !== "repeated" &&
+      !availableRepeatTiers.includes(filters.repeated.toLowerCase())
+    ) {
+      setFilters((prev) => ({
+        ...prev,
+        repeated: availableRepeatTiers.length > 0 ? "repeated" : "all",
+      }));
+    }
+  }, [filters.repeated, availableRepeatTiers]);
+
   // Deferred search value to ensure responsive 60fps/120fps input typing
   const deferredSearch = useDeferredValue(filters.search);
 
@@ -827,11 +854,14 @@ export function ChecklistView({
       });
       if (tierQuestions.length === 0) continue;
 
-      // Group by Unit
+      // Group by Unit (when viewing all units, keep canonical clusters in their primary cluster.unit so cross-unit clusters stay together)
       const unitGroups: Record<number, Question[]> = {};
       for (const q of tierQuestions) {
-        if (!unitGroups[q.unit]) unitGroups[q.unit] = [];
-        unitGroups[q.unit].push(q);
+        const cluster = q.cluster_id ? clusterMap.get(q.cluster_id) : undefined;
+        const groupUnit =
+          filters.unit === "all" ? (cluster?.unit ?? q.unit) : q.unit;
+        if (!unitGroups[groupUnit]) unitGroups[groupUnit] = [];
+        unitGroups[groupUnit].push(q);
       }
 
       const unitList = Object.keys(unitGroups)
@@ -886,6 +916,7 @@ export function ChecklistView({
     loadedClusters,
     unitTitles,
     filters.repeated,
+    filters.unit,
     effectiveRepeatMap,
   ]);
 
@@ -1084,6 +1115,7 @@ export function ChecklistView({
         onToggleExpandAll={handleToggleExpandAll}
         onResetFilters={handleResetFilters}
         availableYears={visibleYears}
+        availableRepeatTiers={availableRepeatTiers}
       />
 
       {/* Zero Matches Empty State */}
