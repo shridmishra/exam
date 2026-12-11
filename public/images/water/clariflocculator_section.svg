@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 456" width="840" height="456" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="456" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Circular Clariflocculator — Concentric Flocculation &amp; Clarification Zones</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Outer Clarifier Concrete Basin -->
+  <path d="M 60 118 L 60 288 L 385 338 L 402 368 L 438 368 L 455 338 L 780 288 L 780 118" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2" />
+  <rect x="61" y="118" width="718" height="24" fill="#ffffff" />
+  <line x1="60" y1="142" x2="780" y2="142" stroke="#0284c7" stroke-width="2.2" />
+
+  <!-- Inner Concentric Flocculation Chamber Wall (Df) -->
+  <rect x="285" y="136" width="270" height="150" fill="#fef3c7" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.4" />
+  <!-- Gap at bottom of flocculator wall for flocculated water exit -->
+  <line x1="285" y1="266" x2="285" y2="286" stroke="#e0f2fe" stroke-width="4" />
+  <line x1="555" y1="266" x2="555" y2="286" stroke="#e0f2fe" stroke-width="4" />
+
+  <!-- Central Feed Pier & Motor Bridge -->
+  <rect x="380" y="76" width="80" height="26" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+  <text x="420" y="93" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Drive Motor</text>
+  <line x1="60" y1="108" x2="780" y2="108" stroke="#475569" stroke-width="3" />
+  <rect x="408" y="146" width="24" height="185" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6" />
+
+  <!-- Flocculator Paddles -->
+  <g stroke="#92400e" stroke-width="2.2">
+    <line x1="332" y1="168" x2="332" y2="248" />
+    <line x1="358" y1="168" x2="358" y2="248" />
+    <line x1="482" y1="168" x2="482" y2="248" />
+    <line x1="508" y1="168" x2="508" y2="248" />
+    <line x1="315" y1="208" x2="525" y2="208" stroke="#475569" stroke-width="1.6" />
+  </g>
+  <text x="345" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Slow Paddles</text>
+  <text x="495" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">tf = 30 min</text>
+
+  <!-- Flow Paths -->
+  <path d="M 225 402 L 420 402 L 420 355" fill="none" stroke="#0284c7" stroke-width="3.6" />
+  <line x1="265" y1="402" x2="345" y2="402" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="215" y="406" text-anchor="end" font-size="11.5" font-weight="700" fill="#0369a1">Coagulated Influent</text>
+
+  <path d="M 405 164 Q 360 220 285 272 Q 190 260 110 154" fill="none" stroke="#0284c7" stroke-width="1.9" marker-end="url(#arr-blue)" />
+  <path d="M 435 164 Q 480 220 555 272 Q 650 260 730 154" fill="none" stroke="#0284c7" stroke-width="1.9" marker-end="url(#arr-blue)" />
+
+  <!-- Peripheral Launders -->
+  <rect x="60" y="142" width="32" height="24" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <rect x="748" y="142" width="32" height="24" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <text x="148" y="176" font-size="11" font-weight="700" fill="#0f766e">V-Notch Weir</text>
+  <text x="692" y="176" text-anchor="end" font-size="11" font-weight="700" fill="#0f766e">Effluent Launder</text>
+
+  <!-- Clarifier Zone Labels & Scraper -->
+  <text x="175" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Outer Clarifier Zone</text>
+  <text x="175" y="234" text-anchor="middle" font-size="10.5" fill="#334155">(SOR = 35 m³/m²/d)</text>
+  <text x="665" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Outer Clarifier Zone</text>
+  <text x="665" y="234" text-anchor="middle" font-size="10.5" fill="#334155">(tc = 2.5 hr, SWD = 3.5 m)</text>
+
+  <!-- Scraper Truss & Central Hopper -->
+  <polygon points="385,338 402,368 438,368 455,338" fill="#fde68a" stroke="#92400e" stroke-width="1.5" />
+  <line x1="95" y1="286" x2="390" y2="334" stroke="#78350f" stroke-width="2.2" />
+  <line x1="745" y1="286" x2="450" y2="334" stroke="#78350f" stroke-width="2.2" />
+  <path d="M 420 368 L 420 408 L 570 408" fill="none" stroke="#78350f" stroke-width="3" marker-end="url(#arr-amber)" />
+  <text x="578" y="412" font-size="11.5" font-weight="700" fill="#78350f">Sludge Withdrawal Pipe</text>
+
+  <!-- Dimensions Df & Do -->
+  <line x1="285" y1="62" x2="555" y2="62" stroke="#92400e" stroke-width="1.5" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <rect x="372" y="52" width="96" height="16" fill="#ffffff" />
+  <text x="420" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Df = 11.0 m</text>
+
+  <line x1="60" y1="436" x2="780" y2="436" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="348" y="426" width="144" height="18" fill="#ffffff" />
+  <text x="420" y="439" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Outer Diameter Do = 25.0 m</text>
+
+</svg>

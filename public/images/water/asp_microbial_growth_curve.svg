@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" width="820" height="412" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="820" height="412" fill="#ffffff" />
+  <text x="410" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Characteristic Batch Microbial Growth Curves in Activated Sludge Process (ASP)</text>
+  <line x1="28" y1="44" x2="792" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Shaded 4 Growth Phases -->
+  <rect x="95" y="64" width="110" height="286" fill="#f1f5f9" />
+  <rect x="205" y="64" width="180" height="286" fill="#fef2f2" fill-opacity="0.7" />
+  <rect x="385" y="64" width="160" height="286" fill="#f0fdfa" fill-opacity="0.75" />
+  <rect x="545" y="64" width="210" height="286" fill="#fffbeb" fill-opacity="0.7" />
+
+  <!-- Axes -->
+  <line x1="95" y1="64" x2="95" y2="358" stroke="#0f172a" stroke-width="2" />
+  <line x1="88" y1="350" x2="770" y2="350" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+  <text x="42" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" transform="rotate(-90 42 208)">Biomass (X) &amp; Substrate (S)</text>
+  <text x="430" y="394" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Aeration Time, t</text>
+
+  <!-- Phase Separators -->
+  <g stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4">
+    <line x1="205" y1="64" x2="205" y2="350" />
+    <line x1="385" y1="64" x2="385" y2="350" />
+    <line x1="545" y1="64" x2="545" y2="350" />
+  </g>
+
+  <!-- Biomass Curve X (Black/Teal) -->
+  <path d="M 100 322 C 155 322 180 318 205 308 C 265 280 325 180 385 130 C 440 94 495 92 545 104 C 625 124 685 186 745 244" fill="none" stroke="#0f172a" stroke-width="3.4" />
+  <text x="465" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Biomass Mass (X)</text>
+
+  <!-- Substrate Curve S (Blue Dashed) -->
+  <path d="M 100 105 C 160 106 190 110 205 116 C 275 148 335 245 385 302 C 445 338 510 344 745 346" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="7 4" />
+  <text x="150" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Substrate BOD (S)</text>
+
+  <!-- Phase Headers -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <text x="150" y="370" fill="#475569">1. Lag Phase</text>
+    <text x="295" y="370" fill="#be123c">2. Log-Growth Phase</text>
+    <text x="465" y="370" fill="#0f766e">3. Declining / Stationary</text>
+    <text x="650" y="370" fill="#b45309">4. Endogenous Phase</text>
+  </g>
+
+  <!-- ASP Operating Target Zone -->
+  <rect x="485" y="135" width="215" height="32" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <text x="592" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Conventional &amp; Extended ASP Zone</text>
+  <text x="295" y="218" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9f1239">High F/M (Dispersed Flocs)</text>
+  <text x="650" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">Dense Settleable Flocs</text>
+
+</svg>

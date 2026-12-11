@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 396" width="840" height="396" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="396" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Conventional Water Treatment Plant Flowchart (27.5 MLD Ujjain WTP)</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Row 1: Raw Water -> Cascade Aerator -> Flash Mixer -> Clariflocculator -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="28" y="80" width="142" height="72" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" />
+    <text x="99" y="107" fill="#0f172a">Raw River Intake</text>
+    <text x="99" y="125" font-size="10.5" font-weight="500" fill="#475569">+ Coarse/Fine Screens</text>
+    <text x="99" y="141" font-size="10.5" fill="#0369a1">Q = 27.5 MLD</text>
+
+    <line x1="170" y1="116" x2="212" y2="116" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+    <rect x="218" y="80" width="160" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+    <text x="298" y="107" fill="#0369a1">Cascade Aerator</text>
+    <text x="298" y="125" font-size="10.5" font-weight="500" fill="#334155">4–5 Steps, D ≈ 6.5 m</text>
+    <text x="298" y="141" font-size="10" fill="#475569">Strips CO₂/H₂S, adds DO</text>
+
+    <line x1="378" y1="116" x2="420" y2="116" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+    <rect x="426" y="80" width="166" height="72" rx="8" fill="#fee2e2" stroke="#be123c" stroke-width="1.8" />
+    <text x="509" y="107" fill="#9f1239">Flash Mixer (Alum)</text>
+    <text x="509" y="125" font-size="10.5" font-weight="500" fill="#334155">td = 45 s, G = 500 s⁻¹</text>
+    <text x="509" y="141" font-size="10" fill="#475569">V = 14.3 m³ (D=2.4 m)</text>
+
+    <line x1="592" y1="116" x2="634" y2="116" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+    <rect x="640" y="80" width="172" height="72" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="726" y="107" fill="#92400e">Clariflocculator (2 Nos.)</text>
+    <text x="726" y="125" font-size="9.5" font-weight="600" fill="#334155">Flocc 30 min | Settling 2.5 hr</text>
+    <text x="726" y="141" font-size="10" fill="#475569">Df = 9 m, Dc = 25 m</text>
+  </g>
+
+  <!-- Connector down from Clariflocculator to Row 2 -->
+  <path d="M 726 152 L 726 220" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+  <!-- Row 2 (Right to Left flow): Rapid Sand Filters -> Post-Chlorination -> CWR -> Distribution -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="640" y="226" width="172" height="74" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8" />
+    <text x="726" y="253" fill="#6b21a8">Rapid Sand Filters</text>
+    <text x="726" y="271" font-size="10.5" font-weight="500" fill="#334155">6 Beds + 1 Standby</text>
+    <text x="726" y="287" font-size="10" fill="#475569">7.5 m × 5.5 m (rf=5 m/h)</text>
+
+    <line x1="640" y1="263" x2="598" y2="263" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+    <rect x="426" y="226" width="166" height="74" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+    <text x="509" y="253" fill="#0f766e">Post-Chlorination</text>
+    <text x="509" y="271" font-size="10.5" font-weight="500" fill="#334155">Contact Time = 30 min</text>
+    <text x="509" y="287" font-size="10" fill="#475569">Free Residual ≥ 0.2 mg/L</text>
+
+    <line x1="426" y1="263" x2="384" y2="263" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)" />
+
+    <rect x="218" y="226" width="160" height="74" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+    <text x="298" y="253" fill="#166534">Clear Water Reservoir</text>
+    <text x="298" y="271" font-size="10.5" font-weight="500" fill="#334155">8-hr Storage (9200 m³)</text>
+    <text x="298" y="287" font-size="10" fill="#475569">55 m × 42 m × 4.0 m</text>
+
+    <line x1="218" y1="263" x2="176" y2="263" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)" />
+
+    <rect x="28" y="226" width="142" height="74" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8" />
+    <text x="99" y="257" fill="#166534">Supply Pumps &amp;</text>
+    <text x="99" y="275" fill="#166534">City Distribution</text>
+  </g>
+
+  <!-- Sludge & Backwash Loop (routed cleanly outside Rapid Sand Filter box) -->
+  <rect x="218" y="334" width="374" height="44" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 3" />
+  <text x="405" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Sludge &amp; Backwash: Clarifier Sludge → Thickener → Drying Beds | Wash Recycled</text>
+  <path d="M 812 128 L 826 128 L 826 364 L 598 364" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)" />
+  <path d="M 726 300 L 726 348 L 598 348" fill="none" stroke="#7e22ce" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)" />
+
+</svg>

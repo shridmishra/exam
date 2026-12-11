@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 424" width="840" height="424" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="424" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Activated Sludge Process (ASP) Mixing Regimes &amp; Flow Modifications</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- 1. Conventional Plug-Flow ASP -->
+  <rect x="24" y="56" width="386" height="168" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="217" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. Conventional Plug-Flow ASP</text>
+  <rect x="115" y="102" width="136" height="44" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+  <text x="183" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Plug-Flow Aeration (L/B&gt;5)</text>
+  <rect x="280" y="102" width="76" height="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="318" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Sec. Clarifier</text>
+  <line x1="42" y1="124" x2="110" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="72" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Q (Influent)</text>
+  <line x1="251" y1="124" x2="275" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="356" y1="124" x2="396" y2="124" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <path d="M 318 146 L 318 182 L 96 182 L 96 124" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <text x="206" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">RAS (Qr) | WAS (Qw ↓)</text>
+  <line x1="318" y1="182" x2="318" y2="210" stroke="#78350f" stroke-width="1.6" marker-end="url(#arr-amber)" />
+
+  <!-- 2. Step Aeration ASP -->
+  <rect x="430" y="56" width="386" height="168" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="623" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">2. Step Aeration ASP (Equalized O₂ Demand)</text>
+  <rect x="505" y="118" width="156" height="42" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+  <text x="583" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">4-Step Aeration Basin</text>
+  <rect x="690" y="118" width="76" height="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="728" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Clarifier</text>
+  <!-- Stepped Feed Header -->
+  <path d="M 448 96 L 635 96" fill="none" stroke="#0284c7" stroke-width="2" />
+  <line x1="525" y1="96" x2="525" y2="114" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <line x1="560" y1="96" x2="560" y2="114" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <line x1="595" y1="96" x2="595" y2="114" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <line x1="635" y1="96" x2="635" y2="114" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <text x="475" y="90" font-size="10" font-weight="700" fill="#0369a1">Q Split</text>
+  <line x1="661" y1="139" x2="685" y2="139" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="766" y1="139" x2="804" y2="139" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <path d="M 728 160 L 728 192 L 478 192 L 478 139 L 500 139" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <text x="604" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">RAS Enters Head of Tank</text>
+
+  <!-- 3. Contact Stabilization ASP -->
+  <rect x="24" y="238" width="386" height="168" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="217" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">3. Contact Stabilization ASP (40–50% Smaller Tank)</text>
+  <rect x="108" y="280" width="96" height="42" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+  <text x="156" y="305" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Contact (30–60m)</text>
+  <rect x="244" y="280" width="96" height="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="292" y="305" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Sec. Clarifier</text>
+  <rect x="165" y="348" width="112" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text x="221" y="371" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Stabilization (3–6 hr)</text>
+  <line x1="42" y1="301" x2="103" y2="301" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="204" y1="301" x2="239" y2="301" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="340" y1="301" x2="394" y2="301" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <path d="M 292 322 L 292 367 L 281 367" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <path d="M 165 367 L 88 367 L 88 301" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+  <!-- 4. Complete-Mix (CSTR) -->
+  <rect x="430" y="238" width="386" height="168" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="623" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">4. Complete-Mix (CSTR) ASP (High Shock Tolerance)</text>
+  <rect x="515" y="280" width="128" height="48" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+  <text x="579" y="301" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Completely Mixed</text>
+  <text x="579" y="317" text-anchor="middle" font-size="10" fill="#15803d">(Uniform S &amp; DO)</text>
+  <rect x="682" y="280" width="80" height="48" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="722" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Clarifier</text>
+  <line x1="448" y1="304" x2="510" y2="304" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="643" y1="304" x2="677" y2="304" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="762" y1="304" x2="804" y2="304" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <path d="M 722 328 L 722 368 L 486 368 L 486 304" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <text x="604" y="362" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">RAS Return Loop</text>
+
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 396" width="820" height="396" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="820" height="396" fill="#ffffff" />
+  <text x="410" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Gravity Feed (Constant-Head Solution) Chlorinator Schematic</text>
+  <line x1="28" y1="44" x2="792" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Solution Tank -->
+  <rect x="65" y="102" width="190" height="156" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+  <rect x="66" y="102" width="188" height="24" fill="#ffffff" />
+  <line x1="65" y1="126" x2="255" y2="126" stroke="#0284c7" stroke-width="2" />
+  <!-- Mechanical Stirrer -->
+  <rect x="140" y="70" width="40" height="22" rx="3" fill="#334155" />
+  <line x1="160" y1="92" x2="160" y2="232" stroke="#0f172a" stroke-width="2.5" />
+  <line x1="125" y1="224" x2="195" y2="224" stroke="#0f172a" stroke-width="3" />
+  <text x="160" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">NaOCl / Bleaching</text>
+  <text x="160" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Solution Tank</text>
+
+  <!-- Pipe to Constant-Head Float Chamber -->
+  <path d="M 255 232 L 350 232 L 350 182" fill="none" stroke="#0f172a" stroke-width="3" />
+  <line x1="275" y1="232" x2="325" y2="232" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+
+  <!-- Constant-Head Float Chamber -->
+  <rect x="350" y="128" width="160" height="130" fill="#ccfbf1" stroke="#0f172a" stroke-width="2" />
+  <rect x="351" y="128" width="158" height="32" fill="#ffffff" />
+  <line x1="350" y1="160" x2="510" y2="160" stroke="#0f766e" stroke-width="2.2" />
+  <!-- Float Ball & Lever -->
+  <circle cx="425" cy="160" r="14" fill="#fde68a" stroke="#b45309" stroke-width="1.8" />
+  <line x1="355" y1="182" x2="412" y2="164" stroke="#334155" stroke-width="2" />
+  <text x="430" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Constant-Head</text>
+  <text x="430" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Float Chamber</text>
+
+  <!-- Constant Head h Dimension -->
+  <line x1="532" y1="160" x2="532" y2="232" stroke="#be123c" stroke-width="1.6" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
+  <text x="542" y="200" font-size="11.5" font-weight="700" fill="#be123c">Constant Head h</text>
+
+  <!-- Orifice / Calibrated Needle Valve + Rotameter -->
+  <path d="M 510 232 L 642 232 L 642 296" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr-teal)" />
+  <polygon points="565,222 585,232 565,242" fill="#be123c" />
+  <polygon points="605,222 585,232 605,242" fill="#be123c" />
+  <text x="585" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Needle Valve</text>
+  <text x="585" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Qc = Cd · a · √(2gh)</text>
+
+  <!-- Clear Water Sump Below -->
+  <rect x="550" y="302" width="220" height="72" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+  <line x1="550" y1="320" x2="770" y2="320" stroke="#0284c7" stroke-width="2" />
+  <text x="660" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Clear Water Sump Inlet</text>
+  <text x="660" y="364" text-anchor="middle" font-size="10.5" fill="#334155">(30 min contact time)</text>
+
+</svg>

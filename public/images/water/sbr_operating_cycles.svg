@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 352" width="840" height="352" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="352" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Sequencing Batch Reactor (SBR) — Five Sequential Operating Cycles</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- 5 Equal Sequential Tank Diagrams -->
+  <g font-family="Inter, Arial, Helvetica, sans-serif">
+    <!-- Phase 1: FILL -->
+    <text x="92" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. FILL (25%)</text>
+    <rect x="26" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <rect x="27" y="138" width="130" height="87" fill="#e0f2fe" />
+    <rect x="27" y="225" width="130" height="29" fill="#fde68a" />
+    <line x1="48" y1="68" x2="48" y2="128" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-blue)" />
+    <text x="92" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Level Rising ↑</text>
+    <text x="92" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Active Sludge</text>
+    <text x="92" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Influent + Mixing</text>
+
+    <!-- Phase 2: REACT -->
+    <text x="256" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">2. REACT (35%)</text>
+    <rect x="190" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <rect x="191" y="96" width="130" height="158" fill="#ccfbf1" />
+    <!-- Diffused air bubbles -->
+    <line x1="205" y1="246" x2="307" y2="246" stroke="#0f766e" stroke-width="3" />
+    <g fill="#ffffff" stroke="#0f766e" stroke-width="1.2">
+      <circle cx="222" cy="218" r="3" /><circle cx="256" cy="196" r="3.5" /><circle cx="290" cy="214" r="3" />
+      <circle cx="238" cy="156" r="3.5" /><circle cx="274" cy="142" r="3" />
+    </g>
+    <text x="256" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Air ON (DO ~2 mg/L)</text>
+    <text x="256" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">BOD + Nitrification</text>
+
+    <!-- Phase 3: SETTLE -->
+    <text x="420" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">3. SETTLE (20%)</text>
+    <rect x="354" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <rect x="355" y="96" width="130" height="114" fill="#e0f2fe" />
+    <rect x="355" y="210" width="130" height="44" fill="#fde68a" />
+    <text x="420" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Clear Supernatant</text>
+    <text x="420" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Settling Blanket ↓</text>
+    <text x="420" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Air OFF (Quiescent)</text>
+
+    <!-- Phase 4: DRAW / DECANT -->
+    <text x="584" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">4. DECANT (15%)</text>
+    <rect x="518" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <rect x="519" y="142" width="130" height="72" fill="#e0f2fe" />
+    <rect x="519" y="214" width="130" height="40" fill="#fde68a" />
+    <!-- Floating Decanter -->
+    <path d="M 556 142 L 600 142 L 600 162 L 664 162" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-teal)" />
+    <text x="584" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Floating Decanter</text>
+    <text x="584" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Treated Effluent Out</text>
+
+    <!-- Phase 5: IDLE -->
+    <text x="748" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">5. IDLE (5%)</text>
+    <rect x="682" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <rect x="683" y="168" width="130" height="52" fill="#e0f2fe" />
+    <rect x="683" y="220" width="130" height="34" fill="#fde68a" />
+    <path d="M 748 255 L 748 274 L 788 274" fill="none" stroke="#78350f" stroke-width="2.2" marker-end="url(#arr-amber)" />
+    <text x="748" y="241" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Sludge Blanket</text>
+    <text x="720" y="276" text-anchor="end" font-size="10" font-weight="700" fill="#92400e">WAS Qw</text>
+  </g>
+
+  <!-- Timeline Footer Bar -->
+  <rect x="26" y="302" width="788" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="420" y="322" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Single-Tank Cyclic Operation (4–6 hr Total Cycle) • No Separate Secondary Clarifier Required</text>
+
+</svg>

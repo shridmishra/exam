@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" width="800" height="412" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="800" height="412" fill="#ffffff" />
+  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">pH vs Available Chlorine Speciation (HOCl ⇌ H⁺ + OCl⁻ at 20 °C)</text>
+  <line x1="28" y1="44" x2="772" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Optimal pH Band 6.5 to 7.5 -->
+  <rect x="355" y="76" width="84" height="274" fill="#ccfbf1" fill-opacity="0.65" />
+  <text x="397" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Optimum</text>
+  <text x="397" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">pH 6.5–7.5</text>
+
+  <!-- Axes -->
+  <line x1="115" y1="76" x2="115" y2="358" stroke="#0f172a" stroke-width="2" />
+  <line x1="108" y1="350" x2="735" y2="350" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Y ticks (0% to 100%, height 260 -> y=90 to y=350) -->
+  <g font-size="11" fill="#475569" text-anchor="end">
+    <text x="104" y="94">100%</text>
+    <text x="104" y="224">50%</text>
+    <text x="104" y="354">0%</text>
+  </g>
+  <line x1="115" y1="90" x2="715" y2="90" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="115" y1="220" x2="715" y2="220" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4" />
+
+  <!-- X ticks: pH 4 to 11 (width 600 -> 85.7 px per unit; pKa=7.54 -> x=418.4) -->
+  <g font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">
+    <text x="115" y="370">4</text>
+    <text x="200" y="370">5</text>
+    <text x="286" y="370">6</text>
+    <text x="372" y="370">7</text>
+    <text x="458" y="370">8</text>
+    <text x="543" y="370">9</text>
+    <text x="629" y="370">10</text>
+    <text x="715" y="370">11</text>
+  </g>
+  <text x="415" y="395" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Water pH</text>
+  <text x="42" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" transform="rotate(-90 42 220)">Fraction of Free Chlorine (%)</text>
+
+  <!-- HOCl Curve (Stronger, 80-100x) -->
+  <path d="M 115 90 L 200 92 C 286 96 340 120 418 220 C 495 318 545 344 629 349 L 715 350" fill="none" stroke="#0f766e" stroke-width="3.2" />
+  <text x="215" y="128" font-size="12.5" font-weight="700" fill="#0f766e">HOCl (Potent: 80–100×)</text>
+
+  <!-- OCl- Curve (Weak) -->
+  <path d="M 115 350 L 200 348 C 286 344 340 320 418 220 C 495 122 545 96 629 91 L 715 90" fill="none" stroke="#be123c" stroke-width="3.2" />
+  <text x="615" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#be123c">OCl⁻ (Weak)</text>
+
+  <!-- Crossover point pKa = 7.54 -->
+  <circle cx="418" cy="220" r="5" fill="#0f172a" />
+  <line x1="418" y1="220" x2="418" y2="350" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3" />
+  <text x="430" y="213" font-size="11.5" font-weight="700" fill="#0f172a">pKa = 7.54 (50% / 50%)</text>
+
+</svg>

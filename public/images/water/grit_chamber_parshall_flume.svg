@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 424" width="840" height="424" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="424" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Grit Chamber Velocity Control — Parshall Flume &amp; Proportional Sutro Weir</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- LEFT/MAIN: Longitudinal Section with Parshall Flume -->
+  <text x="315" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) Horizontal-Flow Grit Channel &amp; Parshall Flume Control</text>
+
+  <!-- Channel Concrete Base & Grit Hopper -->
+  <path d="M 45 128 L 45 256 L 345 256 L 345 232 L 480 232 L 505 268 L 575 268 L 575 288 L 45 288 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
+  <!-- Grit Storage Zone -->
+  <rect x="75" y="232" width="270" height="24" fill="#fde68a" stroke="#92400e" stroke-width="1.4" />
+  <text x="210" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Grit Storage Zone (0.3 m)</text>
+
+  <!-- Water Body -->
+  <path d="M 45 138 L 355 138 Q 415 142 465 178 L 575 198 L 575 268 L 505 268 L 480 232 L 345 232 L 345 232 L 45 232 Z" fill="#e0f2fe" fill-opacity="0.72" />
+  <path d="M 45 138 L 355 138 Q 415 142 465 178 L 575 198" fill="none" stroke="#0284c7" stroke-width="2.2" />
+
+  <!-- Velocity & Settling Arrows -->
+  <line x1="65" y1="162" x2="310" y2="162" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="190" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Constant vh = 0.25–0.30 m/s</text>
+  <line x1="85" y1="142" x2="320" y2="230" stroke="#be123c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-red)" />
+  <text x="175" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">Grit Trajectory (d ≥ 0.15 mm)</text>
+
+  <!-- Parshall Flume Labels & Step Z -->
+  <line x1="345" y1="120" x2="345" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="480" y1="120" x2="480" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3" />
+  <text x="415" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">Parshall Flume (Throat W)</text>
+  <line x1="365" y1="138" x2="365" y2="232" stroke="#6b21a8" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="373" y="185" font-size="10.5" font-weight="700" fill="#6b21a8">Ha</text>
+  <text x="345" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Step Z (D = 1.1Ha − Z)</text>
+
+  <!-- Plan Strip Below (a) -->
+  <text x="315" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Plan View of Grit Channel + Parshall Flume</text>
+  <path d="M 45 332 L 345 332 L 395 348 L 445 348 L 495 332 L 575 332 L 575 394 L 495 394 L 445 378 L 395 378 L 345 394 L 45 394 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.8" />
+  <line x1="420" y1="348" x2="420" y2="378" stroke="#be123c" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
+  <text x="420" y="408" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">Throat Width W</text>
+  <text x="195" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Rectangular Channel (Width B, Length L)</text>
+
+  <!-- RIGHT PANEL: Sutro Weir Inset -->
+  <line x1="598" y1="54" x2="598" y2="412" stroke="#e2e8f0" stroke-width="1.3" />
+  <text x="718" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">(b) Sutro Weir</text>
+  <rect x="625" y="96" width="186" height="190" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" />
+  <!-- Hyperbolic Opening -->
+  <path d="M 645 270 L 791 270 L 791 232 C 745 230 732 162 728 118 L 708 118 C 704 162 691 230 645 232 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.8" />
+  <line x1="645" y1="232" x2="791" y2="232" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="718" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Base b × a</text>
+  <text x="718" y="312" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">x = b(1 − (2/π)tan⁻¹√(y/a))</text>
+  <text x="718" y="330" text-anchor="middle" font-size="10.5" fill="#334155">Q ∝ h → Constant vh</text>
+
+</svg>

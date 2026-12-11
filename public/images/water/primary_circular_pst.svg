@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 434" width="840" height="434" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="434" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Primary Circular Sewage Sedimentation Tank — Construction &amp; Flow Features</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- Tank Profile -->
+  <path d="M 96 112 L 96 288 L 401 338 L 418 372 L 454 372 L 471 338 L 776 288 L 776 112" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2" />
+  <rect x="97" y="112" width="678" height="24" fill="#ffffff" />
+  <line x1="96" y1="136" x2="776" y2="136" stroke="#0284c7" stroke-width="2.2" />
+
+  <!-- Cantilevered Double-Sided Peripheral V-Notch Launder -->
+  <rect x="96" y="136" width="38" height="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6" />
+  <rect x="738" y="136" width="38" height="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6" />
+  <!-- Submerged Scum Baffle -->
+  <line x1="146" y1="126" x2="146" y2="174" stroke="#be123c" stroke-width="2.5" />
+  <line x1="726" y1="126" x2="726" y2="174" stroke="#be123c" stroke-width="2.5" />
+  <text x="154" y="168" font-size="10.5" font-weight="700" fill="#be123c">Scum Baffle</text>
+  <text x="718" y="168" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">Skimmer Arm → Scum Box</text>
+  <text x="94" y="102" font-size="10.5" font-weight="700" fill="#0f766e">V-Notch Weir</text>
+  <text x="778" y="102" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e">Peripheral Launder (WLR ≤ 125 m³/m/d)</text>
+
+  <!-- Central Feedwell & Influent Pipe -->
+  <rect x="371" y="124" width="130" height="94" fill="none" stroke="#0f172a" stroke-width="2.2" />
+  <text x="436" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Central Energy-Dissipating Feedwell</text>
+  <rect x="424" y="142" width="24" height="190" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6" />
+  <path d="M 240 406 L 436 406 L 436 356" fill="none" stroke="#0284c7" stroke-width="3.6" />
+  <line x1="270" y1="406" x2="350" y2="406" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="230" y="410" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">Raw Screened Sewage Q</text>
+
+  <!-- Radial Flow Paths -->
+  <path d="M 414 164 Q 371 225 291 215 L 139 148" fill="none" stroke="#0284c7" stroke-width="1.9" marker-end="url(#arr-blue)" />
+  <path d="M 458 164 Q 501 225 581 215 L 733 148" fill="none" stroke="#0284c7" stroke-width="1.9" marker-end="url(#arr-blue)" />
+
+  <!-- Rotating Scraper & Central Hopper -->
+  <polygon points="401,338 418,372 454,372 471,338" fill="#fde68a" stroke="#92400e" stroke-width="1.5" />
+  <line x1="136" y1="286" x2="406" y2="334" stroke="#78350f" stroke-width="2.2" />
+  <line x1="736" y1="286" x2="466" y2="334" stroke="#78350f" stroke-width="2.2" />
+  <text x="255" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Radial Scraper Truss (0.03 rpm)</text>
+  <text x="625" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">1:12 Floor Slope</text>
+
+  <!-- Sludge Withdrawal -->
+  <path d="M 436 372 L 436 408 L 535 408" fill="none" stroke="#78350f" stroke-width="3.2" marker-end="url(#arr-amber)" />
+  <text x="542" y="412" font-size="11" font-weight="700" fill="#78350f">Primary Sludge (60% SS, 32% BOD rem)</text>
+
+  <!-- Dimensions D & SWD -->
+  <line x1="96" y1="78" x2="776" y2="78" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="346" y="68" width="180" height="18" fill="#ffffff" />
+  <text x="436" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Diameter D (SOR = 35–50 m³/m²/d)</text>
+
+  <line x1="74" y1="136" x2="74" y2="288" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="66" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">SWD</text>
+  <text x="66" y="228" text-anchor="end" font-size="10" fill="#475569">2.5–3.5 m</text>
+
+</svg>

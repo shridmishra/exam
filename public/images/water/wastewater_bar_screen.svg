@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 418" width="840" height="418" font-family="Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f172a" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <rect width="840" height="418" fill="#ffffff" />
+  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Wastewater Hand-Cleaned Bar Screen — Plan &amp; Longitudinal Section</text>
+  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- TOP: PLAN VIEW WITH BYPASS CHANNEL -->
+  <text x="420" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) Plan View — Main Bar Screen Chamber &amp; Gated Overflow Bypass</text>
+  <!-- Main Channel -->
+  <path d="M 65 135 L 155 135 L 220 100 L 585 100 L 650 135 L 760 135 L 760 175 L 650 175 L 585 210 L 220 210 L 155 175 L 65 175 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+  <!-- Parallel Overflow Bypass Channel -->
+  <path d="M 190 100 L 235 66 L 570 66 L 615 100" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8" />
+  <line x1="235" y1="100" x2="570" y2="100" stroke="#0f172a" stroke-width="2.2" />
+  <!-- Sluice Stop-Log Gates -->
+  <line x1="270" y1="68" x2="270" y2="98" stroke="#be123c" stroke-width="3.5" />
+  <line x1="535" y1="68" x2="535" y2="98" stroke="#be123c" stroke-width="3.5" />
+  <text x="402" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Overflow Bypass Channel (Sluice Gates Closed Normally)</text>
+
+  <!-- Screen Bars in Plan -->
+  <g stroke="#1e293b" stroke-width="2">
+    <line x1="392" y1="104" x2="392" y2="206" />
+    <line x1="402" y1="104" x2="402" y2="206" />
+    <line x1="412" y1="104" x2="412" y2="206" />
+  </g>
+  <line x1="80" y1="155" x2="155" y2="155" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+  <line x1="655" y1="155" x2="735" y2="155" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)" />
+  <text x="320" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">va = 0.3–0.6 m/s</text>
+  <text x="492" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Bar Spacing 20–50 mm</text>
+  <text x="188" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">1:4 Flare</text>
+
+  <!-- BOTTOM: LONGITUDINAL SECTION -->
+  <text x="420" y="254" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(b) Longitudinal Section (Inclined Rack at θ = 30°–45° &amp; Drainage Platform)</text>
+  <rect x="95" y="274" width="635" height="122" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <!-- Upstream & Downstream Water Levels (Head Loss hL) -->
+  <rect x="96" y="314" width="286" height="81" fill="#e0f2fe" />
+  <rect x="382" y="328" width="347" height="67" fill="#ccfbf1" />
+  <line x1="96" y1="314" x2="382" y2="314" stroke="#0284c7" stroke-width="2" />
+  <line x1="382" y1="328" x2="729" y2="328" stroke="#0f766e" stroke-width="2" />
+  <!-- Head loss hL arrow -->
+  <line x1="455" y1="314" x2="455" y2="328" stroke="#be123c" stroke-width="1.6" />
+  <text x="464" y="324" font-size="10.5" font-weight="700" fill="#be123c">hL ≤ 0.15 m (clean)</text>
+
+  <!-- Inclined Steel Bar Screen + Perforated Platform -->
+  <line x1="340" y1="395" x2="435" y2="288" stroke="#0f172a" stroke-width="4.5" />
+  <rect x="435" y="288" width="110" height="10" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5" />
+  <text x="495" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Perforated Drainage Apron</text>
+  <!-- Angle theta -->
+  <path d="M 380 395 A 40 40 0 0 0 367 365" fill="none" stroke="#b45309" stroke-width="1.6" />
+  <text x="392" y="382" font-size="11" font-weight="700" fill="#b45309">θ = 30°–45°</text>
+  <line x1="125" y1="355" x2="295" y2="355" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="560" y1="362" x2="705" y2="362" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+
+</svg>
