@@ -15,22 +15,70 @@
     <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
     </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#7e22ce" />
+    </marker>
+
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="9" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 10 4.5 L 6.5 5 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="water" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#dbeafe" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.45" />
+    </pattern>
+    <pattern id="treated" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#ccfbf1" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#0d9488" stroke-width="0.9" opacity="0.4" />
+    </pattern>
+    <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" />
+      <circle cx="2.5" cy="3" r="0.95" fill="#d97706" opacity="0.7" />
+      <circle cx="7.5" cy="7.5" r="0.9" fill="#b45309" opacity="0.7" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="gravel" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#cbd5e1" />
+      <circle cx="4" cy="4" r="2.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+      <circle cx="12" cy="5" r="2.0" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+      <circle cx="8" cy="10.5" r="2.3" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+    </pattern>
+    <pattern id="stone" width="20" height="18" patternUnits="userSpaceOnUse">
+      <rect width="20" height="18" fill="#e2e8f0" />
+      <ellipse cx="5.5" cy="5" rx="4.2" ry="3.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="15" cy="6" rx="3.8" ry="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="10" cy="13.5" rx="4.5" ry="3.1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+    </pattern>
+    <pattern id="sludge" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fde68a" />
+      <line x1="0" y1="12" x2="12" y2="0" stroke="#b45309" stroke-width="0.8" opacity="0.45" />
+      <circle cx="4" cy="4" r="0.9" fill="#78350f" opacity="0.55" />
+      <circle cx="9" cy="9" r="0.8" fill="#78350f" opacity="0.55" />
+    </pattern>
+    <pattern id="anthracite" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#cbd5e1" fill-opacity="0.65" />
+      <polygon points="2,4 5,1 8,4 5,7" fill="#475569" opacity="0.55" />
+      <polygon points="7,10 10,7 12,10 9,12" fill="#334155" opacity="0.5" />
+    </pattern>
   </defs>
   <rect width="840" height="434" fill="#ffffff" />
-  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Primary Circular Sewage Sedimentation Tank — Construction &amp; Flow Features</text>
-  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="420" y="29" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Primary Circular Sewage Sedimentation Tank — Construction &amp; Flow Features</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="#e2e8f0" stroke-width="1.2" />
 
-  <!-- Tank Profile -->
-  <path d="M 96 112 L 96 288 L 401 338 L 418 372 L 454 372 L 471 338 L 776 288 L 776 112" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2" />
-  <rect x="97" y="112" width="678" height="24" fill="#ffffff" />
-  <line x1="96" y1="136" x2="776" y2="136" stroke="#0284c7" stroke-width="2.2" />
+  <!-- Concrete Outer Tank Walls & 1:12 Sloped Hopper Floor -->
+  <path d="M 90 110 L 100 110 L 100 284 L 401 334 L 418 368 L 454 368 L 471 334 L 772 284 L 772 110 L 782 110 L 782 294 L 478 342 L 460 378 L 412 378 L 394 342 L 90 294 Z" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <path d="M 100 136 L 772 136 L 772 284 L 471 334 L 401 334 L 100 284 Z" fill="url(#water)" />
+  <line x1="100" y1="136" x2="772" y2="136" stroke="#0284c7" stroke-width="2.2" />
+  <polygon points="205,129 215,129 210,136" fill="#0284c7" /><line x1="203" y1="139" x2="217" y2="139" stroke="#0284c7" stroke-width="1.1" /><line x1="206" y1="142" x2="214" y2="142" stroke="#0284c7" stroke-width="1.0" />
 
-  <!-- Cantilevered Double-Sided Peripheral V-Notch Launder -->
-  <rect x="96" y="136" width="38" height="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6" />
-  <rect x="738" y="136" width="38" height="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6" />
-  <!-- Submerged Scum Baffle -->
-  <line x1="146" y1="126" x2="146" y2="174" stroke="#be123c" stroke-width="2.5" />
-  <line x1="726" y1="126" x2="726" y2="174" stroke="#be123c" stroke-width="2.5" />
+  <!-- Peripheral V-Notch Launders -->
+  <rect x="100" y="136" width="36" height="26" fill="url(#treated)" stroke="#0f766e" stroke-width="1.5" />
+  <rect x="736" y="136" width="36" height="26" fill="url(#treated)" stroke="#0f766e" stroke-width="1.5" />
+  <!-- Submerged Scum Baffles -->
+  <line x1="146" y1="126" x2="146" y2="174" stroke="#be123c" stroke-width="2.6" />
+  <line x1="726" y1="126" x2="726" y2="174" stroke="#be123c" stroke-width="2.6" />
   <text x="154" y="168" font-size="10.5" font-weight="700" fill="#be123c">Scum Baffle</text>
   <text x="718" y="168" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">Skimmer Arm → Scum Box</text>
   <text x="94" y="102" font-size="10.5" font-weight="700" fill="#0f766e">V-Notch Weir</text>
@@ -38,7 +86,8 @@
 
   <!-- Central Feedwell & Influent Pipe -->
   <rect x="371" y="124" width="130" height="94" fill="none" stroke="#0f172a" stroke-width="2.2" />
-  <text x="436" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Central Energy-Dissipating Feedwell</text>
+  <rect x="336" y="108" width="200" height="14" rx="2" fill="#ffffff" fill-opacity="0.9" />
+  <text x="436" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Central Energy-Dissipating Feedwell</text>
   <rect x="424" y="142" width="24" height="190" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6" />
   <path d="M 240 406 L 436 406 L 436 356" fill="none" stroke="#0284c7" stroke-width="3.6" />
   <line x1="270" y1="406" x2="350" y2="406" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
@@ -49,23 +98,23 @@
   <path d="M 458 164 Q 501 225 581 215 L 733 148" fill="none" stroke="#0284c7" stroke-width="1.9" marker-end="url(#arr-blue)" />
 
   <!-- Rotating Scraper & Central Hopper -->
-  <polygon points="401,338 418,372 454,372 471,338" fill="#fde68a" stroke="#92400e" stroke-width="1.5" />
-  <line x1="136" y1="286" x2="406" y2="334" stroke="#78350f" stroke-width="2.2" />
-  <line x1="736" y1="286" x2="466" y2="334" stroke="#78350f" stroke-width="2.2" />
-  <text x="255" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Radial Scraper Truss (0.03 rpm)</text>
-  <text x="625" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">1:12 Floor Slope</text>
+  <polygon points="401,334 418,368 454,368 471,334" fill="url(#sludge)" stroke="#92400e" stroke-width="1.5" />
+  <line x1="136" y1="282" x2="406" y2="330" stroke="#78350f" stroke-width="2.2" />
+  <line x1="736" y1="282" x2="466" y2="330" stroke="#78350f" stroke-width="2.2" />
+  <text x="255" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Radial Scraper Truss (0.03 rpm)</text>
+  <text x="625" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">1:12 Floor Slope</text>
 
   <!-- Sludge Withdrawal -->
-  <path d="M 436 372 L 436 408 L 535 408" fill="none" stroke="#78350f" stroke-width="3.2" marker-end="url(#arr-amber)" />
+  <path d="M 436 378 L 436 408 L 535 408" fill="none" stroke="#78350f" stroke-width="3.2" marker-end="url(#arr-amber)" />
   <text x="542" y="412" font-size="11" font-weight="700" fill="#78350f">Primary Sludge (60% SS, 32% BOD rem)</text>
 
   <!-- Dimensions D & SWD -->
-  <line x1="96" y1="78" x2="776" y2="78" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <line x1="90" y1="78" x2="782" y2="78" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
   <rect x="346" y="68" width="180" height="18" fill="#ffffff" />
   <text x="436" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Diameter D (SOR = 35–50 m³/m²/d)</text>
 
-  <line x1="74" y1="136" x2="74" y2="288" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
-  <text x="66" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">SWD</text>
-  <text x="66" y="228" text-anchor="end" font-size="10" fill="#475569">2.5–3.5 m</text>
+  <line x1="72" y1="136" x2="72" y2="284" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="64" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">SWD</text>
+  <text x="64" y="228" text-anchor="end" font-size="10" fill="#475569">2.5–3.5 m</text>
 
 </svg>

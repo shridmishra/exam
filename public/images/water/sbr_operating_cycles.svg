@@ -15,67 +15,115 @@
     <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
     </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#7e22ce" />
+    </marker>
+
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="9" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 10 4.5 L 6.5 5 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="water" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#dbeafe" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.45" />
+    </pattern>
+    <pattern id="treated" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#ccfbf1" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#0d9488" stroke-width="0.9" opacity="0.4" />
+    </pattern>
+    <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" />
+      <circle cx="2.5" cy="3" r="0.95" fill="#d97706" opacity="0.7" />
+      <circle cx="7.5" cy="7.5" r="0.9" fill="#b45309" opacity="0.7" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="gravel" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#cbd5e1" />
+      <circle cx="4" cy="4" r="2.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+      <circle cx="12" cy="5" r="2.0" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+      <circle cx="8" cy="10.5" r="2.3" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+    </pattern>
+    <pattern id="stone" width="20" height="18" patternUnits="userSpaceOnUse">
+      <rect width="20" height="18" fill="#e2e8f0" />
+      <ellipse cx="5.5" cy="5" rx="4.2" ry="3.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="15" cy="6" rx="3.8" ry="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="10" cy="13.5" rx="4.5" ry="3.1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+    </pattern>
+    <pattern id="sludge" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fde68a" />
+      <line x1="0" y1="12" x2="12" y2="0" stroke="#b45309" stroke-width="0.8" opacity="0.45" />
+      <circle cx="4" cy="4" r="0.9" fill="#78350f" opacity="0.55" />
+      <circle cx="9" cy="9" r="0.8" fill="#78350f" opacity="0.55" />
+    </pattern>
+    <pattern id="anthracite" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#cbd5e1" fill-opacity="0.65" />
+      <polygon points="2,4 5,1 8,4 5,7" fill="#475569" opacity="0.55" />
+      <polygon points="7,10 10,7 12,10 9,12" fill="#334155" opacity="0.5" />
+    </pattern>
   </defs>
   <rect width="840" height="352" fill="#ffffff" />
-  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Sequencing Batch Reactor (SBR) — Five Sequential Operating Cycles</text>
-  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="420" y="29" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Sequencing Batch Reactor (SBR) — Five Sequential Operating Cycles</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="#e2e8f0" stroke-width="1.2" />
 
-  <!-- 5 Equal Sequential Tank Diagrams -->
   <g font-family="Inter, Arial, Helvetica, sans-serif">
     <!-- Phase 1: FILL -->
-    <text x="92" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. FILL (25%)</text>
-    <rect x="26" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-    <rect x="27" y="138" width="130" height="87" fill="#e0f2fe" />
-    <rect x="27" y="225" width="130" height="29" fill="#fde68a" />
+    <text x="92" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. FILL (25%)</text>
+    <rect x="24" y="78" width="136" height="178" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="30" y="78" width="124" height="172" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+    <rect x="30" y="138" width="124" height="86" fill="url(#water)" />
+    <rect x="30" y="224" width="124" height="26" fill="url(#sludge)" />
     <line x1="48" y1="68" x2="48" y2="128" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-blue)" />
     <text x="92" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Level Rising ↑</text>
-    <text x="92" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Active Sludge</text>
+    <text x="92" y="241" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Active Sludge</text>
     <text x="92" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Influent + Mixing</text>
 
     <!-- Phase 2: REACT -->
-    <text x="256" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">2. REACT (35%)</text>
-    <rect x="190" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-    <rect x="191" y="96" width="130" height="158" fill="#ccfbf1" />
-    <!-- Diffused air bubbles -->
-    <line x1="205" y1="246" x2="307" y2="246" stroke="#0f766e" stroke-width="3" />
+    <text x="256" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">2. REACT (35%)</text>
+    <rect x="188" y="78" width="136" height="178" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="194" y="78" width="124" height="172" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+    <rect x="194" y="96" width="124" height="154" fill="url(#treated)" />
+    <line x1="206" y1="242" x2="306" y2="242" stroke="#0f766e" stroke-width="3" />
     <g fill="#ffffff" stroke="#0f766e" stroke-width="1.2">
-      <circle cx="222" cy="218" r="3" /><circle cx="256" cy="196" r="3.5" /><circle cx="290" cy="214" r="3" />
-      <circle cx="238" cy="156" r="3.5" /><circle cx="274" cy="142" r="3" />
+      <circle cx="222" cy="214" r="3" /><circle cx="256" cy="192" r="3.5" /><circle cx="290" cy="210" r="3" />
+      <circle cx="238" cy="154" r="3.5" /><circle cx="274" cy="140" r="3" />
     </g>
-    <text x="256" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Air ON (DO ~2 mg/L)</text>
+    <text x="256" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Air ON (DO ~2 mg/L)</text>
     <text x="256" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">BOD + Nitrification</text>
 
     <!-- Phase 3: SETTLE -->
-    <text x="420" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">3. SETTLE (20%)</text>
-    <rect x="354" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-    <rect x="355" y="96" width="130" height="114" fill="#e0f2fe" />
-    <rect x="355" y="210" width="130" height="44" fill="#fde68a" />
+    <text x="420" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">3. SETTLE (20%)</text>
+    <rect x="352" y="78" width="136" height="178" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="358" y="78" width="124" height="172" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+    <rect x="358" y="96" width="124" height="114" fill="url(#water)" />
+    <rect x="358" y="210" width="124" height="40" fill="url(#sludge)" />
     <text x="420" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Clear Supernatant</text>
-    <text x="420" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Settling Blanket ↓</text>
+    <text x="420" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Settling Blanket ↓</text>
     <text x="420" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Air OFF (Quiescent)</text>
 
-    <!-- Phase 4: DRAW / DECANT -->
-    <text x="584" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">4. DECANT (15%)</text>
-    <rect x="518" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-    <rect x="519" y="142" width="130" height="72" fill="#e0f2fe" />
-    <rect x="519" y="214" width="130" height="40" fill="#fde68a" />
-    <!-- Floating Decanter -->
-    <path d="M 556 142 L 600 142 L 600 162 L 664 162" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-teal)" />
+    <!-- Phase 4: DECANT -->
+    <text x="584" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">4. DECANT (15%)</text>
+    <rect x="516" y="78" width="136" height="178" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="522" y="78" width="124" height="172" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+    <rect x="522" y="142" width="124" height="70" fill="url(#water)" />
+    <rect x="522" y="212" width="124" height="38" fill="url(#sludge)" />
+    <path d="M 558 142 L 600 142 L 600 162 L 664 162" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-teal)" />
     <text x="584" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Floating Decanter</text>
     <text x="584" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Treated Effluent Out</text>
 
     <!-- Phase 5: IDLE -->
-    <text x="748" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">5. IDLE (5%)</text>
-    <rect x="682" y="80" width="132" height="175" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-    <rect x="683" y="168" width="130" height="52" fill="#e0f2fe" />
-    <rect x="683" y="220" width="130" height="34" fill="#fde68a" />
-    <path d="M 748 255 L 748 274 L 788 274" fill="none" stroke="#78350f" stroke-width="2.2" marker-end="url(#arr-amber)" />
-    <text x="748" y="241" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Sludge Blanket</text>
+    <text x="748" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">5. IDLE (5%)</text>
+    <rect x="680" y="78" width="136" height="178" fill="url(#conc)" stroke="#0f172a" stroke-width="1.6" />
+    <rect x="686" y="78" width="124" height="172" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+    <rect x="686" y="168" width="124" height="50" fill="url(#water)" />
+    <rect x="686" y="218" width="124" height="32" fill="url(#sludge)" />
+    <path d="M 748 256 L 748 274 L 788 274" fill="none" stroke="#78350f" stroke-width="2.2" marker-end="url(#arr-amber)" />
+    <text x="748" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Sludge Blanket</text>
     <text x="720" y="276" text-anchor="end" font-size="10" font-weight="700" fill="#92400e">WAS Qw</text>
   </g>
 
-  <!-- Timeline Footer Bar -->
-  <rect x="26" y="302" width="788" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="302" width="792" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
   <text x="420" y="322" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Single-Tank Cyclic Operation (4–6 hr Total Cycle) • No Separate Secondary Clarifier Required</text>
 
 </svg>

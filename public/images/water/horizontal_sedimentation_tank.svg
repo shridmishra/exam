@@ -15,97 +15,155 @@
     <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
     </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#7e22ce" />
+    </marker>
+
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="9" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 10 4.5 L 6.5 5 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="water" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#dbeafe" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.45" />
+    </pattern>
+    <pattern id="treated" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#ccfbf1" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#0d9488" stroke-width="0.9" opacity="0.4" />
+    </pattern>
+    <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" />
+      <circle cx="2.5" cy="3" r="0.95" fill="#d97706" opacity="0.7" />
+      <circle cx="7.5" cy="7.5" r="0.9" fill="#b45309" opacity="0.7" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="gravel" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#cbd5e1" />
+      <circle cx="4" cy="4" r="2.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+      <circle cx="12" cy="5" r="2.0" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+      <circle cx="8" cy="10.5" r="2.3" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+    </pattern>
+    <pattern id="stone" width="20" height="18" patternUnits="userSpaceOnUse">
+      <rect width="20" height="18" fill="#e2e8f0" />
+      <ellipse cx="5.5" cy="5" rx="4.2" ry="3.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="15" cy="6" rx="3.8" ry="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="10" cy="13.5" rx="4.5" ry="3.1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+    </pattern>
+    <pattern id="sludge" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fde68a" />
+      <line x1="0" y1="12" x2="12" y2="0" stroke="#b45309" stroke-width="0.8" opacity="0.45" />
+      <circle cx="4" cy="4" r="0.9" fill="#78350f" opacity="0.55" />
+      <circle cx="9" cy="9" r="0.8" fill="#78350f" opacity="0.55" />
+    </pattern>
+    <pattern id="anthracite" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#cbd5e1" fill-opacity="0.65" />
+      <polygon points="2,4 5,1 8,4 5,7" fill="#475569" opacity="0.55" />
+      <polygon points="7,10 10,7 12,10 9,12" fill="#334155" opacity="0.5" />
+    </pattern>
   </defs>
   <rect width="840" height="488" fill="#ffffff" />
-  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Horizontal Rectangular Sedimentation Tank — Plan &amp; Longitudinal Section</text>
-  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="420" y="29" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Horizontal Rectangular Sedimentation Tank — Plan &amp; Longitudinal Section</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="#e2e8f0" stroke-width="1.2" />
 
-  <!-- TOP: PLAN VIEW -->
-  <text x="420" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) Plan View (Rectangular Basin, L : B = 3 to 5)</text>
-  <rect x="115" y="76" width="600" height="118" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
-  <!-- Inlet & Outlet Zones -->
-  <line x1="185" y1="76" x2="185" y2="194" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4" />
-  <line x1="650" y1="76" x2="650" y2="194" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4" />
-  <!-- Influent & Effluent pipes -->
-  <rect x="52" y="125" width="63" height="20" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6" />
-  <line x1="62" y1="135" x2="106" y2="135" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
-  <text x="80" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Influent Q</text>
+  <!-- (a) PLAN VIEW -->
+  <text x="420" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(a) Plan View (Rectangular Basin, L : B = 3 to 5)</text>
+  <!-- Outer Concrete Wall Thickness -->
+  <rect x="115" y="74" width="600" height="118" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <rect x="123" y="82" width="584" height="102" fill="url(#water)" stroke="#0f172a" stroke-width="1.4" />
+  <!-- Zone dividers -->
+  <line x1="188" y1="82" x2="188" y2="184" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="646" y1="82" x2="646" y2="184" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4" />
+  <!-- Perforated baffle wall in plan -->
+  <line x1="172" y1="82" x2="172" y2="184" stroke="#0f172a" stroke-width="3" stroke-dasharray="8 5" />
 
-  <rect x="715" y="125" width="63" height="20" fill="#ccfbf1" stroke="#0f172a" stroke-width="1.6" />
-  <line x1="722" y1="135" x2="768" y2="135" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-  <text x="748" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Effluent</text>
+  <!-- Influent & Effluent Pipes -->
+  <rect x="50" y="123" width="73" height="20" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="58" y1="133" x2="108" y2="133" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <text x="80" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Influent Q</text>
 
-  <!-- Effluent Weir Launder -->
-  <rect x="676" y="76" width="39" height="118" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4" />
-  <text x="695" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" transform="rotate(-90 695 139)">Effluent Launder</text>
+  <rect x="674" y="82" width="33" height="102" fill="url(#treated)" stroke="#0f766e" stroke-width="1.5" />
+  <text x="691" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" transform="rotate(-90 691 133)">Launder</text>
+  <rect x="707" y="123" width="72" height="20" fill="#ccfbf1" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="720" y1="133" x2="770" y2="133" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <text x="748" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Effluent</text>
 
-  <!-- Plan Flow Arrows -->
-  <line x1="220" y1="106" x2="610" y2="106" stroke="#0284c7" stroke-width="1.7" marker-end="url(#arr-blue)" />
-  <line x1="220" y1="135" x2="610" y2="135" stroke="#0284c7" stroke-width="1.7" marker-end="url(#arr-blue)" />
-  <line x1="220" y1="164" x2="610" y2="164" stroke="#0284c7" stroke-width="1.7" marker-end="url(#arr-blue)" />
-  <text x="150" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Inlet</text>
-  <text x="415" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Uniform Horizontal Flow (vh ≤ 0.3 m/min)</text>
+  <!-- Plan Flow Vectors -->
+  <line x1="210" y1="104" x2="620" y2="104" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <line x1="210" y1="133" x2="620" y2="133" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <line x1="210" y1="162" x2="620" y2="162" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)" />
+  <rect x="295" y="121" width="230" height="22" rx="4" fill="#ffffff" fill-opacity="0.88" />
+  <text x="410" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Uniform Plug Flow (vh ≤ 0.30 m/min)</text>
+  <text x="148" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Inlet</text>
+
   <!-- Width B -->
-  <line x1="88" y1="76" x2="88" y2="194" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)" />
-  <text x="76" y="140" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">B</text>
+  <line x1="94" y1="82" x2="94" y2="184" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="86" y="137" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">B</text>
 
-  <!-- BOTTOM: LONGITUDINAL SECTION -->
-  <text x="420" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(b) Longitudinal Section Showing Four Functional Zones &amp; Ideal Particle Trajectory</text>
+  <!-- (b) LONGITUDINAL SECTION -->
+  <text x="420" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(b) Longitudinal Section — Four Functional Zones &amp; Ideal Camp–Hazen Settling</text>
 
-  <!-- Concrete Outer Walls & Hopper Bottom -->
-  <path d="M 115 246 L 115 398 L 165 444 L 225 444 L 245 398 L 715 380 L 715 246" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2" />
-  <!-- Freeboard Space -->
-  <rect x="116" y="246" width="598" height="22" fill="#ffffff" />
-  <!-- Water Surface -->
-  <line x1="115" y1="268" x2="715" y2="268" stroke="#0284c7" stroke-width="2.2" />
-  <text x="440" y="261" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Freeboard (0.5 m)</text>
+  <!-- Concrete Shell with Hatching -->
+  <path d="M 115 236 L 125 236 L 125 392 L 165 436 L 222 436 L 242 392 L 705 376 L 705 236 L 715 236 L 715 386 L 248 402 L 228 446 L 160 446 L 115 398 Z" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <!-- Interior Water & Sludge -->
+  <path d="M 125 262 L 705 262 L 705 376 L 242 392 L 125 392 Z" fill="url(#water)" />
+  <polygon points="125,392 165,436 222,436 242,392 646,378 646,358 188,358" fill="url(#sludge)" stroke="#92400e" stroke-width="1.2" />
+  <line x1="125" y1="262" x2="705" y2="262" stroke="#0284c7" stroke-width="2.2" />
+  <polygon points="315,255 325,255 320,262" fill="#0284c7" /><line x1="313" y1="265" x2="327" y2="265" stroke="#0284c7" stroke-width="1.1" /><line x1="316" y1="268" x2="324" y2="268" stroke="#0284c7" stroke-width="1.0" />
+  <text x="460" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Freeboard = 0.5 m | TWL</text>
 
   <!-- Zone Separators -->
-  <line x1="185" y1="268" x2="185" y2="398" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" />
-  <line x1="650" y1="268" x2="650" y2="383" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" />
-  <line x1="185" y1="362" x2="650" y2="362" stroke="#92400e" stroke-width="1.5" stroke-dasharray="6 4" />
+  <line x1="188" y1="262" x2="188" y2="392" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="646" y1="262" x2="646" y2="378" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="188" y1="358" x2="646" y2="358" stroke="#92400e" stroke-width="1.5" stroke-dasharray="6 4" />
 
-  <!-- Perforated Inlet Baffle -->
-  <g stroke="#0f172a" stroke-width="3">
-    <line x1="168" y1="274" x2="168" y2="296" />
-    <line x1="168" y1="306" x2="168" y2="328" />
-    <line x1="168" y1="338" x2="168" y2="360" />
+  <!-- Perforated Inlet Diffuser Baffle -->
+  <g stroke="#0f172a" stroke-width="3.2">
+    <line x1="168" y1="268" x2="168" y2="290" />
+    <line x1="168" y1="300" x2="168" y2="322" />
+    <line x1="168" y1="332" x2="168" y2="354" />
   </g>
-  <text x="150" y="392" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Inlet</text>
-  <text x="150" y="405" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Baffle</text>
+  <text x="150" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Diffuser</text>
 
-  <!-- Sludge Hopper Fill & Withdrawal Pipe -->
-  <polygon points="140,398 165,444 225,444 245,398 650,382 650,362 185,362" fill="#fde68a" fill-opacity="0.72" />
-  <path d="M 195 444 L 195 468 L 118 468" fill="none" stroke="#78350f" stroke-width="3" marker-end="url(#arr-amber)" />
-  <text x="208" y="468" font-size="11" font-weight="700" fill="#78350f">Sludge Drain Pipe (1%–2% floor slope)</text>
+  <!-- Mechanical Scraper Flights on Floor -->
+  <g fill="#78350f" stroke="#78350f" stroke-width="1.4">
+    <line x1="255" y1="378" x2="625" y2="365" />
+    <rect x="295" y="370" width="6" height="8" />
+    <rect x="415" y="366" width="6" height="8" />
+    <rect x="535" y="361" width="6" height="8" />
+  </g>
 
-  <!-- Scum Baffle & V-notch Weir -->
-  <line x1="658" y1="260" x2="658" y2="305" stroke="#0f172a" stroke-width="2.4" />
-  <rect x="676" y="268" width="39" height="34" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
-  <path d="M 664 268 L 676 268" stroke="#0f766e" stroke-width="2" />
-  <rect x="715" y="282" width="60" height="16" fill="#ccfbf1" stroke="#0f172a" stroke-width="1.5" />
-  <line x1="720" y1="290" x2="768" y2="290" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)" />
-  <text x="745" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Effluent</text>
+  <!-- Sludge Drain Pipe -->
+  <path d="M 193 436 L 193 468 L 118 468" fill="none" stroke="#78350f" stroke-width="3.2" marker-end="url(#arr-amber)" />
+  <text x="206" y="468" font-size="11" font-weight="700" fill="#78350f">Hydrostatic Sludge Withdrawal (1–2% Floor Slope)</text>
+
+  <!-- Scum Baffle & V-Notch Effluent Weir -->
+  <line x1="658" y1="256" x2="658" y2="300" stroke="#be123c" stroke-width="2.6" />
+  <rect x="676" y="264" width="29" height="34" fill="url(#treated)" stroke="#0f766e" stroke-width="1.5" />
+  <rect x="715" y="278" width="60" height="16" fill="#ccfbf1" stroke="#0f172a" stroke-width="1.5" />
+  <line x1="720" y1="286" x2="768" y2="286" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)" />
 
   <!-- Influent Pipe Section -->
-  <rect x="52" y="280" width="63" height="18" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5" />
-  <line x1="62" y1="289" x2="108" y2="289" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+  <rect x="50" y="276" width="65" height="18" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5" />
+  <line x1="58" y1="285" x2="106" y2="285" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
 
-  <!-- Ideal Particle Settling Trajectories (Camp-Hazen) -->
-  <line x1="185" y1="270" x2="650" y2="362" stroke="#be123c" stroke-width="2.2" marker-end="url(#arr-red)" />
-  <line x1="185" y1="312" x2="435" y2="362" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
-  <text x="415" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Critical Trajectory (vs = v0 = Q/As)</text>
-  <rect x="255" y="341" width="120" height="15" rx="3" fill="#e0f2fe" />
-  <text x="315" y="352" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Removed at depth y</text>
-  <text x="440" y="378" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">4. Sludge Zone (No Resuspension)</text>
+  <!-- Ideal Particle Settling Trajectories -->
+  <line x1="188" y1="264" x2="646" y2="358" stroke="#be123c" stroke-width="2.2" marker-end="url(#arr-red)" />
+  <line x1="188" y1="306" x2="435" y2="358" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
+  <rect x="310" y="278" width="224" height="18" rx="3" fill="#ffffff" fill-opacity="0.9" />
+  <text x="422" y="291" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">Critical Trajectory (vs = v0 = Q/As)</text>
+  <rect x="250" y="336" width="124" height="16" rx="3" fill="#ffffff" fill-opacity="0.88" />
+  <text x="312" y="348" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">100% Captured at h</text>
+  <text x="445" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Sludge Zone (Mechanical Scraper Flights)</text>
 
-  <!-- Dimension Lines: L and H -->
-  <line x1="185" y1="414" x2="650" y2="414" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
-  <rect x="335" y="405" width="165" height="18" fill="#ffffff" />
-  <text x="418" y="418" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Settling Length L = vh · td</text>
+  <!-- Dimensions L & H -->
+  <line x1="188" y1="414" x2="646" y2="414" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="336" y="405" width="162" height="18" rx="3" fill="#ffffff" />
+  <text x="417" y="418" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Settling Length L = vh · td</text>
 
-  <line x1="742" y1="268" x2="742" y2="362" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
-  <text x="750" y="320" font-size="11.5" font-weight="700" fill="#0f172a">SWD (H)</text>
-  <text x="750" y="335" font-size="10.5" fill="#475569">3.0–4.5 m</text>
+  <line x1="740" y1="262" x2="740" y2="358" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="748" y="314" font-size="11" font-weight="700" fill="#0f172a">SWD (H)</text>
+  <text x="748" y="328" font-size="10" fill="#475569">3.0–4.5 m</text>
 
 </svg>

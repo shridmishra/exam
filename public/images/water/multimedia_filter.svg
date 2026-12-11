@@ -15,53 +15,109 @@
     <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
     </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#7e22ce" />
+    </marker>
+
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="9" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 10 4.5 L 6.5 5 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="water" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#dbeafe" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.45" />
+    </pattern>
+    <pattern id="treated" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#ccfbf1" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#0d9488" stroke-width="0.9" opacity="0.4" />
+    </pattern>
+    <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" />
+      <circle cx="2.5" cy="3" r="0.95" fill="#d97706" opacity="0.7" />
+      <circle cx="7.5" cy="7.5" r="0.9" fill="#b45309" opacity="0.7" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="gravel" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#cbd5e1" />
+      <circle cx="4" cy="4" r="2.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+      <circle cx="12" cy="5" r="2.0" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+      <circle cx="8" cy="10.5" r="2.3" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+    </pattern>
+    <pattern id="stone" width="20" height="18" patternUnits="userSpaceOnUse">
+      <rect width="20" height="18" fill="#e2e8f0" />
+      <ellipse cx="5.5" cy="5" rx="4.2" ry="3.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="15" cy="6" rx="3.8" ry="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="10" cy="13.5" rx="4.5" ry="3.1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+    </pattern>
+    <pattern id="sludge" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fde68a" />
+      <line x1="0" y1="12" x2="12" y2="0" stroke="#b45309" stroke-width="0.8" opacity="0.45" />
+      <circle cx="4" cy="4" r="0.9" fill="#78350f" opacity="0.55" />
+      <circle cx="9" cy="9" r="0.8" fill="#78350f" opacity="0.55" />
+    </pattern>
+    <pattern id="anthracite" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#cbd5e1" fill-opacity="0.65" />
+      <polygon points="2,4 5,1 8,4 5,7" fill="#475569" opacity="0.55" />
+      <polygon points="7,10 10,7 12,10 9,12" fill="#334155" opacity="0.5" />
+    </pattern>
   </defs>
   <rect width="840" height="402" fill="#ffffff" />
-  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Multi-Media Filtration Bed Stratification vs Single-Media Filter</text>
-  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="420" y="29" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Multi-Media Filtration Bed Stratification vs Single-Media Filter</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="#e2e8f0" stroke-width="1.2" />
 
-  <!-- LEFT: Single-Media RSF (Surface Cake Blinding) -->
-  <text x="200" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#be123c">(a) Single-Media Sand Filter (Surface Straining)</text>
-  <rect x="75" y="84" width="250" height="270" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-  <rect x="76" y="85" width="248" height="46" fill="#e0f2fe" />
-  <!-- Fine sand on top after backwash -->
-  <rect x="76" y="131" width="248" height="175" fill="#fde68a" />
-  <!-- Thick floc cake at top -->
-  <rect x="76" y="131" width="248" height="14" fill="#92400e" />
-  <text x="200" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">Rapid Head-Loss Crust at Top</text>
-  <text x="200" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Fine Grains at Top (Backwash Stratification)</text>
-  <text x="200" y="236" text-anchor="middle" font-size="10.5" fill="#92400e">Lower bed under-utilized → shorter runs</text>
-  <rect x="76" y="306" width="248" height="47" fill="#cbd5e1" />
-  <text x="200" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Gravel Support + Underdrains</text>
+  <!-- LEFT: Single-Media RSF -->
+  <text x="200" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">(a) Single-Media Sand Filter (Surface Blinding)</text>
+  <rect x="70" y="82" width="260" height="274" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <rect x="78" y="82" width="244" height="264" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+  <rect x="78" y="84" width="244" height="46" fill="url(#water)" />
+  <line x1="78" y1="100" x2="322" y2="100" stroke="#0284c7" stroke-width="1.8" />
+  <rect x="78" y="130" width="244" height="172" fill="url(#sand)" />
+  <rect x="78" y="130" width="244" height="14" fill="#92400e" />
+  <text x="200" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">Dense Floc Cake at Top</text>
+  <rect x="92" y="196" width="216" height="44" rx="4" fill="#ffffff" fill-opacity="0.86" />
+  <text x="200" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Fine Grains on Top (Stratified)</text>
+  <text x="200" y="231" text-anchor="middle" font-size="10" fill="#92400e">Lower bed unused → short filter runs</text>
+  <rect x="78" y="302" width="244" height="44" fill="url(#gravel)" />
+  <rect x="115" y="315" width="170" height="18" rx="3" fill="#ffffff" fill-opacity="0.85" />
+  <text x="200" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Gravel + Underdrains</text>
 
-  <line x1="415" y1="54" x2="415" y2="390" stroke="#e2e8f0" stroke-width="1.3" />
+  <line x1="415" y1="52" x2="415" y2="390" stroke="#e2e8f0" stroke-width="1.3" />
 
-  <!-- RIGHT: Multi-Media Filter (Coarse-to-Fine In-Depth) -->
-  <text x="625" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">(b) Multi-Media Filter (Coarse-to-Fine Depth Storage)</text>
-  <rect x="465" y="84" width="250" height="270" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-  <rect x="466" y="85" width="248" height="46" fill="#e0f2fe" />
-  <!-- Layer 1: Coarse Anthracite -->
-  <rect x="466" y="131" width="248" height="72" fill="#475569" fill-opacity="0.22" />
-  <text x="590" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">1. Coarse Anthracite (0.45 m)</text>
-  <text x="590" y="182" text-anchor="middle" font-size="10.5" fill="#334155">d ≈ 1.0–1.5 mm, Gs = 1.5 (Traps large flocs)</text>
+  <!-- RIGHT: Multi-Media Filter -->
+  <text x="625" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">(b) Multi-Media Filter (Coarse-to-Fine Depth Storage)</text>
+  <rect x="460" y="82" width="260" height="274" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <rect x="468" y="82" width="244" height="264" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+  <rect x="468" y="84" width="244" height="46" fill="url(#water)" />
+  <line x1="468" y1="100" x2="712" y2="100" stroke="#0284c7" stroke-width="1.8" />
+
+  <!-- Layer 1: Anthracite -->
+  <rect x="468" y="130" width="244" height="72" fill="url(#anthracite)" />
+  <rect x="480" y="146" width="220" height="40" rx="4" fill="#ffffff" fill-opacity="0.88" />
+  <text x="590" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. Coarse Anthracite (0.45 m)</text>
+  <text x="590" y="178" text-anchor="middle" font-size="10" fill="#334155">d ≈ 1.0–1.5 mm, Gs = 1.5 (Large flocs)</text>
+
   <!-- Layer 2: Silica Sand -->
-  <rect x="466" y="203" width="248" height="60" fill="#fde68a" />
-  <text x="590" y="231" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">2. Medium Silica Sand (0.25 m)</text>
-  <text x="590" y="248" text-anchor="middle" font-size="10.5" fill="#92400e">d ≈ 0.50 mm, Gs = 2.65 (Mid-size solids)</text>
-  <!-- Layer 3: Garnet -->
-  <rect x="466" y="263" width="248" height="43" fill="#fecdd3" />
-  <text x="590" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">3. Fine Garnet / Ilmenite (0.10 m)</text>
-  <text x="590" y="299" text-anchor="middle" font-size="10" fill="#881337">d ≈ 0.25 mm, Gs = 4.0 (Final polishing)</text>
-  <!-- Gravel -->
-  <rect x="466" y="306" width="248" height="47" fill="#cbd5e1" />
-  <text x="590" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Gravel + Air-Scour Underdrains</text>
+  <rect x="468" y="202" width="244" height="58" fill="url(#sand)" />
+  <rect x="480" y="212" width="220" height="38" rx="4" fill="#ffffff" fill-opacity="0.86" />
+  <text x="590" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">2. Medium Silica Sand (0.25 m)</text>
+  <text x="590" y="243" text-anchor="middle" font-size="10" fill="#92400e">d ≈ 0.50 mm, Gs = 2.65</text>
 
-  <!-- Right Side Benefits Annotation -->
-  <line x1="726" y1="138" x2="726" y2="300" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)" />
-  <text x="736" y="205" font-size="11" font-weight="700" fill="#0f766e">Coarse</text>
-  <text x="736" y="221" font-size="11" font-weight="700" fill="#0f766e">to Fine</text>
-  <text x="736" y="237" font-size="11" font-weight="700" fill="#0f766e">In-Depth</text>
-  <text x="736" y="253" font-size="11" font-weight="700" fill="#0f766e">Storage</text>
+  <!-- Layer 3: Garnet -->
+  <rect x="468" y="260" width="244" height="42" fill="#fecdd3" />
+  <text x="590" y="278" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">3. Fine Garnet / Ilmenite (0.10 m)</text>
+  <text x="590" y="294" text-anchor="middle" font-size="9.5" fill="#881337">d ≈ 0.25 mm, Gs = 4.0 (Polishing)</text>
+
+  <rect x="468" y="302" width="244" height="44" fill="url(#gravel)" />
+  <rect x="502" y="315" width="176" height="18" rx="3" fill="#ffffff" fill-opacity="0.86" />
+  <text x="590" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Gravel + Air-Scour Drains</text>
+
+  <line x1="730" y1="138" x2="730" y2="298" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)" />
+  <text x="740" y="205" font-size="11" font-weight="700" fill="#0f766e">Coarse</text>
+  <text x="740" y="221" font-size="11" font-weight="700" fill="#0f766e">to Fine</text>
+  <text x="740" y="237" font-size="11" font-weight="700" fill="#0f766e">In-Depth</text>
+  <text x="740" y="253" font-size="11" font-weight="700" fill="#0f766e">Storage</text>
 
   <text x="420" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Result: 2–3× Higher Filtration Rate (150–250 L/m²/min) &amp; 2–3× Longer Runs Without Surface Blinding</text>
 

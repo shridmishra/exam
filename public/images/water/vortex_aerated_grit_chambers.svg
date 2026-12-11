@@ -15,52 +15,96 @@
     <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 2 L 9 5 L 1 8 z" fill="#be123c" />
     </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#7e22ce" />
+    </marker>
+
+    <pattern id="conc" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e2e8f0" />
+      <circle cx="3" cy="3" r="0.9" fill="#64748b" />
+      <circle cx="9" cy="9" r="0.7" fill="#64748b" />
+      <path d="M 7 2 L 10 4.5 L 6.5 5 z" fill="#94a3b8" />
+    </pattern>
+    <pattern id="water" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#dbeafe" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#3b82f6" stroke-width="0.9" opacity="0.45" />
+    </pattern>
+    <pattern id="treated" width="18" height="10" patternUnits="userSpaceOnUse">
+      <rect width="18" height="10" fill="#ccfbf1" fill-opacity="0.75" />
+      <path d="M 0 5 Q 4.5 3 9 5 T 18 5" fill="none" stroke="#0d9488" stroke-width="0.9" opacity="0.4" />
+    </pattern>
+    <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef3c7" />
+      <circle cx="2.5" cy="3" r="0.95" fill="#d97706" opacity="0.7" />
+      <circle cx="7.5" cy="7.5" r="0.9" fill="#b45309" opacity="0.7" />
+      <circle cx="7" cy="2" r="0.7" fill="#92400e" opacity="0.5" />
+    </pattern>
+    <pattern id="gravel" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#cbd5e1" />
+      <circle cx="4" cy="4" r="2.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+      <circle cx="12" cy="5" r="2.0" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+      <circle cx="8" cy="10.5" r="2.3" fill="#94a3b8" stroke="#475569" stroke-width="0.6" />
+    </pattern>
+    <pattern id="stone" width="20" height="18" patternUnits="userSpaceOnUse">
+      <rect width="20" height="18" fill="#e2e8f0" />
+      <ellipse cx="5.5" cy="5" rx="4.2" ry="3.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="15" cy="6" rx="3.8" ry="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8" />
+      <ellipse cx="10" cy="13.5" rx="4.5" ry="3.1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+    </pattern>
+    <pattern id="sludge" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fde68a" />
+      <line x1="0" y1="12" x2="12" y2="0" stroke="#b45309" stroke-width="0.8" opacity="0.45" />
+      <circle cx="4" cy="4" r="0.9" fill="#78350f" opacity="0.55" />
+      <circle cx="9" cy="9" r="0.8" fill="#78350f" opacity="0.55" />
+    </pattern>
+    <pattern id="anthracite" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#cbd5e1" fill-opacity="0.65" />
+      <polygon points="2,4 5,1 8,4 5,7" fill="#475569" opacity="0.55" />
+      <polygon points="7,10 10,7 12,10 9,12" fill="#334155" opacity="0.5" />
+    </pattern>
   </defs>
   <rect width="840" height="400" fill="#ffffff" />
-  <text x="420" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Mechanized Grit Chambers — Vortex-Type &amp; Aerated Spiral-Roll Units</text>
-  <line x1="28" y1="44" x2="812" y2="44" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="420" y="29" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Mechanized Grit Chambers — Vortex-Type &amp; Aerated Spiral-Roll Units</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="#e2e8f0" stroke-width="1.2" />
 
-  <!-- LEFT: VORTEX GRIT CHAMBER WITH SCUM REMOVAL -->
-  <text x="205" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(a) Vortex-Type Grit Chamber with Scum Skimmer</text>
-  <path d="M 65 110 L 65 268 L 165 320 L 165 352 L 245 352 L 245 320 L 345 268 L 345 110" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
-  <rect x="66" y="110" width="278" height="22" fill="#ffffff" />
-  <line x1="65" y1="132" x2="345" y2="132" stroke="#0284c7" stroke-width="2" />
-  <!-- Rotating Vortex Paddle -->
+  <!-- LEFT: VORTEX GRIT CHAMBER -->
+  <text x="205" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(a) Vortex-Type Grit Chamber with Scum Skimmer</text>
+  <path d="M 60 108 L 70 108 L 70 264 L 165 316 L 165 348 L 245 348 L 245 316 L 340 264 L 340 108 L 350 108 L 350 272 L 252 322 L 252 356 L 158 356 L 158 322 L 60 272 Z" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <path d="M 70 132 L 340 132 L 340 264 L 245 316 L 165 316 L 70 264 Z" fill="url(#water)" />
+  <line x1="70" y1="132" x2="340" y2="132" stroke="#0284c7" stroke-width="2" />
+  <polygon points="105,125 115,125 110,132" fill="#0284c7" /><line x1="103" y1="135" x2="117" y2="135" stroke="#0284c7" stroke-width="1.1" /><line x1="106" y1="138" x2="114" y2="138" stroke="#0284c7" stroke-width="1.0" />
+
   <rect x="184" y="80" width="42" height="22" rx="3" fill="#334155" />
   <text x="205" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Drive</text>
   <line x1="205" y1="102" x2="205" y2="276" stroke="#0f172a" stroke-width="3" />
-  <line x1="150" y1="226" x2="260" y2="226" stroke="#0f172a" stroke-width="2.5" />
-  <!-- Tangential Flow Arrows -->
+  <line x1="150" y1="224" x2="260" y2="224" stroke="#0f172a" stroke-width="2.5" />
   <path d="M 110 175 C 110 210 295 210 295 175 C 295 152 135 152 135 178" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr-blue)" />
-  <!-- Scum Baffle & Skimmer -->
-  <rect x="302" y="124" width="38" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
-  <text x="275" y="124" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">Scum Trough</text>
-  <!-- Grit Hopper -->
-  <rect x="165" y="320" width="80" height="32" fill="#fde68a" stroke="#92400e" stroke-width="1.5" />
-  <text x="205" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Grit Hopper</text>
+  <rect x="300" y="122" width="38" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+  <text x="275" y="122" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">Scum Trough</text>
+  <rect x="165" y="316" width="80" height="32" fill="url(#sludge)" stroke="#92400e" stroke-width="1.5" />
+  <text x="205" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Grit Hopper</text>
   <text x="205" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">td = 20–30 s | Central Grit + Floating Scum</text>
 
-  <line x1="415" y1="54" x2="415" y2="392" stroke="#e2e8f0" stroke-width="1.3" />
+  <line x1="415" y1="52" x2="415" y2="392" stroke="#e2e8f0" stroke-width="1.3" />
 
-  <!-- RIGHT: AERATED GRIT CHAMBER CROSS-SECTION -->
-  <text x="625" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(b) Aerated Grit Chamber (Cross-Section Spiral Roll)</text>
-  <path d="M 480 110 L 480 315 L 555 340 L 605 340 L 620 315 L 755 315 L 755 110" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
-  <rect x="481" y="110" width="273" height="24" fill="#ffffff" />
-  <line x1="480" y1="134" x2="755" y2="134" stroke="#0284c7" stroke-width="2" />
-  <!-- Air Diffuser Header on Left Wall -->
-  <path d="M 465 88 L 502 88 L 502 252 L 522 252" fill="none" stroke="#7e22ce" stroke-width="3" />
-  <circle cx="522" cy="252" r="7" fill="#7e22ce" />
-  <text x="460" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#6b21a8">Air Supply</text>
-  <!-- Rising Bubbles -->
+  <!-- RIGHT: AERATED GRIT CHAMBER -->
+  <text x="625" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(b) Aerated Grit Chamber (Cross-Section Spiral Roll)</text>
+  <path d="M 474 108 L 484 108 L 484 312 L 555 336 L 605 336 L 620 312 L 752 312 L 752 108 L 762 108 L 762 322 L 626 322 L 610 346 L 550 346 L 474 322 Z" fill="url(#conc)" stroke="#0f172a" stroke-width="1.8" />
+  <path d="M 484 134 L 752 134 L 752 312 L 620 312 L 605 336 L 555 336 L 484 312 Z" fill="url(#water)" />
+  <line x1="484" y1="134" x2="752" y2="134" stroke="#0284c7" stroke-width="2" />
+  <polygon points="705,127 715,127 710,134" fill="#0284c7" /><line x1="703" y1="137" x2="717" y2="137" stroke="#0284c7" stroke-width="1.1" /><line x1="706" y1="140" x2="714" y2="140" stroke="#0284c7" stroke-width="1.0" />
+
+  <path d="M 462 88 L 504 88 L 504 252 L 524 252" fill="none" stroke="#7e22ce" stroke-width="3" />
+  <circle cx="524" cy="252" r="7" fill="#7e22ce" />
+  <text x="458" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#6b21a8">Air Supply</text>
   <g fill="#ffffff" stroke="#7e22ce" stroke-width="1.3">
-    <circle cx="518" cy="230" r="3" /><circle cx="526" cy="205" r="3.5" /><circle cx="519" cy="180" r="3" /><circle cx="525" cy="155" r="4" />
+    <circle cx="520" cy="230" r="3" /><circle cx="528" cy="205" r="3.5" /><circle cx="521" cy="180" r="3" /><circle cx="527" cy="155" r="4" />
   </g>
-  <!-- Helical Spiral Roll Arrow -->
-  <path d="M 548 158 C 650 152 720 180 715 230 C 710 282 620 296 565 268" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
-  <text x="635" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Spiral Roll (0.30 m/s)</text>
-  <text x="635" y="234" text-anchor="middle" font-size="10.5" fill="#334155">Strips grease off grit</text>
-  <!-- Grit Hopper -->
-  <polygon points="480,315 555,340 605,340 620,315" fill="#fde68a" stroke="#92400e" stroke-width="1.4" />
+  <path d="M 550 158 C 650 152 720 180 715 230 C 710 282 620 296 565 268" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-blue)" />
+  <rect x="570" y="202" width="132" height="36" rx="4" fill="#ffffff" fill-opacity="0.86" />
+  <text x="636" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Spiral Roll (0.30 m/s)</text>
+  <text x="636" y="233" text-anchor="middle" font-size="10" fill="#334155">Strips grease off grit</text>
+  <polygon points="484,312 555,336 605,336 620,312" fill="url(#sludge)" stroke="#92400e" stroke-width="1.4" />
   <text x="625" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">td = 3 min | Air Controls Roll Independent of Flow</text>
 
 </svg>
