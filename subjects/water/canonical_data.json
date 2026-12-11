@@ -21,7 +21,32 @@
       "water_2023_q3_d",
       "water_2022_q3_d"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/breakpoint_chlorination_curve.svg\" alt=\"Breakpoint Chlorination Curve Showing Four Stages\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Breakpoint Chlorination Curve (Zones I–IV: Initial Demand, Chloramines, Breakpoint Dip &amp; Free Residual)</span></div><strong>Breakpoint Chlorination Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Chemistry:</strong> $\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$ ($\\text{HOCl}$ is $80\\text{--}100\\times$ stronger than $\\text{OCl}^-$; best at $\\text{pH } 6.5\\text{--}7.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>4 Stages:</strong> Initial demand (Fe/Mn/H₂S use up Cl₂, residual $=0$) $\\to$ Chloramines rise to peak $\\to$ Chloramines break down to $\\text{N}_2$ at the <strong>Breakpoint dip</strong> ($\\text{Cl}_2:\\text{NH}_3\\text{-N} \\approx 7.6\\text{--}10:1$) $\\to$ Free $\\text{HOCl}$ rises linearly.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_breakpoint_chlorination.png\" alt=\"Illustration: Breakpoint Chlorination Curve\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Breakpoint Chlorination Curve (Zones I–IV &amp; Breakpoint Dip)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/breakpoint_chlorination_curve.svg\" alt=\"Breakpoint Chlorination Curve Showing Four Stages\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Breakpoint Chlorination Curve (Zones I–IV: Initial Demand, Chloramines, Breakpoint Dip &amp; Free Residual)</span></div><strong>Breakpoint Chlorination Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Chemistry:</strong> $\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$ ($\\text{HOCl}$ is $80\\text{--}100\\times$ stronger than $\\text{OCl}^-$; best at $\\text{pH } 6.5\\text{--}7.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>4 Stages:</strong> Initial demand (Fe/Mn/H₂S use up Cl₂, residual $=0$) $\\to$ Chloramines rise to peak $\\to$ Chloramines break down to $\\text{N}_2$ at the <strong>Breakpoint dip</strong> ($\\text{Cl}_2:\\text{NH}_3\\text{-N} \\approx 7.6\\text{--}10:1$) $\\to$ Free $\\text{HOCl}$ rises linearly.</li></ul>"
+  },
+  {
+    "id": "water_primary_circular_pst_design",
+    "unit": 4,
+    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
+    "title": "Primary Circular Sewage Sedimentation Tank: Design, Weir Loading & Construction",
+    "rep_frequency": "83% High Probability (5/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2019"
+    ],
+    "repeat_multiplier": "5x",
+    "questions": [
+      "water_2026_q4_b",
+      "water_2026_q4_e",
+      "water_2025_q4_d",
+      "water_2024_q4_e",
+      "water_2023_q4_e",
+      "water_2019_q4_c"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_circular_clarifier_3d.png\" alt=\"Illustration: Circular Primary Settling Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Circular Primary Settling Tank Cutaway (Center Feedwell, Scraper Truss &amp; Weir)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/primary_circular_pst.svg\" alt=\"Primary Circular Sewage Sedimentation Tank Construction Features\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Primary Circular Sewage Clarifier — Central Feedwell, Scraper, Scum Baffle &amp; V-Notch Weir</span></div><strong>Primary Circular Sewage Clarifier Design Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>CPHEEO Criteria:</strong> $\\text{SOR} = 35\\text{--}50\\text{ m}^3/\\text{m}^2/\\text{d}$, $t_d = 2.0\\text{--}2.5\\text{ hr}$, $\\text{SWD} = 2.5\\text{--}3.5\\text{ m}$, $\\text{WLR} \\le 125\\text{ m}^3/\\text{m/d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sizing:</strong> $A_s = Q/\\text{SOR}$, $D = \\sqrt{4A_s/\\pi}$, central feedwell + peripheral V-notch launder + central sludge hopper ($1:12$ floor slope).</li></ul>"
   },
   {
     "id": "water_plain_sedimentation_design",
@@ -43,7 +68,52 @@
       "water_2024_q1_e",
       "water_2023_q1_e"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/circular_water_clarifier.svg\" alt=\"Plan and Cross-Section of Circular Water Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Circular Sedimentation Tank with Central Feedwell &amp; Mechanical Sludge Scraper</span></div><strong>Plain Sedimentation Tank Design Rules:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Volume &amp; Area:</strong> $V = Q \\cdot t_d$ ($t_d = 4\\text{--}6\\text{ hr}$ plain; $2\\text{--}4\\text{ hr}$ coagulated); $A_s = Q / v_0$ ($\\text{SOR} = 12\\text{--}18\\text{ m}^3/\\text{m}^2/\\text{d}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Geometry Checks:</strong> Rectangular $L = v_h \\cdot t_d$ ($v_h \\le 0.3\\text{ m/min}$, $L:B = 3\\text{--}5$, SWD $= 3.0\\text{--}4.5\\text{ m}$); Circular $D = \\sqrt{4A_s/\\pi}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_circular_clarifier_3d.png\" alt=\"Illustration: Circular Water Clarifier\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Circular Clarifier Structural Cutaway (Feedwell, Sludge Scraper Arm &amp; Effluent Launder)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/circular_water_clarifier.svg\" alt=\"Plan and Cross-Section of Circular Water Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Circular Sedimentation Tank with Central Feedwell &amp; Mechanical Sludge Scraper</span></div><strong>Plain Sedimentation Tank Design Rules:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Volume &amp; Area:</strong> $V = Q \\cdot t_d$ ($t_d = 4\\text{--}6\\text{ hr}$ plain; $2\\text{--}4\\text{ hr}$ coagulated); $A_s = Q / v_0$ ($\\text{SOR} = 12\\text{--}18\\text{ m}^3/\\text{m}^2/\\text{d}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Geometry Checks:</strong> Rectangular $L = v_h \\cdot t_d$ ($v_h \\le 0.3\\text{ m/min}$, $L:B = 3\\text{--}5$, SWD $= 3.0\\text{--}4.5\\text{ m}$); Circular $D = \\sqrt{4A_s/\\pi}$.</li></ul>"
+  },
+  {
+    "id": "water_stokes_settling_velocity",
+    "unit": 1,
+    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
+    "title": "Stokes' Law Assumptions, Settling Velocity & Efficiency Numericals",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2026",
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2026_q1_d",
+      "water_2025_q1_d",
+      "water_2024_q1_b",
+      "water_2024_q1_d",
+      "water_2023_q1_d"
+    ],
+    "master_solution": "<strong>Stokes' Law &amp; Settling Velocity:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Equation:</strong> $v_s = \\dfrac{(G_s - 1) g d^2}{18\\nu}$ (valid for spherical discrete particles at $Re = \\frac{v_s d}{\\nu} &lt; 0.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Efficiency:</strong> $\\eta = \\min(1, v_s / v_0) \\times 100\\%$, where $v_0 = Q/A_s$.</li></ul>"
+  },
+  {
+    "id": "water_rapid_mixing_coagulating_unit",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Coagulation Rapid Mixing: Principle, Devices & 20 MLD Flash Mixer Design",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2026",
+      "2025",
+      "2022",
+      "2019"
+    ],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2026_q2_a",
+      "water_2025_q2_a",
+      "water_2022_q1_d",
+      "water_2019_q1_d"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/rapid_mixing_devices.svg\" alt=\"Rapid Mixing Devices (Mechanical Flash Mixer and Hydraulic Jump / Baffled Channel)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Rapid Mixing Devices — Mechanical Impeller Flash Mixer (Plan &amp; Section) &amp; Hydraulic Mixers</span></div><strong>Coagulation Rapid Mixing Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Principle:</strong> Fast mixing ($30\\text{--}60\\text{ s}$, $G = 300\\text{--}700\\text{ s}^{-1}$) disperses coagulant instantly so $\\text{Al}^{3+}/\\text{Fe}^{3+}$ ions neutralize colloids before forming useless precipitates.</li><li><span class=\"sol-item-num\">2.</span> <strong>Mechanical Flash Mixer ($20\\text{ MLD}$):</strong> $Q = 0.2315\\text{ m}^3/\\text{s}$, $t_d = 45\\text{ s} \\implies V = 10.42\\text{ m}^3$ ($D = 2.25\\text{ m}, H = 2.65\\text{ m}$), $G = 500\\text{ s}^{-1} \\implies P = G^2\\mu V = 2.61\\text{ kW}$.</li></ul>"
   },
   {
     "id": "water_chlorination_stages",
@@ -68,26 +138,49 @@
     "master_solution": "<strong>Stages of Chlorination Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Plain:</strong> Chlorine alone ($0.5\\text{--}1\\text{ mg/L}$) for already clear water. <strong>Pre:</strong> Before settling ($2\\text{--}5\\text{ mg/L}$) to stop algae/odor. <strong>Post:</strong> After filtration ($0.5\\text{--}1.5\\text{ mg/L}$) for safe tap residual.</li><li><span class=\"sol-item-num\">2.</span> <strong>Double:</strong> Both Pre + Post combined. <strong>Super:</strong> Heavy dose ($5\\text{--}15\\text{ mg/L}$) during outbreaks, followed by dechlorination.</li></ul>"
   },
   {
-    "id": "water_primary_circular_pst_design",
+    "id": "water_grit_chamber_criteria",
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "Design of Primary Circular Sewage Sedimentation Tank",
+    "title": "Grit Chamber Design Criteria, Velocity Control (Parshall Flume) & Efficiency",
     "rep_frequency": "67% High Probability (4/6 Papers)",
     "priority": "HIGH",
     "years": [
       "2026",
       "2025",
-      "2024",
-      "2023"
+      "2023",
+      "2022"
     ],
     "repeat_multiplier": "4x",
     "questions": [
-      "water_2026_q4_e",
-      "water_2025_q4_d",
-      "water_2024_q4_e",
-      "water_2023_q4_e"
+      "water_2026_q4_c",
+      "water_2025_q4_b",
+      "water_2025_q4_e",
+      "water_2023_q4_c",
+      "water_2022_q4_e"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/primary_circular_pst.svg\" alt=\"Primary Circular Sewage Sedimentation Tank Construction Features\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Primary Circular Sewage Clarifier — Central Feedwell, Scraper, Scum Baffle &amp; V-Notch Weir</span></div><strong>Primary Circular Sewage Clarifier Design Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>CPHEEO Criteria:</strong> $\\text{SOR} = 35\\text{--}50\\text{ m}^3/\\text{m}^2/\\text{d}$, $t_d = 2.0\\text{--}2.5\\text{ hr}$, $\\text{SWD} = 2.5\\text{--}3.5\\text{ m}$, $\\text{WLR} \\le 125\\text{ m}^3/\\text{m/d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sizing:</strong> $A_s = Q/\\text{SOR}$, $D = \\sqrt{4A_s/\\pi}$, central feedwell + peripheral V-notch launder + central sludge hopper ($1:12$ floor slope).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_parshall_flume.png\" alt=\"Illustration: Parshall Flume\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Parshall Flume Plan &amp; Elevation (Converging Crest, Throat Section &amp; Hydraulic Jump)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/grit_chamber_parshall_flume.svg\" alt=\"Horizontal Grit Chamber with Parshall Flume and Sutro Proportional Weir\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal-Flow Grit Chamber with Parshall Flume Velocity Control &amp; Sutro Weir</span></div><strong>Grit Chamber Design Criteria:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Constant velocity $v_h = 0.25\\text{--}0.30\\text{ m/s}$, $t_d = 45\\text{--}60\\text{ s}$, $\\text{SOR} = 1000\\text{--}1500\\text{ m}^3/\\text{m}^2/\\text{d}$, grit size $\\ge 0.15\\text{--}0.20\\text{ mm}$.</li></ul>"
+  },
+  {
+    "id": "water_trickling_filter_principle",
+    "unit": 4,
+    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
+    "title": "Trickling Filter Working Principle, Biofilm & Sloughing",
+    "rep_frequency": "67% High Probability (4/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2019"
+    ],
+    "repeat_multiplier": "4x",
+    "questions": [
+      "water_2025_q4_a",
+      "water_2024_q4_c",
+      "water_2023_q4_a",
+      "water_2019_q4_a"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_trickling_filter.png\" alt=\"Illustration: Trickling Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Circular Trickling Filter, Rotary Distributor, Underdrain &amp; Recirculation Clarifier</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Living slime (biofilm) on stones/plastic media digests organic BOD from trickling sewage using air in voids; thick inner dead slime periodically peels off (sloughing).</li></ul>"
   },
   {
     "id": "water_asp_process_variables",
@@ -133,15 +226,35 @@
       "water_2019_q5_a",
       "water_2019_q5_d"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/sbr_operating_cycles.svg\" alt=\"Five Sequential Operating Cycles of Sequencing Batch Reactor (SBR)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Sequencing Batch Reactor (SBR) Five Sequential Phases (Fill, React, Settle, Draw &amp; Idle)</span></div><strong>Sequencing Batch Reactor (SBR) Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Batch Cycle ($4\\text{--}6\\text{ hr}$):</strong> All steps happen in one tank in order: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Draw/Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Design Values:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, Sludge age $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_sbr_cycles.png\" alt=\"Illustration: SBR Operating Cycle\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Five Sequencing Batch Reactor Stages (Fill, React, Settle, Decant, Idle)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/sbr_operating_cycles.svg\" alt=\"Five Sequential Operating Cycles of Sequencing Batch Reactor (SBR)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Sequencing Batch Reactor (SBR) Five Sequential Phases (Fill, React, Settle, Draw &amp; Idle)</span></div><strong>Sequencing Batch Reactor (SBR) Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Batch Cycle ($4\\text{--}6\\text{ hr}$):</strong> All steps happen in one tank in order: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Draw/Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Design Values:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, Sludge age $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
   },
   {
-    "id": "water_stokes_settling_velocity",
+    "id": "water_horizontal_sedimentation_assumptions",
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
-    "title": "Stokes' Law Assumptions & Discrete Settling Velocity Numericals",
+    "title": "Horizontal-Flow Rectangular Sedimentation Tank: Plan/Section & Assumptions",
     "rep_frequency": "50% Medium Probability (3/6 Papers)",
-    "priority": "HIGH",
+    "priority": "MEDIUM",
+    "years": [
+      "2025",
+      "2023",
+      "2022"
+    ],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2025_q1_c",
+      "water_2023_q1_c",
+      "water_2022_q1_a"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_horizontal_sedimentation.png\" alt=\"Illustration: Horizontal-Flow Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Rectangular Horizontal-Flow Sedimentation Tank (Inlet, Settling, Outlet &amp; Sludge Zones)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/horizontal_sedimentation_tank.svg\" alt=\"Plan and Longitudinal Section of Horizontal Rectangular Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal Rectangular Sedimentation Tank — Plan, Four Zones &amp; Camp–Hazen Settling Trajectory</span></div><strong>Horizontal Settling Tank Assumptions (Camp–Hazen):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Steady uniform horizontal flow ($v_h = Q/BH$), even particle distribution at the inlet, independent settling ($v_s$), and permanent bottom capture without resuspension.</li></ul>"
+  },
+  {
+    "id": "water_screening_water",
+    "unit": 1,
+    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
+    "title": "Water Intake Screening: Classification & Inclined Screens",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "MEDIUM",
     "years": [
       "2026",
       "2025",
@@ -149,12 +262,11 @@
     ],
     "repeat_multiplier": "3x",
     "questions": [
-      "water_2026_q1_d",
-      "water_2025_q1_d",
-      "water_2024_q1_b",
-      "water_2024_q1_d"
+      "water_2026_q1_a",
+      "water_2025_q1_a",
+      "water_2024_q1_c"
     ],
-    "master_solution": "<strong>Stokes' Law &amp; Settling Velocity:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Equation:</strong> $v_s = \\dfrac{(G_s - 1) g d^2}{18\\nu}$ (valid for spherical discrete particles at $Re = \\frac{v_s d}{\\nu} &lt; 0.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Efficiency:</strong> $\\eta = \\min(1, v_s / v_0) \\times 100\\%$, where $v_0 = Q/A_s$.</li></ul>"
+    "master_solution": "<strong>Screening Classification:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse bar screens ($20\\text{--}75\\text{ mm}$), Medium screens ($10\\text{--}20\\text{ mm}$), and Fine mesh/drum screens ($1.5\\text{--}6\\text{ mm}$).</li></ul>"
   },
   {
     "id": "water_alum_sludge_numerical",
@@ -194,13 +306,13 @@
       "water_2025_q2_e",
       "water_2024_q2_e"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>RSF Sizing Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q_{\\text{filt}} = 1.05\\, Q_{\\text{MDD}}$, $t_{\\text{op}} = 23.5\\text{ hr} = 1410\\text{ min/d}$, $A = Q_{\\text{filt}}/(r_f \\cdot t_{\\text{op}})$, Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$ (+1 standby).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_slow_sand_filter.jpg\" alt=\"US EPA Cross-Section of Slow Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Slow Sand Filter Cross-Section &amp; Effluent Control Weir (US EPA)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/diag_rapid_sand_filter.jpg\" alt=\"US EPA Cutaway Diagram of Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Rapid Sand Filter Isometric Cutaway — Wash Troughs, Sand, Gravel &amp; Underdrain Laterals (US EPA)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>RSF Sizing Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q_{\\text{filt}} = 1.05\\, Q_{\\text{MDD}}$, $t_{\\text{op}} = 23.5\\text{ hr} = 1410\\text{ min/d}$, $A = Q_{\\text{filt}}/(r_f \\cdot t_{\\text{op}})$, Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$ (+1 standby).</li></ul>"
   },
   {
     "id": "water_ssf_vs_rsf_design_criteria",
     "unit": 2,
     "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Slow Sand vs Rapid Sand Filter: Mechanism, Comparison & Design Criteria",
+    "title": "Slow Sand vs Rapid Sand Filter: Mechanism, Schmutzdecke & Design Criteria",
     "rep_frequency": "50% Medium Probability (3/6 Papers)",
     "priority": "HIGH",
     "years": [
@@ -211,11 +323,33 @@
     "repeat_multiplier": "3x",
     "questions": [
       "water_2023_q2_e",
+      "water_2022_q2_b",
       "water_2022_q2_d",
       "water_2022_q2_e",
+      "water_2019_q3_a",
       "water_2019_q3_e"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>Slow Sand vs Rapid Sand Filter Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Filtration Speed:</strong> SSF $= 100\\text{--}200\\text{ L/m}^2/\\text{hr}$ (surface biological <strong>schmutzdecke</strong>); RSF $= 4800\\text{--}6000\\text{ L/m}^2/\\text{hr}$ (in-depth trapping + reverse backwash).</li><li><span class=\"sol-item-num\">2.</span> <strong>Sand &amp; Units:</strong> SSF $d_{10} = 0.2\\text{--}0.3\\text{ mm}$ ($0.9\\text{--}1.1\\text{ m}$); RSF $d_{10} = 0.45\\text{--}0.55\\text{ mm}$ ($0.6\\text{--}0.75\\text{ m}$), Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_slow_sand_filter.jpg\" alt=\"US EPA Cross-Section of Slow Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Slow Sand Filter Cross-Section &amp; Effluent Control Weir (US EPA)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/diag_rapid_sand_filter.jpg\" alt=\"US EPA Cutaway Diagram of Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Rapid Sand Filter Isometric Cutaway — Wash Troughs, Sand, Gravel &amp; Underdrain Laterals (US EPA)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>Slow Sand vs Rapid Sand Filter Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Filtration Speed:</strong> SSF $= 100\\text{--}200\\text{ L/m}^2/\\text{hr}$ (surface biological <strong>schmutzdecke</strong>); RSF $= 4800\\text{--}6000\\text{ L/m}^2/\\text{hr}$ (in-depth trapping + reverse backwash).</li><li><span class=\"sol-item-num\">2.</span> <strong>Sand &amp; Units:</strong> SSF $d_{10} = 0.2\\text{--}0.3\\text{ mm}$ ($0.9\\text{--}1.1\\text{ m}$); RSF $d_{10} = 0.45\\text{--}0.55\\text{ mm}$ ($0.6\\text{--}0.75\\text{ m}$), Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$.</li></ul>"
+  },
+  {
+    "id": "water_chlorination_factors",
+    "unit": 3,
+    "unit_name": "Disinfection & Chlorination",
+    "title": "Chlorination Mechanisms, pH Speciation & Efficiency Factors",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2023",
+      "2022",
+      "2019"
+    ],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2023_q3_c",
+      "water_2022_q3_c",
+      "water_2019_q3_b"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_chlorine_ph.png\" alt=\"Illustration: Chlorine Speciation vs pH\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Free Chlorine Speciation vs pH (HOCl vs OCl⁻ Equilibrium at pKa = 7.54)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/chlorine_ph_speciation.svg\" alt=\"Dissociation Equilibrium of HOCl vs OCl- with pH\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: pH vs Available Chlorine Speciation Curve (HOCl Dominance at pH 6.5–7.5)</span></div><strong>Chlorination Efficiency Factors:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Controlled by pH ($6.5\\text{--}7.5$ keeps strong $\\text{HOCl}$), $C \\cdot t$ (dose $\\times$ time), temperature, mud turbidity shielding, and $\\text{NH}_3/\\text{Fe}^{2+}/\\text{H}_2\\text{S}$ demand.</li></ul>"
   },
   {
     "id": "water_ozonation_disinfection",
@@ -275,7 +409,27 @@
       "water_2023_q4_d",
       "water_2019_q4_d"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Classification Matrix:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Low Rate:</strong> SLR $1\\text{--}4\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.08\\text{--}0.32\\text{ kg/m}^3/\\text{d}$, $R=0$, depth $1.8\\text{--}3.0\\text{ m}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>High Rate:</strong> SLR $10\\text{--}40\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.32\\text{--}1.0\\text{ kg/m}^3/\\text{d}$, $R=0.5\\text{--}3.0$, depth $0.9\\text{--}2.5\\text{ m}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Super Rate (Roughing):</strong> SLR $40\\text{--}200\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.8\\text{--}6.0\\text{ kg/m}^3/\\text{d}$, plastic media, depth $4.5\\text{--}12\\text{ m}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_trickling_filter.png\" alt=\"Illustration: Trickling Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Circular Trickling Filter, Rotary Distributor, Underdrain &amp; Recirculation Clarifier</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Classification Matrix:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Low Rate:</strong> SLR $1\\text{--}4\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.08\\text{--}0.32\\text{ kg/m}^3/\\text{d}$, $R=0$, depth $1.8\\text{--}3.0\\text{ m}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>High Rate:</strong> SLR $10\\text{--}40\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.32\\text{--}1.0\\text{ kg/m}^3/\\text{d}$, $R=0.5\\text{--}3.0$, depth $0.9\\text{--}2.5\\text{ m}$.</li><li><span class=\"sol-item-num\">3.</span> <strong>Super Rate (Roughing):</strong> SLR $40\\text{--}200\\text{ m}^3/\\text{m}^2/\\text{d}$, OLR $0.8\\text{--}6.0\\text{ kg/m}^3/\\text{d}$, plastic media, depth $4.5\\text{--}12\\text{ m}$.</li></ul>"
+  },
+  {
+    "id": "water_trickling_filter_nrc_design",
+    "unit": 4,
+    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
+    "title": "NRC Efficiency Equations, Recirculation Ratio & Trickling Filter Design",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2026",
+      "2024",
+      "2023"
+    ],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q4_a",
+      "water_2024_q4_d",
+      "water_2023_q4_b"
+    ],
+    "master_solution": "<strong>NRC Trickling Filter Equations:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $E_1 = \\dfrac{100}{1 + 0.0044\\sqrt{W_1/(V_1 F_1)}}$, $F = \\dfrac{1+R}{(1+0.1R)^2}$ ($F=1$ for standard rate).</li></ul>"
   },
   {
     "id": "water_wastewater_screening",
@@ -295,7 +449,48 @@
       "water_2024_q4_a",
       "water_2022_q4_c"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/wastewater_bar_screen.svg\" alt=\"Plan and Longitudinal Section of Hand-Cleaned Bar Screen with Bypass\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Inclined Wastewater Bar Screen — Plan with Overflow Bypass &amp; Longitudinal Section</span></div><strong>Wastewater Bar Screen Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse ($&gt;50\\text{ mm}$), Medium ($20\\text{--}50\\text{ mm}$), Fine ($&lt;10\\text{ mm}$); bars inclined at $30^\\circ\\text{--}45^\\circ$ with bypass channel; clean $h_L = \\frac{V_s^2 - v_a^2}{2g \\times 0.7} \\le 0.15\\text{ m}$; screenings $0.0015\\text{--}0.015\\text{ m}^3/\\text{ML}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_bar_screen.png\" alt=\"Illustration: Inclined Bar Screen Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Inclined Wastewater Bar Screen Channel (30°–45° Rack, Drainage Apron &amp; Head Loss hL)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/wastewater_bar_screen.svg\" alt=\"Plan and Longitudinal Section of Hand-Cleaned Bar Screen with Bypass\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Inclined Wastewater Bar Screen — Plan with Overflow Bypass &amp; Longitudinal Section</span></div><strong>Wastewater Bar Screen Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse ($&gt;50\\text{ mm}$), Medium ($20\\text{--}50\\text{ mm}$), Fine ($&lt;10\\text{ mm}$); bars inclined at $30^\\circ\\text{--}45^\\circ$ with bypass channel; clean $h_L = \\frac{V_s^2 - v_a^2}{2g \\times 0.7} \\le 0.15\\text{ m}$; screenings $0.0015\\text{--}0.015\\text{ m}^3/\\text{ML}$.</li></ul>"
+  },
+  {
+    "id": "water_asp_conventional_design",
+    "unit": 5,
+    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
+    "title": "Activated Sludge Process (ASP): Design Considerations & Numericals",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "HIGH",
+    "years": [
+      "2026",
+      "2025",
+      "2024"
+    ],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q5_e",
+      "water_2025_q5_d",
+      "water_2024_q5_d",
+      "water_2024_q5_e"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_activated_sludge.png\" alt=\"Illustration: Activated Sludge Process\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Activated Sludge Process Schematic (Aeration Tank, Clarifier, RAS &amp; WAS)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/asp_modifications_flowsheets.svg\" alt=\"Activated Sludge Process Mixing Regimes and Flow Modifications\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: ASP Mixing Regimes &amp; Flow Schemes (Conventional, Step Aeration, Contact Stabilization &amp; CSTR)</span></div><strong>Conventional ASP Design Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Reactor Volume:</strong> $V = \\dfrac{\\theta_c Q Y (S_0 - S_e)}{X(1 + k_d\\theta_c)} = 8037.3\\text{ m}^3$, $\\text{HRT} = 3.86\\text{ hr}$, $F/M = 0.505\\text{ d}^{-1}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sludge &amp; Power:</strong> $375\\text{ m}^3/\\text{d}$ primary + $309.1\\text{ m}^3/\\text{d}$ secondary sludge; Field aerator power $= 225.5\\text{ kW}$.</li></ul>"
+  },
+  {
+    "id": "water_svi_sdi_return_sludge",
+    "unit": 5,
+    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
+    "title": "Sludge Volume Index (SVI), SDI, Sludge Bulking & Return Sludge Ratio",
+    "rep_frequency": "50% Medium Probability (3/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2026",
+      "2024",
+      "2022"
+    ],
+    "repeat_multiplier": "3x",
+    "questions": [
+      "water_2026_q5_a",
+      "water_2024_q5_c",
+      "water_2022_q5_c"
+    ],
+    "master_solution": "<strong>SVI &amp; Return Sludge Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $\\text{SVI} = \\dfrac{V_{30} \\times 1000}{\\text{MLSS}}$, $\\text{SDI} = \\dfrac{100}{\\text{SVI}}$, $X_r = \\dfrac{10^6}{\\text{SVI}}$, $\\dfrac{Q_r}{Q} = \\dfrac{X}{X_r - X}$ (ideal $\\text{SVI} = 80\\text{--}150\\text{ mL/g}$).</li></ul>"
   },
   {
     "id": "water_aeration",
@@ -316,24 +511,6 @@
     "master_solution": "<strong>Water Aeration Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Mixes raw water closely with air to strip out bad gases ($\\text{H}_2\\text{S}$, excess $\\text{CO}_2$, $\\text{CH}_4$, taste/odor VOCs) and add oxygen to turn dissolved iron and manganese into filterable solids.</li></ul>"
   },
   {
-    "id": "water_horizontal_sedimentation_assumptions",
-    "unit": 1,
-    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
-    "title": "Assumptions for Settling in Horizontal-Flow Sedimentation Tank",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2025",
-      "2023"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2025_q1_c",
-      "water_2023_q1_c"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/horizontal_sedimentation_tank.svg\" alt=\"Plan and Longitudinal Section of Horizontal Rectangular Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal Rectangular Sedimentation Tank — Plan, Four Zones &amp; Camp–Hazen Settling Trajectory</span></div><strong>Horizontal Settling Tank Assumptions (Camp–Hazen):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Steady uniform horizontal flow ($v_h = Q/BH$), even particle distribution at the inlet, independent settling ($v_s$), and permanent bottom capture without resuspension.</li></ul>"
-  },
-  {
     "id": "water_short_circuiting",
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
@@ -352,10 +529,10 @@
     "master_solution": "<strong>Short-Circuiting Control:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> When incoming water cuts straight to the outlet faster than design $t_d = V/Q$; prevented with perforated inlet baffles, full-width V-notch outlet weirs, and rectangular $L:B = 3\\text{--}5$.</li></ul>"
   },
   {
-    "id": "water_screening_water",
+    "id": "water_types_of_settling",
     "unit": 1,
     "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
-    "title": "Water Intake Screening Process & Classification (Coarse vs Fine)",
+    "title": "Types of Settling (Discrete, Flocculent, Zone & Compression)",
     "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": [
@@ -364,100 +541,10 @@
     ],
     "repeat_multiplier": "2x",
     "questions": [
-      "water_2026_q1_a",
-      "water_2024_q1_c"
+      "water_2026_q1_c",
+      "water_2024_q4_b"
     ],
-    "master_solution": "<strong>Screening Classification:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse bar screens ($20\\text{--}75\\text{ mm}$), Medium screens ($10\\text{--}20\\text{ mm}$), and Fine mesh/drum screens ($1.5\\text{--}6\\text{ mm}$).</li></ul>"
-  },
-  {
-    "id": "water_rapid_mixing_coagulating_unit",
-    "unit": 1,
-    "unit_name": "Preliminary Water Treatment & Plain Sedimentation",
-    "title": "Rapid Mixing Devices Classification & 20 MLD Flash Mixer Design",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2022",
-      "2019"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2022_q1_d",
-      "water_2019_q1_d"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/rapid_mixing_devices.svg\" alt=\"Rapid Mixing Devices (Mechanical Flash Mixer and Hydraulic Jump / Baffled Channel)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Rapid Mixing Devices — Mechanical Impeller Flash Mixer (Plan &amp; Section) &amp; Hydraulic Mixers</span></div><strong>Mechanical Flash Mixer Design ($20\\text{ MLD}$):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $Q = 0.2315\\text{ m}^3/\\text{s}$, $t_d = 45\\text{ s} \\implies V = 10.42\\text{ m}^3$ ($D = 2.25\\text{ m}, H = 2.65\\text{ m}$), $G = 500\\text{ s}^{-1} \\implies P = G^2\\mu V = 2.61\\text{ kW}$.</li></ul>"
-  },
-  {
-    "id": "water_coagulation_fast_mixing",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Coagulation Tank Working Principle & Need for Fast Mixing",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2026",
-      "2025"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q2_a",
-      "water_2025_q2_a"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/rapid_mixing_devices.svg\" alt=\"Rapid Mixing Devices (Mechanical Flash Mixer and Hydraulic Jump / Baffled Channel)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Rapid Mixing Devices — Mechanical Impeller Flash Mixer (Plan &amp; Section) &amp; Hydraulic Mixers</span></div><strong>Coagulation Flash-Mixing Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Mixes coagulant fast ($30\\text{--}60\\text{ s}$, $G = 300\\text{--}700\\text{ s}^{-1}$) so positive $\\text{Al}^{3+}/\\text{Fe}^{3+}$ ions neutralize negative dirt particles immediately before useless precipitates form.</li></ul>"
-  },
-  {
-    "id": "water_multimedia_filtration",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Multi-Media & Mixed-Media Filtration (Advantages & Disadvantages)",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2025",
-      "2023"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2025_q2_b",
-      "water_2023_q2_c"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/multimedia_filter.svg\" alt=\"Multi-Media Filter Stratification vs Single-Media Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Multi-Media Filter Density Stratification (Anthracite + Silica Sand + Garnet)</span></div><strong>Multi-Media Filters (Anthracite + Sand + Garnet):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse-to-fine layering traps dirt through the entire bed depth, allowing $2\\text{--}3\\times$ faster filtration ($150\\text{--}250\\text{ L/m}^2/\\text{min}$) and longer runs; costs more and needs air-scour backwash.</li></ul>"
-  },
-  {
-    "id": "water_tapered_flocculation",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Tapered Flocculation (Staged Velocity Gradient)",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2025",
-      "2023"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2025_q2_c",
-      "water_2023_q2_a"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/tapered_flocculation.svg\" alt=\"Three-Stage Tapered Flocculation Basin\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Three-Stage Tapered Flocculation Basin (Stepped Velocity Gradient G₁ &gt; G₂ &gt; G₃)</span></div><strong>Tapered Flocculation Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Multi-chamber slow mixing that steps stirring speed down in stages ($G = 60 \\to 40 \\to 20\\text{ s}^{-1}$) so micro-flocs collide early and mature flocs grow heavy without breaking apart.</li></ul>"
-  },
-  {
-    "id": "water_coagulation_power",
-    "unit": 2,
-    "unit_name": "Coagulation, Flocculation & Filtration",
-    "title": "Relative Power of Coagulation (Schulze–Hardy Rule)",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2022",
-      "2019"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2022_q1_b",
-      "water_2019_q2_a"
-    ],
-    "master_solution": "<strong>Relative Coagulating Power (Schulze–Hardy Rule):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Inverse of the minimum dose needed to clump particles; grows steeply with positive ion charge ($\\text{Al}^{3+} : \\text{Ca}^{2+} : \\text{Na}^+ \\approx 1000 : 30 : 1$).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/settling_types_classification.svg\" alt=\"Four Classes of Settling (Discrete, Flocculent, Zone, Compression)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Four Fundamental Types of Settling (Fitch / Camp Classification)</span></div><strong>Types of Settling Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Type I (Discrete):</strong> Particles settle independently (grit chamber, plain settling); <strong>Type II (Flocculent):</strong> Particles coalesce and settle faster with depth (coagulated water, sewage PST).</li><li><span class=\"sol-item-num\">2.</span> <strong>Type III (Zone/Hindered):</strong> Concentrated sludge settles as a blanket (ASP secondary clarifier); <strong>Type IV (Compression):</strong> Bottom layers compact under weight (sludge thickener).</li></ul>"
   },
   {
     "id": "water_coagulation_aids_polyelectrolytes",
@@ -478,6 +565,78 @@
     "master_solution": "<strong>Coagulation Aids &amp; Polyelectrolytes:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Helper chemicals (polyelectrolytes, activated silica, bentonite) that bridge tiny flocs into heavier, tougher, faster-settling clumps.</li></ul>"
   },
   {
+    "id": "water_coagulation_power",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Relative Power of Coagulation (Schulze–Hardy Rule)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2022",
+      "2019"
+    ],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2022_q1_b",
+      "water_2019_q2_a"
+    ],
+    "master_solution": "<strong>Relative Coagulating Power (Schulze–Hardy Rule):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Inverse of the minimum dose needed to clump particles; grows steeply with positive ion charge ($\\text{Al}^{3+} : \\text{Ca}^{2+} : \\text{Na}^+ \\approx 1000 : 30 : 1$).</li></ul>"
+  },
+  {
+    "id": "water_multimedia_filtration",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Multi-Media & Mixed-Media Filtration (Advantages & Disadvantages)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2025",
+      "2023"
+    ],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2025_q2_b",
+      "water_2023_q2_c"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_multimedia_filter.png\" alt=\"Illustration: Multi-Media Filter Bed\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Multi-Media Filter Bed Profile (Anthracite Coal, Silica Sand, Garnet &amp; Graded Gravel)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/multimedia_filter.svg\" alt=\"Multi-Media Filter Stratification vs Single-Media Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Multi-Media Filter Density Stratification (Anthracite + Silica Sand + Garnet)</span></div><strong>Multi-Media Filters (Anthracite + Sand + Garnet):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse-to-fine layering traps dirt through the entire bed depth, allowing $2\\text{--}3\\times$ faster filtration ($150\\text{--}250\\text{ L/m}^2/\\text{min}$) and longer runs; costs more and needs air-scour backwash.</li></ul>"
+  },
+  {
+    "id": "water_rsf_backwash_troubles",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Rapid Sand Filter: Backwashing Process & Operational Problems",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2024",
+      "2022"
+    ],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2024_q2_b",
+      "water_2022_q2_c"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>RSF Backwashing &amp; Operational Troubles Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Backwashing:</strong> Reverse clean water upflow ($r_{\\text{bw}} \\approx 600\\text{ L/m}^2/\\text{min}$ for $10\\text{--}15\\text{ min}$) expands sand bed $30\\%\\text{--}50\\%$ to flush trapped flocs into wash troughs.</li><li><span class=\"sol-item-num\">2.</span> <strong>Troubles:</strong> Air binding (negative head releases dissolved air), mudball formation (inadequate backwash), and sand cracking/shrinkage.</li></ul>"
+  },
+  {
+    "id": "water_tapered_flocculation",
+    "unit": 2,
+    "unit_name": "Coagulation, Flocculation & Filtration",
+    "title": "Tapered Flocculation (Staged Velocity Gradient)",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2025",
+      "2023"
+    ],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2025_q2_c",
+      "water_2023_q2_a"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_tapered_flocculation.png\" alt=\"Illustration: Tapered Flocculation Basin\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Three-Stage Tapered Flocculation Basin (Decreasing G1 &gt; G2 &gt; G3 Across Baffles)</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/tapered_flocculation.svg\" alt=\"Three-Stage Tapered Flocculation Basin\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Three-Stage Tapered Flocculation Basin (Stepped Velocity Gradient G₁ &gt; G₂ &gt; G₃)</span></div><strong>Tapered Flocculation Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Multi-chamber slow mixing that steps stirring speed down in stages ($G = 60 \\to 40 \\to 20\\text{ s}^{-1}$) so micro-flocs collide early and mature flocs grow heavy without breaking apart.</li></ul>"
+  },
+  {
     "id": "water_sterilisation_vs_disinfection",
     "unit": 3,
     "unit_name": "Disinfection & Chlorination",
@@ -496,78 +655,6 @@
     "master_solution": "<strong>Sterilisation vs Disinfection:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Sterilisation kills all microbes including tough spores (labs/medical); disinfection selectively kills disease-causing germs in water/wastewater.</li></ul>"
   },
   {
-    "id": "water_chlorination_factors",
-    "unit": 3,
-    "unit_name": "Disinfection & Chlorination",
-    "title": "Mechanisms & Factors Affecting Efficiency of Chlorination",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2023",
-      "2019"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2023_q3_c",
-      "water_2019_q3_b"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/chlorine_ph_speciation.svg\" alt=\"Dissociation Equilibrium of HOCl vs OCl- with pH\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: pH vs Available Chlorine Speciation Curve (HOCl Dominance at pH 6.5–7.5)</span></div><strong>Chlorination Efficiency Factors:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Controlled by pH ($6.5\\text{--}7.5$ keeps strong $\\text{HOCl}$), $C \\cdot t$ (dose $\\times$ time), temperature, mud turbidity shielding, and $\\text{NH}_3/\\text{Fe}^{2+}/\\text{H}_2\\text{S}$ demand.</li></ul>"
-  },
-  {
-    "id": "water_trickling_filter_principle",
-    "unit": 4,
-    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "Trickling Filter Definition, Working Principle & Microbiology",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2024",
-      "2019"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2024_q4_c",
-      "water_2019_q4_a"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Living slime (biofilm) on stones/plastic media digests organic BOD from trickling sewage using air in voids; thick inner dead slime periodically peels off (sloughing).</li></ul>"
-  },
-  {
-    "id": "water_trickling_filter_nrc_design",
-    "unit": 4,
-    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "NRC Equations & Standard-Rate Trickling Filter Design",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "HIGH",
-    "years": [
-      "2026",
-      "2024"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q4_a",
-      "water_2024_q4_d"
-    ],
-    "master_solution": "<strong>NRC Trickling Filter Equations:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $E_1 = \\dfrac{100}{1 + 0.0044\\sqrt{W_1/(V_1 F_1)}}$, $F = \\dfrac{1+R}{(1+0.1R)^2}$ ($F=1$ for standard rate).</li></ul>"
-  },
-  {
-    "id": "water_grit_chamber_criteria",
-    "unit": 4,
-    "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
-    "title": "Design Criteria & Schematic of Grit Chamber",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "MEDIUM",
-    "years": [
-      "2023",
-      "2022"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2023_q4_c",
-      "water_2022_q4_e"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/grit_chamber_parshall_flume.svg\" alt=\"Horizontal Grit Chamber with Parshall Flume and Sutro Proportional Weir\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal-Flow Grit Chamber with Parshall Flume Velocity Control &amp; Sutro Weir</span></div><strong>Grit Chamber Design Criteria:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Constant velocity $v_h = 0.25\\text{--}0.30\\text{ m/s}$, $t_d = 45\\text{--}60\\text{ s}$, $\\text{SOR} = 1000\\text{--}1500\\text{ m}^3/\\text{m}^2/\\text{d}$, grit size $\\ge 0.15\\text{--}0.20\\text{ mm}$.</li></ul>"
-  },
-  {
     "id": "water_aerated_vortex_grit",
     "unit": 4,
     "unit_name": "Wastewater Preliminary, Primary & Trickling Filters",
@@ -583,42 +670,42 @@
       "water_2022_q4_a",
       "water_2019_q4_b"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/vortex_aerated_grit_chambers.svg\" alt=\"Vortex Grit Chamber with Scum Removal and Aerated Grit Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Mechanized Grit Chambers — Vortex Unit with Scum Skimmer &amp; Aerated Spiral-Roll Chamber</span></div><strong>Mechanized Grit Chambers:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Aerated chambers use spiral air roll ($0.3\\text{ m/s}$, $t_d=3\\text{ min}$) to drop clean sand; Vortex tanks use circular swirl ($t_d=20\\text{--}30\\text{ s}$) with optional top scum skimming.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/diag_vortex_grit.jpg\" alt=\"Illustration: Vortex Grit Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Diagram: Tangential-Feed Vortex Grit Chamber Schematic with Central Paddle &amp; Hopper</span></div><div class=\"sol-diagram-box\"><img src=\"/images/water/vortex_aerated_grit_chambers.svg\" alt=\"Vortex Grit Chamber with Scum Removal and Aerated Grit Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Mechanized Grit Chambers — Vortex Unit with Scum Skimmer &amp; Aerated Spiral-Roll Chamber</span></div><strong>Mechanized Grit Chambers:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Aerated chambers use spiral air roll ($0.3\\text{ m/s}$, $t_d=3\\text{ min}$) to drop clean sand; Vortex tanks use circular swirl ($t_d=20\\text{--}30\\text{ s}$) with optional top scum skimming.</li></ul>"
   },
   {
-    "id": "water_asp_conventional_design",
+    "id": "water_asp_aeration_systems",
     "unit": 5,
     "unit_name": "Activated Sludge Process, SBR & Sludge Management",
-    "title": "Conventional Activated Sludge Process (ASP) Design Numerical (50,000 m³/d)",
-    "rep_frequency": "33% Repeated (2/6 Papers)",
-    "priority": "HIGH",
-    "years": [
-      "2026",
-      "2024"
-    ],
-    "repeat_multiplier": "2x",
-    "questions": [
-      "water_2026_q5_e",
-      "water_2024_q5_d"
-    ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/asp_modifications_flowsheets.svg\" alt=\"Activated Sludge Process Mixing Regimes and Flow Modifications\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: ASP Mixing Regimes &amp; Flow Schemes (Conventional, Step Aeration, Contact Stabilization &amp; CSTR)</span></div><strong>Conventional ASP Design Protocol:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Reactor Volume:</strong> $V = \\dfrac{\\theta_c Q Y (S_0 - S_e)}{X(1 + k_d\\theta_c)} = 8037.3\\text{ m}^3$, $\\text{HRT} = 3.86\\text{ hr}$, $F/M = 0.505\\text{ d}^{-1}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>Sludge &amp; Power:</strong> $375\\text{ m}^3/\\text{d}$ primary + $309.1\\text{ m}^3/\\text{d}$ secondary sludge; Field aerator power $= 225.5\\text{ kW}$.</li></ul>"
-  },
-  {
-    "id": "water_svi_sdi_return_sludge",
-    "unit": 5,
-    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
-    "title": "Sludge Volume Index (SVI), SDI & Return Sludge Ratio",
+    "title": "ASP Aeration Systems: Aerator Rating, Diffused vs Surface Aerators",
     "rep_frequency": "33% Repeated (2/6 Papers)",
     "priority": "MEDIUM",
     "years": [
-      "2024",
-      "2022"
+      "2026",
+      "2025"
     ],
     "repeat_multiplier": "2x",
     "questions": [
-      "water_2024_q5_c",
-      "water_2022_q5_c"
+      "water_2026_q5_b",
+      "water_2025_q5_c"
     ],
-    "master_solution": "<strong>SVI &amp; Return Sludge Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> $\\text{SVI} = \\dfrac{V_{30} \\times 1000}{\\text{MLSS}}$, $\\text{SDI} = \\dfrac{100}{\\text{SVI}}$, $X_r = \\dfrac{10^6}{\\text{SVI}}$, $\\dfrac{Q_r}{Q} = \\dfrac{X}{X_r - X}$ (ideal $\\text{SVI} = 80\\text{--}150\\text{ mL/g}$).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/aeration_diffused_vs_surface.svg\" alt=\"Diffused Aeration vs Mechanical Surface Aerator Comparison\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Diffused Aeration System vs Mechanical Surface Aerator</span></div><strong>ASP Aeration Systems Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Aerator Rating:</strong> Rated by Standard Oxygen Transfer Rate ($\\text{SOTR}$, $\\text{kg O}_2/\\text{hr}$) and Standard Aeration Efficiency ($\\text{SAE} = 1.2\\text{--}2.4\\text{ kg O}_2/\\text{kWh}$) at $20^\\circ\\text{C}$, $0\\text{ DO}$, clean water.</li><li><span class=\"sol-item-num\">2.</span> <strong>Diffused vs Surface:</strong> Fine-bubble diffusers give high oxygen transfer in deep tanks; mechanical surface aerators are simple to maintain without clogging.</li></ul>"
+  },
+  {
+    "id": "water_asp_modifications",
+    "unit": 5,
+    "unit_name": "Activated Sludge Process, SBR & Sludge Management",
+    "title": "Activated Sludge Process Modifications & System Characteristics",
+    "rep_frequency": "33% Repeated (2/6 Papers)",
+    "priority": "MEDIUM",
+    "years": [
+      "2023",
+      "2019"
+    ],
+    "repeat_multiplier": "2x",
+    "questions": [
+      "water_2023_q5_c",
+      "water_2019_q5_c"
+    ],
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/asp_modifications_flowsheets.svg\" alt=\"Activated Sludge Process Mixing Regimes and Flow Modifications\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: ASP Mixing Regimes &amp; Flow Schemes (Conventional, Step Aeration, Contact Stabilization &amp; CSTR)</span></div><strong>ASP Modifications Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Step Aeration:</strong> Feeds sewage in $3\\text{--}4$ steps along tank to equalize oxygen demand; <strong>Contact Stabilization:</strong> $0.5\\text{--}1\\text{ hr}$ contact + $3\\text{--}6\\text{ hr}$ sludge stabilization cuts tank volume.</li><li><span class=\"sol-item-num\">2.</span> <strong>Extended Aeration:</strong> Low $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, long $\\theta_c = 20\\text{--}30\\text{ d}$ minimizes excess sludge; <strong>Complete-Mix (CSTR):</strong> Handles shock loads.</li></ul>"
   }
 ]
