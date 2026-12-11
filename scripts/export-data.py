@@ -347,6 +347,15 @@ def export_dhs():
         json.dump(formulas, f, indent=2, ensure_ascii=False)
     print(f"✓ Exported {len(formulas)} formulas to src/data/dhs_formulas.json")
 
+    # 3b. Repeated Question Step-by-Step Formula Playbooks JSON (if present)
+    playbooks_path = repo_root / "subjects" / "dhs" / "formula_playbooks.json"
+    if playbooks_path.exists():
+        with open(playbooks_path, "r", encoding="utf-8") as pf:
+            playbooks = json.load(pf)
+        with open(out_dir / "dhs_formula_playbooks.json", "w", encoding="utf-8") as f:
+            json.dump(playbooks, f, indent=2, ensure_ascii=False)
+        print(f"✓ Exported {len(playbooks)} formula playbooks to src/data/dhs_formula_playbooks.json")
+
     # 4. Subject metadata JSON
     with open(out_dir / "dhs_subject.json", "w", encoding="utf-8") as f:
         json.dump(ctx.meta, f, indent=2, ensure_ascii=False)

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useDeferredValue, useCallb
 import { ProgressRing } from "./progress-ring";
 import { YearPills } from "./year-pills";
 import { ControlPanel } from "./control-panel";
-import { QuestionCard } from "./question-card";
+import { QuestionCard, questionHasDiagrams } from "./question-card";
 import { PersonalNotesEditor } from "./personal-notes-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -54,12 +54,15 @@ export function ChecklistView({
   const STORAGE_KEY_NOTES = `${storagePrefix}_custom_notes`;
   const STORAGE_KEY_FILTERS = `${storagePrefix}_checklist_filters`;
   const STORAGE_KEY_COLLAPSED_SETS = `${storagePrefix}_collapsed_repeat_sets`;
+  const STORAGE_KEY_HIDE_DIAGRAMS = `${storagePrefix}_hide_diagrams`;
 
   // 1. Storage-synced states (clean slate for SSR & fresh users; loaded purely from user's own browser localStorage)
   const [completed, setCompleted] = useState<Set<string>>(() => new Set());
   const [starred, setStarred] = useState<Set<string>>(() => new Set());
   const [later, setLater] = useState<Set<string>>(() => new Set());
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [hideAllDiagrams, setHideAllDiagrams] = useState(false);
+  const [diagramOverrides, setDiagramOverrides] = useState<Record<string, boolean>>({});
 
   const [filters, setFilters] = useState<ChecklistFilters>({
     year: "all",
@@ -207,6 +210,11 @@ export function ChecklistView({
           console.warn("Error parsing collapsed sets:", e);
         }
       }
+
+      const savedHideDiagrams = localStorage.getItem(STORAGE_KEY_HIDE_DIAGRAMS);
+      if (savedHideDiagrams === "true") {
+        setHideAllDiagrams(true);
+      }
     } catch (e) {
       console.warn("Error loading checklist state from localStorage:", e);
     } finally {
@@ -221,6 +229,7 @@ export function ChecklistView({
     STORAGE_KEY_NOTES,
     STORAGE_KEY_FILTERS,
     STORAGE_KEY_COLLAPSED_SETS,
+    STORAGE_KEY_HIDE_DIAGRAMS,
   ]);
 
   // Notify parent of notes count
@@ -732,6 +741,40 @@ export function ChecklistView({
     filteredQuestions.length > 0 &&
     filteredQuestions.every((q) => openCards.has(q.id));
 
+  const hasAnyDiagrams = useMemo(
+    () => questions.some((q) => questionHasDiagrams(q)),
+    [questions]
+  );
+
+  const handleToggleHideAllDiagrams = useCallback(() => {
+    const next = !hideAllDiagrams;
+    setHideAllDiagrams(next);
+    setDiagramOverrides({});
+    try {
+      localStorage.setItem(STORAGE_KEY_HIDE_DIAGRAMS, String(next));
+    } catch (e) {
+      console.warn("Error saving hide diagrams preference:", e);
+    }
+    toast.info(next ? "All diagrams hidden" : "All diagrams shown");
+  }, [hideAllDiagrams, STORAGE_KEY_HIDE_DIAGRAMS]);
+
+  const toggleQuestionDiagrams = useCallback(
+    (id: string) => {
+      setDiagramOverrides((prev) => {
+        const currentHidden = prev[id] ?? hideAllDiagrams;
+        const nextHidden = !currentHidden;
+        const next = { ...prev };
+        if (nextHidden === hideAllDiagrams) {
+          delete next[id];
+        } else {
+          next[id] = nextHidden;
+        }
+        return next;
+      });
+    },
+    [hideAllDiagrams]
+  );
+
   const handleToggleExpandAll = useCallback(() => {
     if (allVisibleExpanded) {
       setOpenCards(new Set());
@@ -1049,6 +1092,8 @@ export function ChecklistView({
         onToggleLater={() => toggleLater(q.id)}
         personalNote={notes[q.id]}
         onOpenNotesEditor={() => setEditingQuestion(q)}
+        hideDiagrams={diagramOverrides[q.id] ?? hideAllDiagrams}
+        onToggleHideDiagrams={() => toggleQuestionDiagrams(q.id)}
       />
     );
   };
@@ -1116,6 +1161,9 @@ export function ChecklistView({
         onResetFilters={handleResetFilters}
         availableYears={visibleYears}
         availableRepeatTiers={availableRepeatTiers}
+        hideAllDiagrams={hideAllDiagrams}
+        onToggleHideAllDiagrams={handleToggleHideAllDiagrams}
+        hasDiagrams={hasAnyDiagrams}
       />
 
       {/* Zero Matches Empty State */}

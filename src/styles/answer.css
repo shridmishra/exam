@@ -367,6 +367,11 @@
   background-color: #ffffff;
 }
 
+.answer-content.sol-hide-diagrams .sol-diagram-box,
+.answer-content.sol-hide-diagrams .sol-diagram-grid {
+  display: none;
+}
+
 /* 5. Mobile Answer Typography */
 @media (max-width: 640px) {
   .answer-content {

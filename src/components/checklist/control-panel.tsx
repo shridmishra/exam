@@ -8,6 +8,8 @@ import {
   RotateCcwIcon,
   ChevronsDownIcon,
   ChevronsUpIcon,
+  Image01Icon,
+  ImageOffIcon,
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -26,6 +28,9 @@ interface ControlPanelProps {
   onResetFilters: () => void;
   availableYears?: string[];
   availableRepeatTiers?: string[];
+  hideAllDiagrams?: boolean;
+  onToggleHideAllDiagrams?: () => void;
+  hasDiagrams?: boolean;
 }
 
 interface FilterButtonProps {
@@ -88,6 +93,9 @@ export const ControlPanel = React.memo(function ControlPanel({
   onResetFilters,
   availableYears,
   availableRepeatTiers,
+  hideAllDiagrams = false,
+  onToggleHideAllDiagrams,
+  hasDiagrams = false,
 }: ControlPanelProps) {
   const yearOptions = ["all", ...(availableYears || ["2025", "2024", "2023", "2022"])];
   const yearCount = availableYears
@@ -146,7 +154,7 @@ export const ControlPanel = React.memo(function ControlPanel({
           )}
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
           <Badge
             variant="subtle"
             className="font-heading h-9 rounded-lg bg-secondary/60 px-2.5 sm:px-3 text-xs font-medium tabular-nums text-foreground/90 shrink-0"
@@ -156,7 +164,38 @@ export const ControlPanel = React.memo(function ControlPanel({
               : `${matchCount} of ${totalCount}`}
           </Badge>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            {hasDiagrams && onToggleHideAllDiagrams && (
+              <Button
+                type="button"
+                variant={hideAllDiagrams ? "ghost" : "secondary"}
+                size="sm"
+                onClick={onToggleHideAllDiagrams}
+                aria-pressed={hideAllDiagrams}
+                title={
+                  hideAllDiagrams
+                    ? "Show all diagrams in questions and answers"
+                    : "Hide all diagrams in questions and answers"
+                }
+                className={cn(
+                  "font-heading h-9 gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-medium text-foreground [&_svg]:size-3.5",
+                  hideAllDiagrams && "pill-3d-active hover:bg-transparent"
+                )}
+              >
+                {hideAllDiagrams ? (
+                  <>
+                    <Image01Icon className="h-3.5 w-3.5" />
+                    <span>Show Diagrams</span>
+                  </>
+                ) : (
+                  <>
+                    <ImageOffIcon className="h-3.5 w-3.5" />
+                    <span>Hide Diagrams</span>
+                  </>
+                )}
+              </Button>
+            )}
+
             <Button
               variant="secondary"
               size="sm"

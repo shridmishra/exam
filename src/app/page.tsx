@@ -88,17 +88,19 @@ async function fetchSubjectDataset(subjectId: string): Promise<SubjectDataset | 
   }
 
   if (subjectId === "dhs") {
-    const [sub, q, f, c] = await Promise.all([
+    const [sub, q, f, c, p] = await Promise.all([
       import("@/data/dhs_subject.json"),
       import("@/data/dhs_questions.json"),
       import("@/data/dhs_formulas.json"),
       import("@/data/dhs_canonical.json"),
+      import("@/data/dhs_formula_playbooks.json"),
     ]);
     const dataset: SubjectDataset = {
       subject: sub.default as SubjectMeta,
       questions: q.default as unknown as Question[],
       formulas: f.default as MasterFormula[],
       clusters: c.default as unknown as TopicCluster[],
+      formulaPlaybooks: p.default as unknown as FormulaPlaybook[],
     };
     loadedSubjectsCache["dhs"] = dataset;
     return dataset;

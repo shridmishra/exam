@@ -11,6 +11,8 @@ import {
   Tick02Icon,
   Cancel01Icon,
   Task01Icon,
+  Image01Icon,
+  ImageOffIcon,
 } from "@/components/ui/icons";
 import { toast } from "@/components/ui/sonner";
 import {
@@ -56,6 +58,14 @@ interface QuestionCardProps {
   repeatYears?: string[];
   repeatMultiplier?: string;
   hasHiddenYears?: boolean;
+  hideDiagrams?: boolean;
+  onToggleHideDiagrams?: () => void;
+}
+
+export function questionHasDiagrams(q: Question): boolean {
+  if (q.figure_image) return true;
+  const sol = q.formatted_solution || q.solution || "";
+  return /sol-diagram|<svg\b|<img\b/i.test(sol);
 }
 
 function htmlToPlainText(html: string): string {
@@ -106,7 +116,10 @@ export const QuestionCard = React.memo(
     repeatYears,
     repeatMultiplier,
     hasHiddenYears = false,
+    hideDiagrams = false,
+    onToggleHideDiagrams,
   }: QuestionCardProps) {
+    const hasDiagrams = React.useMemo(() => questionHasDiagrams(question), [question]);
     const [isFigModalOpen, setIsFigModalOpen] = React.useState(false);
     const [isCopied, setIsCopied] = React.useState(false);
     const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -706,7 +719,7 @@ export const QuestionCard = React.memo(
             />
           </div>
 
-          {question.figure_image && (
+          {question.figure_image && !hideDiagrams && (
             <div
               onClick={(e) => {
                 e.stopPropagation();
@@ -727,8 +740,8 @@ export const QuestionCard = React.memo(
           )}
         </div>
 
-        {/* View / Hide Answer Affordance Button */}
-        <div className="mt-2.5 flex items-center select-none">
+        {/* View / Hide Answer & Diagram Toggle Row */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 select-none">
           <span
             className={cn(
               "font-heading inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98]",
@@ -749,6 +762,42 @@ export const QuestionCard = React.memo(
               )}
             />
           </span>
+
+          {hasDiagrams && onToggleHideDiagrams && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleHideDiagrams();
+              }}
+              aria-pressed={hideDiagrams}
+              title={
+                hideDiagrams
+                  ? "Show diagrams for this question"
+                  : "Hide diagrams for this question"
+              }
+              className={cn(
+                "font-heading h-auto gap-1.5 rounded-lg px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-all duration-150 select-none cursor-pointer active:scale-[0.98] [&_svg]:size-3.5",
+                hideDiagrams
+                  ? "pill-3d-active text-foreground hover:bg-transparent"
+                  : "btn-surface-3d text-muted-foreground group-hover:text-foreground hover:bg-transparent"
+              )}
+            >
+              {hideDiagrams ? (
+                <>
+                  <Image01Icon className="h-3.5 w-3.5" />
+                  <span>Show Diagrams</span>
+                </>
+              ) : (
+                <>
+                  <ImageOffIcon className="h-3.5 w-3.5" />
+                  <span>Hide Diagrams</span>
+                </>
+              )}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -787,7 +836,10 @@ export const QuestionCard = React.memo(
 
             {/* Formatted Solution View */}
             <div className="space-y-3 min-w-0 max-w-full overflow-hidden">
-              <SolutionViewer html={question.formatted_solution || question.solution} />
+              <SolutionViewer
+                html={question.formatted_solution || question.solution}
+                hideDiagrams={hideDiagrams}
+              />
             </div>
 
             {/* Bottom Hide Answer Affordance Button */}
