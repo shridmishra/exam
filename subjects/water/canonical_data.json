@@ -21,7 +21,7 @@
       "water_2023_q3_d",
       "water_2022_q3_d"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/breakpoint_chlorination_curve.svg\" alt=\"Breakpoint Chlorination Curve Showing Four Stages\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Breakpoint Chlorination Curve (Zones I–IV: Initial Demand, Chloramines, Breakpoint Dip &amp; Free Residual)</span></div><strong>Breakpoint Chlorination 4-Zone Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Hydrolysis:</strong> $\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$ ($\\text{HOCl}$ is $80\\text{--}100\\times$ stronger than $\\text{OCl}^-$; optimum $\\text{pH } 6.5\\text{--}7.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Zones I–IV:</strong> Zone I (initial $\\text{Fe}^{2+}/\\text{Mn}^{2+}/\\text{H}_2\\text{S}$ demand, zero residual) $\\to$ Zone II (chloramine rise to peak) $\\to$ Zone III (chloramine oxidation to $\\text{N}_2$ dip at $\\text{Cl}_2:\\text{NH}_3\\text{-N} \\approx 7.6\\text{--}10:1$) $\\to$ Zone IV (linear free $\\text{HOCl}$ rise).</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/breakpoint_chlorination_curve.svg\" alt=\"Breakpoint Chlorination Curve Showing Four Stages\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Breakpoint Chlorination Curve (Zones I–IV: Initial Demand, Chloramines, Breakpoint Dip &amp; Free Residual)</span></div><strong>Breakpoint Chlorination Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Chemistry:</strong> $\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HOCl} + \\text{H}^+ + \\text{Cl}^-$ ($\\text{HOCl}$ is $80\\text{--}100\\times$ stronger than $\\text{OCl}^-$; best at $\\text{pH } 6.5\\text{--}7.5$).</li><li><span class=\"sol-item-num\">2.</span> <strong>4 Stages:</strong> Initial demand (Fe/Mn/H₂S use up Cl₂, residual $=0$) $\\to$ Chloramines rise to peak $\\to$ Chloramines break down to $\\text{N}_2$ at the <strong>Breakpoint dip</strong> ($\\text{Cl}_2:\\text{NH}_3\\text{-N} \\approx 7.6\\text{--}10:1$) $\\to$ Free $\\text{HOCl}$ rises linearly.</li></ul>"
   },
   {
     "id": "water_plain_sedimentation_design",
@@ -65,7 +65,7 @@
       "water_2024_q3_b",
       "water_2023_q3_e"
     ],
-    "master_solution": "<strong>Chlorination Modes Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Plain:</strong> Sole treatment ($0.5\\text{--}1\\text{ mg/L}$) for clear water. <strong>Pre:</strong> Before settling ($2\\text{--}5\\text{ mg/L}$). <strong>Post:</strong> After filtration ($0.5\\text{--}1.5\\text{ mg/L}$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Double:</strong> Pre + Post combined. <strong>Super:</strong> Heavy dose ($5\\text{--}15\\text{ mg/L}$) + dechlorination.</li></ul>"
+    "master_solution": "<strong>Stages of Chlorination Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Plain:</strong> Chlorine alone ($0.5\\text{--}1\\text{ mg/L}$) for already clear water. <strong>Pre:</strong> Before settling ($2\\text{--}5\\text{ mg/L}$) to stop algae/odor. <strong>Post:</strong> After filtration ($0.5\\text{--}1.5\\text{ mg/L}$) for safe tap residual.</li><li><span class=\"sol-item-num\">2.</span> <strong>Double:</strong> Both Pre + Post combined. <strong>Super:</strong> Heavy dose ($5\\text{--}15\\text{ mg/L}$) during outbreaks, followed by dechlorination.</li></ul>"
   },
   {
     "id": "water_primary_circular_pst_design",
@@ -110,7 +110,7 @@
       "water_2023_q5_e",
       "water_2019_q5_b"
     ],
-    "master_solution": "<strong>ASP Control Variables Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>HRT ($\\theta = V/Q$):</strong> $4\\text{--}8\\text{ hr}$; <strong>MCRT / SRT ($\\theta_c = VX/P_x$):</strong> $5\\text{--}15\\text{ d}$.</li><li><span class=\"sol-item-num\">2.</span> <strong>$F/M = \\frac{Q S_0}{V X}$:</strong> $0.2\\text{--}0.5\\text{ d}^{-1}$; <strong>Mixing &amp; Flow:</strong> Plug flow vs CSTR; Conventional, Step Aeration, Contact Stabilization.</li></ul>"
+    "master_solution": "<strong>ASP Control Variables Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>HRT ($\\theta = V/Q$):</strong> $4\\text{--}8\\text{ hr}$ (liquid stay time). <strong>MCRT / Sludge Age ($\\theta_c = VX/P_x$):</strong> $5\\text{--}15\\text{ d}$ (bacteria stay time).</li><li><span class=\"sol-item-num\">2.</span> <strong>$F/M = \\frac{Q S_0}{V X}$:</strong> $0.2\\text{--}0.5\\text{ d}^{-1}$ (food-to-bacteria ratio); <strong>Flow Schemes:</strong> Plug flow vs Complete-mix; Conventional, Step Aeration, Contact Stabilization.</li></ul>"
   },
   {
     "id": "water_sbr_process",
@@ -133,7 +133,7 @@
       "water_2019_q5_a",
       "water_2019_q5_d"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/sbr_operating_cycles.svg\" alt=\"Five Sequential Operating Cycles of Sequencing Batch Reactor (SBR)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Sequencing Batch Reactor (SBR) Five Sequential Phases (Fill, React, Settle, Draw &amp; Idle)</span></div><strong>Sequencing Batch Reactor (SBR) Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Cyclic Operation:</strong> Five phases in $4\\text{--}6\\text{ hr}$ cycle: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Parameters:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/sbr_operating_cycles.svg\" alt=\"Five Sequential Operating Cycles of Sequencing Batch Reactor (SBR)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Sequencing Batch Reactor (SBR) Five Sequential Phases (Fill, React, Settle, Draw &amp; Idle)</span></div><strong>Sequencing Batch Reactor (SBR) Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Single-Tank Batch Cycle ($4\\text{--}6\\text{ hr}$):</strong> All steps happen in one tank in order: Fill ($25\\%$) $\\to$ React ($35\\%$) $\\to$ Settle ($20\\%$) $\\to$ Draw/Decant ($15\\%$) $\\to$ Idle ($5\\%$).</li><li><span class=\"sol-item-num\">2.</span> <strong>Typical Design Values:</strong> $F/M = 0.05\\text{--}0.15\\text{ d}^{-1}$, Sludge age $\\theta_c = 15\\text{--}30\\text{ d}$, $\\text{MLSS} = 3000\\text{--}5000\\text{ mg/L}$, $\\text{HRT} = 14\\text{--}24\\text{ hr}$.</li></ul>"
   },
   {
     "id": "water_stokes_settling_velocity",
@@ -215,7 +215,7 @@
       "water_2022_q2_e",
       "water_2019_q3_e"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>SSF vs RSF Design Criteria &amp; Comparison:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Filtration Rate:</strong> SSF $= 100\\text{--}200\\text{ L/m}^2/\\text{hr}$ (surface <strong>schmutzdecke</strong>); RSF $= 4800\\text{--}6000\\text{ L/m}^2/\\text{hr}$ (in-depth adsorption + backwashing).</li><li><span class=\"sol-item-num\">2.</span> <strong>Sand &amp; Bed Count:</strong> SSF $d_{10} = 0.2\\text{--}0.3\\text{ mm}$ ($0.9\\text{--}1.1\\text{ m}$); RSF $d_{10} = 0.45\\text{--}0.55\\text{ mm}$ ($0.6\\text{--}0.75\\text{ m}$), Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/slow_vs_rapid_sand_filter.svg\" alt=\"Labelled Cross-Sections of Slow Sand Filter and Rapid Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Slow Sand Filter (Schmutzdecke) vs Rapid Sand Gravity Filter (Backwash Troughs &amp; Underdrains)</span></div><strong>Slow Sand vs Rapid Sand Filter Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Filtration Speed:</strong> SSF $= 100\\text{--}200\\text{ L/m}^2/\\text{hr}$ (surface biological <strong>schmutzdecke</strong>); RSF $= 4800\\text{--}6000\\text{ L/m}^2/\\text{hr}$ (in-depth trapping + reverse backwash).</li><li><span class=\"sol-item-num\">2.</span> <strong>Sand &amp; Units:</strong> SSF $d_{10} = 0.2\\text{--}0.3\\text{ mm}$ ($0.9\\text{--}1.1\\text{ m}$); RSF $d_{10} = 0.45\\text{--}0.55\\text{ mm}$ ($0.6\\text{--}0.75\\text{ m}$), Morrill beds $N = 1.22\\sqrt{Q_{\\text{MLD}}}$.</li></ul>"
   },
   {
     "id": "water_ozonation_disinfection",
@@ -235,7 +235,7 @@
       "water_2023_q3_b",
       "water_2019_q3_f"
     ],
-    "master_solution": "<strong>Ozonization Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>Chemistry:</strong> $3\\text{O}_2 \\to 2\\text{O}_3$; in water $\\text{O}_3 \\to \\text{O}_2 + [\\text{O}]$ and $\\cdot\\text{OH}$ radicals oxidize viruses, cysts, color, and odor without THMs.</li><li><span class=\"sol-item-num\">2.</span> <strong>Limitation:</strong> Leaves no lasting distribution residual; higher power/capital cost.</li></ul>"
+    "master_solution": "<strong>Ozonization Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>How It Works:</strong> $3\\text{O}_2 \\to 2\\text{O}_3$; in water $\\text{O}_3 \\to \\text{O}_2 + [\\text{O}]$ releases reactive oxygen that kills viruses and cysts and removes color/odor without forming THMs.</li><li><span class=\"sol-item-num\">2.</span> <strong>Main Limit:</strong> Leaves no lasting residual in pipes and has higher electricity/equipment cost.</li></ul>"
   },
   {
     "id": "water_residual_chlorine_tests",
@@ -255,7 +255,7 @@
       "water_2025_q3_e",
       "water_2024_q3_c"
     ],
-    "master_solution": "<strong>Residual Chlorine Analytical Tests:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Orthotolidine (yellow color disc, total $\\text{Cl}_2$), OTA (separates free/combined + interference), DPD (modern FAS titration), and Starch–Iodide titration.</li></ul>"
+    "master_solution": "<strong>Residual Chlorine Tests Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> <strong>OT</strong> (yellow color disc, total $\\text{Cl}_2$), <strong>OTA</strong> (separates free, combined, and false interference), <strong>DPD</strong> (modern pink/red FAS titration), and <strong>Starch–Iodide</strong> titration (for higher levels).</li></ul>"
   },
   {
     "id": "water_trickling_filter_comparison",
@@ -313,7 +313,7 @@
       "water_2026_q1_b",
       "water_2025_q1_b"
     ],
-    "master_solution": "<strong>Water Aeration Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Intimate air–water gas transfer stripping $\\text{H}_2\\text{S}$, excess $\\text{CO}_2$, $\\text{CH}_4$, and VOCs while oxidizing dissolved $\\text{Fe}^{2+}/\\text{Mn}^{2+}$ to insoluble precipitates.</li></ul>"
+    "master_solution": "<strong>Water Aeration Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Mixes raw water closely with air to strip out bad gases ($\\text{H}_2\\text{S}$, excess $\\text{CO}_2$, $\\text{CH}_4$, taste/odor VOCs) and add oxygen to turn dissolved iron and manganese into filterable solids.</li></ul>"
   },
   {
     "id": "water_horizontal_sedimentation_assumptions",
@@ -331,7 +331,7 @@
       "water_2025_q1_c",
       "water_2023_q1_c"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/horizontal_sedimentation_tank.svg\" alt=\"Plan and Longitudinal Section of Horizontal Rectangular Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal Rectangular Sedimentation Tank — Plan, Four Zones &amp; Camp–Hazen Settling Trajectory</span></div><strong>Camp–Hazen Ideal Settling Tank Assumptions:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Uniform horizontal plug flow ($v_h = Q/BH$), uniform inlet particle distribution, discrete constant-velocity settling ($v_s$), and permanent bottom capture without scour.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/horizontal_sedimentation_tank.svg\" alt=\"Plan and Longitudinal Section of Horizontal Rectangular Sedimentation Tank\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Horizontal Rectangular Sedimentation Tank — Plan, Four Zones &amp; Camp–Hazen Settling Trajectory</span></div><strong>Horizontal Settling Tank Assumptions (Camp–Hazen):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Steady uniform horizontal flow ($v_h = Q/BH$), even particle distribution at the inlet, independent settling ($v_s$), and permanent bottom capture without resuspension.</li></ul>"
   },
   {
     "id": "water_short_circuiting",
@@ -349,7 +349,7 @@
       "water_2024_q1_a",
       "water_2023_q1_b"
     ],
-    "master_solution": "<strong>Short-Circuiting Control:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Premature exit of inflowing water before theoretical $t_d = V/Q$, controlled via perforated inlet baffles, full-width V-notch weirs, and $L:B = 3\\text{--}5$.</li></ul>"
+    "master_solution": "<strong>Short-Circuiting Control:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> When incoming water cuts straight to the outlet faster than design $t_d = V/Q$; prevented with perforated inlet baffles, full-width V-notch outlet weirs, and rectangular $L:B = 3\\text{--}5$.</li></ul>"
   },
   {
     "id": "water_screening_water",
@@ -403,7 +403,7 @@
       "water_2026_q2_a",
       "water_2025_q2_a"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/rapid_mixing_devices.svg\" alt=\"Rapid Mixing Devices (Mechanical Flash Mixer and Hydraulic Jump / Baffled Channel)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Rapid Mixing Devices — Mechanical Impeller Flash Mixer (Plan &amp; Section) &amp; Hydraulic Mixers</span></div><strong>Coagulation Flash-Mixing Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Rapidly disperses coagulant ($30\\text{--}60\\text{ s}$, $G = 300\\text{--}700\\text{ s}^{-1}$) so hydrolyzed $\\text{Al}^{3+}/\\text{Fe}^{3+}$ ions instantaneously neutralize colloid zeta potential before inactive precipitates form.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/rapid_mixing_devices.svg\" alt=\"Rapid Mixing Devices (Mechanical Flash Mixer and Hydraulic Jump / Baffled Channel)\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Rapid Mixing Devices — Mechanical Impeller Flash Mixer (Plan &amp; Section) &amp; Hydraulic Mixers</span></div><strong>Coagulation Flash-Mixing Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Mixes coagulant fast ($30\\text{--}60\\text{ s}$, $G = 300\\text{--}700\\text{ s}^{-1}$) so positive $\\text{Al}^{3+}/\\text{Fe}^{3+}$ ions neutralize negative dirt particles immediately before useless precipitates form.</li></ul>"
   },
   {
     "id": "water_multimedia_filtration",
@@ -421,7 +421,7 @@
       "water_2025_q2_b",
       "water_2023_q2_c"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/multimedia_filter.svg\" alt=\"Multi-Media Filter Stratification vs Single-Media Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Multi-Media Filter Density Stratification (Anthracite + Silica Sand + Garnet)</span></div><strong>Multi-Media Filters (Anthracite + Sand + Garnet):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse-to-fine density stratification achieves in-depth storage, $2\\text{--}3\\times$ higher filtration rates ($150\\text{--}250\\text{ L/m}^2/\\text{min}$), and longer runs; requires higher media cost and air-scour backwash.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/multimedia_filter.svg\" alt=\"Multi-Media Filter Stratification vs Single-Media Sand Filter\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Multi-Media Filter Density Stratification (Anthracite + Silica Sand + Garnet)</span></div><strong>Multi-Media Filters (Anthracite + Sand + Garnet):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Coarse-to-fine layering traps dirt through the entire bed depth, allowing $2\\text{--}3\\times$ faster filtration ($150\\text{--}250\\text{ L/m}^2/\\text{min}$) and longer runs; costs more and needs air-scour backwash.</li></ul>"
   },
   {
     "id": "water_tapered_flocculation",
@@ -439,7 +439,7 @@
       "water_2025_q2_c",
       "water_2023_q2_a"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/tapered_flocculation.svg\" alt=\"Three-Stage Tapered Flocculation Basin\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Three-Stage Tapered Flocculation Basin (Stepped Velocity Gradient G₁ &gt; G₂ &gt; G₃)</span></div><strong>Tapered Flocculation Standard:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Multi-compartment slow mixing stepping $G$ down in stages ($G = 60 \\to 40 \\to 20\\text{ s}^{-1}$) to collide micro-flocs early and grow large, dense flocs without shear breakup.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/tapered_flocculation.svg\" alt=\"Three-Stage Tapered Flocculation Basin\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Three-Stage Tapered Flocculation Basin (Stepped Velocity Gradient G₁ &gt; G₂ &gt; G₃)</span></div><strong>Tapered Flocculation Summary:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Multi-chamber slow mixing that steps stirring speed down in stages ($G = 60 \\to 40 \\to 20\\text{ s}^{-1}$) so micro-flocs collide early and mature flocs grow heavy without breaking apart.</li></ul>"
   },
   {
     "id": "water_coagulation_power",
@@ -457,7 +457,7 @@
       "water_2022_q1_b",
       "water_2019_q2_a"
     ],
-    "master_solution": "<strong>Relative Coagulating Power:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Reciprocal of critical coagulation concentration; increases steeply with counter-ion valence ($\\text{Al}^{3+} : \\text{Ca}^{2+} : \\text{Na}^+ \\approx 1000 : 30 : 1$).</li></ul>"
+    "master_solution": "<strong>Relative Coagulating Power (Schulze–Hardy Rule):</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Inverse of the minimum dose needed to clump particles; grows steeply with positive ion charge ($\\text{Al}^{3+} : \\text{Ca}^{2+} : \\text{Na}^+ \\approx 1000 : 30 : 1$).</li></ul>"
   },
   {
     "id": "water_coagulation_aids_polyelectrolytes",
@@ -475,7 +475,7 @@
       "water_2024_q2_a",
       "water_2022_q2_a"
     ],
-    "master_solution": "<strong>Coagulation Aids &amp; Polyelectrolytes:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Secondary additives (polyelectrolytes, activated silica, bentonite) that bridge micro-flocs into dense, tough, fast-settling flocs.</li></ul>"
+    "master_solution": "<strong>Coagulation Aids &amp; Polyelectrolytes:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Helper chemicals (polyelectrolytes, activated silica, bentonite) that bridge tiny flocs into heavier, tougher, faster-settling clumps.</li></ul>"
   },
   {
     "id": "water_sterilisation_vs_disinfection",
@@ -493,7 +493,7 @@
       "water_2026_q3_a",
       "water_2023_q3_a"
     ],
-    "master_solution": "<strong>Sterilisation vs Disinfection:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Sterilisation destroys all microorganisms including bacterial spores; disinfection selectively inactivates waterborne pathogens.</li></ul>"
+    "master_solution": "<strong>Sterilisation vs Disinfection:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Sterilisation kills all microbes including tough spores (labs/medical); disinfection selectively kills disease-causing germs in water/wastewater.</li></ul>"
   },
   {
     "id": "water_chlorination_factors",
@@ -511,7 +511,7 @@
       "water_2023_q3_c",
       "water_2019_q3_b"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/chlorine_ph_speciation.svg\" alt=\"Dissociation Equilibrium of HOCl vs OCl- with pH\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: pH vs Available Chlorine Speciation Curve (HOCl Dominance at pH 6.5–7.5)</span></div><strong>Chlorination Efficiency Factors:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Governed by pH ($6.5\\text{--}7.5$ maximizes $\\text{HOCl}$), $C \\cdot t$ product, temperature, turbidity shielding, and interfering $\\text{NH}_3/\\text{Fe}^{2+}/\\text{H}_2\\text{S}$.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/chlorine_ph_speciation.svg\" alt=\"Dissociation Equilibrium of HOCl vs OCl- with pH\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: pH vs Available Chlorine Speciation Curve (HOCl Dominance at pH 6.5–7.5)</span></div><strong>Chlorination Efficiency Factors:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Controlled by pH ($6.5\\text{--}7.5$ keeps strong $\\text{HOCl}$), $C \\cdot t$ (dose $\\times$ time), temperature, mud turbidity shielding, and $\\text{NH}_3/\\text{Fe}^{2+}/\\text{H}_2\\text{S}$ demand.</li></ul>"
   },
   {
     "id": "water_trickling_filter_principle",
@@ -529,7 +529,7 @@
       "water_2024_q4_c",
       "water_2019_q4_a"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Biofilm Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Attached-growth aerobic zoogleal slime layer oxidizes BOD from trickling sewage; thick inner anaerobic film periodically sloughs off.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/trickling_filter_biofilm.svg\" alt=\"Trickling Filter Cross-Section and Stratified Biofilm Sloughing Mechanism\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Trickling Filter Cross-Section &amp; Stratified Biofilm Oxidation / Sloughing</span></div><strong>Trickling Filter Principle:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Living slime (biofilm) on stones/plastic media digests organic BOD from trickling sewage using air in voids; thick inner dead slime periodically peels off (sloughing).</li></ul>"
   },
   {
     "id": "water_trickling_filter_nrc_design",
@@ -583,7 +583,7 @@
       "water_2022_q4_a",
       "water_2019_q4_b"
     ],
-    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/vortex_aerated_grit_chambers.svg\" alt=\"Vortex Grit Chamber with Scum Removal and Aerated Grit Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Mechanized Grit Chambers — Vortex Unit with Scum Skimmer &amp; Aerated Spiral-Roll Chamber</span></div><strong>Mechanized Grit Chambers:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Aerated grit chambers use spiral air roll ($0.3\\text{ m/s}$, $t_d=3\\text{ min}$); Vortex units use tangential swirl ($t_d=20\\text{--}30\\text{ s}$) with optional scum skimming.</li></ul>"
+    "master_solution": "<div class=\"sol-diagram-box\"><img src=\"/images/water/vortex_aerated_grit_chambers.svg\" alt=\"Vortex Grit Chamber with Scum Removal and Aerated Grit Chamber\" class=\"sol-diagram-img\" loading=\"lazy\" /><span class=\"sol-diagram-caption\">Figure: Mechanized Grit Chambers — Vortex Unit with Scum Skimmer &amp; Aerated Spiral-Roll Chamber</span></div><strong>Mechanized Grit Chambers:</strong><br><ul class=\"sol-list\"><li><span class=\"sol-item-num\">1.</span> Aerated chambers use spiral air roll ($0.3\\text{ m/s}$, $t_d=3\\text{ min}$) to drop clean sand; Vortex tanks use circular swirl ($t_d=20\\text{--}30\\text{ s}$) with optional top scum skimming.</li></ul>"
   },
   {
     "id": "water_asp_conventional_design",
