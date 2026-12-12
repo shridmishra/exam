@@ -1,164 +1,7 @@
 [
   {
-    "id": "dhs_gravity_dam_stability",
-    "unit": 1,
-    "unit_name": "Gravity Dams",
-    "title": "Gravity Dam Stability & Base Stress Analysis",
-    "type": "Numerical / Stability Analysis",
-    "co": "CO1",
-    "questions": [
-      {
-        "id": "dhs_2024_q5_a",
-        "year": "2024",
-        "q_no": "Q.5 (a)",
-        "marks": 14,
-        "type": "Numerical / Stability Analysis",
-        "question": "Perform stability calculations for the Gravity dam shown in Figure-1 under **Reservoir Full and Normal-Uplift condition**:\n\n**Calculate:**\n1. Factor of Safety against Overturning ($FOS_{\\text{overturning}}$)\n2. Factor of Safety against Sliding ($FOS_{\\text{sliding}}$)\n3. Shear Friction Factor ($SFF$)\n\n**Given Dam Geometry & Levels (Figure-1):**\n- Dam Top El. = $152.00\\text{ m}$ | MWL = $150.00\\text{ m}$\n- Base El. = $100.00\\text{ m}$ | TWL = $110.00\\text{ m}$\n- Top Crest Width = $10.00\\text{ m}$\n- Base Width = $7.50\\text{ m} + 10.00\\text{ m} + 38.50\\text{ m} + 10.00\\text{ m} = 66.00\\text{ m}$"
-      },
-      {
-        "id": "dhs_2023_q5_a",
-        "year": "2023",
-        "q_no": "Q.5 (a)",
-        "marks": 14,
-        "type": "Numerical / Stability Analysis",
-        "question": "Perform stability calculations for the Gravity dam shown in Figure-1 under **Reservoir Full and Normal-Uplift condition**:\n\n**Calculate & Verify:**\n1. Principal and Shear stress developed at the heel and toe of the dam profile.\n2. Check dam stability against:\n   - Factor of Safety against Overturning ($FOS_O$)\n   - Factor of Safety against Sliding ($FOS_S$)\n   - Shear Friction Factor ($SFF$)"
-      },
-      {
-        "id": "dhs_2023_q5_b",
-        "year": "2023",
-        "q_no": "Q.5 (b) [OR]",
-        "marks": 14,
-        "type": "Numerical / Stability Analysis",
-        "question": "Stress analysis of a Gravity dam under **Reservoir Full with Earthquake and Extreme Uplift condition**:\n\n**Calculate:**\n1. Principal stress ($\\sigma_1$) developed at the heel and toe.\n2. Shear stress ($\\tau_0$) developed at the heel and toe of the dam profile.\n\n**Given Seismic Coefficients (uniform over depth):**\n- Horizontal acceleration coefficient: $\\alpha_h = 0.10$\n- Vertical acceleration coefficient: $\\alpha_v = 0.08$"
-      },
-      {
-        "id": "dhs_2022_q1_a",
-        "year": "2022",
-        "q_no": "Q.1 (a)",
-        "marks": 10,
-        "type": "Numerical / Stability Analysis",
-        "question": "A concrete gravity dam $10\\text{ m}$ high has a trapezoidal section with top width $1\\text{ m}$, bottom width $8.25\\text{ m}$, and upstream face exposed to water sloped at $1\\text{H} : 10\\text{V}$:\n\n**Calculate:**\n1. Factor of Safety against Overturning ($FOS_{\\text{overturning}}$)\n2. Factor of Safety against Sliding ($FOS_{\\text{sliding}}$)\n3. Shear Friction Factor ($SFF$)\n\n**Given Material & Hydraulic Constants:**\n- Coefficient of static friction: $\\mu = 0.75$\n- Unit weight of concrete: $\\gamma_c = 22\\text{ kN/m}^3$\n- Shear bond strength of concrete: $q = 1400\\text{ kN/m}^2$\n- Unit weight of water: $\\gamma_w = 10\\text{ kN/m}^3$\n- Neglect uplift, earthquake, wave, and silt pressures."
-      }
-    ],
-    "years": [
-      "2024",
-      "2023",
-      "2022"
-    ],
-    "total_marks": 52,
-    "rep_frequency": "3 of 4 Papers",
-    "is_repeated": true,
-    "master_solution": "<strong>Engineering Solution for Q.5 (a) (14M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Gravity Dam Stability Analysis (FOS Overturning, Sliding, SFF) under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for gravity dam stability analysis (fos overturning, sliding, sff) as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
-    "canonical_question": "Perform the suitable calculations Under Reservoir full and Normal-uplift condition for the Gravity dam shown in figure-1 and calculate Factor-of safety against Overturning, Sliding and Shear Friction Factor. (Figure-1: Dam top El. 152.00 m, MWL 150.00 m, base El. 100.00 m, TWL 110.00 m, top width 10.0 m, base width 7.50 m + 10.0 m + 38.50 m + 10.0 m = 66.0 m)."
-  },
-  {
-    "id": "dhs_gravity_dam_elementary_profile",
-    "unit": 1,
-    "unit_name": "Gravity Dams",
-    "title": "Elementary Profile of Gravity Dam Derivation",
-    "type": "Derivation / Theory",
-    "co": "CO1",
-    "questions": [
-      {
-        "id": "dhs_2025_q5_b",
-        "year": "2025",
-        "q_no": "Q.5 (b)",
-        "marks": 7,
-        "type": "Derivation / Theory",
-        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Concepts:**\n1. Define the theoretical Elementary Profile and state its governing load assumptions.\n2. Derive the expression for Base Width ($B$) based on:\n   - Zero tension criterion ($B = \\frac{H}{\\sqrt{S_c - c}}$)\n   - No sliding criterion ($B \\ge \\frac{H}{\\mu (S_c - c)}$)\n3. Derive expressions for Principal and Shear stresses developed at the base."
-      },
-      {
-        "id": "dhs_2024_q5_b_i",
-        "year": "2024",
-        "q_no": "Q.5 (b)(i) [OR]",
-        "marks": 7,
-        "type": "Derivation / Theory",
-        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Theory:**\n1. Define the theoretical Elementary Profile and state its governing load assumptions.\n2. Derive base width ($B$) expressions for:\n   - No-tension condition ($B = \\frac{H}{\\sqrt{S_c - c}}$)\n   - No-sliding condition ($B \\ge \\frac{H}{\\mu (S_c - c)}$)\n3. Derive formulas for Normal, Principal, and Shear stresses at the heel and toe."
-      },
-      {
-        "id": "dhs_2022_q1_b",
-        "year": "2022",
-        "q_no": "Q.1 (b)",
-        "marks": 4,
-        "type": "Derivation / Theory",
-        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Concepts:**\n1. What is the theoretical elementary profile of a gravity dam?\n2. Derive the expressions for determining base width ($B$) based on the stress criterion (no tension at heel)."
-      }
-    ],
-    "years": [
-      "2025",
-      "2024",
-      "2022"
-    ],
-    "total_marks": 18,
-    "rep_frequency": "3 of 4 Papers",
-    "is_repeated": true,
-    "master_solution": "<strong>Engineering Solution for Q.5 (b) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Elementary Profile of Gravity Dam Derivation under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for elementary profile of gravity dam derivation as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
-    "canonical_question": "What is Elementary Profile of a Gravity Dam? Derive the expressions for its Base Width and Stresses in it."
-  },
-  {
-    "id": "dhs_gravity_dam_earthquake_pressure",
-    "unit": 1,
-    "unit_name": "Gravity Dams",
-    "title": "Hydrodynamic Earthquake Pressure on Gravity Dam",
-    "type": "Numerical",
-    "co": "CO1",
-    "questions": [
-      {
-        "id": "dhs_2025_q5_a",
-        "year": "2025",
-        "q_no": "Q.5 (a)",
-        "marks": 7,
-        "type": "Numerical",
-        "question": "Determine the Hydrodynamic Earthquake Pressure effects on a concrete gravity dam:\n\n**Calculate:**\n1. Hydrodynamic pressure intensity ($p_e$) at the joint.\n2. Hydrodynamic shear force ($P_e$) acting above the joint.\n3. Hydrodynamic overturning moment ($M_e$) at a joint situated $40\\text{ m}$ below maximum water surface.\n\n**Given Dam & Seismic Data:**\n- Dam Height: $80\\text{ m}$ | Freeboard: $2\\text{ m}$ (Maximum water depth $H = 78\\text{ m}$)\n- Upstream Face Slope: $0.1\\text{H} : 1\\text{V}$\n- Horizontal Seismic Coefficient: $\\alpha_h = 0.12$"
-      },
-      {
-        "id": "dhs_2024_q5_b_ii",
-        "year": "2024",
-        "q_no": "Q.5 (b)(ii) [OR]",
-        "marks": 7,
-        "type": "Numerical",
-        "question": "Hydrodynamic earthquake pressure calculation on a concrete gravity dam:\n\n**Calculate:**\n1. Hydrodynamic earthquake pressure intensity ($p_e$) at the joint.\n2. Hydrodynamic thrust force ($P_e$) acting above the joint.\n3. Hydrodynamic overturning moment ($M_e$) at a joint situated $30\\text{ m}$ below the maximum water surface.\n\n**Given Dam & Seismic Data:**\n- Height of Dam = $62\\text{ m}$ | Freeboard = $2\\text{ m}$ (Water depth $H = 60\\text{ m}$)\n- Upstream Face Slope = $0.1\\text{H} : 1\\text{V}$\n- Horizontal Seismic Coefficient: $\\alpha_h = 0.10$"
-      }
-    ],
-    "years": [
-      "2025",
-      "2024"
-    ],
-    "total_marks": 14,
-    "rep_frequency": "2 of 4 Papers",
-    "is_repeated": true,
-    "master_solution": "<strong>Engineering Solution for Q.5 (a) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Hydrodynamic Earthquake Pressure on Gravity Dam under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for hydrodynamic earthquake pressure on gravity dam as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
-    "canonical_question": "Find (i) The Hydrodynamic Earthquake Pressure (ii) Force due to it, and (iii) Moment at a joint situated at 40m below maximum water surface. Given: (i) Height of Dam: 80 m, (ii) Free Board: 2 m, (iii) U/S face slope: 0.1 H : 1 V, (iv) Seismic coeff. (α_h): 0.12."
-  },
-  {
-    "id": "dhs_gravity_dam_practical_profile",
-    "unit": 1,
-    "unit_name": "Gravity Dams",
-    "title": "Practical Profile Design of Gravity Dam",
-    "type": "Numerical / Design",
-    "co": "CO1",
-    "questions": [
-      {
-        "id": "dhs_2025_q5_c",
-        "year": "2025",
-        "q_no": "Q.5 (c) [OR]",
-        "marks": 7,
-        "type": "Numerical / Design",
-        "question": "Design the Practical Profile of a Stone Masonry Gravity Dam:\n\n**Determine & Design:**\n1. Top width ($a$), freeboard, and practical crest elevation.\n2. Base width ($B$) and face slopes for full reservoir condition.\n\n**Given Site & Material Parameters:**\n- R.L. of Base of Dam = $1440.00\\text{ m}$\n- R.L. of Full Reservoir Level (FRL) = $1470.50\\text{ m}$\n- Wave Height: $h_w = 1.10\\text{ m}$\n- Specific Gravity of Masonry: $S_c = 2.40$\n- Safe Compressive Stress of Masonry: $\\sigma_{allow} = 1250\\text{ kN/m}^2$"
-      }
-    ],
-    "years": [
-      "2025"
-    ],
-    "total_marks": 7,
-    "rep_frequency": "1 of 4 Papers",
-    "is_repeated": false,
-    "master_solution": "<strong>Engineering Solution for Q.5 (c) [OR] (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Practical Profile Design of Gravity Dam under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for practical profile design of gravity dam as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
-    "canonical_question": "Design the Practical Profile of a Gravity Dam of Stone Masonry, from the following data: (i) R.L. of Base of Dam: 1440 m, (ii) R.L. of Full Reservoir Level: 1470.5 m, (iii) Height of Wave: 1.1 m, (iv) Specific Gravity of the Masonry: 2.4, (v) Safe Compressive Stress for the Masonry: 1250 KN/m²."
-  },
-  {
     "id": "dhs_casagrande_phreatic_line",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Earthen Dam Phreatic Line (Casagrande's Method) & Seepage",
     "type": "Numerical",
@@ -202,7 +45,7 @@
   },
   {
     "id": "dhs_earth_dam_failures_safety",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Earth Dam Failures & Safe Design Criteria",
     "type": "Theory",
@@ -246,7 +89,7 @@
   },
   {
     "id": "dhs_earth_dam_soil_suitability",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Borrow Soil Classification & Suitability for Earth Dam",
     "type": "Numerical / Analytical",
@@ -272,7 +115,7 @@
   },
   {
     "id": "dhs_flow_net_seepage",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Flow Net Seepage & Discharge in Earth Dam",
     "type": "Numerical & Derivation",
@@ -298,7 +141,7 @@
   },
   {
     "id": "dhs_earth_dam_filter_criteria",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Earth Dam Protective Filter Criteria",
     "type": "Theory",
@@ -324,7 +167,7 @@
   },
   {
     "id": "dhs_earth_dam_earthquake",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Earth Dam Design in Earthquake Regions",
     "type": "Theory",
@@ -350,7 +193,7 @@
   },
   {
     "id": "dhs_foundation_seepage_control",
-    "unit": 2,
+    "unit": 1,
     "unit_name": "Earthen & Rockfill Dams",
     "title": "Foundation Seepage Control Measures in Earth Dams",
     "type": "Theory",
@@ -376,7 +219,7 @@
   },
   {
     "id": "dhs_vertical_drop_weir",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Vertical Drop Weir Design (Crest, Cutoffs & Bligh's Floor)",
     "type": "Numerical / Design",
@@ -420,7 +263,7 @@
   },
   {
     "id": "dhs_sloping_glacis_jump",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Hydraulic Jump on Sloping Glacis Water Surface Profile",
     "type": "Theory / Derivation",
@@ -464,7 +307,7 @@
   },
   {
     "id": "dhs_barrage_waterways_crest",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Barrage Waterways & Crest Levels Design",
     "type": "Numerical / Design",
@@ -499,7 +342,7 @@
   },
   {
     "id": "dhs_khosla_seepage_theory",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Khosla's Theory Seepage Analysis & Exit Gradient Check",
     "type": "Numerical / Seepage Analysis",
@@ -525,7 +368,7 @@
   },
   {
     "id": "dhs_inverted_filter_launching_apron",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Inverted Filter & Launching Apron Design Criteria",
     "type": "Theory",
@@ -551,7 +394,7 @@
   },
   {
     "id": "dhs_weir_gate_discharge",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Barrage & Weir Gate Discharge Calculation",
     "type": "Numerical",
@@ -577,7 +420,7 @@
   },
   {
     "id": "dhs_sarda_canal_fall",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Sarda Type Canal Fall Design",
     "type": "Numerical / Design",
@@ -630,7 +473,7 @@
   },
   {
     "id": "dhs_straight_glacis_fall",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Straight Glacis Non-Metered Canal Fall Design",
     "type": "Numerical / Design",
@@ -674,7 +517,7 @@
   },
   {
     "id": "dhs_canal_transitions_mitra_chaturvedi",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Canal Fluming & Transitions: Mitra's & Chaturvedi's Methods",
     "type": "Numerical / Design",
@@ -709,7 +552,7 @@
   },
   {
     "id": "dhs_canal_transitions_hinds",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Canal Fluming & Transitions: Hind's Method",
     "type": "Theory / Stepwise Procedure",
@@ -744,7 +587,7 @@
   },
   {
     "id": "dhs_canal_regulators",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Canal Regulation Works: Head & Cross Regulators",
     "type": "Theory",
@@ -770,7 +613,7 @@
   },
   {
     "id": "dhs_ogee_spillway_downstream_profile",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Ogee Spillway Downstream Profile Design",
     "type": "Numerical / Design",
@@ -823,7 +666,7 @@
   },
   {
     "id": "dhs_energy_dissipaters_types",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Energy Dissipating Devices: Classification & Comparison",
     "type": "Theory",
@@ -867,7 +710,7 @@
   },
   {
     "id": "dhs_siphon_spillway",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Siphon Spillway Operating Principle & Discharge Derivation",
     "type": "Theory / Descriptive",
@@ -902,7 +745,7 @@
   },
   {
     "id": "dhs_stilling_basin_design",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Stilling Basin Hydraulic Design",
     "type": "Numerical / Design",
@@ -937,7 +780,7 @@
   },
   {
     "id": "dhs_ogee_spillway_upstream_profile",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Ogee Spillway Upstream Profile Design",
     "type": "Numerical / Design",
@@ -963,7 +806,7 @@
   },
   {
     "id": "dhs_upper_nappe_side_wall",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Upper Nappe Profile & Side Training Wall Design",
     "type": "Numerical / Design",
@@ -986,5 +829,162 @@
     "is_repeated": false,
     "master_solution": "<strong>Engineering Solution for Q.4 (c) [OR] (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Upper Nappe Profile & Side Training Wall Design under Spillways & Energy Dissipators.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for upper nappe profile & side training wall design as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
     "canonical_question": "Design of Upper Nappe Water Profile and Side Training Walls:\n\n**Design Tasks:**\n1. Upper nappe trajectory profile coordinates over an ogee crest.\n2. Design height and freeboard for downstream side training walls."
+  },
+  {
+    "id": "dhs_gravity_dam_stability",
+    "unit": 5,
+    "unit_name": "Gravity Dams",
+    "title": "Gravity Dam Stability & Base Stress Analysis",
+    "type": "Numerical / Stability Analysis",
+    "co": "CO1",
+    "questions": [
+      {
+        "id": "dhs_2024_q5_a",
+        "year": "2024",
+        "q_no": "Q.5 (a)",
+        "marks": 14,
+        "type": "Numerical / Stability Analysis",
+        "question": "Perform stability calculations for the Gravity dam shown in Figure-1 under **Reservoir Full and Normal-Uplift condition**:\n\n**Calculate:**\n1. Factor of Safety against Overturning ($FOS_{\\text{overturning}}$)\n2. Factor of Safety against Sliding ($FOS_{\\text{sliding}}$)\n3. Shear Friction Factor ($SFF$)\n\n**Given Dam Geometry & Levels (Figure-1):**\n- Dam Top El. = $152.00\\text{ m}$ | MWL = $150.00\\text{ m}$\n- Base El. = $100.00\\text{ m}$ | TWL = $110.00\\text{ m}$\n- Top Crest Width = $10.00\\text{ m}$\n- Base Width = $7.50\\text{ m} + 10.00\\text{ m} + 38.50\\text{ m} + 10.00\\text{ m} = 66.00\\text{ m}$"
+      },
+      {
+        "id": "dhs_2023_q5_a",
+        "year": "2023",
+        "q_no": "Q.5 (a)",
+        "marks": 14,
+        "type": "Numerical / Stability Analysis",
+        "question": "Perform stability calculations for the Gravity dam shown in Figure-1 under **Reservoir Full and Normal-Uplift condition**:\n\n**Calculate & Verify:**\n1. Principal and Shear stress developed at the heel and toe of the dam profile.\n2. Check dam stability against:\n   - Factor of Safety against Overturning ($FOS_O$)\n   - Factor of Safety against Sliding ($FOS_S$)\n   - Shear Friction Factor ($SFF$)"
+      },
+      {
+        "id": "dhs_2023_q5_b",
+        "year": "2023",
+        "q_no": "Q.5 (b) [OR]",
+        "marks": 14,
+        "type": "Numerical / Stability Analysis",
+        "question": "Stress analysis of a Gravity dam under **Reservoir Full with Earthquake and Extreme Uplift condition**:\n\n**Calculate:**\n1. Principal stress ($\\sigma_1$) developed at the heel and toe.\n2. Shear stress ($\\tau_0$) developed at the heel and toe of the dam profile.\n\n**Given Seismic Coefficients (uniform over depth):**\n- Horizontal acceleration coefficient: $\\alpha_h = 0.10$\n- Vertical acceleration coefficient: $\\alpha_v = 0.08$"
+      },
+      {
+        "id": "dhs_2022_q1_a",
+        "year": "2022",
+        "q_no": "Q.1 (a)",
+        "marks": 10,
+        "type": "Numerical / Stability Analysis",
+        "question": "A concrete gravity dam $10\\text{ m}$ high has a trapezoidal section with top width $1\\text{ m}$, bottom width $8.25\\text{ m}$, and upstream face exposed to water sloped at $1\\text{H} : 10\\text{V}$:\n\n**Calculate:**\n1. Factor of Safety against Overturning ($FOS_{\\text{overturning}}$)\n2. Factor of Safety against Sliding ($FOS_{\\text{sliding}}$)\n3. Shear Friction Factor ($SFF$)\n\n**Given Material & Hydraulic Constants:**\n- Coefficient of static friction: $\\mu = 0.75$\n- Unit weight of concrete: $\\gamma_c = 22\\text{ kN/m}^3$\n- Shear bond strength of concrete: $q = 1400\\text{ kN/m}^2$\n- Unit weight of water: $\\gamma_w = 10\\text{ kN/m}^3$\n- Neglect uplift, earthquake, wave, and silt pressures."
+      }
+    ],
+    "years": [
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "total_marks": 52,
+    "rep_frequency": "3 of 4 Papers",
+    "is_repeated": true,
+    "master_solution": "<strong>Engineering Solution for Q.5 (a) (14M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Gravity Dam Stability Analysis (FOS Overturning, Sliding, SFF) under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for gravity dam stability analysis (fos overturning, sliding, sff) as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
+    "canonical_question": "Perform the suitable calculations Under Reservoir full and Normal-uplift condition for the Gravity dam shown in figure-1 and calculate Factor-of safety against Overturning, Sliding and Shear Friction Factor. (Figure-1: Dam top El. 152.00 m, MWL 150.00 m, base El. 100.00 m, TWL 110.00 m, top width 10.0 m, base width 7.50 m + 10.0 m + 38.50 m + 10.0 m = 66.0 m)."
+  },
+  {
+    "id": "dhs_gravity_dam_elementary_profile",
+    "unit": 5,
+    "unit_name": "Gravity Dams",
+    "title": "Elementary Profile of Gravity Dam Derivation",
+    "type": "Derivation / Theory",
+    "co": "CO1",
+    "questions": [
+      {
+        "id": "dhs_2025_q5_b",
+        "year": "2025",
+        "q_no": "Q.5 (b)",
+        "marks": 7,
+        "type": "Derivation / Theory",
+        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Concepts:**\n1. Define the theoretical Elementary Profile and state its governing load assumptions.\n2. Derive the expression for Base Width ($B$) based on:\n   - Zero tension criterion ($B = \\frac{H}{\\sqrt{S_c - c}}$)\n   - No sliding criterion ($B \\ge \\frac{H}{\\mu (S_c - c)}$)\n3. Derive expressions for Principal and Shear stresses developed at the base."
+      },
+      {
+        "id": "dhs_2024_q5_b_i",
+        "year": "2024",
+        "q_no": "Q.5 (b)(i) [OR]",
+        "marks": 7,
+        "type": "Derivation / Theory",
+        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Theory:**\n1. Define the theoretical Elementary Profile and state its governing load assumptions.\n2. Derive base width ($B$) expressions for:\n   - No-tension condition ($B = \\frac{H}{\\sqrt{S_c - c}}$)\n   - No-sliding condition ($B \\ge \\frac{H}{\\mu (S_c - c)}$)\n3. Derive formulas for Normal, Principal, and Shear stresses at the heel and toe."
+      },
+      {
+        "id": "dhs_2022_q1_b",
+        "year": "2022",
+        "q_no": "Q.1 (b)",
+        "marks": 4,
+        "type": "Derivation / Theory",
+        "question": "Elementary Profile of a Gravity Dam:\n\n**Derivations & Concepts:**\n1. What is the theoretical elementary profile of a gravity dam?\n2. Derive the expressions for determining base width ($B$) based on the stress criterion (no tension at heel)."
+      }
+    ],
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "total_marks": 18,
+    "rep_frequency": "3 of 4 Papers",
+    "is_repeated": true,
+    "master_solution": "<strong>Engineering Solution for Q.5 (b) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Elementary Profile of Gravity Dam Derivation under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for elementary profile of gravity dam derivation as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
+    "canonical_question": "What is Elementary Profile of a Gravity Dam? Derive the expressions for its Base Width and Stresses in it."
+  },
+  {
+    "id": "dhs_gravity_dam_earthquake_pressure",
+    "unit": 5,
+    "unit_name": "Gravity Dams",
+    "title": "Hydrodynamic Earthquake Pressure on Gravity Dam",
+    "type": "Numerical",
+    "co": "CO1",
+    "questions": [
+      {
+        "id": "dhs_2025_q5_a",
+        "year": "2025",
+        "q_no": "Q.5 (a)",
+        "marks": 7,
+        "type": "Numerical",
+        "question": "Determine the Hydrodynamic Earthquake Pressure effects on a concrete gravity dam:\n\n**Calculate:**\n1. Hydrodynamic pressure intensity ($p_e$) at the joint.\n2. Hydrodynamic shear force ($P_e$) acting above the joint.\n3. Hydrodynamic overturning moment ($M_e$) at a joint situated $40\\text{ m}$ below maximum water surface.\n\n**Given Dam & Seismic Data:**\n- Dam Height: $80\\text{ m}$ | Freeboard: $2\\text{ m}$ (Maximum water depth $H = 78\\text{ m}$)\n- Upstream Face Slope: $0.1\\text{H} : 1\\text{V}$\n- Horizontal Seismic Coefficient: $\\alpha_h = 0.12$"
+      },
+      {
+        "id": "dhs_2024_q5_b_ii",
+        "year": "2024",
+        "q_no": "Q.5 (b)(ii) [OR]",
+        "marks": 7,
+        "type": "Numerical",
+        "question": "Hydrodynamic earthquake pressure calculation on a concrete gravity dam:\n\n**Calculate:**\n1. Hydrodynamic earthquake pressure intensity ($p_e$) at the joint.\n2. Hydrodynamic thrust force ($P_e$) acting above the joint.\n3. Hydrodynamic overturning moment ($M_e$) at a joint situated $30\\text{ m}$ below the maximum water surface.\n\n**Given Dam & Seismic Data:**\n- Height of Dam = $62\\text{ m}$ | Freeboard = $2\\text{ m}$ (Water depth $H = 60\\text{ m}$)\n- Upstream Face Slope = $0.1\\text{H} : 1\\text{V}$\n- Horizontal Seismic Coefficient: $\\alpha_h = 0.10$"
+      }
+    ],
+    "years": [
+      "2025",
+      "2024"
+    ],
+    "total_marks": 14,
+    "rep_frequency": "2 of 4 Papers",
+    "is_repeated": true,
+    "master_solution": "<strong>Engineering Solution for Q.5 (a) (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Hydrodynamic Earthquake Pressure on Gravity Dam under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for hydrodynamic earthquake pressure on gravity dam as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
+    "canonical_question": "Find (i) The Hydrodynamic Earthquake Pressure (ii) Force due to it, and (iii) Moment at a joint situated at 40m below maximum water surface. Given: (i) Height of Dam: 80 m, (ii) Free Board: 2 m, (iii) U/S face slope: 0.1 H : 1 V, (iv) Seismic coeff. (α_h): 0.12."
+  },
+  {
+    "id": "dhs_gravity_dam_practical_profile",
+    "unit": 5,
+    "unit_name": "Gravity Dams",
+    "title": "Practical Profile Design of Gravity Dam",
+    "type": "Numerical / Design",
+    "co": "CO1",
+    "questions": [
+      {
+        "id": "dhs_2025_q5_c",
+        "year": "2025",
+        "q_no": "Q.5 (c) [OR]",
+        "marks": 7,
+        "type": "Numerical / Design",
+        "question": "Design the Practical Profile of a Stone Masonry Gravity Dam:\n\n**Determine & Design:**\n1. Top width ($a$), freeboard, and practical crest elevation.\n2. Base width ($B$) and face slopes for full reservoir condition.\n\n**Given Site & Material Parameters:**\n- R.L. of Base of Dam = $1440.00\\text{ m}$\n- R.L. of Full Reservoir Level (FRL) = $1470.50\\text{ m}$\n- Wave Height: $h_w = 1.10\\text{ m}$\n- Specific Gravity of Masonry: $S_c = 2.40$\n- Safe Compressive Stress of Masonry: $\\sigma_{allow} = 1250\\text{ kN/m}^2$"
+      }
+    ],
+    "years": [
+      "2025"
+    ],
+    "total_marks": 7,
+    "rep_frequency": "1 of 4 Papers",
+    "is_repeated": false,
+    "master_solution": "<strong>Engineering Solution for Q.5 (c) [OR] (7M):</strong><br>\n1. <strong>Governing Concept & Criteria:</strong> Pertains to Practical Profile Design of Gravity Dam under Gravity Dams.<br>\n2. <strong>Key Design Principles:</strong> Adheres to Indian Standard (IS) codes for hydraulic structures and dam safety specifications.<br>\n3. <strong>Analytical Steps:</strong> Given parameters must be verified against allowable stability and seepage safety criteria.<br>\n<div class=\"sol-example\"><span class=\"example-tag\">Eg</span> Standard design practice for practical profile design of gravity dam as applied in SGSITS / RGPV hydraulic engineering examinations.</div>",
+    "canonical_question": "Design the Practical Profile of a Gravity Dam of Stone Masonry, from the following data: (i) R.L. of Base of Dam: 1440 m, (ii) R.L. of Full Reservoir Level: 1470.5 m, (iii) Height of Wave: 1.1 m, (iv) Specific Gravity of the Masonry: 2.4, (v) Safe Compressive Stress for the Masonry: 1250 KN/m²."
   }
 ]

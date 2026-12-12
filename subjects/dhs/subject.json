@@ -13,42 +13,42 @@
   "description": "Previous Year Questions analysis, repeat trends, formula guides, and solutions for Design of Hydraulic Structures.",
   "storage_prefix": "dhs",
   "unit_titles": {
-    "1": "Gravity Dams",
-    "2": "Earthen & Rockfill Dams",
-    "3": "Diversion Headworks & Weirs/Barrages",
-    "4": "Canal Falls, Regulators & Transitions",
-    "5": "Spillways & Energy Dissipators"
+    "1": "Earthen & Rockfill Dams",
+    "2": "Diversion Headworks & Weirs/Barrages",
+    "3": "Canal Falls, Regulators & Transitions",
+    "4": "Spillways & Energy Dissipators",
+    "5": "Gravity Dams"
   },
   "units": [
     {
       "num": 1,
-      "title": "Gravity Dams & Stability Analysis",
-      "short_title": "Gravity Dams",
-      "co": "CO1"
-    },
-    {
-      "num": 2,
       "title": "Earthen & Rockfill Dams & Seepage Analysis",
       "short_title": "Earthen & Rockfill Dams",
       "co": "CO2"
     },
     {
-      "num": 3,
+      "num": 2,
       "title": "Diversion Headworks & Weirs/Barrages on Permeable Foundations",
       "short_title": "Diversion Headworks & Weirs/Barrages",
       "co": "CO4"
     },
     {
-      "num": 4,
+      "num": 3,
       "title": "Canal Falls, Regulators & Transitions",
       "short_title": "Canal Falls, Regulators & Transitions",
       "co": "CO5"
     },
     {
-      "num": 5,
+      "num": 4,
       "title": "Spillways & Energy Dissipators",
       "short_title": "Spillways & Energy Dissipators",
       "co": "CO3"
+    },
+    {
+      "num": 5,
+      "title": "Gravity Dams & Stability Analysis",
+      "short_title": "Gravity Dams",
+      "co": "CO1"
     }
   ],
   "exam_years": [

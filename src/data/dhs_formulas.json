@@ -1,73 +1,7 @@
 [
   {
-    "id": "dhs_formula_1",
-    "unit": 1,
-    "title": "Elementary Profile Base Width for Gravity Dam",
-    "frequency": "4 of 4 Papers",
-    "freq_badge": "4x",
-    "latex_main": "B = \\frac{H}{\\sqrt{S_c - c}}",
-    "latex_sub": "B_{min} = \\frac{H}{\\mu (S_c - c)} \\quad \\text{(Sliding Criterion)}",
-    "latex_raw": "B = H / sqrt(Sc - c)",
-    "params": [
-      {
-        "sym": "H",
-        "name": "Total water height acting upstream",
-        "unit": "m"
-      },
-      {
-        "sym": "S_c",
-        "name": "Specific gravity of dam concrete / masonry",
-        "unit": "unitless (~2.4)"
-      },
-      {
-        "sym": "c",
-        "name": "Uplift pressure reduction factor",
-        "unit": "unitless (0 to 1.0)"
-      },
-      {
-        "sym": "\\mu",
-        "name": "Coefficient of friction between dam base & rock",
-        "unit": "unitless (~0.65-0.75)"
-      }
-    ],
-    "notes": "Determines theoretical minimum base width for no tension at heel and adequate factor of safety against sliding."
-  },
-  {
-    "id": "dhs_formula_2",
-    "unit": 1,
-    "title": "Hydrodynamic Earthquake Force (Zanger's Formula)",
-    "frequency": "3 of 4 Papers",
-    "freq_badge": "3x",
-    "latex_main": "P_e = 0.726 \\cdot C_m \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H^2",
-    "latex_sub": "M_e = 0.299 \\cdot C_m \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H^3 \\quad \\text{at base}",
-    "latex_raw": "Pe = 0.726 * Cm * alpha_h * gamma_w * H^2",
-    "params": [
-      {
-        "sym": "C_m",
-        "name": "Maximum value of pressure coefficient",
-        "unit": "unitless (~0.735 for vertical face)"
-      },
-      {
-        "sym": "\\alpha_h",
-        "name": "Horizontal earthquake seismic acceleration coefficient",
-        "unit": "fraction of g"
-      },
-      {
-        "sym": "\\gamma_w",
-        "name": "Unit weight of water",
-        "unit": "kN/m³ (9.81)"
-      },
-      {
-        "sym": "H",
-        "name": "Total depth of reservoir water",
-        "unit": "m"
-      }
-    ],
-    "notes": "Computes hydrodynamic pressure distribution and overturning moment on vertical/inclined upstream face during seismic events."
-  },
-  {
     "id": "dhs_formula_3",
-    "unit": 2,
+    "unit": 1,
     "title": "Seepage Discharge through Homogeneous Earth Dam",
     "frequency": "4 of 4 Papers",
     "freq_badge": "4x",
@@ -100,7 +34,7 @@
   },
   {
     "id": "dhs_formula_4",
-    "unit": 3,
+    "unit": 2,
     "title": "Lacey's Regime Waterway for Barrages & Weirs",
     "frequency": "3 of 4 Papers",
     "freq_badge": "3x",
@@ -133,7 +67,7 @@
   },
   {
     "id": "dhs_formula_5",
-    "unit": 4,
+    "unit": 3,
     "title": "Discharge Formula for Sarda Type Canal Fall",
     "frequency": "4 of 4 Papers",
     "freq_badge": "4x",
@@ -166,7 +100,7 @@
   },
   {
     "id": "dhs_formula_6",
-    "unit": 5,
+    "unit": 4,
     "title": "Ogee Spillway Downstream Profile (USBR)",
     "frequency": "4 of 4 Papers",
     "freq_badge": "4x",
@@ -196,5 +130,71 @@
       }
     ],
     "notes": "US Army Corps / WES standard equation defining the lower nappe trajectory to prevent cavitation and sub-atmospheric pressures."
+  },
+  {
+    "id": "dhs_formula_1",
+    "unit": 5,
+    "title": "Elementary Profile Base Width for Gravity Dam",
+    "frequency": "4 of 4 Papers",
+    "freq_badge": "4x",
+    "latex_main": "B = \\frac{H}{\\sqrt{S_c - c}}",
+    "latex_sub": "B_{min} = \\frac{H}{\\mu (S_c - c)} \\quad \\text{(Sliding Criterion)}",
+    "latex_raw": "B = H / sqrt(Sc - c)",
+    "params": [
+      {
+        "sym": "H",
+        "name": "Total water height acting upstream",
+        "unit": "m"
+      },
+      {
+        "sym": "S_c",
+        "name": "Specific gravity of dam concrete / masonry",
+        "unit": "unitless (~2.4)"
+      },
+      {
+        "sym": "c",
+        "name": "Uplift pressure reduction factor",
+        "unit": "unitless (0 to 1.0)"
+      },
+      {
+        "sym": "\\mu",
+        "name": "Coefficient of friction between dam base & rock",
+        "unit": "unitless (~0.65-0.75)"
+      }
+    ],
+    "notes": "Determines theoretical minimum base width for no tension at heel and adequate factor of safety against sliding."
+  },
+  {
+    "id": "dhs_formula_2",
+    "unit": 5,
+    "title": "Hydrodynamic Earthquake Force (Zanger's Formula)",
+    "frequency": "3 of 4 Papers",
+    "freq_badge": "3x",
+    "latex_main": "P_e = 0.726 \\cdot C_m \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H^2",
+    "latex_sub": "M_e = 0.299 \\cdot C_m \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H^3 \\quad \\text{at base}",
+    "latex_raw": "Pe = 0.726 * Cm * alpha_h * gamma_w * H^2",
+    "params": [
+      {
+        "sym": "C_m",
+        "name": "Maximum value of pressure coefficient",
+        "unit": "unitless (~0.735 for vertical face)"
+      },
+      {
+        "sym": "\\alpha_h",
+        "name": "Horizontal earthquake seismic acceleration coefficient",
+        "unit": "fraction of g"
+      },
+      {
+        "sym": "\\gamma_w",
+        "name": "Unit weight of water",
+        "unit": "kN/m³ (9.81)"
+      },
+      {
+        "sym": "H",
+        "name": "Total depth of reservoir water",
+        "unit": "m"
+      }
+    ],
+    "notes": "Computes hydrodynamic pressure distribution and overturning moment on vertical/inclined upstream face during seismic events."
   }
 ]

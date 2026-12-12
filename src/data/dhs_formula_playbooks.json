@@ -2,7 +2,7 @@
   {
     "id": "pb_dhs_sarda_canal_fall",
     "cluster_id": "dhs_sarda_canal_fall",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Sarda Type Vertical Drop Canal Fall (Crest, Cistern & Bligh's Floor)",
     "repeat_multiplier": "4x",
@@ -24,7 +24,7 @@
   {
     "id": "pb_dhs_ogee_spillway_downstream",
     "cluster_id": "dhs_ogee_spillway_downstream_profile",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Ogee Spillway Downstream Profile (WES Equation & Glacis Tangent Point)",
     "repeat_multiplier": "4x",
@@ -44,9 +44,129 @@
     "solution": "<div class=\"sol-heading\">Step 1 — Effective Crest Length &amp; Design Head ($H_d$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Constants</th></tr></thead><tbody><tr><td>1.1</td><td>Total Clear Length ($L$)</td><td>$L = n \\times L_{\\text{span}}, \\qquad N = n - 1$</td><td>$n$ = spans, $N$ = intermediate piers</td></tr><tr><td>1.2</td><td>Effective Length ($L_e$)</td><td>$L_e = L - 2(N K_p + K_a) H_d$</td><td>Type-III pier $K_p = 0.01$; rounded abutment $K_a = 0.10$</td></tr><tr><td>1.3</td><td>Design Head ($H_d$)</td><td>$Q = C_d \\cdot L_e \\cdot H_d^{3/2}$</td><td>If $H_d$ not given, solve by trial ($C_d \\approx 2.21$)</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — WES Downstream Profile &amp; Tangent Point ($P_t$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Checks</th></tr></thead><tbody><tr><td>2.1</td><td>Profile Constant ($K_d$)</td><td>$K_d = 2.0 \\cdot H_d^{0.85}$</td><td>Vertical upstream face (IS: 6934-1973)</td></tr><tr><td>2.2</td><td>WES Profile Equation</td><td>$x^{1.85} = 2.0\\, H_d^{0.85}\\, y \\implies y = \\dfrac{x^{1.85}}{K_d}$</td><td>Origin $(0, 0)$ at crest; $+x$ d/s, $+y$ downward</td></tr><tr><td>2.3</td><td>Glacis Slope Match</td><td>$\\dfrac{dy}{dx} = \\dfrac{1.85\\, x_t^{0.85}}{K_d} = \\dfrac{1}{m}$</td><td>For $m\\text{H}:1\\text{V}$ glacis (e.g., $m = 0.8 \\implies \\frac{dy}{dx} = 1.25$)</td></tr><tr><td>2.4</td><td>Tangent Point ($x_t, y_t$)</td><td>$x_t = \\left(\\dfrac{K_d}{1.85\\, m}\\right)^{1/0.85}, \\qquad y_t = \\dfrac{x_t^{1.85}}{K_d}$</td><td>Tabulate $x = 0, 5, 10, \\dots, x_t$ using $y = x^{1.85}/K_d$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Beyond tangent point (x_t, y_t), continue straight glacis at slope mH:1V</span></li>\n</ul>"
   },
   {
+    "id": "pb_dhs_casagrande_phreatic_line",
+    "cluster_id": "dhs_casagrande_phreatic_line",
+    "unit": 1,
+    "unit_name": "Earthen & Rockfill Dams",
+    "title": "Casagrande's Phreatic Line & Seepage Discharge in Homogeneous Earth Dam",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2025",
+      "2023",
+      "2022"
+    ],
+    "pyq_refs": [
+      "2025 Q.1(a)",
+      "2023 Q.1(b)",
+      "2022 Q.2(b)"
+    ],
+    "summary": "4-step analytical formula table for homogeneous earthen dams with horizontal toe filter: geometry, focus distance d, focal parameter y_0, parabola coordinates, and seepage discharge q.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Dam Geometry &amp; Focus Distance ($d$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1.1</td><td>Upstream Water Depth ($h$)</td><td>$h = H - FB$</td><td>$H$ = total dam height, $FB$ = freeboard</td></tr><tr><td>1.2</td><td>Total Base Width ($B$)</td><td>$B = (m_1 \\times H) + b + (m_2 \\times H)$</td><td>$b$ = top width; $m_1, m_2$ = u/s &amp; d/s slopes</td></tr><tr><td>1.3</td><td>Heel to Focus ($F$) Distance</td><td>$\\text{Dist}_{heel\\to F} = B - L_f$</td><td>$F$ lies at inner tip of horizontal filter $L_f$</td></tr><tr><td>1.4</td><td>Entry Projection &amp; Shift</td><td>$\\Delta = m_1 \\times h, \\quad x_{A_0} = \\Delta - 0.3\\Delta = 0.7\\Delta$</td><td>$A_0$ shifted upstream by $0.3\\Delta$ from $A$</td></tr><tr><td>1.5</td><td>Focal Horizontal Distance ($d$)</td><td>$d = \\text{Dist}_{heel\\to F} - x_{A_0}$</td><td>Horizontal distance from $A_0$ to focus $F$</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Base Parabola &amp; Seepage Discharge ($q$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>2.1</td><td>Focal Parameter ($y_0$)</td><td>$y_0 = \\sqrt{d^2 + h^2} - d$</td><td>Vertical ordinate of parabola above focus $F$</td></tr><tr><td>2.2</td><td>Parabola Equation</td><td>$x = \\dfrac{y^2 - y_0^2}{2 y_0}$</td><td>Origin at $F$; vertex at $x_0 = -y_0/2$ when $y = 0$</td></tr><tr><td>2.3</td><td>Seepage Discharge ($q$)</td><td>$q = k \\cdot y_0$</td><td>Convert $k(\\text{cm/s}) \\times 10^{-2} = k(\\text{m/s})$; $q_{\\text{L/s/m}} = q \\times 10^3$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Verify x(y = h) matches focal distance d and adjust entry curve normal to u/s slope at A</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_earth_dam_failures_safety",
+    "cluster_id": "dhs_earth_dam_failures_safety",
+    "unit": 1,
+    "unit_name": "Earthen & Rockfill Dams",
+    "title": "Earth Dam Failures & Preventive Safe Design Criteria (IS: 8887)",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "pyq_refs": [
+      "2025 Q.1(c) OR",
+      "2024 Q.1(c) OR",
+      "2022 Q.2(a)"
+    ],
+    "summary": "Zero-formula structured comparison matrix pairing Hydraulic (~40%), Seepage (~35%), and Structural (~25%) failure modes with exact engineering safety criteria.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Failure Modes vs Engineering Safety Criteria Matrix:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Category (% Share)</th><th>Specific Failure Mechanisms</th><th>Preventive Safe Design Criteria</th></tr></thead><tbody><tr><td><strong>Hydraulic Failures</strong> (~40%)</td><td>Overtopping, upstream wave erosion, d/s toe erosion, rainfall gullying</td><td>Design spillway for PMF; freeboard $FB \\ge 1.5 h_w$ ($1.5\\text{--}3.0\\text{ m}$); upstream stone riprap/pitching over gravel bedding; turfing &amp; berms on d/s face</td></tr><tr><td><strong>Seepage Failures</strong> (~35%)</td><td>Piping through dam body, piping through foundation, sloughing of d/s toe</td><td>Central impervious clay core + graded chimney/horizontal filters ($D_{15}/D_{85} \\le 5$); rock toe keeping phreatic cover $1.5\\text{--}2.0\\text{ m}$; positive cutoff trench or relief wells ($i_{exit} \\le \\frac{1}{4} i_{cr}$)</td></tr><tr><td><strong>Structural Failures</strong> (~25%)</td><td>U/S slope slide (sudden drawdown), D/S slope slide (steady seepage), foundation shear, earthquake liquefaction</td><td>Flatter slopes ($3\\text{H}:1\\text{V}$ to $4\\text{H}:1\\text{V}$); FOS $\\ge 1.3$ (drawdown/construction) and $\\ge 1.5$ (steady seepage); compaction $\\ge 95\\%$ Standard Proctor MDD ($D_r \\ge 70\\%$)</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Exam Tip: Draw a zoned earth dam sketch showing clay core, chimney drain, rock toe &amp; riprap</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_vertical_drop_weir",
+    "cluster_id": "dhs_vertical_drop_weir",
+    "unit": 2,
+    "unit_name": "Diversion Headworks & Weirs/Barrages",
+    "title": "Vertical Drop Weir Design (Waterway, Cutoffs & Bligh's Floor Thickness)",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "pyq_refs": [
+      "2025 Q.2(b) OR",
+      "2024 Q.2(a)",
+      "2022 Q.4(b) OR"
+    ],
+    "summary": "Complete vertical drop weir formula table: Lacey waterway & scour depth, pond/crest levels, Bligh's total creep & floor lengths, residual uplift head, and floor thickness at d/s toe, midpoint & end.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Waterway, Pond/Crest Levels &amp; Lacey's Cutoff Depths:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Standards</th></tr></thead><tbody><tr><td>1.1</td><td>Affluxed HFL &amp; Waterway</td><td>$\\text{HFL}_{affluxed} = \\text{Natural HFL} + \\text{Afflux}$<br>$L = 4.75\\sqrt{Q}, \\qquad q = \\dfrac{Q}{L}$</td><td>Lacey's regime wetted perimeter $L$</td></tr><tr><td>1.2</td><td>Pond &amp; Crest Levels</td><td>$\\text{Pond Level} = \\text{Canal FSL} + \\Delta h_w$<br>$\\text{Crest Level} = \\text{Pond Level} - h_s$</td><td>Working head $\\Delta h_w \\approx 1.0\\text{ m}$; shutter height $h_s = 1.0\\text{ m}$</td></tr><tr><td>1.3</td><td>Discharge &amp; Seepage Heads</td><td>$H_e = \\text{HFL}_{affluxed} - \\text{Crest Level}$<br>$H_{seep} = \\text{Pond Level} - \\text{River Bed RL}$</td><td>Verify $Q_{check} = C_d L H_e^{3/2} &gt; Q$ ($C_d \\approx 1.7$)</td></tr><tr><td>1.4</td><td>Lacey's Scour &amp; Cutoffs</td><td>$R = 1.35\\left(\\dfrac{q^2}{f}\\right)^{1/3}$</td><td>U/S cutoff bottom: $\\text{HFL}_{aff} - 1.25 R$; D/S: $\\text{HFL}_{nat} - 2.0 R$</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Bligh's Creep Floor Length &amp; Uplift Thickness:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Checks</th></tr></thead><tbody><tr><td>2.1</td><td>Total Creep &amp; Horizontal Floor</td><td>$L_{creep} = C \\cdot H_{seep}, \\quad L_{vertical} = 2(d_1 + d_2)$<br>$L_h = L_{creep} - L_{vertical}$</td><td>$d_1, d_2$ = u/s &amp; d/s cutoff depths below bed</td></tr><tr><td>2.2</td><td>Floor Distribution</td><td>$L_{ds} = L_h - L_{us} - b$</td><td>Check $L_{ds} \\ge L_{ds,min} = 2.21 C \\sqrt{\\frac{H_{drop}}{13}}$</td></tr><tr><td>2.3</td><td>Creep Distance ($L_{ci}$) &amp; Head ($h_i$)</td><td>$L_{c1} = 2d_1 + L_{us} + b$<br>$h_i = H_{seep}\\left(1 - \\dfrac{L_{ci}}{L_{creep}}\\right)$</td><td>Evaluate at toe ($L_{c1}$), mid ($L_{c1} + L_{ds}/2$), end ($L_{c1} + L_{ds}$)</td></tr><tr><td>2.4</td><td>Floor Thickness ($t_i$)</td><td>$t_i = \\dfrac{4}{3} \\dfrac{h_i}{G - 1}$</td><td>For concrete $G = 2.24 \\implies G - 1 = 1.24$; min $t \\ge 1.0\\text{ m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Always verify t_min >= 1.0 m at downstream end and Q_check > Q</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_sloping_glacis_jump",
+    "cluster_id": "dhs_sloping_glacis_jump",
+    "unit": 2,
+    "unit_name": "Diversion Headworks & Weirs/Barrages",
+    "title": "Hydraulic Jump on Sloping Glacis (Pre-Jump y1 & Post-Jump y2 Profiles)",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "pyq_refs": [
+      "2024 Q.2(b)(i) OR",
+      "2023 Q.2(b) OR",
+      "2022 Q.1(c) OR"
+    ],
+    "summary": "5-step formula table for locating a hydraulic jump on a sloping glacis by matching the Jump Rating Curve (J2C) against the Tailwater Rating Curve (TWC).",
+    "solution": "<div class=\"sol-heading\">Step 1 — Pre-Jump ($y_1$) &amp; Post-Jump ($y_2$) Profile Procedure:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Stage</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1</td><td>Upstream Specific Energy</td><td>$\\text{TEL} = \\text{Crest RL} + H_e$<br>$E_1 = \\text{U/S TEL} - Z$</td><td>$Z$ = bed elevation at chosen section on glacis</td></tr><tr><td>2</td><td>Pre-Jump Depth ($y_1$)</td><td>$E_1 = y_1 + \\dfrac{q^2}{2g\\, y_1^2}$</td><td>Solve cubic for supercritical root $y_1$; level $= Z + y_1$</td></tr><tr><td>3</td><td>Incoming Froude Number ($Fr_1$)</td><td>$V_1 = \\dfrac{q}{y_1}, \\qquad Fr_1 = \\dfrac{V_1}{\\sqrt{g\\, y_1}}$</td><td>Verify supercritical incoming flow ($Fr_1 &gt; 1$)</td></tr><tr><td>4</td><td>Sequent Depth ($y_2$) &amp; $J_2C$</td><td>$y_2 = \\dfrac{y_1}{2}\\left(\\sqrt{1 + 8 Fr_1^2} - 1\\right)$<br>$J_2C = Z + y_2$</td><td>Plot $J_2C$ along glacis from crest to d/s floor</td></tr><tr><td>5</td><td>Jump Location &amp; Cistern Length</td><td>Locate $J_2C = \\text{TWC}$<br>$L_j = 5\\text{ to }6(y_2 - y_1)$</td><td>Ensure D/S horizontal floor $\\ge L_j$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: If TWL > Z_toe + y2, jump is drowned at toe and stabilizes up the sloping glacis</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_straight_glacis_fall",
+    "cluster_id": "dhs_straight_glacis_fall",
+    "unit": 3,
+    "unit_name": "Canal Falls, Regulators & Transitions",
+    "title": "Unflumed Non-Metered Straight Glacis Fall (Crest, Jump & Cistern)",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "pyq_refs": [
+      "2025 Q.3(b) OR",
+      "2024 Q.3(b) OR",
+      "2023 Q.3(b)"
+    ],
+    "summary": "Step-by-step formula table for straight glacis non-metered canal falls: broad-crested head formula, 2.5H:1V glacis, Belanger hydraulic jump depths, and cistern sizing.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Crest &amp; Glacis Design:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1.1</td><td>Crest Length &amp; Intensity</td><td>$L = B, \\qquad q = \\dfrac{Q}{L}$</td><td>Unflumed: crest length equals canal bed width $B$</td></tr><tr><td>1.2</td><td>Head over Crest ($H$)</td><td>$H = \\left(\\dfrac{q}{1.705}\\right)^{2/3}$</td><td>Broad-crested weir equation $Q = 1.705 L H^{3/2}$</td></tr><tr><td>1.3</td><td>Crest Level &amp; Height ($h_c$)</td><td>$\\text{Crest RL} = \\text{U/S FSL} - H$<br>$h_c = \\text{Crest RL} - \\text{U/S Bed RL}$</td><td>Provide $2.5\\text{H}:1\\text{V}$ straight downstream glacis</td></tr><tr><td>1.4</td><td>Crest Width ($B_c$)</td><td>$B_c = \\dfrac{2}{3}(H + h_c)$</td><td>Minimum standard broad-crested top width</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Hydraulic Jump &amp; Cistern Sizing:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>2.1</td><td>Specific Energy at Toe ($E_0$)</td><td>$E_0 = H_L + H$</td><td>$H_L$ = drop between u/s &amp; d/s FSL</td></tr><tr><td>2.2</td><td>Pre-Jump Velocity &amp; Depth</td><td>$V_1 = \\sqrt{2g(E_0 - y_1)}, \\qquad y_1 = \\dfrac{q}{V_1}$</td><td>Iterate once starting with $y_1 \\approx 0.15\\text{--}0.25\\text{ m}$</td></tr><tr><td>2.3</td><td>Froude Number &amp; Sequent Depth</td><td>$Fr_1 = \\dfrac{V_1}{\\sqrt{g\\, y_1}}, \\quad y_2 = \\dfrac{y_1}{2}\\left(\\sqrt{1 + 8 Fr_1^2} - 1\\right)$</td><td>Belanger momentum equation</td></tr><tr><td>2.4</td><td>Cistern Length &amp; Level</td><td>$L_c = 5(y_2 - y_1)$<br>$\\text{Cistern RL} = \\text{D/S Bed RL} - x$</td><td>Compare $L_c$ with $5\\sqrt{H_L \\cdot y}$; depress $x \\approx 0.25\\text{--}0.30\\text{ m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Adopt conservative cistern length (usually 6.0 m) when empirical 5*sqrt(HL*y) exceeds 5*(y2-y1)</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_energy_dissipaters_types",
+    "cluster_id": "dhs_energy_dissipaters_types",
+    "unit": 4,
+    "unit_name": "Spillways & Energy Dissipators",
+    "title": "Energy Dissipating Devices: Classification, Stilling Basins & Buckets",
+    "repeat_multiplier": "3x",
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "pyq_refs": [
+      "2025 Q.4(a)",
+      "2024 Q.4(a)",
+      "2022 Q.3(b)"
+    ],
+    "summary": "Zero-formula structured selection matrix comparing IS: 4997 Hydraulic Jump Stilling Basins (Types I–IV), Ski-Jump / Flip Buckets, and Solid / Slotted Roller Buckets by tailwater & rock conditions.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Classification &amp; Site Selection Comparison Table:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Device Type / Sub-Class</th><th>Dissipation Mechanism</th><th>Tailwater Condition</th><th>Recommended Head &amp; Bed Rock</th></tr></thead><tbody><tr><td><strong>Stilling Basin Type I</strong></td><td>Plain horizontal apron; forced hydraulic jump</td><td>$y_{tw} \\approx y_2$ (TWC matches $J_2C$)</td><td>Low $Fr_1 = 2.5\\text{--}4.5$; low head ($H &lt; 30\\text{ m}$)</td></tr><tr><td><strong>Stilling Basin Type II</strong></td><td>Chute blocks + dentated end sill (no baffle piers)</td><td>$y_{tw} \\approx y_2$</td><td>$Fr_1 &gt; 4.5$, high velocity $V_1 &gt; 15\\text{ m/s}$</td></tr><tr><td><strong>Stilling Basin Type III</strong></td><td>Chute blocks + small baffle piers + solid sill</td><td>$y_{tw} \\approx y_2$ (shorter apron)</td><td>$Fr_1 &gt; 4.5$, moderate velocity $V_1 &lt; 15\\text{ m/s}$</td></tr><tr><td><strong>Stilling Basin Type IV</strong></td><td>Oversized chute blocks for oscillating jump</td><td>$y_{tw} \\approx y_2$</td><td>$Fr_1 = 2.5\\text{--}4.5$ (canal/weir structures)</td></tr><tr><td><strong>Ski-Jump / Flip Bucket</strong></td><td>Throws jet into air trajectory; air friction &amp; plunge pool</td><td>Low tailwater ($y_{tw} \\ll y_2$, below lip)</td><td>Medium/high dams ($H &gt; 30\\text{ m}$); sound, massive rock</td></tr><tr><td><strong>Roller Bucket (Solid / Slotted)</strong></td><td>Submerged surface &amp; ground cylindrical rollers</td><td>Deep tailwater ($y_{tw} &gt; 1.2 y_2$)</td><td>High dams with moderately strong rock bed</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Exam Tip: Compare TWC vs J2C curve first — match chooses stilling basin; low TWL chooses ski-jump; deep TWL chooses roller bucket</span></li>\n</ul>"
+  },
+  {
     "id": "pb_dhs_gravity_dam_stability",
     "cluster_id": "dhs_gravity_dam_stability",
-    "unit": 1,
+    "unit": 5,
     "unit_name": "Gravity Dams",
     "title": "Gravity Dam Stability & Base Stress Analysis (FOS, SFF, Principal & Shear)",
     "repeat_multiplier": "3x",
@@ -67,7 +187,7 @@
   {
     "id": "pb_dhs_elementary_profile",
     "cluster_id": "dhs_gravity_dam_elementary_profile",
-    "unit": 1,
+    "unit": 5,
     "unit_name": "Gravity Dams",
     "title": "Elementary Profile of Gravity Dam (Base Width & Stress Derivations)",
     "repeat_multiplier": "3x",
@@ -85,147 +205,9 @@
     "solution": "<div class=\"sol-heading\">Step 1 — Forces &amp; Base Width Criteria (Triangular Section: Base $B$, Height $H$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Criterion / Quantity</th><th>Exact Formula</th><th>Derivation Basis</th></tr></thead><tbody><tr><td>1.1</td><td>Primary Forces</td><td>$W = \\frac{1}{2} B H S_c \\gamma_w, \\; P = \\frac{1}{2}\\gamma_w H^2, \\; U = \\frac{1}{2} c \\gamma_w H B$</td><td>$W, U$ at $B/3$ from heel; $P$ at $H/3$ above base</td></tr><tr><td>1.2</td><td>No-Tension Base Width</td><td>$B = \\dfrac{H}{\\sqrt{S_c - c}}$ (without uplift: $B = \\dfrac{H}{\\sqrt{S_c}}$)</td><td>Resultant passes at $B/3$ from toe: $(W - U)\\frac{B}{3} = P\\frac{H}{3}$</td></tr><tr><td>1.3</td><td>No-Sliding Base Width</td><td>$B \\ge \\dfrac{H}{\\mu(S_c - c)}$</td><td>From sliding equilibrium $\\dfrac{P}{W - U} \\le \\mu$</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Base Stresses (Reservoir Full, Resultant at Outer Middle Third):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Stress Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>2.1</td><td>Normal Stress at Heel ($\\sigma_h$)</td><td>$\\sigma_h = 0$</td><td>Middle-third rule gives zero tension at heel</td></tr><tr><td>2.2</td><td>Normal Stress at Toe ($\\sigma_t$)</td><td>$\\sigma_t = \\dfrac{2(W - U)}{B} = \\gamma_w H (S_c - c)$</td><td>Triangular stress distribution ($0$ at heel to $\\sigma_t$ at toe)</td></tr><tr><td>2.3</td><td>Principal Stress at Toe ($\\sigma_1$)</td><td>$\\sigma_1 = \\sigma_t \\sec^2\\phi_d = \\gamma_w H(S_c - c + 1)$</td><td>Since $\\tan\\phi_d = B/H = 1/\\sqrt{S_c - c}$</td></tr><tr><td>2.4</td><td>Shear Stress at Toe ($\\tau_0$)</td><td>$\\tau_0 = \\sigma_t \\tan\\phi_d = \\gamma_w H\\sqrt{S_c - c}$</td><td>Neglecting tailwater ($p' = 0$)</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: For Sc = 2.4 and c = 1.0, no-tension width gives B = 0.845 H</span></li>\n</ul>"
   },
   {
-    "id": "pb_dhs_casagrande_phreatic_line",
-    "cluster_id": "dhs_casagrande_phreatic_line",
-    "unit": 2,
-    "unit_name": "Earthen & Rockfill Dams",
-    "title": "Casagrande's Phreatic Line & Seepage Discharge in Homogeneous Earth Dam",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2025",
-      "2023",
-      "2022"
-    ],
-    "pyq_refs": [
-      "2025 Q.1(a)",
-      "2023 Q.1(b)",
-      "2022 Q.2(b)"
-    ],
-    "summary": "4-step analytical formula table for homogeneous earthen dams with horizontal toe filter: geometry, focus distance d, focal parameter y_0, parabola coordinates, and seepage discharge q.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Dam Geometry &amp; Focus Distance ($d$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1.1</td><td>Upstream Water Depth ($h$)</td><td>$h = H - FB$</td><td>$H$ = total dam height, $FB$ = freeboard</td></tr><tr><td>1.2</td><td>Total Base Width ($B$)</td><td>$B = (m_1 \\times H) + b + (m_2 \\times H)$</td><td>$b$ = top width; $m_1, m_2$ = u/s &amp; d/s slopes</td></tr><tr><td>1.3</td><td>Heel to Focus ($F$) Distance</td><td>$\\text{Dist}_{heel\\to F} = B - L_f$</td><td>$F$ lies at inner tip of horizontal filter $L_f$</td></tr><tr><td>1.4</td><td>Entry Projection &amp; Shift</td><td>$\\Delta = m_1 \\times h, \\quad x_{A_0} = \\Delta - 0.3\\Delta = 0.7\\Delta$</td><td>$A_0$ shifted upstream by $0.3\\Delta$ from $A$</td></tr><tr><td>1.5</td><td>Focal Horizontal Distance ($d$)</td><td>$d = \\text{Dist}_{heel\\to F} - x_{A_0}$</td><td>Horizontal distance from $A_0$ to focus $F$</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Base Parabola &amp; Seepage Discharge ($q$):</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>2.1</td><td>Focal Parameter ($y_0$)</td><td>$y_0 = \\sqrt{d^2 + h^2} - d$</td><td>Vertical ordinate of parabola above focus $F$</td></tr><tr><td>2.2</td><td>Parabola Equation</td><td>$x = \\dfrac{y^2 - y_0^2}{2 y_0}$</td><td>Origin at $F$; vertex at $x_0 = -y_0/2$ when $y = 0$</td></tr><tr><td>2.3</td><td>Seepage Discharge ($q$)</td><td>$q = k \\cdot y_0$</td><td>Convert $k(\\text{cm/s}) \\times 10^{-2} = k(\\text{m/s})$; $q_{\\text{L/s/m}} = q \\times 10^3$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Verify x(y = h) matches focal distance d and adjust entry curve normal to u/s slope at A</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_earth_dam_failures_safety",
-    "cluster_id": "dhs_earth_dam_failures_safety",
-    "unit": 2,
-    "unit_name": "Earthen & Rockfill Dams",
-    "title": "Earth Dam Failures & Preventive Safe Design Criteria (IS: 8887)",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2025",
-      "2024",
-      "2022"
-    ],
-    "pyq_refs": [
-      "2025 Q.1(c) OR",
-      "2024 Q.1(c) OR",
-      "2022 Q.2(a)"
-    ],
-    "summary": "Zero-formula structured comparison matrix pairing Hydraulic (~40%), Seepage (~35%), and Structural (~25%) failure modes with exact engineering safety criteria.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Failure Modes vs Engineering Safety Criteria Matrix:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Category (% Share)</th><th>Specific Failure Mechanisms</th><th>Preventive Safe Design Criteria</th></tr></thead><tbody><tr><td><strong>Hydraulic Failures</strong> (~40%)</td><td>Overtopping, upstream wave erosion, d/s toe erosion, rainfall gullying</td><td>Design spillway for PMF; freeboard $FB \\ge 1.5 h_w$ ($1.5\\text{--}3.0\\text{ m}$); upstream stone riprap/pitching over gravel bedding; turfing &amp; berms on d/s face</td></tr><tr><td><strong>Seepage Failures</strong> (~35%)</td><td>Piping through dam body, piping through foundation, sloughing of d/s toe</td><td>Central impervious clay core + graded chimney/horizontal filters ($D_{15}/D_{85} \\le 5$); rock toe keeping phreatic cover $1.5\\text{--}2.0\\text{ m}$; positive cutoff trench or relief wells ($i_{exit} \\le \\frac{1}{4} i_{cr}$)</td></tr><tr><td><strong>Structural Failures</strong> (~25%)</td><td>U/S slope slide (sudden drawdown), D/S slope slide (steady seepage), foundation shear, earthquake liquefaction</td><td>Flatter slopes ($3\\text{H}:1\\text{V}$ to $4\\text{H}:1\\text{V}$); FOS $\\ge 1.3$ (drawdown/construction) and $\\ge 1.5$ (steady seepage); compaction $\\ge 95\\%$ Standard Proctor MDD ($D_r \\ge 70\\%$)</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Exam Tip: Draw a zoned earth dam sketch showing clay core, chimney drain, rock toe &amp; riprap</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_vertical_drop_weir",
-    "cluster_id": "dhs_vertical_drop_weir",
-    "unit": 3,
-    "unit_name": "Diversion Headworks & Weirs/Barrages",
-    "title": "Vertical Drop Weir Design (Waterway, Cutoffs & Bligh's Floor Thickness)",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2025",
-      "2024",
-      "2022"
-    ],
-    "pyq_refs": [
-      "2025 Q.2(b) OR",
-      "2024 Q.2(a)",
-      "2022 Q.4(b) OR"
-    ],
-    "summary": "Complete vertical drop weir formula table: Lacey waterway & scour depth, pond/crest levels, Bligh's total creep & floor lengths, residual uplift head, and floor thickness at d/s toe, midpoint & end.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Waterway, Pond/Crest Levels &amp; Lacey's Cutoff Depths:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Standards</th></tr></thead><tbody><tr><td>1.1</td><td>Affluxed HFL &amp; Waterway</td><td>$\\text{HFL}_{affluxed} = \\text{Natural HFL} + \\text{Afflux}$<br>$L = 4.75\\sqrt{Q}, \\qquad q = \\dfrac{Q}{L}$</td><td>Lacey's regime wetted perimeter $L$</td></tr><tr><td>1.2</td><td>Pond &amp; Crest Levels</td><td>$\\text{Pond Level} = \\text{Canal FSL} + \\Delta h_w$<br>$\\text{Crest Level} = \\text{Pond Level} - h_s$</td><td>Working head $\\Delta h_w \\approx 1.0\\text{ m}$; shutter height $h_s = 1.0\\text{ m}$</td></tr><tr><td>1.3</td><td>Discharge &amp; Seepage Heads</td><td>$H_e = \\text{HFL}_{affluxed} - \\text{Crest Level}$<br>$H_{seep} = \\text{Pond Level} - \\text{River Bed RL}$</td><td>Verify $Q_{check} = C_d L H_e^{3/2} &gt; Q$ ($C_d \\approx 1.7$)</td></tr><tr><td>1.4</td><td>Lacey's Scour &amp; Cutoffs</td><td>$R = 1.35\\left(\\dfrac{q^2}{f}\\right)^{1/3}$</td><td>U/S cutoff bottom: $\\text{HFL}_{aff} - 1.25 R$; D/S: $\\text{HFL}_{nat} - 2.0 R$</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Bligh's Creep Floor Length &amp; Uplift Thickness:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Checks</th></tr></thead><tbody><tr><td>2.1</td><td>Total Creep &amp; Horizontal Floor</td><td>$L_{creep} = C \\cdot H_{seep}, \\quad L_{vertical} = 2(d_1 + d_2)$<br>$L_h = L_{creep} - L_{vertical}$</td><td>$d_1, d_2$ = u/s &amp; d/s cutoff depths below bed</td></tr><tr><td>2.2</td><td>Floor Distribution</td><td>$L_{ds} = L_h - L_{us} - b$</td><td>Check $L_{ds} \\ge L_{ds,min} = 2.21 C \\sqrt{\\frac{H_{drop}}{13}}$</td></tr><tr><td>2.3</td><td>Creep Distance ($L_{ci}$) &amp; Head ($h_i$)</td><td>$L_{c1} = 2d_1 + L_{us} + b$<br>$h_i = H_{seep}\\left(1 - \\dfrac{L_{ci}}{L_{creep}}\\right)$</td><td>Evaluate at toe ($L_{c1}$), mid ($L_{c1} + L_{ds}/2$), end ($L_{c1} + L_{ds}$)</td></tr><tr><td>2.4</td><td>Floor Thickness ($t_i$)</td><td>$t_i = \\dfrac{4}{3} \\dfrac{h_i}{G - 1}$</td><td>For concrete $G = 2.24 \\implies G - 1 = 1.24$; min $t \\ge 1.0\\text{ m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Always verify t_min >= 1.0 m at downstream end and Q_check > Q</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_sloping_glacis_jump",
-    "cluster_id": "dhs_sloping_glacis_jump",
-    "unit": 3,
-    "unit_name": "Diversion Headworks & Weirs/Barrages",
-    "title": "Hydraulic Jump on Sloping Glacis (Pre-Jump y1 & Post-Jump y2 Profiles)",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2024",
-      "2023",
-      "2022"
-    ],
-    "pyq_refs": [
-      "2024 Q.2(b)(i) OR",
-      "2023 Q.2(b) OR",
-      "2022 Q.1(c) OR"
-    ],
-    "summary": "5-step formula table for locating a hydraulic jump on a sloping glacis by matching the Jump Rating Curve (J2C) against the Tailwater Rating Curve (TWC).",
-    "solution": "<div class=\"sol-heading\">Step 1 — Pre-Jump ($y_1$) &amp; Post-Jump ($y_2$) Profile Procedure:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Stage</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1</td><td>Upstream Specific Energy</td><td>$\\text{TEL} = \\text{Crest RL} + H_e$<br>$E_1 = \\text{U/S TEL} - Z$</td><td>$Z$ = bed elevation at chosen section on glacis</td></tr><tr><td>2</td><td>Pre-Jump Depth ($y_1$)</td><td>$E_1 = y_1 + \\dfrac{q^2}{2g\\, y_1^2}$</td><td>Solve cubic for supercritical root $y_1$; level $= Z + y_1$</td></tr><tr><td>3</td><td>Incoming Froude Number ($Fr_1$)</td><td>$V_1 = \\dfrac{q}{y_1}, \\qquad Fr_1 = \\dfrac{V_1}{\\sqrt{g\\, y_1}}$</td><td>Verify supercritical incoming flow ($Fr_1 &gt; 1$)</td></tr><tr><td>4</td><td>Sequent Depth ($y_2$) &amp; $J_2C$</td><td>$y_2 = \\dfrac{y_1}{2}\\left(\\sqrt{1 + 8 Fr_1^2} - 1\\right)$<br>$J_2C = Z + y_2$</td><td>Plot $J_2C$ along glacis from crest to d/s floor</td></tr><tr><td>5</td><td>Jump Location &amp; Cistern Length</td><td>Locate $J_2C = \\text{TWC}$<br>$L_j = 5\\text{ to }6(y_2 - y_1)$</td><td>Ensure D/S horizontal floor $\\ge L_j$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: If TWL > Z_toe + y2, jump is drowned at toe and stabilizes up the sloping glacis</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_straight_glacis_fall",
-    "cluster_id": "dhs_straight_glacis_fall",
-    "unit": 4,
-    "unit_name": "Canal Falls, Regulators & Transitions",
-    "title": "Unflumed Non-Metered Straight Glacis Fall (Crest, Jump & Cistern)",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2025",
-      "2024",
-      "2023"
-    ],
-    "pyq_refs": [
-      "2025 Q.3(b) OR",
-      "2024 Q.3(b) OR",
-      "2023 Q.3(b)"
-    ],
-    "summary": "Step-by-step formula table for straight glacis non-metered canal falls: broad-crested head formula, 2.5H:1V glacis, Belanger hydraulic jump depths, and cistern sizing.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Crest &amp; Glacis Design:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>1.1</td><td>Crest Length &amp; Intensity</td><td>$L = B, \\qquad q = \\dfrac{Q}{L}$</td><td>Unflumed: crest length equals canal bed width $B$</td></tr><tr><td>1.2</td><td>Head over Crest ($H$)</td><td>$H = \\left(\\dfrac{q}{1.705}\\right)^{2/3}$</td><td>Broad-crested weir equation $Q = 1.705 L H^{3/2}$</td></tr><tr><td>1.3</td><td>Crest Level &amp; Height ($h_c$)</td><td>$\\text{Crest RL} = \\text{U/S FSL} - H$<br>$h_c = \\text{Crest RL} - \\text{U/S Bed RL}$</td><td>Provide $2.5\\text{H}:1\\text{V}$ straight downstream glacis</td></tr><tr><td>1.4</td><td>Crest Width ($B_c$)</td><td>$B_c = \\dfrac{2}{3}(H + h_c)$</td><td>Minimum standard broad-crested top width</td></tr></tbody></table></div></li>\n</ul>\n<div class=\"sol-heading\">Step 2 — Hydraulic Jump &amp; Cistern Sizing:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes</th></tr></thead><tbody><tr><td>2.1</td><td>Specific Energy at Toe ($E_0$)</td><td>$E_0 = H_L + H$</td><td>$H_L$ = drop between u/s &amp; d/s FSL</td></tr><tr><td>2.2</td><td>Pre-Jump Velocity &amp; Depth</td><td>$V_1 = \\sqrt{2g(E_0 - y_1)}, \\qquad y_1 = \\dfrac{q}{V_1}$</td><td>Iterate once starting with $y_1 \\approx 0.15\\text{--}0.25\\text{ m}$</td></tr><tr><td>2.3</td><td>Froude Number &amp; Sequent Depth</td><td>$Fr_1 = \\dfrac{V_1}{\\sqrt{g\\, y_1}}, \\quad y_2 = \\dfrac{y_1}{2}\\left(\\sqrt{1 + 8 Fr_1^2} - 1\\right)$</td><td>Belanger momentum equation</td></tr><tr><td>2.4</td><td>Cistern Length &amp; Level</td><td>$L_c = 5(y_2 - y_1)$<br>$\\text{Cistern RL} = \\text{D/S Bed RL} - x$</td><td>Compare $L_c$ with $5\\sqrt{H_L \\cdot y}$; depress $x \\approx 0.25\\text{--}0.30\\text{ m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Adopt conservative cistern length (usually 6.0 m) when empirical 5*sqrt(HL*y) exceeds 5*(y2-y1)</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_energy_dissipaters_types",
-    "cluster_id": "dhs_energy_dissipaters_types",
-    "unit": 5,
-    "unit_name": "Spillways & Energy Dissipators",
-    "title": "Energy Dissipating Devices: Classification, Stilling Basins & Buckets",
-    "repeat_multiplier": "3x",
-    "years": [
-      "2025",
-      "2024",
-      "2022"
-    ],
-    "pyq_refs": [
-      "2025 Q.4(a)",
-      "2024 Q.4(a)",
-      "2022 Q.3(b)"
-    ],
-    "summary": "Zero-formula structured selection matrix comparing IS: 4997 Hydraulic Jump Stilling Basins (Types I–IV), Ski-Jump / Flip Buckets, and Solid / Slotted Roller Buckets by tailwater & rock conditions.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Classification &amp; Site Selection Comparison Table:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Device Type / Sub-Class</th><th>Dissipation Mechanism</th><th>Tailwater Condition</th><th>Recommended Head &amp; Bed Rock</th></tr></thead><tbody><tr><td><strong>Stilling Basin Type I</strong></td><td>Plain horizontal apron; forced hydraulic jump</td><td>$y_{tw} \\approx y_2$ (TWC matches $J_2C$)</td><td>Low $Fr_1 = 2.5\\text{--}4.5$; low head ($H &lt; 30\\text{ m}$)</td></tr><tr><td><strong>Stilling Basin Type II</strong></td><td>Chute blocks + dentated end sill (no baffle piers)</td><td>$y_{tw} \\approx y_2$</td><td>$Fr_1 &gt; 4.5$, high velocity $V_1 &gt; 15\\text{ m/s}$</td></tr><tr><td><strong>Stilling Basin Type III</strong></td><td>Chute blocks + small baffle piers + solid sill</td><td>$y_{tw} \\approx y_2$ (shorter apron)</td><td>$Fr_1 &gt; 4.5$, moderate velocity $V_1 &lt; 15\\text{ m/s}$</td></tr><tr><td><strong>Stilling Basin Type IV</strong></td><td>Oversized chute blocks for oscillating jump</td><td>$y_{tw} \\approx y_2$</td><td>$Fr_1 = 2.5\\text{--}4.5$ (canal/weir structures)</td></tr><tr><td><strong>Ski-Jump / Flip Bucket</strong></td><td>Throws jet into air trajectory; air friction &amp; plunge pool</td><td>Low tailwater ($y_{tw} \\ll y_2$, below lip)</td><td>Medium/high dams ($H &gt; 30\\text{ m}$); sound, massive rock</td></tr><tr><td><strong>Roller Bucket (Solid / Slotted)</strong></td><td>Submerged surface &amp; ground cylindrical rollers</td><td>Deep tailwater ($y_{tw} &gt; 1.2 y_2$)</td><td>High dams with moderately strong rock bed</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Exam Tip: Compare TWC vs J2C curve first — match chooses stilling basin; low TWL chooses ski-jump; deep TWL chooses roller bucket</span></li>\n</ul>"
-  },
-  {
-    "id": "pb_dhs_hydrodynamic_earthquake",
-    "cluster_id": "dhs_gravity_dam_earthquake_pressure",
-    "unit": 1,
-    "unit_name": "Gravity Dams",
-    "title": "Hydrodynamic Earthquake Pressure on Gravity Dam (Zanger's Theory / IS: 1893)",
-    "repeat_multiplier": "2x",
-    "years": [
-      "2025",
-      "2024"
-    ],
-    "pyq_refs": [
-      "2025 Q.5(a)",
-      "2024 Q.5(b)(ii) OR"
-    ],
-    "summary": "Step-by-step Zanger formula table for hydrodynamic pressure intensity p_e, total shear force P_ey, and overturning moment M_e at any joint depth y below water surface.",
-    "solution": "<div class=\"sol-heading\">Step 1 — Zanger's Hydrodynamic Pressure, Force &amp; Moment Table:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Units</th></tr></thead><tbody><tr><td>1</td><td>Water Depth ($H$) &amp; Slope ($\\theta$)</td><td>$H = H_{\\text{dam}} - FB, \\qquad \\theta = \\tan^{-1}(m)$</td><td>$m$ = u/s slope H:V ($0.1 \\implies \\theta = 5.71^\\circ$)</td></tr><tr><td>2</td><td>Maximum Factor ($C_m$)</td><td>$C_m = 0.735\\left(1 - \\dfrac{\\theta^\\circ}{90^\\circ}\\right)$</td><td>$C_m = 0.735$ for vertical face ($\\theta = 0^\\circ$)</td></tr><tr><td>3</td><td>Distribution Factor ($C$)</td><td>$C = \\dfrac{C_m}{2}\\left[\\dfrac{y}{H}\\left(2 - \\dfrac{y}{H}\\right) + \\sqrt{\\dfrac{y}{H}\\left(2 - \\dfrac{y}{H}\\right)}\\right]$</td><td>Evaluate at joint depth $y$ below max water surface</td></tr><tr><td>4</td><td>Pressure Intensity ($p_e$)</td><td>$p_e = C \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H$</td><td>Units: $\\text{kN/m}^2$ (kPa)</td></tr><tr><td>5</td><td>Total Shear Force ($P_{ey}$)</td><td>$P_{ey} = 0.726 \\cdot p_e \\cdot y$</td><td>Units: $\\text{kN/m}$ (acts at $\\bar{y} = 0.412\\, y$ above joint)</td></tr><tr><td>6</td><td>Overturning Moment ($M_e$)</td><td>$M_e = P_{ey} \\cdot (0.412\\, y) = 0.299 \\cdot p_e \\cdot y^2$</td><td>Units: $\\text{kN}\\cdot\\text{m/m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Verify Pe * (0.412*y) matches direct formula 0.299 * pe * y^2</span></li>\n</ul>"
-  },
-  {
     "id": "pb_dhs_barrage_waterways_crest",
     "cluster_id": "dhs_barrage_waterways_crest",
-    "unit": 3,
+    "unit": 2,
     "unit_name": "Diversion Headworks & Weirs/Barrages",
     "title": "Barrage & Undersluice Waterways and Crest Levels Design",
     "repeat_multiplier": "2x",
@@ -243,7 +225,7 @@
   {
     "id": "pb_dhs_transitions_mitra_chaturvedi",
     "cluster_id": "dhs_canal_transitions_mitra_chaturvedi",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Canal Fluming Transitions: Mitra's Hyperbolic & Chaturvedi's Methods",
     "repeat_multiplier": "2x",
@@ -261,7 +243,7 @@
   {
     "id": "pb_dhs_transitions_hinds",
     "cluster_id": "dhs_canal_transitions_hinds",
-    "unit": 4,
+    "unit": 3,
     "unit_name": "Canal Falls, Regulators & Transitions",
     "title": "Canal Fluming Transitions: Hind's Method (TEL, WSL & Section Sizing)",
     "repeat_multiplier": "2x",
@@ -279,7 +261,7 @@
   {
     "id": "pb_dhs_siphon_spillway",
     "cluster_id": "dhs_siphon_spillway",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Siphon Spillway Priming, Depriming & Discharge Formula Derivation",
     "repeat_multiplier": "2x",
@@ -297,7 +279,7 @@
   {
     "id": "pb_dhs_stilling_basin_design",
     "cluster_id": "dhs_stilling_basin_design",
-    "unit": 5,
+    "unit": 4,
     "unit_name": "Spillways & Energy Dissipators",
     "title": "Stilling Basin Hydraulic Design (Conjugate Depths, Apron Level & Appurtenances)",
     "repeat_multiplier": "2x",
@@ -311,5 +293,23 @@
     ],
     "summary": "Complete IS: 4997 stilling basin formula table: conjugate depths from momentum & jump head-loss equations, Froude classification, basin floor depression, apron length, and block/sill dimensions.",
     "solution": "<div class=\"sol-heading\">Step 1 — Conjugate Depths, Floor Elevation &amp; IS: 4997 Appurtenances:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Standards</th></tr></thead><tbody><tr><td>1</td><td>Jump Head Loss ($\\Delta H_L$)</td><td>$\\Delta H_L = \\text{U/S TEL} - \\text{D/S TEL} = \\dfrac{(D_2 - D_1)^3}{4 D_1 D_2}$</td><td>Use with momentum equation to solve $D_1, D_2$</td></tr><tr><td>2</td><td>Momentum Relation</td><td>$D_1 D_2 (D_1 + D_2) = \\dfrac{2 q^2}{g}$</td><td>Approximate $D_1 \\approx \\dfrac{2 q^2}{g D_2^2}$ when $D_2$ is given</td></tr><tr><td>3</td><td>Incoming Froude ($Fr_1$)</td><td>$V_1 = \\dfrac{q}{D_1}, \\qquad Fr_1 = \\dfrac{V_1}{\\sqrt{g\\, D_1}}$</td><td>$2.5\\text{--}4.5 \\implies$ Type I/IV; $&gt;4.5 \\implies$ Type II/III</td></tr><tr><td>4</td><td>Basin Floor RL &amp; Depth</td><td>$\\text{Basin RL} = \\text{TWL} - y_{tw}$ (or $\\text{TWL} - y_2$)<br>$\\text{Depression} = \\text{River Bed RL} - \\text{Basin RL}$</td><td>$y_{tw} = 1.1 D_2$ if specified; $\\text{TWL} = \\text{D/S TEL} - \\frac{(q/y_{tw})^2}{2g}$</td></tr><tr><td>5</td><td>Basin Length ($L_b$)</td><td>$L_b = 4.3\\, y_2$ (Type II) or $5\\, D_2$ / $5(y_2 - y_1)$ (Type I)</td><td>IS: 4997 horizontal apron length</td></tr><tr><td>6</td><td>Blocks &amp; End Sill</td><td>Chute blocks: $h_1 = w_1 = D_1$<br>Dentated sill (Type II): $h_3 = 0.20\\, y_2$, $w_3 = 0.15\\, y_2$<br>Solid sill (Type I): $h_3 = 0.10\\, D_2$</td><td>Omit baffle piers when $V_1 &gt; 15\\text{ m/s}$ to prevent cavitation</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Verify basin floor sits low enough so TWC >= J2C across operating discharges</span></li>\n</ul>"
+  },
+  {
+    "id": "pb_dhs_hydrodynamic_earthquake",
+    "cluster_id": "dhs_gravity_dam_earthquake_pressure",
+    "unit": 5,
+    "unit_name": "Gravity Dams",
+    "title": "Hydrodynamic Earthquake Pressure on Gravity Dam (Zanger's Theory / IS: 1893)",
+    "repeat_multiplier": "2x",
+    "years": [
+      "2025",
+      "2024"
+    ],
+    "pyq_refs": [
+      "2025 Q.5(a)",
+      "2024 Q.5(b)(ii) OR"
+    ],
+    "summary": "Step-by-step Zanger formula table for hydrodynamic pressure intensity p_e, total shear force P_ey, and overturning moment M_e at any joint depth y below water surface.",
+    "solution": "<div class=\"sol-heading\">Step 1 — Zanger's Hydrodynamic Pressure, Force &amp; Moment Table:</div>\n<ul class=\"sol-list\">\n  <li><div class=\"sol-table-wrap\"><table class=\"sol-table\"><thead><tr><th>Step</th><th>Parameter</th><th>Exact Formula</th><th>Notes &amp; Units</th></tr></thead><tbody><tr><td>1</td><td>Water Depth ($H$) &amp; Slope ($\\theta$)</td><td>$H = H_{\\text{dam}} - FB, \\qquad \\theta = \\tan^{-1}(m)$</td><td>$m$ = u/s slope H:V ($0.1 \\implies \\theta = 5.71^\\circ$)</td></tr><tr><td>2</td><td>Maximum Factor ($C_m$)</td><td>$C_m = 0.735\\left(1 - \\dfrac{\\theta^\\circ}{90^\\circ}\\right)$</td><td>$C_m = 0.735$ for vertical face ($\\theta = 0^\\circ$)</td></tr><tr><td>3</td><td>Distribution Factor ($C$)</td><td>$C = \\dfrac{C_m}{2}\\left[\\dfrac{y}{H}\\left(2 - \\dfrac{y}{H}\\right) + \\sqrt{\\dfrac{y}{H}\\left(2 - \\dfrac{y}{H}\\right)}\\right]$</td><td>Evaluate at joint depth $y$ below max water surface</td></tr><tr><td>4</td><td>Pressure Intensity ($p_e$)</td><td>$p_e = C \\cdot \\alpha_h \\cdot \\gamma_w \\cdot H$</td><td>Units: $\\text{kN/m}^2$ (kPa)</td></tr><tr><td>5</td><td>Total Shear Force ($P_{ey}$)</td><td>$P_{ey} = 0.726 \\cdot p_e \\cdot y$</td><td>Units: $\\text{kN/m}$ (acts at $\\bar{y} = 0.412\\, y$ above joint)</td></tr><tr><td>6</td><td>Overturning Moment ($M_e$)</td><td>$M_e = P_{ey} \\cdot (0.412\\, y) = 0.299 \\cdot p_e \\cdot y^2$</td><td>Units: $\\text{kN}\\cdot\\text{m/m}$</td></tr></tbody></table></div></li>\n  <li class=\"sol-item-final\"><span class=\"sol-badge-safe\">Check: Verify Pe * (0.412*y) matches direct formula 0.299 * pe * y^2</span></li>\n</ul>"
   }
 ]
